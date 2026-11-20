@@ -10,6 +10,8 @@ usage: fileinputs.py <file>...
 import re
 import sys
 
+import utils.transport
+import utils.session
 TAG = re.compile(r'<(/?)(Box|Btn|Txt)\b((?:[^<>]|=>|\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\})*?)(/?)>')
 
 
