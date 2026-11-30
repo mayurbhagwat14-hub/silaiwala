@@ -38,7 +38,7 @@ const DeliverySelector = ({ selected, onSelect }) => {
                             onClick={() => onSelect(opt.id)}
                             className={cn(
                                 'relative flex flex-col items-center rounded-2xl px-1.5 py-3 text-center transition-all cursor-pointer',
-                                isSelected ? 'bg-[#FBF7FD] ring-2 ring-[#6A2385]' : 'bg-white ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'
+                                isSelected ? 'bg-[#FBF7FD] ring-[1.5px] ring-[#CBA8DD]' : 'bg-white ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'
                             )}
                         >
                             {isSelected && (

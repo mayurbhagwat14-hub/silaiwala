@@ -24,92 +24,85 @@ const AboutShopModal = ({ isOpen, onClose, tailor, tailorId }) => {
         : 'Available in Your Area';
 
     return (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[1000] flex items-center justify-center p-4 animate-in fade-in duration-200">
-            <div 
-                className="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden relative border border-gray-100 animate-in zoom-in-95 duration-200"
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[1000] flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
+            <div
+                className="relative w-full max-w-md overflow-hidden rounded-[26px] bg-white shadow-2xl animate-in slide-in-from-bottom-4 duration-200"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Header Banner */}
-                <div className="h-28 bg-gradient-to-r from-[#843D9B] via-[#6d2f83] to-[#552069] relative p-4 flex justify-between items-start">
-                    <span className="text-[10px] font-black text-white/80 uppercase tracking-widest bg-white/10 px-2.5 py-1 rounded-full border border-white/20">
-                        Shop Profile
-                    </span>
-                    <button
-                        onClick={onClose}
-                        className="p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition-colors backdrop-blur-md"
-                    >
-                        <X size={16} />
-                    </button>
-                </div>
+                <div className="px-5 pb-5 pt-4">
+                    {/* Top bar */}
+                    <div className="mb-4 flex items-center justify-between">
+                        <span className="rounded-full bg-[#F6EEFA] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#6A2385]">
+                            Shop Profile
+                        </span>
+                        <button
+                            onClick={onClose}
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200"
+                            aria-label="Close"
+                        >
+                            <X size={16} />
+                        </button>
+                    </div>
 
-                {/* Avatar & Main Info */}
-                <div className="px-6 pb-6 pt-0 relative">
-                    <div className="flex justify-between items-end -mt-12 mb-4">
-                        <div className="relative">
+                    {/* Avatar & name */}
+                    <div className="flex items-center gap-3.5">
+                        <div className="relative shrink-0">
                             <SafeImage
                                 src={profileImage}
                                 alt={shopName}
-                                className="w-22 h-22 w-20 h-20 rounded-2xl border-4 border-white shadow-xl object-cover bg-purple-50"
+                                className="h-16 w-16 rounded-2xl bg-[#F6EEFA] object-cover ring-1 ring-[#EFE8F4]"
                             />
-                            <div className="absolute -bottom-1 -right-1 bg-green-500 text-white p-1 rounded-full border-2 border-white shadow">
-                                <CheckCircle2 size={12} />
-                            </div>
-                        </div>
-
-                        <div className="flex gap-2">
-                            <span className="inline-flex items-center gap-1 bg-purple-50 border border-purple-100 text-[#843D9B] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
-                                <CheckCircle2 size={12} className="fill-[#843D9B] text-white" />
-                                Verified
+                            <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-green-500 text-white ring-2 ring-white">
+                                <CheckCircle2 size={11} />
                             </span>
                         </div>
-                    </div>
-
-                    <div className="space-y-1">
-                        <h3 className="text-xl font-black text-gray-900 leading-tight">{shopName}</h3>
-                        <p className="text-xs text-gray-500 font-medium flex items-center gap-1">
-                            <Scissors size={12} className="text-[#843D9B]" /> {shopName}
-                        </p>
-                    </div>
-
-                    {/* Stats Grid */}
-                    <div className="grid grid-cols-2 gap-3 my-4 bg-gray-50 p-3 rounded-2xl border border-gray-100">
-                        <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center font-bold shrink-0 border border-amber-100">
-                                <Star size={16} className="fill-amber-400 text-amber-400" />
+                        <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                                <h3 className="truncate text-[17px] font-bold leading-tight text-[#1A1523]">{shopName}</h3>
+                                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F6EEFA] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#6A2385]">
+                                    <CheckCircle2 size={10} className="fill-[#6A2385] text-white" />
+                                    Verified
+                                </span>
                             </div>
-                            <div>
-                                <p className="text-xs font-black text-gray-900">{rating} <span className="text-[10px] text-gray-400 font-normal">({totalReviews})</span></p>
-                                <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Rating</p>
-                            </div>
-                        </div>
-
-                        <div className="flex items-center gap-2.5 border-l border-gray-200 pl-3">
-                            <div className="w-8 h-8 rounded-xl bg-purple-50 text-[#843D9B] flex items-center justify-center font-bold shrink-0 border border-purple-100">
-                                <Award size={16} />
-                            </div>
-                            <div>
-                                <p className="text-xs font-black text-gray-900">{experience}</p>
-                                <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">Experience</p>
-                            </div>
+                            <p className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-gray-500">
+                                <Scissors size={12} className="shrink-0 text-[#6A2385]" /> {shopName}
+                            </p>
                         </div>
                     </div>
 
-                    {/* About Description */}
-                    <div className="space-y-2 mb-4">
-                        <h4 className="text-xs font-black text-gray-900 uppercase tracking-widest">About Shop</h4>
-                        <p className="text-xs text-gray-600 leading-relaxed font-normal bg-purple-50/50 p-3 rounded-xl border border-purple-100/50">
-                            {bio}
-                        </p>
+                    {/* Stats */}
+                    <div className="mt-4 flex items-center gap-4 border-y border-[#F1E8F6] py-3">
+                        <div className="flex flex-1 items-center gap-2">
+                            <Star size={16} className="shrink-0 fill-amber-400 text-amber-400" />
+                            <div>
+                                <p className="text-[13px] font-bold text-[#1A1523]">{rating} <span className="text-[11px] font-normal text-gray-400">({totalReviews})</span></p>
+                                <p className="text-[10px] text-gray-400">Rating</p>
+                            </div>
+                        </div>
+                        <span className="h-8 w-px bg-[#F1E8F6]" />
+                        <div className="flex flex-1 items-center gap-2">
+                            <Award size={16} className="shrink-0 text-[#6A2385]" />
+                            <div>
+                                <p className="text-[13px] font-bold text-[#1A1523]">{experience}</p>
+                                <p className="text-[10px] text-gray-400">Experience</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* About */}
+                    <div className="mt-4">
+                        <h4 className="text-[12px] font-bold text-[#1A1523]">About Shop</h4>
+                        <p className="mt-1 text-[12.5px] leading-relaxed text-gray-600">{bio}</p>
                     </div>
 
                     {/* Specializations */}
-                    <div className="space-y-2 mb-5">
-                        <h4 className="text-xs font-black text-gray-900 uppercase tracking-widest">Specializations</h4>
-                        <div className="flex flex-wrap gap-1.5">
+                    <div className="mt-4">
+                        <h4 className="text-[12px] font-bold text-[#1A1523]">Specializations</h4>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
                             {specializations.map((spec, i) => (
-                                <span 
-                                    key={i} 
-                                    className="px-2.5 py-1 bg-gray-100 text-gray-700 rounded-lg text-[10px] font-bold border border-gray-200/60"
+                                <span
+                                    key={i}
+                                    className="rounded-full bg-[#F6EEFA] px-2.5 py-1 text-[11px] font-semibold text-[#6A2385]"
                                 >
                                     ✨ {spec}
                                 </span>
@@ -119,28 +112,28 @@ const AboutShopModal = ({ isOpen, onClose, tailor, tailorId }) => {
 
                     {/* Location */}
                     {address && (
-                        <div className="flex items-start gap-2 text-xs text-gray-500 mb-5 bg-gray-50 p-2.5 rounded-xl border border-gray-100">
-                            <MapPin size={14} className="text-[#843D9B] shrink-0 mt-0.5" />
-                            <span className="line-clamp-2">{address}</span>
+                        <div className="mt-4 flex items-start gap-2 text-[12px] text-gray-500">
+                            <MapPin size={14} className="mt-0.5 shrink-0 text-[#6A2385]" />
+                            <span className="leading-relaxed">{address}</span>
                         </div>
                     )}
 
                     {/* Actions */}
-                    <div className="flex gap-2 pt-2 border-t border-gray-100">
+                    <div className="mt-5 flex gap-2">
                         {resolvedId && (
                             <button
                                 onClick={() => {
                                     onClose();
                                     navigate(`/user/tailor/${resolvedId}`);
                                 }}
-                                className="flex-1 py-3 bg-[#843D9B] hover:bg-[#723287] active:scale-[0.98] text-white rounded-2xl text-xs font-black tracking-wider uppercase shadow-lg shadow-[#843D9B]/25 transition-all flex items-center justify-center gap-1.5"
+                                className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] py-3 text-[13px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(90,26,120,0.9)] transition-all active:scale-[0.98]"
                             >
-                                Visit Full Shop Profile <ChevronRight size={14} />
+                                Visit Full Shop Profile <ChevronRight size={15} />
                             </button>
                         )}
                         <button
                             onClick={onClose}
-                            className="px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-2xl text-xs font-bold transition-all"
+                            className="rounded-full bg-gray-100 px-5 py-3 text-[13px] font-semibold text-gray-700 transition-all hover:bg-gray-200"
                         >
                             Close
                         </button>

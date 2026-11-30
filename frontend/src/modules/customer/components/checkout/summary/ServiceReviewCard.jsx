@@ -26,17 +26,17 @@ const DELIVERY_DAYS = { express: 10, premium: 7, standard: 15 };
 
 /** White section card with the reference header: purple icon, title, "Edit" on the right. */
 export const ReviewCard = ({ icon: Icon, title, optional, onEdit, extra, children, id }) => (
-    <section id={id} className="scroll-mt-28 rounded-[18px] bg-white p-4 shadow-[0_6px_20px_-14px_rgba(60,20,80,0.35)] ring-1 ring-[#EFE8F4]">
+    <section id={id} className="scroll-mt-28 rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
         <div className="mb-3 flex items-center gap-2.5">
-            <Icon size={22} strokeWidth={1.7} className="shrink-0 text-[#6A2385]" />
-            <h3 className="min-w-0 flex-1 truncate text-[16px] font-bold text-[#1A1523]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]"><Icon size={18} strokeWidth={1.9} /></span>
+            <h3 className="min-w-0 flex-1 truncate text-[15px] font-bold leading-tight text-[#1A1523]">
                 {title}
                 {optional && <span className="ml-1 text-[11px] font-medium text-gray-500">(Optional)</span>}
             </h3>
             {extra}
             {onEdit && (
-                <button type="button" onClick={onEdit} className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#6A2385] hover:underline cursor-pointer">
-                    <Pencil size={14} /> Edit
+                <button type="button" onClick={onEdit} className="flex shrink-0 items-center gap-1 rounded-full bg-[#F6EEFA] px-2.5 py-1 text-[11.5px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC] hover:bg-[#EDDDF5] cursor-pointer">
+                    <Pencil size={12} /> Edit
                 </button>
             )}
         </div>
@@ -128,7 +128,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                     <button
                         type="button"
                         onClick={(e) => { e.preventDefault(); onRemove(); }}
-                        className="mr-1 flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-red-500 hover:underline cursor-pointer"
+                        className="mr-1 flex shrink-0 items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-[11.5px] font-semibold text-red-500 ring-1 ring-red-100 hover:bg-red-100 cursor-pointer"
                         title="Remove item"
                     >
                         <Trash2 size={13} /> Remove
@@ -139,7 +139,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                     <button
                         type="button"
                         onClick={() => service.image && window.open(service.image, '_blank')}
-                        className="relative h-[118px] w-[104px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA]"
+                        className="relative h-[118px] w-[100px] shrink-0 overflow-hidden rounded-2xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]"
                         aria-label="View photo"
                     >
                         {service.image && <img src={service.image} alt={service.title} className="h-full w-full object-cover" />}
@@ -150,7 +150,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                     <div className="flex min-w-0 flex-1 flex-col">
                         <div className="flex items-start justify-between gap-2">
                             <h4 className="text-[16px] font-bold leading-snug text-[#1A1523]">{service.title}</h4>
-                            <span className="shrink-0 text-[18px] font-bold text-[#1A1523]">₹{basePrice.toLocaleString('en-IN')}</span>
+                            <span className="shrink-0 text-[18px] font-extrabold text-[#5A1A78]">₹{basePrice.toLocaleString('en-IN')}</span>
                         </div>
                         <p className="mt-1 flex items-center gap-1.5 text-[13px] text-[#4B4453]">
                             <Scissors size={14} className="text-[#6A2385]" /> Stitching Service
@@ -167,7 +167,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                                 </span>
                             )}
                         </div>
-                        <p className="mt-auto pt-2 text-[12px] text-[#4B4453]">
+                        <p className="mt-auto pt-2 text-[11.5px] leading-relaxed text-[#4B4453]">
                             Qty: 1
                             {fitName && <><span className="mx-2 text-gray-300">|</span>Fit: {fitName}</>}
                             <span className="mx-2 text-gray-300">|</span>Est. Delivery: {deliveryDays} Days
@@ -176,8 +176,8 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                 </div>
 
                 {/* Tailor */}
-                <div className="mt-3 flex items-center gap-2.5 border-t border-[#F3ECF7] pt-3">
-                    <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-[#F6EEFA]">
+                <div className="mt-3 flex items-center gap-2.5 rounded-2xl bg-[#FBF7FD] px-3 py-2.5 ring-1 ring-[#F1E8F6]">
+                    <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-[#F6EEFA] ring-2 ring-white">
                         <SafeImage src={tailorData?.user?.profileImage} alt={shopName} className="h-full w-full object-cover" />
                     </span>
                     <p className="flex min-w-0 flex-1 items-center gap-1 text-[12.5px] text-[#4B4453]">
@@ -196,18 +196,18 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
             {/* Customization summary */}
             <ReviewCard icon={SlidersHorizontal} title="Customization Summary" onEdit={editService}>
                 {custs.length > 0 ? (
-                    <div className="grid grid-cols-2 gap-x-4">
+                    <div className="grid grid-cols-2 gap-2">
                         {custs.map(([key, val]) => {
                             const slot = SLOTS[key] || { label: key, Icon: SLOTS.other.Icon };
                             const SlotIcon = slot.Icon;
                             return (
-                                <div key={key} className="flex min-w-0 items-center gap-2.5 border-b border-[#F3ECF7] py-2.5">
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center text-[#6A2385]">
-                                        <SlotIcon className="h-7 w-7" strokeWidth={1.5} />
+                                <div key={key} className="flex min-w-0 items-center gap-2 rounded-2xl bg-[#FBF7FD] p-2.5 ring-1 ring-[#F1E8F6]">
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#6A2385] ring-1 ring-[#EFE8F4]">
+                                        <SlotIcon className="h-5 w-5" strokeWidth={1.5} />
                                     </span>
                                     <div className="min-w-0">
-                                        <p className="truncate text-[13px] font-bold text-[#1A1523]">{slot.label}</p>
-                                        <p className="truncate text-[12px] capitalize text-[#4B4453]">{val.name || 'Custom spec'}</p>
+                                        <p className="truncate text-[12px] font-bold text-[#1A1523]">{slot.label}</p>
+                                        <p className="truncate text-[11px] capitalize text-[#4B4453]">{val.name || 'Custom spec'}</p>
                                     </div>
                                 </div>
                             );
@@ -231,9 +231,9 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
             <ReviewCard icon={Layers} title="Fabric Details" onEdit={editService}>
                 <div className="flex items-center gap-3.5">
                     {fabricImage ? (
-                        <img src={fabricImage} alt={fabricName} className="h-[66px] w-[104px] shrink-0 rounded-xl object-cover" />
+                        <img src={fabricImage} alt={fabricName} className="h-[64px] w-[88px] shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]" />
                     ) : (
-                        <span className="relative h-[66px] w-[104px] shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[#C27BD8] via-[#8E3FA8] to-[#5A1A78]">
+                        <span className="relative h-[64px] w-[88px] shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#C27BD8] via-[#8E3FA8] to-[#5A1A78]">
                             <span className="absolute -left-4 top-2 h-16 w-28 rotate-12 rounded-[50%] bg-white/15" />
                             <span className="absolute -right-6 bottom-0 h-12 w-24 -rotate-12 rounded-[50%] bg-black/10" />
                         </span>
@@ -245,7 +245,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                     <button
                         type="button"
                         onClick={editService}
-                        className="flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[12.5px] font-semibold text-[#6A2385] ring-1 ring-[#6A2385] hover:bg-[#F8F1FB] cursor-pointer"
+                        className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] hover:bg-[#F8F1FB] cursor-pointer"
                     >
                         <ArrowLeftRight size={14} /> Change
                     </button>
@@ -254,10 +254,10 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
 
             {/* Measurements */}
             <ReviewCard icon={Ruler} title="Measurements" onEdit={editService}>
-                <div className="rounded-2xl p-3 ring-1 ring-[#EFE8F4]">
+                <div className="rounded-2xl bg-[#FBF7FD] p-3 ring-1 ring-[#F1E8F6]">
                     <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center text-[#6A2385]">
-                            {isHomeVisitSelected ? <Home size={26} strokeWidth={1.5} /> : <PersonStanding size={28} strokeWidth={1.5} />}
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#6A2385] ring-1 ring-[#EFE8F4]">
+                            {isHomeVisitSelected ? <Home size={20} strokeWidth={1.7} /> : <PersonStanding size={22} strokeWidth={1.7} />}
                         </span>
                         <div className="min-w-0 flex-1">
                             <p className="flex items-center gap-1.5 text-[13.5px] font-bold text-[#1A1523]">
@@ -270,7 +270,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                             <button
                                 type="button"
                                 onClick={() => setShowMeasurements((v) => !v)}
-                                className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#F6EEFA] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#6A2385] cursor-pointer"
+                                className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] cursor-pointer"
                             >
                                 {showMeasurements ? <EyeOff size={14} /> : <Eye size={14} />} {showMeasurements ? 'Hide' : 'View'}
                             </button>
@@ -279,7 +279,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                     {showMeasurements && (
                         <div className="mt-3 grid grid-cols-3 gap-1.5 border-t border-[#F3ECF7] pt-3">
                             {measureValues.map(([key, val]) => (
-                                <div key={key} className="rounded-lg bg-[#FBF7FD] px-2 py-1.5">
+                                <div key={key} className="rounded-xl bg-white px-2 py-1.5 ring-1 ring-[#EFE8F4]">
                                     <p className="truncate text-[10.5px] capitalize text-gray-500">{key.replace(/_/g, ' ')}</p>
                                     <p className="text-[12.5px] font-semibold text-[#1A1523]">{String(val)}</p>
                                 </div>

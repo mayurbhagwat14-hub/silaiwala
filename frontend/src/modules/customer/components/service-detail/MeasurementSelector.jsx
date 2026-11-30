@@ -171,7 +171,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                                     onClick={() => handleSavedProfileSelect(m)}
                                     className={cn(
                                         "flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all relative overflow-hidden",
-                                        isSelected ? "border-primary bg-primary-soft shadow-sm ring-1 ring-primary" : "border-gray-100 hover:border-gray-200"
+                                        isSelected ? "border-[#CBA8DD] bg-primary-soft shadow-sm" : "border-gray-100 hover:border-gray-200"
                                     )}
                                 >
                                     <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary z-10">
@@ -193,7 +193,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                 {/* 2. Enter New Measurement */}
                 <div className={cn(
                     "border rounded-xl overflow-hidden transition-all",
-                    selectedType === 'new' ? "border-primary shadow-sm" : (completedMeasurements.new ? "border-green-200 bg-green-50/20" : "border-gray-100 hover:border-gray-200")
+                    selectedType === 'new' ? "border-[#CBA8DD] shadow-sm" : (completedMeasurements.new ? "border-green-200 bg-green-50/20" : "border-gray-100 hover:border-gray-200")
                 )}>
                     <div
                         onClick={() => {
@@ -262,7 +262,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                 {/* 3. Upload Measurement Slip */}
                 <div className={cn(
                     "border rounded-xl overflow-hidden transition-all",
-                    selectedType === 'upload' ? "border-primary shadow-sm" : (completedMeasurements.upload ? "border-green-200 bg-green-50/20" : "border-gray-100 hover:border-gray-200")
+                    selectedType === 'upload' ? "border-[#CBA8DD] shadow-sm" : (completedMeasurements.upload ? "border-green-200 bg-green-50/20" : "border-gray-100 hover:border-gray-200")
                 )}>
                     <div
                         onClick={() => {
@@ -338,7 +338,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                         disableHomeVisit
                             ? "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed"
                             : selectedType === 'home'
-                                ? "border-primary bg-indigo-50 ring-1 ring-primary shadow-sm cursor-pointer"
+                                ? "border-[#CBA8DD] bg-indigo-50 shadow-sm cursor-pointer"
                                 : "border-gray-100 bg-white hover:border-gray-200 cursor-pointer"
                     )}
                 >
@@ -395,7 +395,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                     }}
                     className={cn(
                         "group p-3 rounded-xl border cursor-pointer transition-all flex items-center gap-3 relative overflow-hidden",
-                        selectedType === 'sample' ? "border-primary bg-primary-soft ring-1 ring-primary shadow-sm" : "border-gray-100 bg-white hover:border-gray-200"
+                        selectedType === 'sample' ? "border-[#CBA8DD] bg-primary-soft shadow-sm" : "border-gray-100 bg-white hover:border-gray-200"
                     )}
                 >
                     <div className={cn(

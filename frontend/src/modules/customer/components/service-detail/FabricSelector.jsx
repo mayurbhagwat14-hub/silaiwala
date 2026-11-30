@@ -32,7 +32,7 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
     }, [tailor?._id, showFabricPicker]);
 
     return (
-        <div className="relative rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+        <div className="relative">
             <div className="mb-3 flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
                     <Layers size={18} />
@@ -59,20 +59,22 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                                 if (opt.key === 'platform' && !selectedFabric && tailor) setShowFabricPicker(true);
                             }}
                             className={cn(
-                                'relative flex flex-col items-center rounded-2xl p-3 text-center transition-all',
-                                active ? 'bg-[#FBF7FD] ring-2 ring-[#6A2385]' : 'bg-white ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'
+                                'relative flex items-center gap-2.5 rounded-2xl p-2.5 pr-3 text-left transition-all',
+                                active ? 'bg-[#FBF7FD] ring-[1.5px] ring-[#CBA8DD]' : 'bg-white ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'
                             )}
                         >
                             {active && (
-                                <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#6A2385] text-white">
-                                    <Check size={12} strokeWidth={3} />
+                                <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#6A2385] text-white ring-2 ring-white">
+                                    <Check size={11} strokeWidth={3} />
                                 </span>
                             )}
-                            <span className={cn('mb-2 flex h-14 w-14 items-center justify-center rounded-2xl', active ? 'bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-white' : 'bg-[#F3E9F8] text-[#6A2385]')}>
-                                <Icon size={24} />
+                            <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', active ? 'bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-white' : 'bg-[#F3E9F8] text-[#6A2385]')}>
+                                <Icon size={17} />
                             </span>
-                            <span className="text-[13px] font-bold text-[#1A1523]">{opt.title}</span>
-                            <span className="mt-0.5 text-[11px] leading-snug text-gray-500">{opt.sub}</span>
+                            <span className="min-w-0">
+                                <span className="block text-[12.5px] font-bold leading-tight text-[#1A1523]">{opt.title}</span>
+                                <span className="mt-0.5 block text-[10.5px] leading-snug text-gray-500">{opt.sub}</span>
+                            </span>
                         </button>
                     );
                 })}
@@ -163,7 +165,7 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                                             }}
                                             className={cn(
                                                 "p-2 rounded-2xl border transition-all cursor-pointer group",
-                                                selectedFabric?._id === fabric._id ? "border-primary bg-primary-soft" : "border-gray-100 hover:border-gray-200"
+                                                selectedFabric?._id === fabric._id ? "border-[#CBA8DD] bg-primary-soft" : "border-gray-100 hover:border-gray-200"
                                             )}
                                         >
                                             <div className="aspect-square rounded-xl overflow-hidden mb-2 border border-gray-50">

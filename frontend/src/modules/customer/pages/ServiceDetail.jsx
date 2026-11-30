@@ -1213,44 +1213,45 @@ const ServiceDetail = () => {
     })();
 
     return (
-        <div className="min-h-screen bg-white pb-40 font-sans">
-            {/* 1. Purple header: title, service card, then the booking steps */}
-            <div className="relative bg-gradient-to-br from-[#5A1A78] via-[#6F2A8C] to-[#8A3FA6] px-4 pb-14 pt-4 pt-safe">
-                <span className="pointer-events-none absolute -right-12 -top-10 h-44 w-44 rounded-full bg-white/10" />
-                <span className="pointer-events-none absolute left-1/3 top-24 h-24 w-24 rounded-full bg-white/5" />
+        <div className="min-h-screen bg-[#F7F1FA] pb-40 font-sans">
+            {/* 1. Purple header: title + service card */}
+            <div className="relative overflow-hidden rounded-b-[26px] bg-gradient-to-br from-[#8A3FA6] via-[#6F2A8C] to-[#4E1468] px-4 pb-4 pt-[max(14px,env(safe-area-inset-top))] shadow-[0_16px_34px_-22px_rgba(78,20,104,0.9)]">
+                <span className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-white/10" />
+                <span className="pointer-events-none absolute -left-10 top-20 h-32 w-32 rounded-full bg-white/[0.06]" />
+                <span className="pointer-events-none absolute bottom-6 right-1/4 h-16 w-16 rounded-full bg-white/[0.05]" />
                 <div className="relative mx-auto max-w-2xl">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-between">
                         <button
                             onClick={() => navigate(-1)}
-                            className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition-all hover:bg-white/10 active:scale-90"
+                            className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition-all hover:bg-white/15 active:scale-90"
                             aria-label="Back"
                         >
                             <ArrowLeft size={22} />
                         </button>
-                        <div className="min-w-0 flex-1 text-center">
-                            <h1 className="truncate text-[18px] font-bold leading-tight text-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                                {isAlteration ? 'Alteration Order' : 'Stitching Order Configuration'}
-                            </h1>
-                            <p className="mt-0.5 truncate text-[11.5px] text-white/75">Customize your outfit, add details and get it stitched by top tailors</p>
-                        </div>
                         {serviceItems.length > 0 ? (
                             <button
                                 type="button"
                                 onClick={() => document.getElementById('order-basket')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="flex h-9 shrink-0 items-center gap-1 rounded-full bg-white/15 px-2.5 text-white ring-1 ring-white/25"
+                                className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25"
                                 aria-label={`${serviceItems.length} items in basket`}
                             >
-                                <ShoppingBag size={14} />
-                                <span className="text-[11px] font-bold">{serviceItems.length}</span>
+                                <ShoppingBag size={16} />
+                                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-black text-[#6A2385] shadow">{serviceItems.length}</span>
                             </button>
                         ) : (
                             <span className="w-9 shrink-0" />
                         )}
                     </div>
+                    <div className="-mt-1 px-2 text-center">
+                        <h1 className="text-[18px] font-extrabold leading-tight tracking-tight text-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                            {isAlteration ? 'Alteration Order' : 'Stitching Order Configuration'}
+                        </h1>
+                        <p className="mx-auto mt-0.5 text-[11px] leading-snug text-white/80">Customize your outfit, add details and get it stitched by top tailors</p>
+                    </div>
 
                     {/* Current service */}
-                    <div className="mt-4 flex items-center gap-3 rounded-[20px] bg-white p-3 shadow-[0_14px_30px_-18px_rgba(20,5,30,0.7)]">
-                        <div className="h-[84px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-[#F6EEFA]">
+                    <div className="mt-3 flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-[0_14px_30px_-18px_rgba(20,5,30,0.7)] ring-1 ring-white/60 backdrop-blur">
+                        <div className="h-[64px] w-[60px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]">
                             <img
                                 src={getImageUrl(serviceData.image) || 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800'}
                                 alt={serviceData.title}
@@ -1261,52 +1262,67 @@ const ServiceDetail = () => {
                             />
                         </div>
                         <div className="min-w-0 flex-1">
-                            <h2 className="truncate text-[16px] font-bold leading-tight text-[#1A1523]">{serviceData.title}</h2>
-                            <p className="mt-1 flex items-center gap-1 truncate text-[12px] text-gray-500">
+                            <h2 className="truncate text-[15px] font-bold leading-tight text-[#1A1523]">{serviceData.title}</h2>
+                            <p className="mt-0.5 flex items-center gap-1 truncate text-[11.5px] text-gray-500">
                                 <Scissors size={12} className="shrink-0 text-[#6A2385]" />
                                 <span className="truncate">{preSelectedTailor?.shopName ? `By ${preSelectedTailor.shopName}` : (isAlteration ? 'Alteration Service' : 'Stitching Service')}</span>
                             </p>
                             <button
                                 type="button"
                                 onClick={handleSaveAndAddAnother}
-                                className="mt-2 flex items-center gap-1 rounded-full bg-[#F6EEFA] px-2.5 py-1 text-[11px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC] transition-colors hover:bg-[#EDDDF5]"
+                                className="mt-1.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6] transition-colors hover:bg-[#F6EEFA]"
                             >
                                 <ShoppingBag size={12} /> Add Another Service
                             </button>
                         </div>
                         <div className="shrink-0 self-start text-right">
-                            <p className="text-[10.5px] text-gray-500">Starting from</p>
-                            <p className="text-[18px] font-bold text-[#5A1A78]">₹{(serviceData.basePrice || 0).toLocaleString('en-IN')}</p>
+                            <p className="whitespace-nowrap text-[10px] font-medium text-gray-500">Starting from</p>
+                            <p className="text-[19px] font-extrabold leading-tight text-[#5A1A78]">₹{(serviceData.basePrice || 0).toLocaleString('en-IN')}</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="relative mx-auto -mt-10 max-w-2xl space-y-3.5 px-4 pb-44">
+            <div className="relative mx-auto max-w-2xl space-y-3.5 px-4 pb-44 pt-4">
                 {!isAlteration && (
-                    <OrderFlowStepper current={isMeasurementValid ? 3 : (measurementType ? 2 : 1)} />
+                    <OrderFlowStepper plain current={isMeasurementValid ? 3 : (measurementType ? 2 : 1)} />
                 )}
-                {isAlteration && <div className="h-4" />}
 
                 {/* Summary of what's chosen so far */}
-                <p className="px-1 text-[11.5px] text-gray-500">
-                    {fabricSource === 'platform' ? 'Tailor fabric' : 'Your fabric'}
-                    {selectedStyle?.name ? ` · ${selectedStyle.name}` : ''}
-                    {isMeasurementValid ? ' · Measurements added ✓' : ' · Measurements required'}
-                </p>
+                <div className="flex flex-wrap items-center gap-1.5 px-0.5">
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
+                        {fabricSource === 'platform' ? 'Tailor fabric' : 'Your fabric'}
+                    </span>
+                    {selectedStyle?.name && (
+                        <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
+                            {selectedStyle.name}
+                        </span>
+                    )}
+                    <span className={cn(
+                        'rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1',
+                        isMeasurementValid ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-amber-50 text-amber-700 ring-amber-100'
+                    )}>
+                        {isMeasurementValid ? 'Measurements added ✓' : 'Measurements required'}
+                    </span>
+                </div>
 
                 {/* Basket — visible as soon as items exist (incl. auto-pending on open) */}
                 {storeHydrated && serviceItems.length > 0 && (
                     <section id="order-basket" className="animate-in fade-in slide-in-from-top-4 scroll-mt-24">
                         <div className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4] relative overflow-hidden">
                             <div className="flex items-center justify-between mb-3 gap-2">
-                                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                                    Your order basket ({serviceItems.length})
-                                </h3>
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
+                                        <ShoppingBag size={18} />
+                                    </span>
+                                    <h3 className="truncate text-[15px] font-bold leading-tight text-[#1A1523]">
+                                        Your order basket ({serviceItems.length})
+                                    </h3>
+                                </div>
                                 <button
                                     type="button"
                                     onClick={handleCheckoutBasket}
-                                    className="text-[9px] font-black uppercase tracking-wider bg-primary text-white px-3 py-1.5 rounded-lg active:scale-95"
+                                    className="shrink-0 text-[11px] font-bold bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white px-3.5 py-1.5 rounded-full shadow-[0_8px_18px_-10px_rgba(90,26,120,0.9)] active:scale-95"
                                 >
                                     Checkout
                                 </button>
@@ -1333,12 +1349,12 @@ const ServiceDetail = () => {
                                             animate={{ opacity: 1, x: 0 }}
                                             exit={{ opacity: 0, scale: 0.9 }}
                                             className={cn(
-                                                "flex items-center justify-between p-3 rounded-2xl border",
+                                                "flex items-center justify-between gap-2 p-2.5 rounded-2xl",
                                                 editBasketIndex === idx
-                                                    ? "bg-primary/5 border-primary/40 ring-1 ring-primary/30"
+                                                    ? "bg-[#FBF7FD] ring-[1.5px] ring-[#CBA8DD]"
                                                     : item.configuration?.pending
-                                                    ? "bg-amber-50/80 border-amber-200"
-                                                    : "bg-gray-50 border-gray-100"
+                                                    ? "bg-amber-50/80 ring-1 ring-amber-200"
+                                                    : "bg-white ring-1 ring-[#EFE8F4]"
                                             )}
                                         >
                                             <button
@@ -1346,7 +1362,7 @@ const ServiceDetail = () => {
                                                 onClick={() => openBasketItem(item, idx)}
                                                 className="flex items-center gap-3 min-w-0 flex-1 text-left active:scale-[0.99] transition-transform"
                                             >
-                                                <div className="w-14 h-16 bg-gray-100 rounded-xl flex items-center justify-center text-primary overflow-hidden border border-gray-100 shrink-0">
+                                                <div className="w-14 h-16 bg-[#F6EEFA] rounded-xl flex items-center justify-center text-[#6A2385] overflow-hidden ring-1 ring-[#EFE8F4] shrink-0">
                                                     {thumbSrc ? (
                                                         <img
                                                             src={thumbSrc}
@@ -1361,15 +1377,15 @@ const ServiceDetail = () => {
                                                     )}
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <p className="text-xs font-black text-gray-900 truncate">
+                                                    <p className="text-[13px] font-bold text-[#1A1523] truncate">
                                                         {idx + 1}. {item.serviceDetails?.title}
                                                     </p>
-                                                    <p className="text-[9px] text-gray-400 font-bold uppercase mt-0.5">
+                                                    <p className="text-[10.5px] text-gray-500 font-semibold capitalize mt-0.5">
                                                         {item.configuration?.pending
                                                             ? 'Pending · tap to fill measurements'
                                                             : `₹${Number(item.pricing?.total || 0).toLocaleString()} · ${String(measureType).replace(/-/g, ' ')}`}
                                                     </p>
-                                                    <p className="text-[9px] text-primary font-bold mt-0.5">
+                                                    <p className="text-[10.5px] text-[#6A2385] font-semibold mt-0.5">
                                                         {editBasketIndex === idx
                                                             ? 'Editing this item · measurements below'
                                                             : 'Tap to view / edit measurements →'}
@@ -1382,7 +1398,7 @@ const ServiceDetail = () => {
                                                     e.stopPropagation();
                                                     handleRemoveBasketItem(idx);
                                                 }}
-                                                className="px-2.5 py-2 text-[9px] font-black uppercase tracking-wider text-red-500 bg-red-50 hover:bg-red-100 rounded-xl transition-all active:scale-95 shrink-0"
+                                                className="px-3 py-1.5 text-[11px] font-bold text-red-500 bg-red-50 ring-1 ring-red-100 hover:bg-red-100 rounded-full transition-all active:scale-95 shrink-0"
                                             >
                                                 Remove
                                             </button>
@@ -1396,12 +1412,12 @@ const ServiceDetail = () => {
                                 <button
                                     type="button"
                                     onClick={handleSaveAndAddAnother}
-                                    className="w-full py-3 rounded-xl bg-primary text-white font-black text-[11px] uppercase tracking-wider active:scale-[0.98] hover:bg-primary-dark transition-all flex items-center justify-center gap-2"
+                                    className="w-full py-3 rounded-full bg-white text-[#6A2385] font-bold text-[13px] ring-1 ring-[#D9C2E6] active:scale-[0.98] hover:bg-[#F8F1FB] transition-all flex items-center justify-center gap-2"
                                 >
                                     <ShoppingBag size={14} />
                                     + Add another service
                                 </button>
-                            <p className="text-[9px] text-gray-400 font-medium text-center leading-relaxed">
+                            <p className="text-[10.5px] text-gray-400 font-medium text-center leading-relaxed">
                                 Only this tailor’s services can be added. Highlighted row = item you’re editing below.
                             </p>
                             </div>
@@ -1455,7 +1471,7 @@ const ServiceDetail = () => {
                                                         setSelectedStyle({ name: styleName, image: style.image, description: style.description, isCustom: false });
                                                     }
                                                 }}
-                                                className={`relative overflow-hidden rounded-2xl bg-white text-left transition-all ${isSelected ? 'ring-2 ring-[#6A2385] shadow-[0_10px_22px_-14px_rgba(90,26,120,0.9)]' : 'ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}
+                                                className={`relative overflow-hidden rounded-2xl bg-white text-left transition-all ${isSelected ? 'ring-[1.5px] ring-[#CBA8DD] shadow-[0_10px_22px_-14px_rgba(90,26,120,0.9)]' : 'ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}
                                             >
                                                 <div className="aspect-[3/4] bg-[#F6EEFA]">
                                                     {style.image ? (
@@ -1478,7 +1494,7 @@ const ServiceDetail = () => {
 
                             {/* Upload own design */}
                             {selectedStyle?.isCustom && selectedStyle.image ? (
-                                <div className="flex items-center gap-3 rounded-2xl bg-[#FBF7FD] p-3 ring-2 ring-[#6A2385]">
+                                <div className="flex items-center gap-3 rounded-2xl bg-[#FBF7FD] p-3 ring-[1.5px] ring-[#CBA8DD]">
                                     <img src={selectedStyle.image} alt="Your design" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
                                     <div className="min-w-0 flex-1">
                                         <p className="text-[13px] font-bold text-[#1A1523]">Your Design Uploaded</p>
@@ -1628,7 +1644,7 @@ const ServiceDetail = () => {
                                                 ? { name: '', price: 0, refImage: '', enabled: false, isCustom: false, notes: '' }
                                                 : { name: fit.name, price: 0, refImage: '', enabled: true, isCustom: false, notes: '' },
                                         }))}
-                                        className={`relative flex items-center gap-2 rounded-2xl px-2.5 py-2.5 text-left transition-all ${active ? 'bg-[#FBF7FD] ring-2 ring-[#6A2385]' : 'bg-white ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}
+                                        className={`relative flex items-center gap-2 rounded-2xl px-2.5 py-2.5 text-left transition-all ${active ? 'bg-[#FBF7FD] ring-[1.5px] ring-[#CBA8DD]' : 'bg-white ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}
                                     >
                                         <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${active ? 'bg-[#6A2385]' : 'ring-2 ring-gray-300'}`}>
                                             {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
@@ -1827,7 +1843,7 @@ const ServiceDetail = () => {
 
                 {/* 6. Multiple outfits in one order (same tailor) */}
                 {editBasketIndex == null && (
-                    <section className="rounded-[22px] border-2 border-dashed border-[#D9C2E6] bg-[#FDFBFE] p-4">
+                    <section className="rounded-[22px] border-2 border-dashed border-[#D9C2E6] bg-white p-4">
                         <div className="flex items-start gap-3">
                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-white">
                                 <ShoppingBag size={20} />

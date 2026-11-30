@@ -357,7 +357,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                     key={opt._id || opt.name}
                                                     type="button"
                                                     onClick={() => handleSelectCatalogOption(slot.key, opt)}
-                                                    className={`relative w-[66px] shrink-0 overflow-hidden rounded-xl bg-white text-center transition-all cursor-pointer ${chosen ? 'ring-2 ring-[#6A2385]' : 'ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}
+                                                    className={`relative w-[66px] shrink-0 overflow-hidden rounded-xl bg-white text-center transition-all cursor-pointer ${chosen ? 'ring-[1.5px] ring-[#CBA8DD]' : 'ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}
                                                 >
                                                     <div className="aspect-square bg-[#FBF7FD]">
                                                         {opt.image ? (
@@ -578,7 +578,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                         onClick={() => handleSelectCatalogOption(activeSlotObj.key, opt)}
                                                         className={`group relative rounded-2xl border-2 cursor-pointer transition-all duration-200 flex flex-col justify-between overflow-hidden bg-white shadow-xs hover:shadow-md hover:-translate-y-0.5 ${
                                                             isSelected
-                                                                ? 'border-[#843D9B] ring-4 ring-[#843D9B]/20 shadow-lg'
+                                                                ? 'border-[#CBA8DD] ring-2 ring-[#843D9B]/10 shadow-lg'
                                                                 : 'border-gray-200 hover:border-[#843D9B]/40'
                                                         }`}
                                                     >
