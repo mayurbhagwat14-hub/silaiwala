@@ -39,7 +39,7 @@ const Requests = () => {
 
     return (
         <PullToRefresh onRefresh={async () => await fetchRequests(activeTab)}>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-3 sm:py-8">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pt-app-navbar pb-3 sm:py-8">
             <div className="flex items-center gap-3 mb-3 sm:mb-8">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#843D9B] flex items-center justify-center text-white shadow-lg shadow-purple-200 shrink-0">
                     <FileText className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2.5} />

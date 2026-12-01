@@ -679,7 +679,7 @@ const DeliveryOrderDetail = () => {
     <PageTransition>
       <div className="min-h-screen bg-white pb-40 relative">
         {/* HEADER - CLEAN WHITE WITH BACK BUTTON */}
-        <header className="fixed top-0 left-0 right-0 z-50 px-4 py-3 bg-white border-b border-slate-100 flex items-center justify-between shadow-sm">
+        <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-app-navbar pb-3 bg-white border-b border-slate-100 flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
             <button onClick={() => navigate(-1)} className="text-slate-600"><FiArrowLeft size={20}/></button>
             <div>
@@ -692,7 +692,7 @@ const DeliveryOrderDetail = () => {
           <p className="text-[10px] font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded border border-slate-100">#{String(order.orderId || order.id || id).slice(-8).toUpperCase()}</p>
         </header>
 
-        <div className="max-w-md mx-auto pt-16">
+        <div className="max-w-md mx-auto pt-[88px]">
           {/* HERO MAP SECTION */}
           {currentPhase && (
              <div className={`w-full bg-white relative transition-all duration-300 ${hasArrived ? 'h-[140px]' : 'h-[260px]'}`}>

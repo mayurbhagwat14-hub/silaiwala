@@ -199,7 +199,7 @@ const Dashboard = () => {
         <PullToRefresh onRefresh={async () => { await fetchDashboard(); await fetchActiveTask(); }}>
             <div className="min-h-screen bg-white pb-24 font-sans text-gray-900">
             {/* ── HEADER ── */}
-            <div className="px-5 pt-6 pb-4 bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
+            <div className="px-5 pt-app-navbar pb-3 bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3 flex-1 min-w-0 pr-3">
                         <div className="w-11 h-11 bg-indigo-50 text-[#843D9B] font-black text-xl rounded-2xl flex items-center justify-center shadow-sm border border-indigo-100 shrink-0 overflow-hidden">

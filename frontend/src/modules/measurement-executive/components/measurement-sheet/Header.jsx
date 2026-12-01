@@ -16,7 +16,7 @@ const Header = ({ customerPhone, onCancelTask }) => {
     const execLogo = logos?.measurementExecutive || '/assets/images/admin_executive_logo.png';
 
     return (
-        <header className="relative w-full bg-white border-b border-gray-100/80 px-4 py-2.5 flex items-center justify-between z-30 select-none">
+        <header className="relative w-full bg-white border-b border-gray-100/80 px-4 pt-app-navbar pb-3 flex items-center justify-between z-30 select-none">
             {/* Left: Back button */}
             <button
                 type="button"

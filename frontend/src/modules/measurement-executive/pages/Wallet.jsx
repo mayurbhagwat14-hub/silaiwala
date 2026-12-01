@@ -195,7 +195,7 @@ const MEWallet = () => {
         <PullToRefresh onRefresh={async () => await fetchWalletData()}>
             <div className="min-h-screen bg-white pb-24 animate-in fade-in duration-500">
             {/* Top Purple Background Area */}
-            <div className="bg-[#843D9B] pt-4 px-5 pb-32 rounded-b-[2rem] relative">
+            <div className="bg-[#843D9B] pt-app-navbar px-5 pb-36 rounded-b-[2rem] relative">
                 {/* Header */}
                 <div className="flex items-center justify-between text-white mb-8">
                     <div className="flex items-center gap-4">
@@ -205,7 +205,7 @@ const MEWallet = () => {
                 </div>
 
                 {/* Main Balance Card */}
-                <div className="absolute left-5 right-5 top-[5.5rem] bg-[#843D9B] rounded-[2rem] p-6 text-white shadow-[0_20px_40px_rgba(132,61,155,0.4)] overflow-hidden border border-white/10 z-10">
+                <div className="absolute left-5 right-5 top-[6.75rem] bg-[#843D9B] rounded-[2rem] p-6 text-white shadow-[0_20px_40px_rgba(132,61,155,0.4)] overflow-hidden border border-white/10 z-10">
                     {/* Background Pattern */}
                     <div className="absolute right-0 top-0 opacity-10 scale-150 translate-x-10 -translate-y-4">
                         <Wallet size={200} strokeWidth={1} />

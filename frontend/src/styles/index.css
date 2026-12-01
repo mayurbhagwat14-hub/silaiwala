@@ -87,6 +87,10 @@ body {
     padding-top: env(safe-area-inset-top, 0px);
 }
 
+.pt-app-navbar {
+    padding-top: calc(max(env(safe-area-inset-top, 0px), 24px) + 12px);
+}
+
 .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }

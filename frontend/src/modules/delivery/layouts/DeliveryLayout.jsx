@@ -459,7 +459,7 @@ const DeliveryLayout = () => {
 
             {/* Top Fixed Header - Elegant Mobile Profile Bar */}
             {!location.pathname.includes('/delivery/wallet') && (
-            <header className="fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur-xl border-b border-slate-100 flex items-center justify-between px-3 sm:px-5 z-50 gap-2">
+            <header className="fixed top-0 left-0 right-0 pt-app-navbar pb-3 min-h-[84px] bg-white/90 backdrop-blur-xl border-b border-slate-100 flex items-center justify-between px-3 sm:px-5 z-50 gap-2">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                     <div className="w-9 h-9 sm:w-10 sm:h-10 bg-indigo-50 rounded-xl flex items-center justify-center shadow-inner overflow-hidden border border-indigo-100 shrink-0">
                         {user?.profileImage ? (
@@ -518,7 +518,7 @@ const DeliveryLayout = () => {
             )}
 
             {/* Main Dynamic Viewport */}
-            <main className={`flex-1 pb-24 md:pb-12 max-w-lg mx-auto w-full ${location.pathname.includes('/delivery/wallet') ? '' : 'pt-[74px] px-4 md:px-10'}`}>
+            <main className={`flex-1 pb-24 md:pb-12 max-w-lg mx-auto w-full ${location.pathname.includes('/delivery/wallet') ? '' : 'pt-[94px] px-4 md:px-10'}`}>
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={location.pathname}
