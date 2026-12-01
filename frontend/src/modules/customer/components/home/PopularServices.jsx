@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Flame } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import api from '../../../../utils/api';
 import { getImageUrl } from '../../../../utils/imageUrl';
 
@@ -74,7 +74,7 @@ const PopularServices = () => {
 
     return (
         <section className="mt-6">
-            <SectionHeader title="Popular Services" to="/user/services" icon={Flame} />
+            <SectionHeader title="Popular Services" to="/user/services" />
             <div className="no-scrollbar flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-2 md:px-6">
                 {items.map((c) => (
                     <Link
