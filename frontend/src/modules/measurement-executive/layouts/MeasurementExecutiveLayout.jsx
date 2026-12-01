@@ -34,7 +34,7 @@ const LayoutContent = () => {
     };
 
     return (
-        <div className="flex h-screen overflow-hidden bg-[#FBF7FD] font-sans text-[#1E1529]">
+        <div className="flex h-screen overflow-hidden bg-white font-sans text-[#1E1529]">
             {/* Desktop sidebar */}
             <aside className="hidden w-64 shrink-0 flex-col border-r border-[#F0E6F6] bg-white md:flex">
                 <div className="px-6 pb-4 pt-7">

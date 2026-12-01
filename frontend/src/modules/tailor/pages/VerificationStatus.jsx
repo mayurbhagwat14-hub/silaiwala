@@ -117,7 +117,7 @@ const VerificationStatus = () => {
 
     if (isLoading) {
         return (
-            <div className="min-h-[400px] flex flex-col items-center justify-center gap-3 bg-gray-50">
+            <div className="min-h-[400px] flex flex-col items-center justify-center gap-3 bg-white">
                 <Loader2 className="animate-spin text-[#843D9B]" size={32} />
                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Checking Documents...</p>
             </div>

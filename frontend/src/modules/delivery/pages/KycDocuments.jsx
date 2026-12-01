@@ -26,7 +26,7 @@ const KycDocuments = () => {
     const verified = KYC.filter((k) => findDoc(documents, k.type)?.status === 'verified').length;
 
     return (
-        <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-10">
+        <div className="min-h-[100dvh] bg-white pb-10">
             <PageHeader title="KYC & Documents" />
             <div className="space-y-4 px-4">
                 <Card className="flex items-center gap-3 p-4">

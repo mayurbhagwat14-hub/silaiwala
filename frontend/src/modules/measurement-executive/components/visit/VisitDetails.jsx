@@ -7,7 +7,7 @@ import DeliveryBoyLiveMap from '../../../../shared/components/DeliveryBoyLiveMap
 import { GOOGLE_MAPS_LIBRARIES, GOOGLE_MAPS_API_KEY } from '../../../../config/maps';
 import { Card, Avatar, Pill, PrimaryButton, OutlineButton } from '../ui';
 import {
-    formatFullAddress, orderNo, imageUrl, directionsUrl, serviceLabel, dayLabel, timeLabel, NEW_STATUSES,
+    formatFullAddress, orderNo, refLabel, imageUrl, directionsUrl, serviceLabel, dayLabel, timeLabel, NEW_STATUSES,
 } from '../../utils/format';
 
 const toLatLng = (coords) =>
@@ -45,7 +45,7 @@ const VisitDetails = ({
                     <Avatar src={imageUrl(request.customer?.profileImage)} name={request.customer?.name} size={44} />
                     <div className="min-w-0 flex-1">
                         <p className="truncate text-[16px] font-bold leading-tight">{request.customer?.name || 'Customer'}</p>
-                        <p className="mt-0.5 text-[12.5px] text-gray-500">Order #{orderNo(request)}</p>
+                        <p className="mt-0.5 text-[12.5px] text-gray-500">{refLabel(request)}</p>
                     </div>
                     {phone && (
                         <a

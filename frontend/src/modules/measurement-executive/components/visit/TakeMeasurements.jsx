@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Minus, Plus, BookOpen, Save } from 'lucide-react';
 import { Card, Avatar, Pill, PrimaryButton, SegmentTabs } from '../ui';
 import ReferenceImages from '../measurement-sheet/ReferenceImages';
-import { orderNo, imageUrl, serviceLabel } from '../../utils/format';
+import { orderNo, refLabel, imageUrl, serviceLabel } from '../../utils/format';
 
 const STEP = 0.5;
 
@@ -69,7 +69,7 @@ const TakeMeasurements = ({
                 <Avatar src={imageUrl(request.customer?.profileImage)} name={request.customer?.name} size={44} />
                 <div className="min-w-0 flex-1">
                     <p className="truncate text-[15.5px] font-bold leading-tight">{request.customer?.name || 'Customer'}</p>
-                    <p className="mt-0.5 text-[12.5px] text-gray-500">Order #{orderNo(request)}</p>
+                    <p className="mt-0.5 text-[12.5px] text-gray-500">{refLabel(request)}</p>
                     {service && <Pill className="mt-1.5">{service}</Pill>}
                 </div>
             </Card>

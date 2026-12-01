@@ -81,7 +81,7 @@ const Notifications = () => {
 
     return (
         <PullToRefresh onRefresh={load}>
-            <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-10">
+            <div className="min-h-[100dvh] bg-white pb-10">
                 <PageHeader
                     title="Notifications"
                     right={unread > 0 && (

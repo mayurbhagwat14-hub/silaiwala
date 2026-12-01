@@ -95,6 +95,13 @@ export const serviceLabel = (order) => {
 
 export const orderNo = (req) => req?.order?.orderId || req?.orderIdStr || req?.requestId || '';
 
+/** "Order #ORD-1A2B" — or "Request #MR-…" when the order record no longer exists */
+export const refLabel = (req) => {
+    const orderId = req?.order?.orderId || req?.orderIdStr;
+    if (orderId) return `Order #${orderId}`;
+    return req?.requestId ? `Request #${req.requestId}` : 'Order';
+};
+
 export const money = (n) => `₹${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
 
 export const imageUrl = (path) => {

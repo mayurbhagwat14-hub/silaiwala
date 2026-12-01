@@ -83,7 +83,7 @@ const HelpSupport = () => {
     };
 
     return (
-        <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-10">
+        <div className="min-h-[100dvh] bg-white pb-10">
             <PageHeader title="Help & Support" />
             <div className="space-y-4 px-4">
                 <Card className="divide-y divide-[#F3ECF7] overflow-hidden">

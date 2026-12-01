@@ -46,7 +46,7 @@ const EarningsHistory = () => {
     const headlineLabel = mode === 'daily' ? (rows[0] ? labelFor(rows[0].key, 'daily') : 'Today') : mode === 'weekly' ? 'Latest week' : 'This Month';
 
     return (
-        <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-10">
+        <div className="min-h-[100dvh] bg-white pb-10">
             <PageHeader title="Earnings History" />
             <div className="space-y-4 px-4">
                 <SegmentTabs

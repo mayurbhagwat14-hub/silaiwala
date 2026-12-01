@@ -1213,7 +1213,7 @@ const ServiceDetail = () => {
     })();
 
     return (
-        <div className="min-h-screen bg-[#F7F1FA] pb-40 font-sans">
+        <div className="min-h-screen bg-white pb-40 font-sans">
             {/* 1. Purple header: title + service card */}
             <div className="relative overflow-hidden rounded-b-[26px] bg-gradient-to-br from-[#8A3FA6] via-[#6F2A8C] to-[#4E1468] px-4 pb-4 pt-[max(14px,env(safe-area-inset-top))] shadow-[0_16px_34px_-22px_rgba(78,20,104,0.9)]">
                 <span className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-white/10" />

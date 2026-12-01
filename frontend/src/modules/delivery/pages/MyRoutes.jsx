@@ -68,7 +68,7 @@ const MyRoutes = () => {
 
     return (
         <PullToRefresh onRefresh={load}>
-            <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-28">
+            <div className="min-h-[100dvh] bg-white pb-28">
                 <PageHeader title="My Routes" backTo="/delivery/dashboard" />
                 <div className="space-y-4 px-4">
                     <div className="relative h-64 overflow-hidden rounded-2xl bg-[#EEE7F2] ring-1 ring-[#F0E6F6]">

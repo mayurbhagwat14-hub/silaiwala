@@ -74,7 +74,7 @@ const ShiftAvailability = () => {
     };
 
     return (
-        <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-10">
+        <div className="min-h-[100dvh] bg-white pb-10">
             <PageHeader title="Shift & Availability" />
             <div className="space-y-5 px-4">
                 <Card className="flex items-center justify-between px-4 py-3.5">

@@ -236,7 +236,7 @@ const TailorEarnings = () => {
     }
 
     return (
-        <div className="min-h-full bg-[#F5F5F5] flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-24 md:pb-8">
+        <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-24 md:pb-8">
 
             <div className="flex-1 px-3 pt-3 md:p-0">
                 

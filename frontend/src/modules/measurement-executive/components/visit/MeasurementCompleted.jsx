@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { Card, PrimaryButton, OutlineButton } from '../ui';
-import { orderNo } from '../../utils/format';
+import { orderNo, refLabel } from '../../utils/format';
 
 const prettyKey = (k) => k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
 
@@ -54,7 +54,7 @@ const MeasurementCompleted = ({ request, onBackToAppointments, justCompleted = f
                 {justCompleted ? 'Measurement Submitted Successfully' : 'Measurement Completed'}
             </h2>
             <p className="mx-auto mt-2 max-w-[290px] text-[13px] text-gray-500">
-                Measurements for Order #{orderNo(request)} have been saved and shared with the tailor.
+                Measurements for {refLabel(request)} have been saved and shared with the tailor.
             </p>
 
             <div className="mt-6 space-y-2.5">

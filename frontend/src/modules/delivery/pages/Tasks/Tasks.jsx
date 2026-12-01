@@ -179,7 +179,7 @@ const Tasks = () => {
 
     return (
         <PullToRefresh onRefresh={load}>
-            <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-28">
+            <div className="min-h-[100dvh] bg-white pb-28">
                 <PageHeader
                     title="My Tasks"
                     backTo="/delivery/dashboard"

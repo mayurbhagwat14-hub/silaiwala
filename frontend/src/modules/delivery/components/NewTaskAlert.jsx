@@ -31,19 +31,45 @@ const safeAddressString = (addr, fallback = 'Address pending') => {
     return fallback;
 };
 
+const DISMISSED_KEY = 'delivery_dismissed_tasks';
+
 const NewTaskAlert = ({ onTaskAccepted }) => {
     const [newTask, setNewTask] = useState(null);
     const { user } = useAuthStore();
     const [isAccepting, setIsAccepting] = useState(false);
     const [isLoadingDetails, setIsLoadingDetails] = useState(false);
     const { socket } = useSocketStore();
-    const dismissedTasksRef = useRef(new Set());
+    // Tasks the partner closed or already accepted — never pop them up again this session
+    const dismissedTasksRef = useRef((() => {
+        try { return new Set(JSON.parse(sessionStorage.getItem(DISMISSED_KEY) || '[]')); } catch { return new Set(); }
+    })());
+    const rememberDismissed = (...ids) => {
+        ids.filter(Boolean).forEach((v) => rememberDismissed(String(v)));
+        try { sessionStorage.setItem(DISMISSED_KEY, JSON.stringify([...dismissedTasksRef.current].slice(-200))); } catch { /* storage full */ }
+    };
+    const isDismissed = (t) => [t?._id, t?.orderId, t?.orderId_str].filter(Boolean).some((v) => dismissedTasksRef.current.has(String(v)));
+    /** Show a task in the popup unless it was closed / accepted already */
+    const showTask = (task) => {
+        if (!task || isDismissed(task)) return;
+        setNewTask(task);
+    };
     const isBusyRef = useRef(false); // Ref to track if delivery partner has an active task
     const newTaskRef = useRef(null);
 
     useEffect(() => {
         newTaskRef.current = newTask;
     }, [newTask]);
+
+    useEffect(() => {
+        const onAccepted = (e) => {
+            const ids = e.detail?.ids || [];
+            rememberDismissed(...ids);
+            const cur = newTaskRef.current;
+            if (cur && [cur._id, cur.orderId, cur.orderId_str].filter(Boolean).some((v) => ids.includes(String(v)))) setNewTask(null);
+        };
+        window.addEventListener('delivery:task-accepted', onAccepted);
+        return () => window.removeEventListener('delivery:task-accepted', onAccepted);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     // Swipe interaction setup
     const x = useMotionValue(0);
@@ -105,7 +131,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
         const timer = setTimeout(() => {
             console.log('Task alert timed out. Dismissing popup (order stays available).');
             const orderId = newTask?._id || newTask?.orderId;
-            if (orderId) dismissedTasksRef.current.add(orderId.toString());
+            if (orderId) rememberDismissed(orderId.toString());
             setNewTask(null);
             toast('Request moved to Tasks — accept it anytime.', {
                 icon: '📋',
@@ -155,7 +181,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
             console.log('New task alert received via socket:', taskData);
             const payload = taskData.data || taskData;
             const orderMongoId = payload.orderId || taskData._id || payload._id;
-            setNewTask({
+            showTask({
                 ...payload,
                 _id: taskData._id || payload._id || orderMongoId,
                 orderId_str: payload.orderId_str || taskData.orderId,
@@ -171,7 +197,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
             }
             console.log('Broadcasted order received via socket:', taskData);
             const payload = taskData.data || taskData;
-            setNewTask({
+            showTask({
                 ...payload,
                 message: taskData.message || payload.message || "New Task Available in Pool!"
             });
@@ -191,7 +217,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                 }
 
                 const orderMongoId = payload.orderId || payload._id;
-                setNewTask({
+                showTask({
                     ...payload,
                     _id: orderMongoId,
                     orderId_str: payload.orderId_str,
@@ -215,7 +241,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                         ? 'fabric-pickup' 
                         : 'order-delivery';
                 }
-                setNewTask({
+                showTask({
                     ...data,
                     _id: data.orderId || data._id,
                     orderId_str: data.orderId_str,
@@ -236,7 +262,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
             const current = newTaskRef.current;
             const currentId = current?._id?.toString?.() || current?.orderId?.toString?.() || current?._id || current?.orderId;
             if (claimedId) {
-                dismissedTasksRef.current.add(claimedId);
+                rememberDismissed(claimedId);
             }
             if (claimedId && currentId && claimedId === currentId.toString()) {
                 console.log('Dismissing alert — task claimed by another partner');
@@ -246,7 +272,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
 
         const handleAdminTaskAssigned = (data) => {
             if (isBusyRef.current) return;
-            setNewTask({
+            showTask({
                 ...data,
                 _id: data._id,
                 orderId_str: data.orderId,
@@ -335,13 +361,13 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                 console.log('Polling allPending length:', allPending.length);
 
                 // Find first task not dismissed in this session
-                const taskToShow = allPending.find(t => !dismissedTasksRef.current.has(t._id));
+                const taskToShow = allPending.find(t => !isDismissed(t));
                 
                 console.log('taskToShow found:', !!taskToShow, 'dismissedTasks count:', dismissedTasksRef.current.size);
 
                 if (taskToShow) {
                     console.log('Polling found a pending/available task:', taskToShow);
-                    setNewTask({
+                    showTask({
                         ...taskToShow,
                         orderId_str: taskToShow.orderId,
                         message: "New Task Available!"
@@ -362,7 +388,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
         if (!orderId || isAccepting) return;
 
         setIsAccepting(true);
-        if (newTask?._id) dismissedTasksRef.current.add(newTask._id);
+        if (newTask?._id) rememberDismissed(newTask._id);
         
         try {
             const res = await deliveryService.acceptOrder(orderId);
@@ -390,14 +416,22 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
         }
     };
 
+    // Close the popup — the request stays in Tasks (does not reject it)
+    const handleDismiss = () => {
+        rememberDismissed(newTask?._id, newTask?.orderId);
+        setNewTask(null);
+        toast('Request moved to Tasks — accept it anytime.', { icon: '📋' });
+    };
+
     const handleReject = async () => {
+        if (!window.confirm('Reject this request? It will go to another partner.')) return;
         const orderId = newTask?._id || newTask?.orderId;
         if (!orderId) {
             setNewTask(null);
             return;
         }
 
-        if (newTask?._id) dismissedTasksRef.current.add(newTask._id);
+        if (newTask?._id) rememberDismissed(newTask._id);
 
         try {
             await deliveryService.rejectOrder(orderId);
@@ -452,8 +486,10 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                             </div>
                         </div>
                         <button
-                            onClick={handleReject}
-                            className="w-8 h-8 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-rose-500 transition-all cursor-pointer"
+                            onClick={handleDismiss}
+                            aria-label="Close"
+                            title="Close (keeps the request in Tasks)"
+                            className="w-8 h-8 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-white transition-all cursor-pointer"
                         >
                             <X size={16} />
                         </button>
@@ -537,6 +573,13 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                                 {isAccepting ? <Package className="animate-spin" size={20} /> : <ArrowRight size={24} />}
                             </motion.div>
                         </div>
+                        <button
+                            type="button"
+                            onClick={handleReject}
+                            className="mx-auto block text-[11px] font-bold uppercase tracking-widest text-white/40 hover:text-rose-400"
+                        >
+                            Reject request
+                        </button>
                     </div>
                 </div>
             </motion.div>

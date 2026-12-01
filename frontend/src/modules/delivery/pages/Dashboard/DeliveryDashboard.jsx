@@ -134,7 +134,7 @@ const DeliveryDashboard = () => {
 
     return (
         <PullToRefresh onRefresh={load}>
-            <div className="min-h-[100dvh] bg-gradient-to-b from-[#F7F0FB] via-white to-white px-4 pb-28 pt-4">
+            <div className="min-h-[100dvh] bg-white px-4 pb-28 pt-4">
                 {/* App bar */}
                 <div className="flex items-center justify-between">
                     <div>

@@ -104,7 +104,7 @@ const Dashboard = () => {
 
     return (
         <PullToRefresh onRefresh={async () => { await Promise.all([fetchDashboard(), loadLists(), loadUnread()]); }}>
-            <div className="mx-auto min-h-full w-full max-w-md bg-gradient-to-b from-[#F7F0FB] via-[#FBF7FD] to-white px-4 pb-28 pt-app-navbar md:max-w-2xl md:pb-10">
+            <div className="mx-auto min-h-full w-full max-w-md bg-white px-4 pb-28 pt-app-navbar md:max-w-2xl md:pb-10">
                 {/* Greeting */}
                 <div className="flex items-center gap-3">
                     {photo ? (

@@ -643,7 +643,7 @@ const ProfileSettings = ({ page = null }) => {
     if (page) {
         const PAGE_TITLES = { reviews: 'Your Reviews', pickup: 'Pick Up Information', privacy: 'Privacy & Security', edit: 'Edit Profile' };
         return (
-            <div className="min-h-full bg-[#F5F5F5] flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-24 md:pb-8">
+            <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-24 md:pb-8">
                 <div className="sticky top-0 z-20 bg-white border-b border-gray-100 px-2 md:px-0 h-14 flex items-center gap-1 shrink-0">
                     <button
                         onClick={() => navigate('/partner/settings')}
@@ -664,7 +664,7 @@ const ProfileSettings = ({ page = null }) => {
     }
 
     return (
-        <div className="min-h-full bg-[#F5F5F5] flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-20">
+        <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-20">
             
             {/* ── MOBILE HEADER ── */}
             <div className="md:hidden relative bg-gradient-to-br from-[#6B2F7E] via-[#843D9B] to-[#9B5BB0] pt-[max(1rem,env(safe-area-inset-top))] pb-20 px-4 text-white shrink-0 overflow-hidden">

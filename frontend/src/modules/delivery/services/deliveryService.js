@@ -68,11 +68,13 @@ const deliveryService = {
 
     acceptOrder: async (orderId) => {
         const response = await api.post(`/deliveries/orders/${orderId}/accept`);
+        announceTaskAccepted(orderId, response.data?.data);
         return response.data;
     },
 
-    rejectOrder: async (orderId) => {
-        const response = await api.post(`/deliveries/orders/${orderId}/reject`);
+    /** Decline a request. onlyIfPending (default) → the backend refuses if I already accepted it. */
+    rejectOrder: async (orderId, { onlyIfPending = true } = {}) => {
+        const response = await api.post(`/deliveries/orders/${orderId}/reject`, { onlyIfPending });
         return response.data;
     },
 

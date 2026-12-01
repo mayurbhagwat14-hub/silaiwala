@@ -172,7 +172,7 @@ const Subscription = () => {
     };
 
     return (
-        <div className="space-y-3 md:space-y-4 animate-in fade-in duration-500 bg-[#F5F5F5] min-h-full px-3 pt-3 pb-24 md:p-0">
+        <div className="space-y-3 md:space-y-4 animate-in fade-in duration-500 bg-white min-h-full px-3 pt-3 pb-24 md:p-0">
 
             {/* Current Plan Card */}
             {activePlan ? (

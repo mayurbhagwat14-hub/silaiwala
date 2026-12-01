@@ -127,7 +127,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
     };
 
     return (
-        <div className={inline ? "w-full" : "min-h-screen bg-[#F5F5F5] pb-24 flex flex-col pt-0"}>
+        <div className={inline ? "w-full" : "min-h-screen bg-white pb-24 flex flex-col pt-0"}>
 
             <div className={`flex-1 space-y-3 w-full ${inline ? '' : 'px-4 py-3 max-w-md mx-auto'}`}>
                 

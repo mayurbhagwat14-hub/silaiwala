@@ -42,7 +42,7 @@ export const PageHeader = ({ title, onBack, right = null, backTo }) => {
 
 /** Phone-width page column with the lavender wash used in the mockup */
 export const Screen = ({ children, className = '' }) => (
-    <div className={`mx-auto min-h-full w-full max-w-md bg-gradient-to-b from-[#FBF7FD] to-white pb-28 md:max-w-2xl md:pb-10 ${className}`}>
+    <div className={`mx-auto min-h-full w-full max-w-md bg-white pb-28 md:max-w-2xl md:pb-10 ${className}`}>
         {children}
     </div>
 );

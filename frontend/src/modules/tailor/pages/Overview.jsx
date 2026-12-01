@@ -74,7 +74,7 @@ const Overview = () => {
     const recentActivity = dashboardData?.recentActivity || [];
 
     return (
-        <div className="min-h-full bg-[#F5F5F5] flex flex-col font-sans selection:bg-[#843D9B] selection:text-white">
+        <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white">
             {/* ── CONTENT AREA ── */}
             <div className="flex-1 p-3 md:p-6 lg:p-8 space-y-4 md:space-y-6 pb-24 md:pb-12">
                 

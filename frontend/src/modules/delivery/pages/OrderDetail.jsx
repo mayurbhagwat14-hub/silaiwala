@@ -664,7 +664,7 @@ const DeliveryOrderDetail = () => {
     : currentPhase === 'pickup' ? { text: 'To Pickup', tone: 'purple' } : { text: 'In Progress', tone: 'purple' };
 
   return (
-    <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white">
+    <div className="min-h-[100dvh] bg-white">
       <PageHeader title="Order Details" />
       <div className="space-y-3 px-4 pb-44">
         <div className="flex items-center justify-between">

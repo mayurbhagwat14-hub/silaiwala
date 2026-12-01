@@ -53,7 +53,7 @@ const Notifications = () => {
     };
 
     return (
-        <div className="min-h-full bg-white md:bg-[#F5F5F5] flex flex-col font-sans selection:bg-[#843D9B] selection:text-white">
+        <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white">
 
             {/* ── MOBILE HEADER ── */}
             <div className="md:hidden bg-white px-2 h-14 flex items-center justify-between border-b border-gray-100 sticky top-0 z-50">

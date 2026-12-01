@@ -4,7 +4,7 @@ import PullToRefresh from 'react-simple-pull-to-refresh';
 import { Search, ClipboardList } from 'lucide-react';
 import api from '../../../shared/utils/api';
 import { PageHeader, Screen, Card, Avatar, Pill, Loading, EmptyState } from '../components/ui';
-import { formatDate, orderNo, imageUrl } from '../utils/format';
+import { formatDate, orderNo, refLabel, imageUrl } from '../utils/format';
 
 const History = () => {
     const navigate = useNavigate();
@@ -62,7 +62,7 @@ const History = () => {
                                     <Avatar src={imageUrl(r.customer?.profileImage)} name={r.customer?.name} size={42} />
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate text-[14.5px] font-bold">{r.customer?.name || 'Customer'}</p>
-                                        <p className="text-[12px] text-gray-500">Order #{orderNo(r)}</p>
+                                        <p className="text-[12px] text-gray-500">{refLabel(r)}</p>
                                         <p className="text-[12px] text-gray-500">{formatDate(r.updatedAt)}</p>
                                     </div>
                                     <Pill tone="green">Completed</Pill>

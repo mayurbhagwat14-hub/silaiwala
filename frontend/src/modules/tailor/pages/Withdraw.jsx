@@ -57,7 +57,7 @@ const Withdraw = () => {
 
     if (isLoading) {
         return (
-            <div className="min-h-full bg-gray-50 flex items-center justify-center">
+            <div className="min-h-full bg-white flex items-center justify-center">
                 <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#843D9B]" />
             </div>
         );
@@ -66,7 +66,7 @@ const Withdraw = () => {
     /* ── SUCCESS SCREEN ─── */
     if (step === 2) {
         return (
-            <div className="min-h-full bg-gray-50 flex items-center justify-center p-6 animate-in zoom-in duration-300">
+            <div className="min-h-full bg-white flex items-center justify-center p-6 animate-in zoom-in duration-300">
                 <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 w-full max-w-sm text-center flex flex-col items-center shadow-xl">
                     <div className="h-24 w-24 bg-[#843D9B] rounded-full flex items-center justify-center mb-8 shadow-2xl shadow-[#843D9B]/40">
                         <Check size={40} strokeWidth={3} className="text-white" />
@@ -88,7 +88,7 @@ const Withdraw = () => {
 
     /* ── MAIN SCREEN ─── */
     return (
-        <div className="min-h-full bg-[#F5F5F5] flex flex-col font-sans selection:bg-[#843D9B] selection:text-white">
+        <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white">
 
             {/* ── MOBILE HEADER ── */}
             <div className="md:hidden bg-white px-5 pt-5 pb-4 flex items-center justify-between border-b border-gray-100 sticky top-0 z-50">

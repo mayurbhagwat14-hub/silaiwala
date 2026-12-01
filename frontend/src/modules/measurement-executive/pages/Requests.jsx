@@ -6,7 +6,7 @@ import { Filter, MapPin, ChevronRight, CalendarX2, Check } from 'lucide-react';
 import useMeasurementStore from '../store/measurementExecutiveStore';
 import { PageHeader, Screen, Card, Avatar, Pill, Loading, EmptyState } from '../components/ui';
 import {
-    NEW_STATUSES, isForToday, timeLabel, dayLabel, formatShortAddress, serviceLabel, orderNo, imageUrl, statusMeta,
+    NEW_STATUSES, isForToday, timeLabel, dayLabel, requestDay, todayStr, formatShortAddress, serviceLabel, orderNo, refLabel, imageUrl, statusMeta,
 } from '../utils/format';
 
 const FILTERS = [
@@ -17,6 +17,7 @@ const FILTERS = [
 
 const AppointmentCard = ({ req, showDay, onOpen, onAccept, onDecline, busy }) => {
     const isNew = NEW_STATUSES.includes(req.status);
+    const overdue = Boolean(requestDay(req) && requestDay(req) < todayStr());
     const service = serviceLabel(req.order);
     const meta = statusMeta(req.status);
     return (
@@ -27,10 +28,10 @@ const AppointmentCard = ({ req, showDay, onOpen, onAccept, onDecline, busy }) =>
                     <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                             <p className="truncate text-[15px] font-bold leading-tight">{req.customer?.name || 'Customer'}</p>
-                            <p className="mt-0.5 text-[12px] text-gray-500">Order #{orderNo(req)}</p>
+                            <p className="mt-0.5 text-[12px] text-gray-500">{refLabel(req)}</p>
                         </div>
                         <span className="shrink-0 rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[11.5px] font-semibold text-[#6A2A8C]">
-                            {showDay ? `${dayLabel(req)}, ` : ''}{timeLabel(req)}
+                            {showDay || overdue ? `${dayLabel(req)}, ` : ''}{timeLabel(req)}
                         </span>
                     </div>
                     <p className="mt-2 flex items-start gap-1.5 text-[12.5px] text-[#4B3A57]">
@@ -40,6 +41,7 @@ const AppointmentCard = ({ req, showDay, onOpen, onAccept, onDecline, busy }) =>
                     <div className="mt-2 flex items-center justify-between gap-2">
                         <div className="flex min-w-0 flex-wrap gap-1.5">
                             {service && <Pill className="max-w-full truncate">{service}</Pill>}
+                            {overdue && <Pill tone="red">Overdue</Pill>}
                             {req.status !== 'accepted' && <Pill tone={meta.tone}>{meta.label}</Pill>}
                         </div>
                         <ChevronRight size={18} className="shrink-0 text-gray-400" />

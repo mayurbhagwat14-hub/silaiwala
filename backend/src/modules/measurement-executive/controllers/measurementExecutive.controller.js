@@ -278,14 +278,21 @@ exports.getMyRequests = asyncHandler(async (req, res, next) => {
   const requests = await MeasurementRequest.find(query)
     .populate("customer", "name phoneNumber profileImage")
     .populate("tailor", "phoneNumber profileImage")
-    .populate("order", "orderId totalAmount status items advancePaymentAmount advancePaymentStatus paymentStatus")
+    .populate({
+      path: "order",
+      select: "orderId totalAmount status items advancePaymentAmount advancePaymentStatus paymentStatus",
+      // service title for the "Suit (Salwar Kameez)" pill on appointment cards
+      populate: { path: "items.service", select: "title name" },
+    })
     .sort("-createdAt")
     .lean();
 
   await attachTailorShopPrivacy(requests);
 
   const validRequests = requests.filter(r => {
-    if (!r.order) return true;
+    // Order was deleted: an open visit can never be finished, so hide it. Completed ones stay
+    // in History (they are part of the executive's earnings record).
+    if (!r.order) return r.status === "completed";
     if (r.order.status === "cancelled") return false;
     const isAdvancePending = (r.order.advancePaymentAmount > 0) && 
                             r.order.advancePaymentStatus !== 'paid' && 
@@ -1400,10 +1407,12 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
           { executive: null, status: "pending", $or: [{ broadcastCandidates: req.user.id }, { broadcastCandidates: { $size: 0 } }] }
         ]
       }).populate("order", "status advancePaymentAmount advancePaymentStatus paymentStatus").select("order").lean(),
-      MeasurementRequest.countDocuments({
+      // Active visits whose order still exists (deleted orders can't be finished)
+      MeasurementRequest.find({
         executive: req.user.id,
         status: { $in: ["accepted", "otp_sent", "otp_verified", "measurements_uploaded"] },
-      }),
+      }).populate("order", "status").select("order").lean()
+        .then((rows) => rows.filter((r) => r.order && r.order.status !== "cancelled").length),
       MeasurementRequest.countDocuments({
         executive: req.user.id,
         status: "completed",
@@ -1429,7 +1438,8 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
     ]);
 
   const totalPending = pendingRequests.filter((r) => {
-    if (!r.order) return true;
+    if (!r.order) return false; // order deleted
+
     if (r.order.status === "cancelled") return false;
     const advancePending =
       r.order.advancePaymentAmount > 0 &&

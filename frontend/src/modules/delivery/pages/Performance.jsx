@@ -54,7 +54,7 @@ const Performance = () => {
     ];
 
     return (
-        <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-10">
+        <div className="min-h-[100dvh] bg-white pb-10">
             <PageHeader title="Performance" />
             <div className="space-y-4 px-4">
                 <Card className="px-4 pb-4 pt-5">

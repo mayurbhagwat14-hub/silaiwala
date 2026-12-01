@@ -67,7 +67,7 @@ const Settings = () => {
     const value = (text) => <span className="mr-1 text-[12.5px] text-gray-500">{text}</span>;
 
     return (
-        <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white pb-10">
+        <div className="min-h-[100dvh] bg-white pb-10">
             <PageHeader title="Settings" />
             <div className="space-y-4 px-4">
                 <p className="px-1 text-[12px] font-bold uppercase tracking-wider text-[#A79BB2]">App Settings</p>

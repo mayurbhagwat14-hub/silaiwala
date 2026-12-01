@@ -602,7 +602,7 @@ const Orders = () => {
         const canRequestApproval = ['pending', 'measurements-uploaded', 'accepted', 'measurement-verification', 'measurement-revision-required'].includes(order.status);
 
         return (
-            <div className="fixed inset-0 z-[60] bg-[#F5F5F5] flex flex-col animate-in fade-in duration-200 overflow-y-auto pb-24">
+            <div className="fixed inset-0 z-[60] bg-white flex flex-col animate-in fade-in duration-200 overflow-y-auto pb-24">
                 {/* Header */}
                 <div className="bg-white px-2 h-14 flex items-center justify-between border-b border-gray-100 sticky top-0 z-50 shrink-0">
                     <button onClick={onClose} aria-label="Back" className="p-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors">
@@ -1260,7 +1260,7 @@ const Orders = () => {
     };
 
     return (
-        <div className="min-h-full bg-white md:bg-[#F5F5F5] flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-24 md:pb-0">
+        <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-24 md:pb-0">
             
             {/* ── HEADER ── */}
             <div className="md:hidden bg-white pt-3 pb-3 border-b border-gray-100 text-left px-4">
