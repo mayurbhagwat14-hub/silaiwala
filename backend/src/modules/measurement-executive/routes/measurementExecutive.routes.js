@@ -18,6 +18,8 @@ const {
   getAllRequests,
   adminAssignExecutive,
   getDashboardStats,
+  markArrival,
+  rescheduleRequest,
 } = require("../controllers/measurementExecutive.controller.js");
 const { protect, authorize } = require("../../../middlewares/auth.middleware.js");
 
@@ -71,6 +73,18 @@ router.put(
   "/requests/:id/reject",
   authorize("measurement_executive"),
   rejectRequest
+);
+
+// ── Visit Routes ─────────────────────────────────────────────────────────────
+router.put(
+  "/requests/:id/arrive",
+  authorize("measurement_executive"),
+  markArrival
+);
+router.put(
+  "/requests/:id/reschedule",
+  authorize("measurement_executive"),
+  rescheduleRequest
 );
 
 // ── OTP Routes ───────────────────────────────────────────────────────────────

@@ -1110,6 +1110,11 @@ exports.updateOrderStatus = async (req, res) => {
         updateData.pickupPartner = deliveryPartner;
         updateData.pickupDeliveryStatus = "assigned";
       }
+      if (isDropoffPhase || isPickupPhase) {
+        // Admin picked a partner → stop the automatic search / "admin is assigning" banner
+        updateData["deliverySearch.state"] = "idle";
+        updateData["deliverySearch.updatedAt"] = new Date();
+      }
       
       // LOGIC: If we are assigning a delivery partner and the order was pending/accepted,
       // it might need to move to fabric-ready-for-pickup if fabric pickup is required

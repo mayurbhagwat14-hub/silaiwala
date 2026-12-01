@@ -17,6 +17,19 @@ const deliverySchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    vehicleModel: {
+      type: String, // e.g. "Honda Activa 6G"
+      trim: true,
+    },
+    // Weekly shift shown on "Shift & Availability"
+    shift: {
+      workingDays: {
+        type: [{ type: String, enum: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] }],
+        default: ["mon", "tue", "wed", "thu", "fri", "sat"],
+      },
+      from: { type: String, default: "10:00" }, // HH:mm 24h
+      to: { type: String, default: "19:00" },
+    },
     isAvailable: {
       type: Boolean,
       default: true,

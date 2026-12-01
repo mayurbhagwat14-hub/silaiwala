@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useJsApiLoader } from '@react-google-maps/api';
-import { Phone, Clock, MapPin, Navigation, Bike, Loader2 } from 'lucide-react';
+import { Phone, Clock, MapPin, Navigation, Bike, Loader2, Headset, RotateCw } from 'lucide-react';
 import DeliveryBoyLiveMap from './DeliveryBoyLiveMap';
+import { getDeliveryView } from '../utils/deliverySearchState';
 
 const GOOGLE_MAPS_LIBRARIES = ['places', 'geometry', 'drawing'];
 
@@ -12,7 +13,15 @@ const toCoord = (lat, lng) => {
   return { lat: la, lng: ln };
 };
 
-const LiveDeliveryTracker = ({ order, socket, forceSearching = false }) => {
+/**
+ * @param {object}   props.order
+ * @param {object}   [props.socket]
+ * @param {Function} [props.onRetrySearch] - async () => void. When given, the "our team is
+ *        assigning" card shows a "Search again" button (customer / tailor screens).
+ */
+const LiveDeliveryTracker = ({ order, socket, onRetrySearch }) => {
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState('');
   const [riderLocation, setRiderLocation] = useState(() => {
     if (order?.deliveryTracking?.currentLocation?.latitude && order?.deliveryTracking?.currentLocation?.longitude) {
       return {
@@ -170,42 +179,62 @@ const LiveDeliveryTracker = ({ order, socket, forceSearching = false }) => {
     };
   }, [order]);
 
-  const isPickupPhase =
-    order.status === 'fabric-ready-for-pickup' ||
-    order.status === 'fabric-picked-up' ||
-    ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.pickupDeliveryStatus);
-
-  const isTailorDelivery = order.deliveryMethod === 'tailor';
+  const view = getDeliveryView(order);
+  const isPickupPhase = view.cycle === 'pickup';
+  const isTailorDelivery = view.kind === 'tailor-self';
 
   const rider = isTailorDelivery
     ? order.tailor
     : isPickupPhase
-      ? order.pickupPartner
+      ? order.pickupPartner || order.deliveryPartner
       : order.dropoffPartner || order.deliveryPartner;
 
-  const riderStatus = isTailorDelivery
-    ? 'accepted'
-    : isPickupPhase
-      ? order.pickupDeliveryStatus
-      : order.dropoffDeliveryStatus;
+  if (isCompleted || view.kind === 'hidden') return null;
 
-  const isCustomerDelivering =
-    order.fabricDeliveryPreference === 'customer' && order.status === 'accepted';
+  const handleRetry = async () => {
+    if (!onRetrySearch || retrying) return;
+    setRetrying(true);
+    setRetryError('');
+    try {
+      await onRetrySearch();
+    } catch (err) {
+      setRetryError(err?.response?.data?.message || 'Could not restart the search. Please try again.');
+    } finally {
+      setRetrying(false);
+    }
+  };
 
-  if (isCompleted || ['delivered', 'product-delivered', 'order-completed', 'fabric-received'].includes(order.status)) {
-    return null;
+  if (view.kind === 'escalated') {
+    return (
+      <div className="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col items-center justify-center text-center space-y-4">
+        <div className="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center ring-1 ring-amber-100">
+          <Headset className="text-amber-600 w-8 h-8" />
+        </div>
+        <div>
+          <h4 className="text-sm font-bold text-gray-900 tracking-tight">Our team is assigning a partner</h4>
+          <p className="text-xs text-gray-500 mt-1 max-w-[260px]">
+            {isPickupPhase
+              ? 'All nearby delivery partners are busy right now. Our support team will assign one to pick up your fabric shortly.'
+              : 'All nearby delivery partners are busy right now. Our support team will assign one to deliver this order shortly.'}
+          </p>
+        </div>
+        {onRetrySearch && (
+          <button
+            type="button"
+            onClick={handleRetry}
+            disabled={retrying}
+            className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-gray-800 shadow-sm transition-colors hover:bg-gray-50 disabled:opacity-60"
+          >
+            {retrying ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCw className="w-3.5 h-3.5" />}
+            {retrying ? 'Searching…' : 'Search again'}
+          </button>
+        )}
+        {retryError && <p className="text-[11px] font-medium text-red-500">{retryError}</p>}
+      </div>
+    );
   }
 
-  const isSearching =
-    !isTailorDelivery &&
-    (forceSearching ||
-      riderStatus === 'assigned' ||
-      riderStatus === 'pending' ||
-      (!riderStatus && !isCustomerDelivering));
-
-  if (!rider && !isSearching && !isCustomerDelivering) return null;
-
-  if (isSearching && !isCustomerDelivering) {
+  if (view.kind === 'searching') {
     return (
       <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col items-center justify-center text-center space-y-4 relative overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -250,27 +279,11 @@ const LiveDeliveryTracker = ({ order, socket, forceSearching = false }) => {
     );
   }
 
-  if (isCustomerDelivering && !riderLocation) {
-    return (
-      <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col items-center justify-center text-center space-y-4">
-        <div className="w-16 h-16 bg-gradient-to-tr from-purple-500 to-indigo-500 rounded-full flex items-center justify-center shadow-lg">
-          <Navigation className="text-white w-8 h-8 animate-pulse" />
-        </div>
-        <div>
-          <h4 className="text-sm font-bold text-gray-900 tracking-tight">Waiting for Customer</h4>
-          <p className="text-xs text-gray-500 mt-1 max-w-[240px]">
-            The customer has opted to deliver the fabric themselves. Waiting for them to start their journey.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-4">
       <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2 mb-2">
         <Navigation size={16} className="text-[#843D9B]" />
-        {isCustomerDelivering ? 'Customer Live Tracking' : journeyLabel}
+        {journeyLabel}
       </h3>
 
       <div className="w-full h-64 rounded-xl overflow-hidden relative border border-gray-100">
@@ -313,31 +326,25 @@ const LiveDeliveryTracker = ({ order, socket, forceSearching = false }) => {
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 bg-[#843D9B]/10 rounded-full flex items-center justify-center shrink-0">
             <span className="text-xl font-black text-[#843D9B]">
-              {isCustomerDelivering
-                ? order.customer?.name?.charAt(0) || 'C'
-                : isTailorDelivery
-                  ? order.tailor?.shopName?.charAt(0) || 'T'
-                  : rider?.name?.charAt(0) || 'R'}
+              {isTailorDelivery
+                ? order.tailor?.shopName?.charAt(0) || 'T'
+                : rider?.name?.charAt(0) || 'R'}
             </span>
           </div>
           <div>
             <h4 className="text-sm font-bold text-gray-900">
-              {isCustomerDelivering
-                ? order.customer?.name || 'Customer'
-                : isTailorDelivery
-                  ? order.tailor?.shopName || 'Artisan Tailor'
-                  : rider?.name || 'Delivery Partner'}
+              {isTailorDelivery
+                ? order.tailor?.shopName || 'Artisan Tailor'
+                : rider?.name || 'Delivery Partner'}
             </h4>
 
             <div className="flex items-center gap-2 mt-0.5">
               <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
-                {isCustomerDelivering
-                  ? 'Self Delivery'
-                  : isTailorDelivery
-                    ? 'Tailor Delivering'
-                    : rider?.vehicleNumber || 'Vehicle'}
+                {isTailorDelivery
+                  ? 'Tailor Delivering'
+                  : rider?.vehicleNumber || 'Vehicle'}
               </span>
-              {!isCustomerDelivering && !isTailorDelivery && (
+              {!isTailorDelivery && (
                 <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
                   ★ {rider?.rating || '4.5'}
                 </span>
@@ -346,9 +353,9 @@ const LiveDeliveryTracker = ({ order, socket, forceSearching = false }) => {
           </div>
         </div>
 
-        {(!isCustomerDelivering || order.customer?.phoneNumber) && (
+        {(rider?.phoneNumber || rider?.phone) && (
           <a
-            href={`tel:${isCustomerDelivering ? order.customer?.phoneNumber : rider?.phoneNumber || rider?.phone}`}
+            href={`tel:${rider?.phoneNumber || rider?.phone}`}
             className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center hover:bg-green-200 hover:text-green-700 transition-colors shadow-sm"
           >
             <Phone size={18} fill="currentColor" />

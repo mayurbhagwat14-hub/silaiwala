@@ -92,7 +92,15 @@ import { NotificationProvider as CustomerNotificationProvider } from './modules/
 // Delivery Pages
 const DeliveryDashboard = React.lazy(() => import('./modules/delivery/pages/Dashboard/DeliveryDashboard'));
 const DeliveryTasks = React.lazy(() => import('./modules/delivery/pages/Tasks/Tasks'));
-const DeliveryHistory = React.lazy(() => import('./modules/delivery/pages/History/DeliveryHistory'));
+const DeliveryRoutes = React.lazy(() => import('./modules/delivery/pages/MyRoutes'));
+const DeliveryEarnings = React.lazy(() => import('./modules/delivery/pages/EarningsHistory'));
+const DeliveryPerformance = React.lazy(() => import('./modules/delivery/pages/Performance'));
+const DeliveryShift = React.lazy(() => import('./modules/delivery/pages/ShiftAvailability'));
+const DeliveryVehicle = React.lazy(() => import('./modules/delivery/pages/VehicleDetails'));
+const DeliveryKyc = React.lazy(() => import('./modules/delivery/pages/KycDocuments'));
+const DeliveryNotificationsPage = React.lazy(() => import('./modules/delivery/pages/Notifications'));
+const DeliverySupport = React.lazy(() => import('./modules/delivery/pages/HelpSupport'));
+const DeliverySettings = React.lazy(() => import('./modules/delivery/pages/Settings'));
 const DeliveryProfile = React.lazy(() => import('./modules/delivery/pages/Profile/DeliveryProfile'));
 const DeliveryLogin = React.lazy(() => import('./modules/delivery/pages/Login'));
 const DeliverySignup = React.lazy(() => import('./modules/delivery/pages/Register'));
@@ -115,6 +123,10 @@ const MERequests = React.lazy(() => import('./modules/measurement-executive/page
 const MERequestDetail = React.lazy(() => import('./modules/measurement-executive/pages/RequestDetail'));
 const MEProfile = React.lazy(() => import('./modules/measurement-executive/pages/Profile'));
 const MEWallet = React.lazy(() => import('./modules/measurement-executive/pages/Wallet'));
+const MEHistory = React.lazy(() => import('./modules/measurement-executive/pages/History'));
+const MEAvailability = React.lazy(() => import('./modules/measurement-executive/pages/Availability'));
+const METraining = React.lazy(() => import('./modules/measurement-executive/pages/Training'));
+const MENotifications = React.lazy(() => import('./modules/measurement-executive/pages/Notifications'));
 import MELayout from './modules/measurement-executive/layouts/MeasurementExecutiveLayout';
 import MEAuthLayout from './modules/measurement-executive/layouts/MeasurementExecutiveAuthLayout';
 import MEProtectedRoute from './modules/measurement-executive/components/ProtectedRoute';
@@ -334,9 +346,18 @@ const AppRoutes = () => {
                     <Route path="/delivery" element={<Navigate to="/delivery/dashboard" replace />} />
                     <Route path="/delivery/dashboard" element={<DeliveryDashboard />} />
                     <Route path="/delivery/tasks" element={<DeliveryTasks />} />
-                    <Route path="/delivery/history" element={<DeliveryHistory />} />
+                    <Route path="/delivery/history" element={<Navigate to="/delivery/tasks?tab=completed" replace />} />
                     <Route path="/delivery/wallet" element={<DeliveryWallet />} />
                     <Route path="/delivery/profile" element={<DeliveryProfile />} />
+                    <Route path="/delivery/routes" element={<DeliveryRoutes />} />
+                    <Route path="/delivery/earnings" element={<DeliveryEarnings />} />
+                    <Route path="/delivery/performance" element={<DeliveryPerformance />} />
+                    <Route path="/delivery/shift" element={<DeliveryShift />} />
+                    <Route path="/delivery/vehicle" element={<DeliveryVehicle />} />
+                    <Route path="/delivery/kyc" element={<DeliveryKyc />} />
+                    <Route path="/delivery/notifications" element={<DeliveryNotificationsPage />} />
+                    <Route path="/delivery/support" element={<DeliverySupport />} />
+                    <Route path="/delivery/settings" element={<DeliverySettings />} />
                 </Route>
                 <Route path="/delivery/orders/:id" element={<DeliveryOrderDetail />} />
                 <Route path="/delivery/orders/:id/tracking" element={<LiveTracking />} />
@@ -361,6 +382,10 @@ const AppRoutes = () => {
                         <Route path="/executive/requests/:id" element={<MERequestDetail />} />
                         <Route path="/executive/wallet" element={<MEWallet />} />
                         <Route path="/executive/profile" element={<MEProfile />} />
+                        <Route path="/executive/history" element={<MEHistory />} />
+                        <Route path="/executive/availability" element={<MEAvailability />} />
+                        <Route path="/executive/training" element={<METraining />} />
+                        <Route path="/executive/notifications" element={<MENotifications />} />
                     </Route>
                 </Route>
             </Route>

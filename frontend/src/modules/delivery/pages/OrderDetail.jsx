@@ -1,34 +1,29 @@
+// Delivery partner: one task from offer → pickup → delivery → done.
+// Screens follow the "Pickup & Delivery Flow" mockup; every backend call and rule is the same
+// as before (arrival generates the OTP, photo + OTP to pick up, OTP + photo (+ payment for COD) to deliver).
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate, useOutletContext } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  FiArrowLeft,
-  FiMapPin,
-  FiPhone,
-  FiClock,
-  FiPackage,
-  FiNavigation,
-  FiCheckCircle,
-  FiUser,
-  FiCamera,
-  FiShield,
-  FiCreditCard,
-  FiSend,
-  FiX,
-  FiMaximize,
-  FiImage,
-  FiPlus,
-  FiZap,
-  FiAlertTriangle,
-  FiLoader,
-} from 'react-icons/fi';
-import CancellationModal from '../components/CancellationModal';
-import TrackingMap from '../../../shared/components/TrackingMap';
-import DeliveryBoyLiveMap from '../../../shared/components/DeliveryBoyLiveMap';
-import { googleNavUrl } from '../utils/taskStops';
-import PageTransition from '../../../shared/components/PageTransition';
-import { formatPrice } from '../../../shared/utils/helpers';
+import { useJsApiLoader } from '@react-google-maps/api';
 import toast from 'react-hot-toast';
+import {
+  Phone, MapPin, Package, CreditCard, Route, Clock, Navigation, RectangleEllipsis, RotateCw, X,
+  IndianRupee, Wallet, QrCode, Banknote, AlertTriangle,
+} from 'lucide-react';
+import CancellationModal from '../components/CancellationModal';
+import { googleNavUrl } from '../utils/taskStops';
+import { formatPrice } from '../../../shared/utils/helpers';
+import { useDeliveryAuthStore } from '../store/deliveryStore';
+import { useDeliveryTracking } from '../../../shared/hooks/useDeliveryTracking';
+import useSocketStore from '../../../store/socketStore';
+import useAuthStore from '../../../store/authStore';
+import { pickPhotoFromInput, ensurePhotoDataUrl } from '../utils/pickDeliveryPhoto';
+import { GOOGLE_MAPS_LIBRARIES, GOOGLE_MAPS_API_KEY } from '../../../config/maps';
+import { PageHeader, Card, Pill, PrimaryButton, OutlineButton, Loading, SegmentTabs, Sheet, textareaClass } from '../components/ui';
+import {
+  ShopIllustration, PhoneShieldIllustration, SuccessBadge, OtpBoxes, PhotoCapture, SignaturePad, InfoRow,
+} from '../components/flow/FlowParts';
+import { shortOrderId, packageLabel, paymentLabel, money, earningOf } from '../utils/format';
+import { isPendingAcceptanceTask } from '../utils/taskStatus';
 
 const apiErr = (err, fallback = 'Something went wrong') =>
   err?.response?.data?.message ||
@@ -40,129 +35,116 @@ const apiErr = (err, fallback = 'Something went wrong') =>
 const isValidMapCoord = (lat, lng) => {
   const la = Number(lat);
   const ln = Number(lng);
-  return (
-    Number.isFinite(la) &&
-    Number.isFinite(ln) &&
-    la !== 0 &&
-    ln !== 0 &&
-    Math.abs(la) <= 90 &&
-    Math.abs(ln) <= 180
-  );
+  return Number.isFinite(la) && Number.isFinite(ln) && la !== 0 && ln !== 0 && Math.abs(la) <= 90 && Math.abs(ln) <= 180;
 };
 
-import api from '../../../shared/utils/api';
-import { useDeliveryAuthStore } from '../store/deliveryStore';
-import { useDeliveryTracking } from '../../../shared/hooks/useDeliveryTracking';
-import useSocketStore from '../../../store/socketStore';
-import { useJsApiLoader } from '@react-google-maps/api';
-import useAuthStore from '../../../store/authStore';
-import { pickPhotoFromInput, ensurePhotoDataUrl } from '../utils/pickDeliveryPhoto';
+const PICKUP_STATUSES = ['pending', 'ready_for_pickup', 'ready-for-pickup', 'ready-for-delivery', 'fabric-ready-for-pickup', 'assigned', 'accepted'];
+const DELIVERY_STATUSES = ['picked-up', 'picked_up', 'picked-up-from-tailor', 'fabric-picked-up', 'out-for-delivery', 'out_for_delivery', 'shipped'];
 
-const GOOGLE_MAPS_LIBRARIES = ['places', 'geometry', 'drawing'];
+const formatDeliveryAddress = (addr) => {
+  if (!addr) return 'Address not provided';
+  if (typeof addr === 'string') return addr;
+  if (typeof addr.address === 'string' && addr.address) return addr.address;
+  const parts = [addr.street, addr.city, addr.state, addr.zipCode].filter(Boolean);
+  if (parts.length > 0) return parts.join(', ');
+  if (addr.receiverName || addr.name) return `${addr.receiverName || addr.name}${addr.phone ? ` (${addr.phone})` : ''}`;
+  return 'Address not provided';
+};
+
+/** Pickup / delivery party card from the "Order Details" mockup */
+const StopCard = ({ title, name, address, phone, tone = 'purple', done = false }) => (
+  <Card className={`p-3.5 ${done ? 'opacity-60' : ''}`}>
+    <div className="flex items-start gap-3">
+      <MapPin size={20} className={`mt-0.5 shrink-0 ${tone === 'red' ? 'text-rose-500' : 'text-[#6A2A8C]'}`} fill="currentColor" fillOpacity={0.15} />
+      <div className="min-w-0 flex-1">
+        <p className="text-[12px] font-semibold text-gray-500">{title}{done && <span className="ml-1.5 text-emerald-600">· Done</span>}</p>
+        <p className="truncate text-[15px] font-bold">{name || '—'}</p>
+        <p className="mt-0.5 text-[12.5px] leading-snug text-[#4B3A57]">{address}</p>
+      </div>
+      {phone ? (
+        <a href={`tel:${phone}`} aria-label={`Call ${name}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#6A2A8C] ring-1 ring-[#E3D0F0] hover:bg-[#F5EEF9]">
+          <Phone size={17} />
+        </a>
+      ) : null}
+    </div>
+  </Card>
+);
+
+const CenterScreen = ({ children }) => <div className="px-5 pb-36 pt-2 text-center">{children}</div>;
+
+/** Bottom action bar that stays above the phone's home indicator */
+const ActionBar = ({ children }) => (
+  <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#F0E6F6] bg-white/95 backdrop-blur">
+    <div className="mx-auto max-w-md space-y-2 px-4 pb-[max(env(safe-area-inset-bottom),14px)] pt-3 md:max-w-2xl">{children}</div>
+  </div>
+);
 
 const DeliveryOrderDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { socket } = useSocketStore();
   const outletCtx = useOutletContext();
-  const { layoutLocationStr, layoutLocationCoords } = outletCtx || {};
-  
+  const { layoutLocationCoords } = outletCtx || {};
+
   const { isLoaded: localIsLoaded } = useJsApiLoader({
-      id: 'google-map-script',
-      googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
-      libraries: GOOGLE_MAPS_LIBRARIES
+    id: 'google-map-script',
+    googleMapsApiKey: GOOGLE_MAPS_API_KEY,
+    libraries: GOOGLE_MAPS_LIBRARIES,
   });
-  
   const isLoaded = outletCtx?.isLoaded !== undefined ? outletCtx.isLoaded : localIsLoaded;
+
   const {
-    fetchOrderById,
-    resendDeliveryOtp,
-    isLoadingOrder,
-    isUpdatingOrderStatus,
-    updateOrderStatus,
-    markArrivedAtCustomer,
-    submitTryAndBuy,
-    setPaymentMethod,
-    completeDeliveryFlow,
-    cancelOrder,
-    rejectOrder,
-    deliveryBoy,
+    fetchOrderById, resendDeliveryOtp, isLoadingOrder, isUpdatingOrderStatus, updateOrderStatus,
+    completeDeliveryFlow, cancelOrder, rejectOrder, deliveryBoy,
   } = useDeliveryAuthStore();
-  
+
   const [order, setOrder] = useState(null);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [otpValue, setOtpValue] = useState('');
   const [deliveryPhoto, setDeliveryPhoto] = useState(null);
   const [pickupPhoto, setPickupPhoto] = useState(null);
+  const [signature, setSignature] = useState(null);
+  const [deliveryNote, setDeliveryNote] = useState('');
+  const [proofTab, setProofTab] = useState('photo');
   const [eta, setEta] = useState(null);
   const [distanceRemaining, setDistanceRemaining] = useState(null);
   const [hasArrived, setHasArrived] = useState(false);
-  const [selectedItemIds, setSelectedItemIds] = useState(new Set());
   const [paymentSelection, setPaymentSelection] = useState(null);
-  
-  // Use layout location as the initial fallback for faster rendering
   const [currentLocation, setCurrentLocation] = useState(layoutLocationCoords || null);
-  const [currentLocationAddress, setCurrentLocationAddress] = useState(layoutLocationStr || 'Current GPS Location');
-  
   const [showSuccess, setShowSuccess] = useState(false);
+  const [justPickedUp, setJustPickedUp] = useState(false);
+  const [view, setView] = useState('verify'); // sub-step after arrival: verify | otp | proof
   const [isResending, setIsResending] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
   const [isCancellationModalOpen, setIsCancellationModalOpen] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
-  
   const [totalTripDistanceKm, setTotalTripDistanceKm] = useState(null);
-  const [feeSettings, setFeeSettings] = useState(null);
   const [photoProcessing, setPhotoProcessing] = useState(false);
 
-  const pickupInputRef = useRef(null);
-  const pickupGalleryRef = useRef(null);
-  const deliveryInputRef = useRef(null);
-  const deliveryGalleryRef = useRef(null);
-  
-  const isReturn = order?.type === 'return';
+  const cameraRef = useRef(null);
+  const galleryRef = useRef(null);
+
+  // ── Phase & stops (same rules as before) ──
   const getPhase = () => {
     if (!order) return null;
     const s = String(order.status || '').toLowerCase();
     const rawS = String(order.rawStatus || order.status || '').toLowerCase();
-    
-    // Pickup phase
-    if (['pending', 'ready_for_pickup', 'ready-for-pickup', 'ready-for-delivery', 'fabric-ready-for-pickup', 'assigned', 'accepted'].includes(s) || 
-        ['ready_for_pickup', 'ready-for-pickup', 'ready-for-delivery', 'fabric-ready-for-pickup', 'assigned', 'accepted'].includes(rawS)) return 'pickup';
-        
-    // Delivery phase
-    if (['picked-up', 'picked_up', 'picked-up-from-tailor', 'fabric-picked-up', 'out-for-delivery', 'out_for_delivery', 'shipped'].includes(s) ||
-        ['picked_up', 'picked-up-from-tailor', 'fabric-picked-up', 'out_for_delivery'].includes(rawS)) return 'delivery';
-        
-    return 'pickup'; // Default fallback instead of null
+    if (PICKUP_STATUSES.includes(s) || PICKUP_STATUSES.includes(rawS)) return 'pickup';
+    if (DELIVERY_STATUSES.includes(s) || DELIVERY_STATUSES.includes(rawS)) return 'delivery';
+    return 'pickup';
   };
-
   const currentPhase = getPhase();
   const isFabricPickup = order?.taskType === 'fabric-pickup';
 
-  // Extract coordinates safely from the nested location arrays [lng, lat]
   const tailorLat = order?.vendorLatitude || order?.tailor?.location?.coordinates?.[1];
   const tailorLng = order?.vendorLongitude || order?.tailor?.location?.coordinates?.[0];
   const customerLat = order?.latitude || order?.deliveryAddress?.location?.coordinates?.[1];
   const customerLng = order?.longitude || order?.deliveryAddress?.location?.coordinates?.[0];
-
   const tailorAddress = order?.vendorAddress || order?.tailor?.location?.address;
-  const formatDeliveryAddress = (addr) => {
-    if (!addr) return 'Address not provided';
-    if (typeof addr === 'string') return addr;
-    if (typeof addr === 'object') {
-      if (typeof addr.address === 'string' && addr.address) return addr.address;
-      const parts = [addr.street, addr.city, addr.state, addr.zipCode].filter(Boolean);
-      if (parts.length > 0) return parts.join(', ');
-      if (addr.receiverName || addr.name) return `${addr.receiverName || addr.name}${addr.phone ? ' (' + addr.phone + ')' : ''}`;
-    }
-    return 'Address not provided';
-  };
   const customerAddress = formatDeliveryAddress(order?.address || order?.deliveryAddress);
-
   const tailorPhone = order?.vendorPhone || order?.tailor?.phone;
   const customerPhone = order?.phone || order?.customerPhone;
 
-  // Define source and destination dynamically based on task type
   const pickupName = isFabricPickup ? (order?.customerName || order?.customer) : (order?.vendorName || order?.tailor?.shopName);
   const pickupAddress = isFabricPickup ? customerAddress : tailorAddress;
   const pickupLatRaw = isFabricPickup ? customerLat : tailorLat;
@@ -179,155 +161,66 @@ const DeliveryOrderDetail = () => {
   const dropoffLng = isValidMapCoord(dropoffLatRaw, dropoffLngRaw) ? dropoffLngRaw : null;
   const dropoffPhone = isFabricPickup ? tailorPhone : customerPhone;
 
-  const mapNavDestination =
-    currentPhase === 'pickup'
-      ? pickupLat && pickupLng
-        ? { lat: Number(pickupLat), lng: Number(pickupLng) }
-        : null
-      : dropoffLat && dropoffLng
-        ? { lat: Number(dropoffLat), lng: Number(dropoffLng) }
-        : null;
-  const mapNavDestinationAddress = currentPhase === 'pickup' ? pickupAddress : dropoffAddress;
-  const mapFallbackOrigin =
-    layoutLocationCoords?.lat && layoutLocationCoords?.lng
-      ? layoutLocationCoords
-      : null;
-  const mapPreviewRoute =
-    (pickupLat && pickupLng) || pickupAddress
-      ? {
-          origin: pickupLat && pickupLng ? { lat: Number(pickupLat), lng: Number(pickupLng) } : null,
-          originAddress: pickupAddress,
-          destination: dropoffLat && dropoffLng ? { lat: Number(dropoffLat), lng: Number(dropoffLng) } : null,
-          destAddress: dropoffAddress,
-        }
-      : null;
-  
   const { user } = useAuthStore();
   const dBoyId = user?.id || user?._id || deliveryBoy?.id || deliveryBoy?._id;
   const liveLocation = useDeliveryTracking(dBoyId, order ? [order] : []);
-  const isAssignedToMe = order && dBoyId && (
-    (order.deliveryPartner?._id && String(order.deliveryPartner._id) === String(dBoyId)) ||
-    (typeof order.deliveryPartner === 'string' && String(order.deliveryPartner) === String(dBoyId)) ||
-    (order.pickupPartner?._id && String(order.pickupPartner._id) === String(dBoyId)) ||
-    (typeof order.pickupPartner === 'string' && String(order.pickupPartner) === String(dBoyId)) ||
-    (order.deliveryBoyId?._id && String(order.deliveryBoyId._id) === String(dBoyId)) ||
-    (typeof order.deliveryBoyId === 'string' && String(order.deliveryBoyId) === String(dBoyId))
-  );
+  const sameId = (v) => v && String(v?._id || v) === String(dBoyId);
+  const isAssignedToMe = Boolean(order && dBoyId && (
+    sameId(order.deliveryPartner) || sameId(order.pickupPartner) || sameId(order.dropoffPartner) || sameId(order.deliveryBoyId)
+  ));
+  const isOpenPoolTask = order && !order.deliveryPartner && !order.pickupPartner && !order.deliveryBoyId
+    && (order.rawStatus === 'ready_for_pickup' || order.status === 'pending' || order.rawStatus === 'searching-delivery-partner');
+  // A request sent to me (broadcast candidate / pre-assigned) that I haven't accepted yet → show Accept / Skip
+  const isMyPendingRequest = Boolean(order && dBoyId && isPendingAcceptanceTask(order, { _id: dBoyId }));
+  const isAvailableTask = Boolean(isOpenPoolTask || isMyPendingRequest);
 
-  const isAvailableTask = order && !order.deliveryPartner && !order.pickupPartner && !order.deliveryBoyId && (order.rawStatus === 'ready_for_pickup' || order.status === 'pending' || order.rawStatus === 'searching-delivery-partner');
-  
+  // useDeliveryTracking returns a new object every render — depend on the numbers only and skip
+  // identical values, otherwise this effect re-renders forever (that froze navigation away from here).
+  const liveLat = liveLocation?.lat;
+  const liveLng = liveLocation?.lng;
   useEffect(() => {
-    // Only use live location from hook to ensure accurate tracking
-    if (liveLocation?.lat && liveLocation?.lng) {
-      setCurrentLocation(liveLocation);
-    } else if (layoutLocationCoords?.lat && !currentLocation?.lat) {
-      // Fallback to layout coordinates if live tracking hasn't locked on yet
-      setCurrentLocation(layoutLocationCoords);
+    if (liveLat && liveLng) {
+      setCurrentLocation((prev) => (prev?.lat === liveLat && prev?.lng === liveLng ? prev : { lat: liveLat, lng: liveLng }));
+    } else if (layoutLocationCoords?.lat) {
+      setCurrentLocation((prev) => (prev?.lat ? prev : layoutLocationCoords));
     }
-  }, [liveLocation, layoutLocationCoords]);
+  }, [liveLat, liveLng, layoutLocationCoords?.lat, layoutLocationCoords?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    // If we have layoutLocationStr and liveLocation hasn't triggered yet, use layout string
-    if (layoutLocationStr && layoutLocationStr !== 'Fetching Location...' && (!currentLocation?.lat || currentLocationAddress === 'Current GPS Location' || currentLocationAddress === 'Fetching Location...')) {
-      console.log('📍 [OrderDetail] Using layoutLocationStr as fallback:', layoutLocationStr);
-      setCurrentLocationAddress(layoutLocationStr);
-    }
-    
-    if (currentLocation?.lat && currentLocation?.lng && isLoaded && window.google && window.google.maps && window.google.maps.Geocoder) {
-      console.log('🗺️ [OrderDetail] Geocoding actual currentLocation:', { lat: currentLocation.lat, lng: currentLocation.lng });
-      try {
-        const geocoder = new window.google.maps.Geocoder();
-        geocoder.geocode({ location: { lat: Number(currentLocation.lat), lng: Number(currentLocation.lng) } }, (results, status) => {
-          console.log(`📏 [OrderDetail] Geocoder Status: ${status}`, results);
-          if (status === 'OK' && results[0]) {
-            setCurrentLocationAddress(results[0].formatted_address);
-          } else {
-            console.warn('⚠️ [OrderDetail] Geocoder failed or returned no results, using fallback');
-            setCurrentLocationAddress(layoutLocationStr || 'Current GPS Location');
-          }
-        });
-      } catch (err) {
-        console.error('❌ [OrderDetail] Geocoder exception:', err);
-        setCurrentLocationAddress(layoutLocationStr || 'Current GPS Location');
-      }
-    }
-  }, [currentLocation?.lat, currentLocation?.lng, isLoaded, layoutLocationStr]);
-  
-  // Calculate dynamic delivery fee and total trip distance
+  // Trip distance (for accept) + distance / ETA from the rider to the current stop
   useEffect(() => {
     const hasPickup = (pickupLat && pickupLng) || pickupAddress;
     const hasDropoff = (dropoffLat && dropoffLng) || dropoffAddress;
-    if (hasPickup && hasDropoff && isLoaded && window.google) {
-      const fetchSettingsAndCalculate = async () => {
-          // Non-blocking fetch for fee settings
-          api.get('/cms/settings').then(res => {
-            const rates = res.data?.data?.deliveryRates || { baseFee: 20, perKmRate: 10 };
-            setFeeSettings(rates);
-          }).catch(err => {
-            console.warn("Failed to fetch settings, using defaults", err);
-            setFeeSettings({ baseFee: 20, perKmRate: 10 });
-          });
-          
-          const directionsService = new window.google.maps.DirectionsService();
-          const hasCurrentLocation = currentLocation?.lat && currentLocation?.lng;
-          
-          const pickupLocation = pickupLat && pickupLng ? { lat: Number(pickupLat), lng: Number(pickupLng) } : pickupAddress;
-          const dropoffLocation = dropoffLat && dropoffLng ? { lat: Number(dropoffLat), lng: Number(dropoffLng) } : dropoffAddress;
-
-          const routeWithFallback = (req, onOk, label) => {
-            const modes = [
-              window.google.maps.TravelMode.DRIVING,
-              window.google.maps.TravelMode.TWO_WHEELER,
-            ].filter(Boolean);
-            const tryMode = (i) => {
-              if (i >= modes.length) {
-                console.warn(`⚠️ [OrderDetail] Directions failed (${label})`);
-                return;
-              }
-              directionsService.route({ ...req, travelMode: modes[i] }, (result, status) => {
-                if (status === window.google.maps.DirectionsStatus.OK) onOk(result);
-                else tryMode(i + 1);
-              });
-            };
-            tryMode(0);
-          };
-
-          routeWithFallback(
-            { origin: pickupLocation, destination: dropoffLocation },
-            (result) => {
-              const tripLeg = result.routes[0].legs[0];
-              if (tripLeg) {
-                const km = tripLeg.distance.value / 1000;
-                setTotalTripDistanceKm(km);
-                if (!hasCurrentLocation) {
-                  setDistanceRemaining(tripLeg.distance.value);
-                  setEta(tripLeg.duration.text);
-                }
-              }
-            },
-            'trip'
-          );
-
-          if (hasCurrentLocation) {
-            const isPickup = currentPhase === 'pickup';
-            routeWithFallback(
-              {
-                origin: { lat: Number(currentLocation.lat), lng: Number(currentLocation.lng) },
-                destination: isPickup ? pickupLocation : dropoffLocation,
-              },
-              (result) => {
-                const navLeg = result.routes[0].legs[0];
-                if (navLeg) {
-                  setDistanceRemaining(navLeg.distance.value);
-                  setEta(navLeg.duration.text);
-                }
-              },
-              'nav'
-            );
-          }
+    if (!hasPickup || !hasDropoff || !isLoaded || !window.google) return;
+    const service = new window.google.maps.DirectionsService();
+    const pickupLoc = pickupLat && pickupLng ? { lat: Number(pickupLat), lng: Number(pickupLng) } : pickupAddress;
+    const dropoffLoc = dropoffLat && dropoffLng ? { lat: Number(dropoffLat), lng: Number(dropoffLng) } : dropoffAddress;
+    const hasCurrent = currentLocation?.lat && currentLocation?.lng;
+    const route = (req, onOk) => {
+      const modes = [window.google.maps.TravelMode.DRIVING, window.google.maps.TravelMode.TWO_WHEELER].filter(Boolean);
+      const tryMode = (i) => {
+        if (i >= modes.length) return;
+        service.route({ ...req, travelMode: modes[i] }, (result, status) => {
+          if (status === window.google.maps.DirectionsStatus.OK) onOk(result.routes[0].legs[0]);
+          else tryMode(i + 1);
+        });
       };
-      
-      fetchSettingsAndCalculate();
+      tryMode(0);
+    };
+    route({ origin: pickupLoc, destination: dropoffLoc }, (leg) => {
+      setTotalTripDistanceKm(leg.distance.value / 1000);
+      if (!hasCurrent) {
+        setDistanceRemaining(leg.distance.value);
+        setEta(leg.duration.text);
+      }
+    });
+    if (hasCurrent) {
+      route(
+        { origin: { lat: Number(currentLocation.lat), lng: Number(currentLocation.lng) }, destination: currentPhase === 'pickup' ? pickupLoc : dropoffLoc },
+        (leg) => {
+          setDistanceRemaining(leg.distance.value);
+          setEta(leg.duration.text);
+        }
+      );
     }
   }, [pickupLat, pickupLng, dropoffLat, dropoffLng, pickupAddress, dropoffAddress, currentLocation?.lat, currentLocation?.lng, isLoaded, currentPhase]);
 
@@ -335,38 +228,18 @@ const DeliveryOrderDetail = () => {
     try {
       const response = await fetchOrderById(id);
       setOrder(response || null);
-      
-      // Determine phase to correctly evaluate hasArrived
       const s = String(response?.status || '').toLowerCase();
       const rawS = String(response?.rawStatus || response?.status || '').toLowerCase();
-      const isDeliveryPhase = ['picked-up', 'picked_up', 'picked-up-from-tailor', 'fabric-picked-up', 'out-for-delivery', 'out_for_delivery', 'shipped'].includes(s) || ['picked_up', 'picked-up-from-tailor', 'fabric-picked-up', 'out_for_delivery'].includes(rawS);
-      
-      // Fabric C→T dropoff stores stage on pickupDeliveryStatus (same partner)
-      const isArrivedStatus = isDeliveryPhase 
-        ? ['reached-dropoff'].includes(response?.deliveryStatus)
-          || ['reached-dropoff'].includes(response?.dropoffDeliveryStatus)
-          || ['reached-dropoff'].includes(response?.pickupDeliveryStatus)
-        : ['reached-pickup'].includes(response?.deliveryStatus) || ['reached-pickup'].includes(response?.pickupDeliveryStatus);
-
-      if (isArrivedStatus || (currentPhase === 'pickup' && (response?.arrivedAt || response?.deliveryFlow?.arrivedAt))) {
-        setHasArrived(true);
-        const accepted = (response.deliveryFlow?.tryAndBuyItems || response.items || [])
-          .filter(i => i.decision !== 'rejected')
-          .map(i => i.productId || i._id);
-        setSelectedItemIds(new Set(accepted));
-        setPaymentSelection(response.paymentMethod);
-      } else {
-        setHasArrived(false);
-        if (response?.items) {
-          setSelectedItemIds(new Set(response.items.map(i => i.productId || i._id)));
-        }
-      }
+      const isDeliveryPhase = DELIVERY_STATUSES.includes(s) || DELIVERY_STATUSES.includes(rawS);
+      // Fabric C→T drop-off keeps its stage on pickupDeliveryStatus (same partner)
+      const arrived = isDeliveryPhase
+        ? [response?.deliveryStatus, response?.dropoffDeliveryStatus, response?.pickupDeliveryStatus].includes('reached-dropoff')
+        : [response?.deliveryStatus, response?.pickupDeliveryStatus].includes('reached-pickup');
+      setHasArrived(Boolean(arrived || (!isDeliveryPhase && (response?.arrivedAt || response?.deliveryFlow?.arrivedAt))));
+      if (arrived) setPaymentSelection((p) => p || response?.paymentMethod || null);
       setIsInitialLoading(false);
     } catch (err) {
-      if (err?.name === 'CanceledError' || err?.message === 'Cancelled by a new request') {
-        console.log('Request cancelled, waiting for new request to complete.');
-        return; // Do not update state if the request was cancelled by a newer one
-      }
+      if (err?.name === 'CanceledError' || err?.message === 'Cancelled by a new request') return;
       setOrder(null);
       setIsInitialLoading(false);
     }
@@ -374,57 +247,46 @@ const DeliveryOrderDetail = () => {
 
   useEffect(() => {
     loadOrder();
+    if (!socket) return undefined;
     const handleUpdate = () => loadOrder();
-    
-    if (socket) {
-      socket.on('order_status_updated', handleUpdate);
-      socket.on('order_taken', (data) => {
-        if (data.id === id || data.orderId === id) {
-          toast.error('Mission taken by another partner');
-          navigate('/delivery/dashboard');
-        }
-      });
-      if (id) socket.emit('join', `order_${id}`);
-    }
-
-    return () => {
-      if (socket) {
-        socket.off('order_status_updated', handleUpdate);
-        socket.off('order_taken');
+    const handleTaken = (data) => {
+      if (data.id === id || data.orderId === id) {
+        toast.error('This task was taken by another partner');
+        navigate('/delivery/dashboard');
       }
+    };
+    socket.on('order_status_updated', handleUpdate);
+    socket.on('order_taken', handleTaken);
+    if (id) socket.emit('join', `order_${id}`);
+    return () => {
+      socket.off('order_status_updated', handleUpdate);
+      socket.off('order_taken', handleTaken);
     };
   }, [id, loadOrder, navigate, socket]);
 
+  // New phase / new arrival → start that phase's sub-steps from the top
+  useEffect(() => { setView('verify'); setOtpValue(''); }, [currentPhase, hasArrived]);
+
+  // ── Actions ──
   const handleAcceptMission = async () => {
     try {
-      // Use stable id from useParams
-      await useDeliveryAuthStore.getState().acceptOrder(id, {
-        calculatedDistance: totalTripDistanceKm
-      });
+      await useDeliveryAuthStore.getState().acceptOrder(id, { calculatedDistance: totalTripDistanceKm });
       await loadOrder();
-      toast.success('MISSION ACCEPTED! GO TO PICKUP');
+      toast.success('Task accepted — head to pickup');
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to accept mission');
+      toast.error(err?.response?.data?.message || 'Failed to accept task');
       navigate('/delivery/dashboard');
     }
   };
 
-  const handleUpdateStatus = async (status, msg, options = {}) => {
+  const handleDecline = async () => {
+    if (!window.confirm('Decline this task? It will be offered to someone else.')) return;
     try {
-      await updateOrderStatus(id, status, options);
-
-      const isArrivalOnly = ['reached-pickup', 'reached-dropoff'].includes(status);
-      if (!isArrivalOnly) {
-        setOtpValue('');
-        setPickupPhoto(null);
-        setDeliveryPhoto(null);
-        setHasArrived(false);
-      }
-
-      await loadOrder();
-      toast.success(msg);
+      await rejectOrder(id);
+      toast.success('Task declined');
+      navigate('/delivery/dashboard');
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Update failed');
+      toast.error(err?.response?.data?.message || 'Failed to decline task');
     }
   };
 
@@ -439,15 +301,8 @@ const DeliveryOrderDetail = () => {
       await loadOrder();
       setHasArrived(true);
       setOtpValue('');
-      if (status === 'reached-dropoff' && isFabricDropToTailor) {
-        toast.success('OTP sent to tailor — enter the code they share');
-      } else if (status === 'reached-pickup') {
-        toast.success('OTP sent to customer — enter the code they share');
-      } else if (status === 'reached-dropoff') {
-        toast.success('OTP sent to customer — enter the code they share');
-      } else {
-        toast.success('Arrival marked successfully');
-      }
+      if (status === 'reached-dropoff' && isFabricDropToTailor) toast.success('OTP sent to the tailor');
+      else toast.success('OTP sent to the customer');
     } catch (err) {
       toast.error(apiErr(err, 'Failed to mark arrival'));
     }
@@ -459,14 +314,8 @@ const DeliveryOrderDetail = () => {
       setIsResending(true);
       const res = await resendDeliveryOtp(id);
       setOtpValue('');
-      // Prefer journey-based copy so we never say "customer" on fabric→tailor
-      if (isFabricDropToTailor || (order?.rawStatus || order?.status) === 'fabric-picked-up') {
-        toast.success('OTP sent to tailor');
-      } else if (currentPhase === 'pickup') {
-        toast.success('OTP sent to customer');
-      } else {
-        toast.success(res?.message || 'OTP sent to customer');
-      }
+      if (isFabricDropToTailor) toast.success('OTP sent to the tailor');
+      else toast.success(res?.message || 'OTP sent to the customer');
     } catch (err) {
       toast.error(apiErr(err, 'Failed to resend OTP'));
     } finally {
@@ -474,62 +323,40 @@ const DeliveryOrderDetail = () => {
     }
   };
 
-  const toggleItem = (pid) => {
-    if (!order.isTryAndBuy) return;
-    const next = new Set(selectedItemIds);
-    if (next.has(pid)) {
-      if (next.size <= 1) return toast.error('Min 1 item required');
-      next.delete(pid);
-    } else {
-      next.add(pid);
-    }
-    setSelectedItemIds(next);
-  };
-
-  const handleItemConfirmation = async () => {
+  const handleConfirmPickup = async () => {
+    if (!/^\d{6}$/.test(otpValue.trim())) return toast.error('Enter the 6-digit OTP');
+    if (!pickupPhoto) return toast.error('Add a photo of the parcel');
+    const status = order.taskType === 'fabric-pickup' || order.status === 'fabric-ready-for-pickup' ? 'fabric-picked-up' : 'picked-up-from-tailor';
+    const proof = await ensurePhotoDataUrl(pickupPhoto);
+    if (!proof) return toast.error('Photo still processing — wait a moment');
     try {
-      await new Promise(r => setTimeout(r, 500));
-      toast.success('Items selection confirmed');
-    } catch {
-      toast.error('Failed to confirm selection');
+      await updateOrderStatus(id, status, { proof, otp: otpValue.trim() });
+      setOtpValue('');
+      setPickupPhoto(null);
+      setJustPickedUp(true);
+      await loadOrder();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Pickup verification failed');
     }
   };
 
-  const handlePaymentMethod = async (method) => {
-    try {
-      await new Promise(r => setTimeout(r, 500));
-      setPaymentSelection(method);
-      if (method === 'qr') setShowQRModal(true);
-      toast.success(`Method: ${method.toUpperCase()}`);
-    } catch {
-      toast.error('Failed to update payment');
-    }
-  };
-
-  const isFinalDelivery = order?.taskType === 'order-delivery' ||
-    ['out-for-delivery', 'ready-for-delivery', 'ready-for-pickup', 'ready'].includes(order?.status);
-  
-  // Amount the partner must collect at the door: 0 once the order is fully paid
-  const calculatedTotal = order?.paymentStatus === 'paid' ? 0 : (order?.remainingPaymentAmount > 0 && order?.remainingPaymentStatus !== 'paid')
-    ? order.remainingPaymentAmount
-    : (order?.isTryAndBuy 
-        ? order.items.reduce((sum, item) => selectedItemIds.has(item.productId || item._id) ? sum + (item.price * item.quantity) : sum, 0)
-        : order?.totalAmount || order?.total || 0);
-
-  // Gate final complete on unpaid remaining (or COD/cash), not just UI labels
-  const isCod = order?.paymentStatus !== 'paid' && ((Number(order?.remainingPaymentAmount || 0) > 0 && order?.remainingPaymentStatus !== 'paid') ||
-    order?.paymentMethod === 'cod' ||
-    order?.paymentMethod === 'cash');
-  const handleCancelOrder = () => {
-    setIsCancellationModalOpen(true);
-  };
+  const isFinalDelivery = order?.taskType === 'order-delivery' || ['out-for-delivery', 'ready-for-delivery', 'ready-for-pickup', 'ready'].includes(order?.status);
+  const amountDue = order?.paymentStatus === 'paid'
+    ? 0
+    : (order?.remainingPaymentAmount > 0 && order?.remainingPaymentStatus !== 'paid')
+      ? order.remainingPaymentAmount
+      : order?.totalAmount || order?.total || 0;
+  const isCod = order?.paymentStatus !== 'paid' && (
+    (Number(order?.remainingPaymentAmount || 0) > 0 && order?.remainingPaymentStatus !== 'paid')
+    || order?.paymentMethod === 'cod' || order?.paymentMethod === 'cash'
+  );
+  const needsPayment = isCod && currentPhase === 'delivery' && isFinalDelivery;
 
   const confirmCancellation = async (reason) => {
     setIsCancelling(true);
     try {
-      const updated = await cancelOrder(id, reason);
-      setOrder(updated);
-      toast.success('Order cancelled successfully');
+      await cancelOrder(id, reason);
+      toast.success('Trip cancelled');
       setIsCancellationModalOpen(false);
       navigate('/delivery/dashboard');
     } catch (err) {
@@ -540,676 +367,368 @@ const DeliveryOrderDetail = () => {
   };
 
   const handleFinalize = async () => {
-    if (!/^\d{6}$/.test(otpValue.trim())) return toast.error('Enter 6-digit OTP');
-    if (isCod && isFinalDelivery && !paymentSelection) return toast.error('Select payment method');
-    if (!deliveryPhoto) return toast.error('Delivery photo required');
+    if (!/^\d{6}$/.test(otpValue.trim())) return toast.error('Enter the 6-digit OTP');
+    if (needsPayment && !paymentSelection) return toast.error('Select how the customer paid');
+    if (!deliveryPhoto) return toast.error('Delivery photo is required');
 
-    const backendStatus = order?.rawStatus || order?.status;
-    const isFabricJourney = backendStatus === 'fabric-picked-up';
-    // Final T→C must use dropoff stage — NEVER prefer leftover fabric pickupDeliveryStatus
+    const isFabricJourney = orderBackendStatus === 'fabric-picked-up';
+    // Final T→C uses the drop-off stage — never the leftover fabric pickupDeliveryStatus
     const partnerStage = isFabricJourney
       ? (order?.pickupDeliveryStatus || order?.deliveryStatus)
       : (order?.dropoffDeliveryStatus || order?.deliveryStatus);
+    const alreadyAtDropoff = hasArrived || partnerStage === 'reached-dropoff' || order?.dropoffDeliveryStatus === 'reached-dropoff'
+      || (isFabricJourney && order?.pickupDeliveryStatus === 'reached-dropoff');
 
-    const alreadyAtDropoff =
-      hasArrived ||
-      partnerStage === 'reached-dropoff' ||
-      order?.dropoffDeliveryStatus === 'reached-dropoff' ||
-      (isFabricJourney && order?.pickupDeliveryStatus === 'reached-dropoff');
-
-    // Only generate drop-off OTP once — do NOT re-run on Complete Delivery
-    if (
-      currentPhase === 'delivery' &&
-      !alreadyAtDropoff &&
-      ['fabric-picked-up', 'out-for-delivery'].includes(backendStatus)
-    ) {
+    if (currentPhase === 'delivery' && !alreadyAtDropoff && ['fabric-picked-up', 'out-for-delivery'].includes(orderBackendStatus)) {
       try {
         await updateOrderStatus(id, 'reached-dropoff');
         await loadOrder();
         setHasArrived(true);
         setOtpValue('');
-        toast.success(
-          isFabricJourney
-            ? 'OTP sent to tailor — enter that OTP to complete'
-            : 'OTP sent to customer — enter that OTP to complete'
-        );
-        return;
+        toast.success(isFabricJourney ? 'OTP sent to the tailor — enter it to complete' : 'OTP sent to the customer — enter it to complete');
       } catch (e) {
         toast.error(apiErr(e, 'Mark arrival at drop-off first'));
-        return;
       }
+      return;
     }
 
     try {
       const proof = await ensurePhotoDataUrl(deliveryPhoto);
       if (!proof) return toast.error('Photo still processing — wait a moment');
-
-      const updated = await completeDeliveryFlow(id, { 
-        otp: otpValue.trim(), 
+      const updated = await completeDeliveryFlow(id, {
+        otp: otpValue.trim(),
         deliveryProofPhoto: proof,
-        paymentMethod: paymentSelection
+        paymentMethod: paymentSelection,
+        signature: signature || undefined,
+        note: deliveryNote.trim() || undefined,
       });
       setOrder(updated);
       setShowSuccess(true);
-      toast.success(
-        isFabricJourney
-          ? 'Fabric delivered to tailor!'
-          : 'Delivery completed!'
-      );
-    } catch(err) {
+    } catch (err) {
       toast.error(apiErr(err, 'Delivery failed'));
+      // Wrong / expired OTP → let them re-enter it
+      if (/otp/i.test(apiErr(err, ''))) setView('otp');
     }
   };
 
-    const handleImagePick = (e, setter, fromCamera) => {
+  const pickPhoto = (e, fromCamera) => {
     const input = e?.target;
     if (!input) return;
+    const setter = currentPhase === 'pickup' ? setPickupPhoto : setDeliveryPhoto;
     try {
-      pickPhotoFromInput(input, (url) => {
-        setter(url);
-        toast.success('Photo added');
-      }, {
-        fromCamera,
-        onProcessing: setPhotoProcessing,
-      });
+      pickPhotoFromInput(input, (url) => { setter(url); }, { fromCamera, onProcessing: setPhotoProcessing });
     } catch (err) {
       toast.error(err?.message || 'Could not process photo');
-      if (input) input.value = '';
+      input.value = '';
     }
   };
 
-  const handleMapRouteCalculated = useCallback((data) => {
-    if (!data || data.distanceValue === -1) return;
-    setEta(data.duration);
-    setDistanceRemaining(data.distanceValue);
-    const loc = useDeliveryAuthStore.getState();
-    const cl = layoutLocationCoords;
-    const lat = currentLocation?.lat ?? cl?.lat;
-    const lng = currentLocation?.lng ?? cl?.lng;
-    if (lat && lng) {
-      loc.updateLocation(lat, lng, data.duration, data.distanceValue);
-    }
-  }, [currentLocation?.lat, currentLocation?.lng, layoutLocationCoords]);
+  const openPayment = (method) => {
+    setPaymentSelection(method);
+    if (method === 'qr') setShowQRModal(true);
+  };
 
-  console.log("OrderDetail Render:", { isInitialLoading, isLoadingOrder, isLoaded, order: !!order, id });
-
-  // We only show "Order not found" if we have finished initial loading, we are not currently loading, and order is still null.
-  if (isInitialLoading || isLoadingOrder || !isLoaded || (!order && isInitialLoading)) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white space-y-4">
-         <div className="w-10 h-10 border-4 border-slate-100 border-t-indigo-600 rounded-full animate-spin" />
-         <p className="text-xs font-bold text-slate-400 tracking-widest uppercase animate-pulse">Fetching the order...</p>
-      </div>
-    );
-  }
+  // ── Render ──
+  if (isInitialLoading || isLoadingOrder || !isLoaded) return <Loading label="Loading task…" />;
 
   if (!order) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white p-6">
-        <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 mb-4">
-          <FiAlertTriangle size={24} />
-        </div>
-        <h2 className="text-lg font-bold text-slate-800">Order Not Found</h2>
-        <p className="text-slate-500 text-xs mt-2 mb-6 text-center max-w-[240px]">We couldn't find the details for this mission. It may have been reassigned or cancelled.</p>
-        <button onClick={() => navigate('/delivery/dashboard')} className="px-6 py-3 bg-slate-900 text-white rounded-xl text-xs font-bold uppercase tracking-widest">Return to Dashboard</button>
+      <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-white p-6 text-center">
+        <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#F5EEF9] text-[#6A2A8C]"><AlertTriangle size={26} /></span>
+        <h2 className="text-lg font-bold">Task not found</h2>
+        <p className="mb-6 mt-1 max-w-[260px] text-[13px] text-gray-500">It may have been reassigned or cancelled.</p>
+        <PrimaryButton className="max-w-[240px]" onClick={() => navigate('/delivery/dashboard')}>Back to Home</PrimaryButton>
       </div>
     );
   }
 
-  if (showSuccess || ['delivered', 'fabric-received', 'fabric-delivered'].includes(order.status)) {
+  const orderNo = shortOrderId(order);
+  const earning = earningOf(order);
+  const kmText = distanceRemaining > 0 ? `${(distanceRemaining / 1000).toFixed(1)} km` : order.deliveryDistance ? `${Number(order.deliveryDistance).toFixed(1)} km` : '—';
+  const hiddenInputs = (
+    <>
+      <input type="file" accept="image/*" capture="environment" ref={cameraRef} onChange={(e) => pickPhoto(e, true)} className="hidden" />
+      <input type="file" accept="image/*" ref={galleryRef} onChange={(e) => pickPhoto(e, false)} className="hidden" />
+    </>
+  );
+
+  // 1. Delivered
+  const isDone = showSuccess || ['delivered', 'fabric-received', 'fabric-delivered'].includes(order.status);
+  if (isDone) {
+    const assignedAt = (order.trackingHistory || []).find((t) => t.status === 'delivery-partner-assigned')?.timestamp;
+    const mins = assignedAt ? Math.max(1, Math.round((Date.now() - new Date(assignedAt).getTime()) / 60000)) : null;
     return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center">
-        <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center text-white mb-4 border-4 border-emerald-50">
-          <FiCheckCircle size={32} />
-        </motion.div>
-        <h1 className="text-xl font-bold text-slate-800">Job Complete</h1>
-        <p className="text-slate-500 text-[10px] mt-2 mb-8 max-w-[240px] leading-relaxed uppercase tracking-widest font-bold">Delivery recorded successfully. <br/> Records have been updated.</p>
-        <button onClick={() => navigate('/delivery/dashboard')} className="w-full max-w-[200px] h-12 bg-slate-900 text-white rounded-2xl text-[11px] font-bold uppercase tracking-widest">Back to Home</button>
+      <div className="min-h-[100dvh] bg-white">
+        <CenterScreen>
+          <div className="pt-10" />
+          <SuccessBadge />
+          <h1 className="mt-4 text-[22px] font-bold">{isFabricPickup ? 'Fabric Delivered!' : 'Delivery Completed!'}</h1>
+          <p className="mt-1 text-[14px] font-semibold text-[#6A2A8C]">Order #{orderNo}</p>
+          <p className="mt-1 text-[13px] text-gray-500">Package delivered successfully to {dropoffName || 'the receiver'}.</p>
+          <Card className="mt-5 divide-y divide-[#F3ECF7] px-4 text-left">
+            <InfoRow icon={IndianRupee} label="Earnings" value={`+${money(earning)}`} valueClass="text-emerald-600" />
+            <InfoRow icon={Route} label="Distance" value={totalTripDistanceKm ? `${totalTripDistanceKm.toFixed(1)} km` : kmText} />
+            {showSuccess && mins && <InfoRow icon={Clock} label="Time" value={`${mins} mins`} />}
+          </Card>
+        </CenterScreen>
+        <ActionBar>
+          <PrimaryButton onClick={() => navigate('/delivery/tasks?tab=completed')}>View Details</PrimaryButton>
+          <OutlineButton onClick={() => navigate('/delivery/tasks')}>Back to Tasks</OutlineButton>
+        </ActionBar>
       </div>
     );
   }
 
-  const getOrderTypeBadge = () => {
-    if (order.isCheckAndBuy) return <span className="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full text-[8.5px] font-black border border-indigo-100 uppercase tracking-tighter">Check & Buy</span>;
-    if (order.isTryAndBuy) return <span className="bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full text-[8.5px] font-black border border-amber-100 uppercase tracking-tighter">Try & Buy</span>;
-    return <span className="bg-slate-50 text-slate-700 px-2 py-0.5 rounded-full text-[8.5px] font-black border border-slate-100 uppercase tracking-tighter">Standard</span>;
-  };
+  // 2. Pickup just confirmed
+  if (justPickedUp && currentPhase === 'delivery') {
+    return (
+      <div className="min-h-[100dvh] bg-white">
+        <PageHeader title="Pickup Confirmed" onBack={() => setJustPickedUp(false)} />
+        <CenterScreen>
+          <SuccessBadge />
+          <h1 className="mt-3 text-[21px] font-bold">Pickup Successful!</h1>
+          <p className="mt-1 text-[14px] font-semibold text-[#6A2A8C]">Order #{orderNo}</p>
+          <p className="mt-1 text-[13px] text-gray-500">Collected from</p>
+          <p className="text-[15px] font-bold">{pickupName}</p>
+          <Card className="mt-5 flex items-center gap-3 p-3.5 text-left">
+            <Package size={20} className="text-[#6A2A8C]" />
+            <span className="flex-1 text-[13.5px]">{packageLabel(order)}</span>
+          </Card>
+        </CenterScreen>
+        <ActionBar>
+          <PrimaryButton icon={Navigation} onClick={() => { setJustPickedUp(false); navigate(`/delivery/orders/${id}/tracking`); }}>Proceed to Delivery</PrimaryButton>
+        </ActionBar>
+      </div>
+    );
+  }
+
+  // 3. At the stop: verification sub-steps
+  if (isAssignedToMe && hasArrived && !isAvailableTask) {
+    const isPickup = currentPhase === 'pickup';
+    // Backend sends the pickup OTP and the final drop-off OTP to the customer; only the fabric drop-off OTP goes to the tailor
+    const otpFrom = isFabricDropToTailor ? 'tailor' : 'customer';
+    const back = () => (view === 'proof' ? setView('otp') : view === 'otp' ? setView('verify') : navigate(-1));
+
+    if (view === 'verify') {
+      return (
+        <div className="min-h-[100dvh] bg-white">
+          <PageHeader title={isPickup ? 'Pickup Verification' : 'Delivery Verification'} onBack={back} />
+          <CenterScreen>
+            {isPickup && !isFabricPickup ? <ShopIllustration /> : <PhoneShieldIllustration />}
+            <h1 className="mt-3 text-[20px] font-bold">{isPickup ? 'Verify Pickup' : 'Verify Delivery'}</h1>
+            <p className="mx-auto mt-1 max-w-[280px] text-[13px] text-gray-500">
+              {isPickup ? `Confirm with the ${otpFrom} using the OTP sent to them.` : `Confirm delivery with the ${otpFrom} using the OTP sent to them.`}
+            </p>
+            <button
+              type="button"
+              onClick={() => setView('otp')}
+              className="mx-auto mt-6 flex w-40 flex-col items-center gap-2 rounded-2xl bg-white py-5 shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#E3D0F0]"
+            >
+              <RectangleEllipsis size={28} className="text-[#6A2A8C]" />
+              <span className="text-[13.5px] font-semibold">Enter OTP</span>
+            </button>
+          </CenterScreen>
+          <ActionBar>
+            <OutlineButton onClick={() => navigate(`/delivery/orders/${id}/tracking`)}>Back to Navigation</OutlineButton>
+            {isPickup && (
+              <button type="button" onClick={() => setIsCancellationModalOpen(true)} className="w-full py-1.5 text-[12.5px] font-semibold text-rose-500">Cancel Trip</button>
+            )}
+          </ActionBar>
+          <CancellationModal isOpen={isCancellationModalOpen} onClose={() => setIsCancellationModalOpen(false)} onConfirm={confirmCancellation} isSubmitting={isCancelling} />
+        </div>
+      );
+    }
+
+    if (view === 'otp') {
+      return (
+        <div className="min-h-[100dvh] bg-white">
+          <PageHeader title={isPickup ? 'Enter Pickup OTP' : 'Enter Delivery OTP'} onBack={back} />
+          <CenterScreen>
+            <PhoneShieldIllustration />
+            <h1 className="mt-2 text-[19px] font-bold">{isPickup ? 'Enter Pickup OTP' : 'Enter Delivery OTP'}</h1>
+            <p className="mx-auto mb-5 mt-1 max-w-[290px] text-[13px] text-gray-500">Ask the {otpFrom} for the 6-digit OTP to verify {isPickup ? 'the pickup' : 'the delivery'}.</p>
+            <OtpBoxes value={otpValue} onChange={setOtpValue} />
+            <button type="button" onClick={handleOtpResend} disabled={isResending} className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#6A2A8C] disabled:opacity-50">
+              <RotateCw size={13} className={isResending ? 'animate-spin' : ''} /> Resend OTP
+            </button>
+
+            {isPickup && (
+              <div className="mt-5 text-left">
+                <p className="mb-2 text-[13px] font-semibold">Parcel photo</p>
+                <PhotoCapture
+                  photo={pickupPhoto}
+                  processing={photoProcessing}
+                  onCamera={() => cameraRef.current?.click()}
+                  onGallery={() => galleryRef.current?.click()}
+                  onRemove={() => setPickupPhoto(null)}
+                  label="Parcel"
+                />
+              </div>
+            )}
+
+            {!isPickup && needsPayment && (
+              <Card className="mt-5 p-4 text-left">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[12px] text-gray-500">Collect from customer</p>
+                    <p className="text-[22px] font-bold">{formatPrice(amountDue)}</p>
+                  </div>
+                  <Wallet size={24} className="text-[#6A2A8C]" />
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {[
+                    { id: 'cash', label: 'Cash', icon: Banknote },
+                    { id: 'qr', label: 'UPI QR', icon: QrCode },
+                  ].map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => openPayment(m.id)}
+                      className={`flex items-center justify-center gap-2 rounded-xl py-3 text-[13px] font-semibold ${paymentSelection === m.id ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#4B3A57]'}`}
+                    >
+                      <m.icon size={17} /> {m.label}
+                    </button>
+                  ))}
+                </div>
+              </Card>
+            )}
+          </CenterScreen>
+          <ActionBar>
+            {isPickup ? (
+              <PrimaryButton onClick={handleConfirmPickup} loading={isUpdatingOrderStatus} disabled={otpValue.length < 6 || !pickupPhoto || photoProcessing}>
+                Verify &amp; Continue
+              </PrimaryButton>
+            ) : (
+              <PrimaryButton onClick={() => setView('proof')} disabled={otpValue.length < 6 || (needsPayment && !paymentSelection)}>
+                Continue
+              </PrimaryButton>
+            )}
+          </ActionBar>
+          {hiddenInputs}
+          <Sheet open={showQRModal} onClose={() => setShowQRModal(false)} icon={QrCode} title="UPI Payment" subtitle={`Ask the customer to pay ${formatPrice(amountDue)}`}>
+            <div className="mx-auto aspect-square w-full max-w-[260px] rounded-2xl bg-white p-3 ring-1 ring-[#E6DAEE]">
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(`upi://pay?pa=${import.meta.env.VITE_ADMIN_UPI_ID || 'silaiwala@razorpay'}&pn=Silaiwala&am=${amountDue}&cu=INR`)}`}
+                alt="UPI payment QR"
+                className="h-full w-full"
+              />
+            </div>
+            <p className="mt-3 text-center text-[12px] text-gray-500">Scan with any UPI app. Continue once the payment shows as received.</p>
+            <PrimaryButton className="mt-4" onClick={() => setShowQRModal(false)}>Payment Received</PrimaryButton>
+          </Sheet>
+        </div>
+      );
+    }
+
+    // Delivery proof (photo / signature + note)
+    return (
+      <div className="min-h-[100dvh] bg-white">
+        <PageHeader title="Delivery Proof" onBack={back} />
+        <div className="space-y-4 px-4 pb-36">
+          <SegmentTabs tabs={[{ id: 'photo', label: 'Photo' }, { id: 'signature', label: 'Signature' }]} value={proofTab} onChange={setProofTab} />
+          {proofTab === 'photo' ? (
+            <PhotoCapture
+              photo={deliveryPhoto}
+              processing={photoProcessing}
+              onCamera={() => cameraRef.current?.click()}
+              onGallery={() => galleryRef.current?.click()}
+              onRemove={() => setDeliveryPhoto(null)}
+              label="Delivered package"
+            />
+          ) : (
+            <>
+              <SignaturePad onChange={setSignature} />
+              <p className="text-center text-[11.5px] text-gray-400">Optional — a photo is still required.</p>
+            </>
+          )}
+          <div className="flex gap-2 text-[12px]">
+            <Pill tone={deliveryPhoto ? 'green' : 'gray'}>{deliveryPhoto ? '✓ Photo added' : 'Photo required'}</Pill>
+            {signature && <Pill tone="green">✓ Signed</Pill>}
+          </div>
+          <label className="block text-left">
+            <span className="mb-1.5 flex items-baseline gap-1.5 text-[13px] font-semibold">Add delivery note <span className="text-[11.5px] font-normal text-gray-400">Optional</span></span>
+            <textarea rows={3} maxLength={300} value={deliveryNote} onChange={(e) => setDeliveryNote(e.target.value)} placeholder="e.g. Delivered to customer at the gate" className={textareaClass} />
+          </label>
+        </div>
+        <ActionBar>
+          <PrimaryButton onClick={handleFinalize} loading={isUpdatingOrderStatus} disabled={!deliveryPhoto || photoProcessing}>Complete Delivery</PrimaryButton>
+        </ActionBar>
+        {hiddenInputs}
+      </div>
+    );
+  }
+
+  // 4. Order details (offer / heading to pickup / heading to drop-off)
+  const statusPill = isAvailableTask
+    ? { text: 'New Request', tone: 'amber' }
+    : currentPhase === 'pickup' ? { text: 'To Pickup', tone: 'purple' } : { text: 'In Progress', tone: 'purple' };
 
   return (
-    <PageTransition>
-      <div className="min-h-screen bg-white pb-40 relative">
-        {/* HEADER - CLEAN WHITE WITH BACK BUTTON */}
-        <header className="fixed top-0 left-0 right-0 z-50 px-4 py-3 bg-white border-b border-slate-100 flex items-center justify-between shadow-sm">
-          <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="text-slate-600"><FiArrowLeft size={20}/></button>
-            <div>
-              <p className="text-[9px] font-bold text-slate-400 tracking-widest uppercase mb-0.5">{isAvailableTask ? 'NEW BOOKING OFFER' : 'DRIVER ASSIGNED'}</p>
-              <div className="flex items-center gap-1.5">
-                 <span className="font-black text-sm text-slate-800 leading-none">{isAvailableTask ? 'Task' : getOrderTypeBadge()}</span>
-              </div>
-            </div>
-          </div>
-          <p className="text-[10px] font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded border border-slate-100">#{String(order.orderId || order.id || id).slice(-8).toUpperCase()}</p>
-        </header>
-
-        <div className="max-w-md mx-auto pt-16">
-          {/* HERO MAP SECTION */}
-          {currentPhase && (
-             <div className={`w-full bg-white relative transition-all duration-300 ${hasArrived ? 'h-[140px]' : 'h-[260px]'}`}>
-                 <DeliveryBoyLiveMap 
-                  currentLocation={currentLocation}
-                  fallbackOrigin={mapFallbackOrigin}
-                  destination={mapNavDestination}
-                  destinationAddress={mapNavDestinationAddress}
-                  previewRoute={mapPreviewRoute}
-                  isLoaded={isLoaded}
-                  height="100%"
-                  onRouteCalculated={handleMapRouteCalculated}
-                />
-                 
-                 {/* FLOATING PROMPT LIKE SCREENSHOT */}
-                 {isAvailableTask ? (
-                   <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white px-5 py-2.5 rounded-full shadow-lg border border-slate-100 whitespace-nowrap text-[11px] font-bold text-slate-600 shadow-slate-200/50 z-20">
-                      Review the task details below.
-                   </div>
-                 ) : (
-                   <button
-                     type="button"
-                     onClick={() => navigate(`/delivery/orders/${id}/tracking`)}
-                     className="absolute -bottom-5 left-1/2 z-20 flex h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[#6A2385] px-6 text-[13px] font-bold text-white shadow-lg transition-all hover:bg-[#5A1A78] active:scale-95"
-                   >
-                     <FiNavigation size={16} /> {currentPhase === 'pickup' ? 'Navigate to Pickup' : 'Navigate to Drop'}
-                   </button>
-                 )}
-                 
-                 {/* Distance/ETA Overlay - moved top right for cleaner look */}
-                 <div className="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm border border-slate-100 flex gap-3">
-                   <div className="flex items-center gap-1">
-                     <FiMapPin size={12} className="text-indigo-600" />
-                     <span className="text-[10px] font-bold text-slate-800">
-                       {distanceRemaining ? `${(distanceRemaining / 1000).toFixed(1)} km` : <span className="animate-pulse text-slate-400">Wait...</span>}
-                     </span>
-                   </div>
-                   <div className="flex items-center gap-1 border-l border-slate-200 pl-3">
-                     <FiClock size={12} className="text-indigo-600" />
-                     <span className="text-[10px] font-bold text-slate-800">
-                       {eta ? eta : <span className="animate-pulse text-slate-400">Wait...</span>}
-                     </span>
-                   </div>
-                 </div>
-             </div>
-          )}
-
-          <div className="p-4 pt-10 space-y-4">
-             {/* PICKUP TARGET DETAILS CARD */}
-             <div className={`bg-white rounded-[1.5rem] p-4 shadow-sm border ${currentPhase === 'pickup' ? 'border-orange-200 shadow-orange-100' : 'border-slate-100 opacity-60'}`}>
-                <div className="flex items-center gap-3 mb-4">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg border shrink-0 ${currentPhase !== 'pickup' ? 'bg-emerald-50 text-emerald-500 border-emerald-100' : 'bg-orange-50 text-orange-500 border-orange-100'}`}>
-                       {currentPhase !== 'pickup' ? <FiCheckCircle size={24} /> : (pickupName?.[0]?.toUpperCase() || 'P')}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                       <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest flex items-center gap-1 mb-0.5">
-                         PICKUP FROM
-                         {currentPhase !== 'pickup' && <span className="text-emerald-500 flex items-center gap-0.5 normal-case tracking-normal text-[10px]"><FiCheckCircle size={10}/> Completed</span>}
-                       </p>
-                       <h3 className="text-base font-black text-slate-800 leading-tight truncate">{pickupName}</h3>
-                    </div>
-                </div>
-
-                <div className="space-y-3 mb-4 pl-1">
-                    <div className="flex gap-3">
-                       <FiMapPin size={14} className="text-slate-400 mt-0.5 shrink-0"/>
-                       <div>
-                          <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Address</p>
-                          <p className="text-xs font-bold text-slate-800">{pickupAddress}</p>
-                       </div>
-                    </div>
-                    <div className="flex gap-3">
-                       <FiPhone size={14} className="text-slate-400 mt-0.5 shrink-0"/>
-                       <div>
-                          <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Phone</p>
-                          <p className="text-xs font-bold text-slate-800">{pickupPhone || 'N/A'}</p>
-                       </div>
-                    </div>
-                </div>
-
-                <div className="flex gap-2">
-                   <a 
-                     href={googleNavUrl({ coords: pickupLat && pickupLng ? { lat: Number(pickupLat), lng: Number(pickupLng) } : null, address: pickupAddress }) || undefined}
-                     target="_blank"
-                     rel="noopener noreferrer"
-                     className={`w-14 h-11 rounded-2xl flex items-center justify-center shadow-sm active:scale-95 transition-all ${currentPhase !== 'pickup' ? 'bg-slate-50 text-slate-400' : 'bg-blue-50 text-blue-600'}`}
-                   >
-                      <FiNavigation size={18}/>
-                   </a>
-                   <a href={`tel:${pickupPhone}`} className={`flex-1 h-11 font-bold rounded-2xl flex items-center justify-center gap-2 text-[13px] shadow-sm active:scale-95 transition-all ${currentPhase !== 'pickup' ? 'bg-slate-100 text-slate-400' : 'bg-emerald-500 text-white shadow-emerald-200'}`}>
-                      <FiPhone size={16}/> Call
-                   </a>
-                </div>
-             </div>
-
-             {/* DROPOFF TARGET DETAILS CARD */}
-             <div className={`bg-white rounded-[1.5rem] p-4 shadow-sm border ${currentPhase === 'delivery' ? 'border-indigo-200 shadow-indigo-100' : 'border-slate-100 opacity-60'}`}>
-                <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-indigo-50 text-indigo-500 flex items-center justify-center font-bold text-lg border border-indigo-100 shrink-0">
-                       {dropoffName?.[0]?.toUpperCase() || 'D'}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                       <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest flex items-center gap-1 mb-0.5">
-                         DELIVER TO
-                       </p>
-                       <h3 className="text-base font-black text-slate-800 leading-tight truncate">{dropoffName}</h3>
-                    </div>
-                </div>
-
-                <div className="space-y-3 mb-4 pl-1">
-                    <div className="flex gap-3">
-                       <FiMapPin size={14} className="text-slate-400 mt-0.5 shrink-0"/>
-                       <div>
-                          <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Address</p>
-                          <p className="text-xs font-bold text-slate-800">{dropoffAddress}</p>
-                       </div>
-                    </div>
-                    <div className="flex gap-3">
-                       <FiPhone size={14} className="text-slate-400 mt-0.5 shrink-0"/>
-                       <div>
-                          <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Phone</p>
-                          <p className="text-xs font-bold text-slate-800">{dropoffPhone || 'N/A'}</p>
-                       </div>
-                    </div>
-                </div>
-
-                <div className="flex gap-2">
-                   <a 
-                     href={googleNavUrl({ coords: dropoffLat && dropoffLng ? { lat: Number(dropoffLat), lng: Number(dropoffLng) } : null, address: dropoffAddress }) || undefined}
-                     target="_blank"
-                     rel="noopener noreferrer"
-                     className="w-14 h-11 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center shadow-sm active:scale-95 transition-all"
-                   >
-                      <FiNavigation size={18}/>
-                   </a>
-                   <a href={`tel:${dropoffPhone}`} className="flex-1 h-11 bg-emerald-500 text-white font-bold rounded-2xl flex items-center justify-center gap-2 text-[13px] shadow-sm shadow-emerald-200 active:scale-95 transition-all">
-                      <FiPhone size={16}/> Call
-                   </a>
-                </div>
-             </div>
-
-             {/* ORDER ITEMS CARD */}
-             <div className="bg-white rounded-[1.5rem] p-4 shadow-sm border border-slate-100 flex flex-col gap-3">
-                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center border border-slate-100 shrink-0">
-                       <FiPackage className="text-slate-400" size={18}/>
-                    </div>
-                    <div className="flex-1">
-                       <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-0.5">ORDER CONTENTS</p>
-                       <h3 className="text-sm font-black text-slate-800 leading-tight">{order.items?.length || 0} Items in Task</h3>
-                    </div>
-                 </div>
-                 
-                 {/* Only show items list if not just an offer */}
-                 {!isAvailableTask && (
-                   <div className="space-y-2 mt-2 pt-3 border-t border-slate-50">
-                     {order.items?.map((item, idx) => {
-                        const isPicked = selectedItemIds.has(item.productId || item._id);
-                        const isTryMode = order.isTryAndBuy && hasArrived;
-                        return (
-                          <div 
-                            key={idx} 
-                            onClick={() => isTryMode && toggleItem(item.productId || item._id)}
-                            className={`flex gap-3 p-2 rounded-xl border transition-all ${isTryMode ? (isPicked ? 'bg-indigo-50 border-indigo-200' : 'bg-slate-50 border-transparent opacity-60') : 'bg-slate-50 border-transparent'}`}
-                          >
-                             <div className="w-10 h-10 bg-white rounded-lg overflow-hidden border border-slate-100 shrink-0">
-                                {(item.image || item.service?.image || item.product?.image || item.product?.images?.[0]) ? (
-                                  <img
-                                    src={item.image || item.service?.image || item.product?.image || item.product?.images?.[0]}
-                                    className="w-full h-full object-cover"
-                                    alt=""
-                                  />
-                                ) : (
-                                  <FiPackage className="text-slate-200 mt-2.5 mx-auto" size={16} />
-                                )}
-                             </div>
-                             <div className="flex-1 min-w-0 flex flex-col justify-center">
-                                <p className="text-[11px] font-bold text-slate-800 truncate">
-                                  {item.productName || item.name || item.service?.title || item.product?.name || `Item ${idx + 1}`}
-                                </p>
-                                <p className="text-[9px] font-bold text-slate-400 mt-0.5 uppercase tracking-tighter">Qty: {item.quantity || 1}</p>
-                             </div>
-                             {isTryMode && (
-                               <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 my-auto ${isPicked ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-200'}`}>
-                                  {isPicked ? <FiCheckCircle size={12}/> : <div className="w-2.5 h-2.5 border border-slate-300 rounded-full" />}
-                               </div>
-                             )}
-                          </div>
-                        );
-                     })}
-                     {order.isTryAndBuy && hasArrived && !order.tryAndBuyCompleted && (
-                       <button onClick={handleItemConfirmation} className="w-full mt-4 h-10 bg-slate-900 text-white font-bold rounded-2xl text-[10px] uppercase tracking-[0.1em]">Confirm Selection</button>
-                     )}
-                   </div>
-                 )}
-             </div>
-
-             {/* TRIP/LOCATION CARD */}
-             <div className="bg-white rounded-[1.5rem] p-4 shadow-sm border border-slate-100">
-                <p className="text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-4">TRIP</p>
-                
-                {/* Distance Overview Box */}
-                <div className="bg-indigo-50/50 rounded-xl p-3 mb-5 border border-indigo-50 flex items-center justify-between">
-                   <div>
-                      <p className="text-[9px] font-bold text-indigo-400 uppercase tracking-widest mb-0.5">
-                        {currentLocation?.lat ? 'Distance from you' : 'Trip Distance'}
-                      </p>
-                      <p className="text-sm font-black text-indigo-900">
-                        {distanceRemaining === -1 ? 'Unknown' : distanceRemaining !== null ? `${(distanceRemaining / 1000).toFixed(1)} km` : <span className="text-xs text-indigo-400 font-bold animate-pulse">Calculating...</span>}
-                      </p>
-                   </div>
-                   <div className="h-6 w-px bg-indigo-100" />
-                   <div className="text-right">
-                      <p className="text-[9px] font-bold text-indigo-400 uppercase tracking-widest mb-0.5">Est. Time</p>
-                      <p className="text-sm font-black text-indigo-900">
-                        {eta ? eta : <span className="text-xs text-indigo-400 font-bold animate-pulse">Wait...</span>}
-                      </p>
-                   </div>
-                </div>
-
-                <div className="flex gap-3 relative">
-                   <div className="mt-0.5 relative z-10 bg-white">
-                      {currentPhase !== 'pickup' ? <FiCheckCircle size={16} className="text-emerald-500" /> : <FiMapPin size={16} className="text-indigo-500" />}
-                   </div>
-                   <div className="flex-1">
-                       <p className={`text-[10px] font-bold uppercase tracking-widest mb-0.5 flex items-center gap-1 ${currentPhase !== 'pickup' ? 'text-emerald-500' : 'text-slate-500'}`}>
-                           Pickup
-                           {currentPhase !== 'pickup' && <span className="text-emerald-500 normal-case tracking-normal text-[9px]">(Completed)</span>}
-                       </p>
-                       <p className={`text-xs font-semibold leading-snug ${currentPhase !== 'pickup' ? 'text-slate-400' : 'text-slate-700'}`}>
-                           {pickupAddress}
-                       </p>
-                       {currentPhase === 'pickup' && (
-                           <p className="text-[9px] font-mono text-indigo-400 font-medium mt-1 uppercase tracking-tighter bg-indigo-50 inline-block px-1.5 py-0.5 rounded border border-indigo-100">
-                               {currentLocationAddress === 'Fetching Location...' ? 'Fetching your distance...' : 'GPS Active'}
-                           </p>
-                       )}
-                   </div>
-                   <div className="absolute left-2 top-5 bottom-[-20px] w-px border-l-2 border-dashed border-slate-200 z-0" />
-                </div>
-                <div className="flex gap-3 mt-6 relative">
-                   <div className="mt-0.5 relative z-10 bg-white"><FiMapPin size={16} className="text-rose-500" /></div>
-                   <div className="flex-1">
-                       <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-0.5">
-                           Dropoff
-                       </p>
-                       <p className="text-xs font-semibold text-slate-700 leading-snug">
-                           {dropoffAddress}
-                       </p>
-                   </div>
-                </div>
-             </div>
-
-             {/* EARNING CARD */}
-             <div className="bg-white rounded-[1.5rem] p-4 shadow-sm border border-slate-100">
-                <div className="flex gap-3">
-                    <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center border border-emerald-100 shrink-0">
-                       <FiCreditCard size={14}/>
-                    </div>
-                     <div className="w-full">
-                       <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-0.5">Your earning</p>
-                       <h2 className="text-lg font-black text-slate-800 leading-tight">
-                          {formatPrice(order.deliveryPartnerEarning || order.deliveryEarnings || order.deliveryFee || order.deliveryPartnerEarning || 20)}
-                       </h2>
-                       <p className="text-[9px] text-slate-400 mt-2 leading-snug">Net amount after platform commission. Credited to your wallet once the trip is completed.</p>
-                     </div>
-                </div>
-             </div>
-
-             {/* Verification and OTP Area - only show if accepted and arrived */}
-             {!isAvailableTask && isAssignedToMe && hasArrived && (
-                <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-4">
-                     <div>
-                        <div className="flex items-center justify-between mb-3">
-                           <p className="text-[9px] font-bold text-slate-800 uppercase tracking-widest">Verification Proof</p>
-                           <span className="text-[8px] font-bold text-slate-400 bg-slate-50 px-1.5 py-0.5 rounded leading-none uppercase">{(currentPhase || 'Phase').toUpperCase()}</span>
-                        </div>
-                        
-                        <div className="grid grid-cols-1 gap-4">
-                            <div className="relative aspect-[16/9] bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 flex items-center justify-center group shadow-inner">
-                               {(currentPhase === 'pickup' ? pickupPhoto : deliveryPhoto) ? (
-                                  <>
-                                    <img src={currentPhase === 'pickup' ? pickupPhoto : deliveryPhoto} alt="Verification" className="w-full h-full object-cover" />
-                                    {photoProcessing && (
-                                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                        <FiLoader className="w-8 h-8 text-white animate-spin" />
-                                      </div>
-                                    )}
-                                    <button type="button" disabled={photoProcessing} onClick={() => currentPhase === 'pickup' ? setPickupPhoto(null) : setDeliveryPhoto(null)} className="absolute top-2 right-2 w-7 h-7 bg-black/70 text-white rounded-full flex items-center justify-center backdrop-blur-md shadow-lg text-sm leading-none">×</button>
-                                  </>
-                               ) : photoProcessing ? (
-                                  <div className="flex flex-col items-center gap-2 text-indigo-600">
-                                    <FiLoader className="w-8 h-8 animate-spin" />
-                                    <span className="text-[9px] font-black uppercase tracking-widest">Processing photo…</span>
-                                  </div>
-                               ) : (
-                                  <div className="flex flex-col items-center gap-3">
-                                     <button type="button" disabled={photoProcessing} onClick={() => currentPhase === 'pickup' ? pickupInputRef.current?.click() : deliveryInputRef.current?.click()} className="flex flex-col items-center gap-1.5 text-indigo-600 active:scale-95 transition-transform disabled:opacity-40">
-                                        <FiCamera size={28}/>
-                                        <span className="text-[9px] font-black uppercase tracking-tight">CAMERA</span>
-                                     </button>
-                                     <div className="w-12 h-px bg-slate-200" />
-                                     <button type="button" disabled={photoProcessing} onClick={() => currentPhase === 'pickup' ? pickupGalleryRef.current?.click() : deliveryGalleryRef.current?.click()} className="flex flex-col items-center gap-1.5 text-slate-400 active:scale-95 transition-transform disabled:opacity-40">
-                                        <FiImage size={24}/>
-                                        <span className="text-[8px] font-black uppercase tracking-tight">GALLERY</span>
-                                     </button>
-                                  </div>
-                               )}
-                            </div>
-                         </div>
-                     </div>
-
-                     {/* OTP AREA */}
-                     {(currentPhase === 'delivery' || currentPhase === 'pickup') && ((currentPhase === 'pickup' && pickupPhoto) || (currentPhase === 'delivery' && deliveryPhoto)) && (
-                       <div className="pt-4 border-t border-slate-100/50 text-center">
-                          <p className="text-[9px] font-bold text-slate-800 uppercase tracking-[0.2em] mb-4">Security Terminal</p>
-                          
-                          <p className="text-[9px] text-slate-500 font-bold mb-3 px-2">
-                            {(order?.rawStatus || order?.status) === 'fabric-picked-up'
-                              ? 'Enter the OTP from the TAILOR (not the customer pickup OTP).'
-                              : currentPhase === 'pickup'
-                                ? 'Enter the OTP from the CUSTOMER at pickup.'
-                                : 'Enter the OTP from the CUSTOMER at drop-off.'}
-                          </p>
-
-                          <div className="max-w-[210px] mx-auto space-y-3">
-                            <div className="relative group">
-                                <input 
-                                type="tel" maxLength={6} value={otpValue}
-                                onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, ''))}
-                                placeholder="Enter 6-digit OTP"
-                                className="w-full h-14 bg-slate-50 border border-slate-200 rounded-2xl text-center text-xl font-black tracking-[0.2em] text-slate-800 placeholder:text-slate-300 placeholder:text-[10px] placeholder:tracking-normal outline-none focus:border-indigo-500 focus:bg-white transition-all shadow-inner"
-                                />
-                                <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none opacity-20">
-                                    <FiShield size={18}/>
-                                </div>
-                            </div>
-                            <button 
-                              type="button"
-                              onClick={handleOtpResend} 
-                              disabled={isResending}
-                              className="w-full flex items-center justify-center gap-2 py-2.5 text-[9px] font-bold text-indigo-600 bg-indigo-50/50 rounded-xl active:bg-indigo-50 transition-colors uppercase tracking-[0.1em] shadow-sm active:scale-95"
-                            >
-                               {isResending ? 'GENERATING NEW OTP...' : <><FiSend size={12}/> RE-GENERATE & RESEND OTP</>}
-                            </button>
-                            <p className="text-[8px] text-slate-400 font-bold uppercase tracking-tight leading-none px-2 mt-2 opacity-60">OTP is sent only during active arrival session.</p>
-                          </div>
-
-                          {/* PAYMENT OPTIONS */}
-                          {isCod && currentPhase === 'delivery' && isFinalDelivery && (
-                            <div className="mt-6 pt-5 border-t border-slate-50 text-left">
-                               <div className="flex items-center justify-between mb-4">
-                                  <div className="min-w-0">
-                                     <p className="text-[9px] font-bold text-slate-400 uppercase leading-none mb-1 tracking-tighter">Amount Due</p>
-                                     <p className="text-xl font-black text-slate-900 leading-none">{formatPrice(calculatedTotal)}</p>
-                                  </div>
-                                  <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
-                                     <FiCreditCard size={18} className="text-indigo-600"/>
-                                  </div>
-                               </div>
-                               <div className="grid grid-cols-2 gap-2">
-                                   <button 
-                                     onClick={()=>handlePaymentMethod('cash')} 
-                                     disabled={isUpdatingOrderStatus}
-                                     className={`h-11 rounded-2xl text-[10px] font-black uppercase tracking-widest border-2 transition-all active:scale-95 flex items-center justify-center gap-1.5 ${paymentSelection==='cash' ? 'bg-slate-900 text-white border-slate-900 shadow-lg' : 'bg-white text-slate-500 border-slate-100'}`}
-                                   >
-                                     {isUpdatingOrderStatus && paymentSelection==='cash' ? <><FiLoader className="w-3.5 h-3.5 animate-spin" /> SELECTING...</> : 'CASH'}
-                                   </button>
-                                   <button 
-                                     onClick={()=>handlePaymentMethod('qr')} 
-                                     disabled={isUpdatingOrderStatus}
-                                     className={`h-11 rounded-2xl text-[10px] font-black uppercase tracking-widest border-2 transition-all active:scale-95 flex items-center justify-center gap-1.5 ${paymentSelection==='qr' ? 'bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-100' : 'bg-white text-slate-500 border-slate-100'}`}
-                                   >
-                                     {isUpdatingOrderStatus && paymentSelection==='qr' ? <><FiLoader className="w-3.5 h-3.5 animate-spin" /> GENERATING...</> : 'UPI QR'}
-                                   </button>
-                               </div>
-                            </div>
-                          )}
-                       </div>
-                     )}
-                </div>
-             )}
-          </div>
+    <div className="min-h-[100dvh] bg-gradient-to-b from-[#FBF7FD] to-white">
+      <PageHeader title="Order Details" />
+      <div className="space-y-3 px-4 pb-44">
+        <div className="flex items-center justify-between">
+          <p className="text-[15px] font-bold text-[#6A2A8C]">#{orderNo}</p>
+          <Pill tone={statusPill.tone}>{statusPill.text}</Pill>
         </div>
 
-        {/* BOTTOM ACTION BUTTON */}
-        <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-md border-t border-slate-100 z-50 flex flex-col gap-2">
-          {isAvailableTask ? (
-            <div className="flex gap-3">
-              <button 
-                  onClick={async () => {
-                      if(confirm("Are you sure you want to decline this task? It will be assigned to someone else.")) {
-                          try {
-                              await rejectOrder(id);
-                              toast.success('Task declined successfully');
-                              navigate('/delivery/dashboard');
-                          } catch(err) {
-                              toast.error(err?.response?.data?.message || 'Failed to decline task');
-                          }
-                      }
-                  }}
-                  disabled={isUpdatingOrderStatus}
-                  className="flex-1 h-12 bg-white text-slate-700 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] border-2 border-slate-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-              >
-                  {isUpdatingOrderStatus ? <><FiLoader className="w-3.5 h-3.5 animate-spin" /> DECLINING...</> : 'Skip'}
-              </button>
-              <button 
-                  onClick={handleAcceptMission}
-                  disabled={isUpdatingOrderStatus}
-                  className="flex-[2] h-12 bg-amber-400 text-amber-950 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-lg shadow-amber-200 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-              >
-                  {isUpdatingOrderStatus ? <><FiLoader className="w-3.5 h-3.5 animate-spin text-amber-950" /> ACCEPTING...</> : 'Accept'}
-              </button>
-            </div>
-          ) : isAssignedToMe ? (
-            <>
-              {!hasArrived ? (
-                 <button 
-                    type="button"
-                    onClick={handleArrivalUpdate}
-                    className="w-full h-12 bg-slate-900 text-white rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-slate-200 active:scale-95 transition-all flex items-center justify-center gap-2"
-                 >
-                    <FiZap size={14} className="animate-pulse" /> GENERATE OTP (I HAVE ARRIVED)
-                 </button>
-              ) : (
-                <button 
-                    type="button"
-                    onClick={
-                      currentPhase === 'pickup'
-                        ? async () => {
-                            if (!/^\d{6}$/.test(otpValue.trim())) return toast.error('Enter 6-digit OTP');
-                            const correctStatus =
-                              order.taskType === 'fabric-pickup' || order.status === 'fabric-ready-for-pickup'
-                                ? 'fabric-picked-up'
-                                : 'picked-up-from-tailor';
-                            const proof = await ensurePhotoDataUrl(pickupPhoto);
-                            if (!proof) return toast.error('Photo still processing — wait a moment');
-                            handleUpdateStatus(correctStatus, 'Items picked up!', { proof, otp: otpValue.trim() });
-                          }
-                        : handleFinalize
-                    }
-                    disabled={isUpdatingOrderStatus || (currentPhase === 'pickup' && (otpValue.length < 6 || !pickupPhoto)) || (currentPhase === 'delivery' && (otpValue.length < 6 || !deliveryPhoto || (isCod && isFinalDelivery && !paymentSelection)))}
-                    className="w-full h-12 bg-slate-900 text-white rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-xl shadow-slate-200 disabled:opacity-20 active:scale-95 transition-all flex items-center justify-center gap-1.5"
-                >
-                    {isUpdatingOrderStatus ? <><FiLoader className="w-3.5 h-3.5 animate-spin text-white" /> WAITING...</> : (currentPhase === 'pickup' ? ((otpValue.length < 6 || !pickupPhoto) ? 'PROVIDE OTP & PHOTO TO COMPLETE' : 'MARK AS PICKED UP') : ((otpValue.length < 6 || !deliveryPhoto || (isCod && isFinalDelivery && !paymentSelection)) ? 'PROVIDE OTP & PHOTO TO COMPLETE' : 'COMPLETE DELIVERY'))}
-                </button>
-              )}
-              
-              {/* Cancel Trip Button - Only available during pickup phase */}
-              {currentPhase === 'pickup' && (
-                  <button 
-                    onClick={handleCancelOrder}
-                    className="w-full py-2 flex items-center justify-center gap-1.5 text-[9px] font-black text-rose-500 rounded-xl active:bg-rose-50 transition-colors uppercase tracking-widest mt-1"
-                  >
-                     <FiX size={12}/> Cancel Trip
-                  </button>
-              )}
-            </>
-          ) : isCancelling || order.status === 'cancelled' || order.status === 'searching-delivery-partner' ? (
-            <div className="text-center py-2 px-4">
-                <p className="text-sm font-black text-slate-400">Cancelling...</p>
-            </div>
-          ) : (
-            <div className="text-center py-2 px-4 bg-rose-50 rounded-xl border border-rose-100">
-               <p className="text-[10px] font-black text-rose-600 uppercase tracking-widest mb-0.5">UNAUTHORIZED ACCESS</p>
-               <p className="text-[8px] font-bold text-rose-400 uppercase leading-none">This task is assigned to another partner.</p>
-            </div>
-          )}
-        </div>
+        <StopCard title="Pickup Details" name={pickupName} address={pickupAddress} phone={isAvailableTask ? null : pickupPhone} done={currentPhase === 'delivery'} />
+        <StopCard title="Delivery Details" name={dropoffName} address={dropoffAddress} phone={isAvailableTask ? null : dropoffPhone} tone="red" />
 
-        {/* QR MODAL */}
-        <AnimatePresence>
-          {showQRModal && (
-            <motion.div 
-               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-               className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-6"
-            >
-               <motion.div 
-                  initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-                  className="bg-white w-full max-w-xs rounded-[2.5rem] p-6 shadow-2xl relative border-b-[10px] border-indigo-600 overflow-hidden"
-               >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-full -mr-16 -mt-16 opacity-50" />
-                  <button onClick={() => setShowQRModal(false)} className="absolute top-5 right-5 p-2 text-slate-400 hover:text-slate-600 transition-colors bg-slate-50 rounded-full z-10"><FiX size={18}/></button>
-                  
-                  <div className="text-center relative">
-                    <p className="text-[10px] font-black text-indigo-600 uppercase tracking-[0.2em] mb-1">UPI Payment Gateway</p>
-                    <h4 className="text-sm font-black text-slate-800 mb-6 font-mono border-b border-slate-100 pb-4">{formatPrice(calculatedTotal)}</h4>
-                    
-                     <div className="aspect-square bg-white border-2 border-slate-50 rounded-[1.5rem] flex items-center justify-center p-5 mb-6 shadow-xl relative group">
-                        <img src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(`upi://pay?pa=${import.meta.env.VITE_ADMIN_UPI_ID || 'silaiwala@razorpay'}&pn=Silaiwala&am=${calculatedTotal}&cu=INR`)}`} alt="Payment QR" className="w-full h-full" />
-                        <div className="absolute inset-0 border-4 border-white rounded-[1.5rem]" />
-                     </div>
+        <Card className="divide-y divide-[#F3ECF7] px-4">
+          <InfoRow icon={Package} label="Package" value={packageLabel(order)} />
+          <InfoRow icon={CreditCard} label="Payment" value={paymentLabel(order)} />
+          <InfoRow icon={Route} label={currentLocation?.lat ? 'Distance from you' : 'Distance'} value={kmText} />
+          <InfoRow icon={Clock} label="Est. Time" value={eta || '—'} />
+          <InfoRow icon={IndianRupee} label="Your earning" value={money(earning)} valueClass="text-emerald-600" />
+        </Card>
 
-                    <p className="text-[9px] font-bold text-slate-400 px-2 leading-tight uppercase tracking-tighter mb-8">Scan QR with any UPI app.</p>
-                    <button onClick={() => setShowQRModal(false)} className="w-full h-12 bg-indigo-600 text-white rounded-2xl text-[11px] font-black shadow-lg shadow-indigo-100 uppercase tracking-[0.1em] flex items-center justify-center gap-2">
-                       <FiCheckCircle size={16}/> PAYMENT CONFIRMED
-                    </button>
-                  </div>
-               </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <CancellationModal
-          isOpen={isCancellationModalOpen}
-          onClose={() => setIsCancellationModalOpen(false)}
-          onConfirm={confirmCancellation}
-          isSubmitting={isCancelling}
-        />
-
-        {/* HIDDEN INPUTS FOR FILE UPLOAD */}
-        <input type="file" accept="image/*" capture="environment" ref={pickupInputRef} onChange={(e) => handleImagePick(e, setPickupPhoto, true)} className="hidden" />
-        <input type="file" accept="image/*" ref={pickupGalleryRef} onChange={(e) => handleImagePick(e, setPickupPhoto, false)} className="hidden" />
-        <input type="file" accept="image/*" capture="environment" ref={deliveryInputRef} onChange={(e) => handleImagePick(e, setDeliveryPhoto, true)} className="hidden" />
-        <input type="file" accept="image/*" ref={deliveryGalleryRef} onChange={(e) => handleImagePick(e, setDeliveryPhoto, false)} className="hidden" />
+        {!isAvailableTask && !isAssignedToMe && (
+          <div className="rounded-2xl bg-rose-50 px-4 py-3 text-center text-[13px] font-medium text-rose-600">This task is assigned to another partner.</div>
+        )}
       </div>
-    </PageTransition>
+
+      <ActionBar>
+        {isAvailableTask ? (
+          <div className="flex gap-2">
+            <OutlineButton className="flex-1" onClick={handleDecline} disabled={isUpdatingOrderStatus}><X size={16} /> Skip</OutlineButton>
+            <PrimaryButton className="flex-[2]" onClick={handleAcceptMission} loading={isUpdatingOrderStatus}>Accept Task</PrimaryButton>
+          </div>
+        ) : isAssignedToMe ? (
+          <>
+            <div className="flex gap-2">
+              <a
+                href={googleNavUrl({
+                  coords: currentPhase === 'pickup'
+                    ? (pickupLat && pickupLng ? { lat: Number(pickupLat), lng: Number(pickupLng) } : null)
+                    : (dropoffLat && dropoffLng ? { lat: Number(dropoffLat), lng: Number(dropoffLng) } : null),
+                  address: currentPhase === 'pickup' ? pickupAddress : dropoffAddress,
+                }) || undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open in Google Maps"
+                className="flex h-[50px] w-[54px] shrink-0 items-center justify-center rounded-xl border border-[#D9C4E6] text-[#6A2A8C]"
+              >
+                <Navigation size={19} />
+              </a>
+              <PrimaryButton icon={Navigation} onClick={() => navigate(`/delivery/orders/${id}/tracking`)}>
+                {currentPhase === 'pickup' ? 'Start Pickup' : 'Navigate to Drop'}
+              </PrimaryButton>
+            </div>
+            <OutlineButton icon={MapPin} onClick={handleArrivalUpdate} loading={isUpdatingOrderStatus}>
+              {currentPhase === 'pickup' ? "I've Arrived at Pickup" : "I've Arrived at Drop"}
+            </OutlineButton>
+            {currentPhase === 'pickup' && (
+              <button type="button" onClick={() => setIsCancellationModalOpen(true)} className="w-full py-1 text-[12.5px] font-semibold text-rose-500">Cancel Trip</button>
+            )}
+          </>
+        ) : (
+          <OutlineButton onClick={() => navigate('/delivery/dashboard')}>Back to Home</OutlineButton>
+        )}
+      </ActionBar>
+
+      <CancellationModal isOpen={isCancellationModalOpen} onClose={() => setIsCancellationModalOpen(false)} onConfirm={confirmCancellation} isSubmitting={isCancelling} />
+    </div>
   );
 };
 

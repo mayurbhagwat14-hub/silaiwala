@@ -1541,61 +1541,54 @@ const ServiceDetail = () => {
                     const previewImg = selectedStyle?.image || getImageUrl(serviceData.image);
                     const thumbs = styleList.filter((st) => st.image && (st.name || st) !== selectedStyle?.name).slice(0, 3);
                     return (
-                        <section className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
-                            <div className="mb-3 flex items-center gap-2.5">
-                                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
-                                    <SlidersHorizontal size={18} />
-                                </span>
-                                <div className="min-w-0">
-                                    <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Customize Your Outfit</h3>
-                                    <p className="text-[11.5px] text-gray-500">Select your design, fit and custom details</p>
-                                </div>
-                            </div>
+                        <section className="rounded-[20px] bg-white p-3 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
                             <div className="flex gap-3">
-                                <div className="relative w-[42%] shrink-0 overflow-hidden rounded-2xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]">
+                                <div className="relative h-[112px] w-[88px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]">
                                     {previewImg ? (
-                                        <img src={previewImg} alt={selectedStyle?.name || serviceData.title} className="aspect-[3/4] h-full w-full object-cover" />
+                                        <img src={previewImg} alt={selectedStyle?.name || serviceData.title} className="h-full w-full object-cover" />
                                     ) : (
-                                        <span className="flex aspect-[3/4] items-center justify-center text-[#C9A8D8]"><Shirt size={36} /></span>
-                                    )}
-                                    {selectedStyle?.name && (
-                                        <span className="absolute inset-x-2 bottom-2 truncate rounded-full bg-white/95 px-2 py-1 text-center text-[11px] font-semibold text-[#5A1A78] shadow-sm">
-                                            {selectedStyle.name}
-                                        </span>
+                                        <span className="flex h-full items-center justify-center text-[#C9A8D8]"><Shirt size={28} /></span>
                                     )}
                                 </div>
-                                <div className="flex min-w-0 flex-1 flex-col rounded-2xl bg-[#FBF7FD] p-2.5 ring-1 ring-[#EFE8F4]">
-                                    <p className="mb-2 flex items-center gap-1.5 text-[12.5px] font-bold text-[#5A1A78]"><Eye size={14} /> Live Design Preview</p>
-                                    {thumbs.length > 0 ? (
-                                        <div className="grid grid-cols-3 gap-1.5">
+                                <div className="flex min-w-0 flex-1 flex-col">
+                                    <div className="flex items-center gap-1.5">
+                                        <SlidersHorizontal size={14} className="shrink-0 text-[#6A2385]" />
+                                        <h3 className="truncate text-[14px] font-bold leading-tight text-[#1A1523]">Customize Your Outfit</h3>
+                                    </div>
+                                    <p className="mt-0.5 flex items-center gap-1 truncate text-[11.5px] text-gray-500">
+                                        <Eye size={12} className="shrink-0 text-[#6A2385]" />
+                                        {selectedStyle?.name
+                                            ? <span className="truncate font-semibold text-[#5A1A78]">{selectedStyle.name}</span>
+                                            : <span className="truncate">Pick a style or upload your design</span>}
+                                    </p>
+                                    {thumbs.length > 0 && (
+                                        <div className="mt-1.5 flex gap-1.5">
                                             {thumbs.map((st) => (
                                                 <button
                                                     key={st.name || st}
                                                     type="button"
                                                     onClick={() => setSelectedStyle({ name: st.name || st, image: st.image, description: st.description, isCustom: false })}
-                                                    className="overflow-hidden rounded-xl ring-1 ring-[#EFE8F4] hover:ring-[#B98FCF]"
+                                                    className="h-9 w-9 shrink-0 overflow-hidden rounded-lg ring-1 ring-[#EFE8F4] hover:ring-[#B98FCF]"
                                                     title={st.name || st}
                                                 >
-                                                    <img src={st.image} alt={st.name || st} className="aspect-[3/4] w-full object-cover" />
+                                                    <img src={st.image} alt={st.name || st} className="h-full w-full object-cover" />
                                                 </button>
                                             ))}
                                         </div>
-                                    ) : (
-                                        <p className="text-[11.5px] leading-snug text-gray-500">Pick a style below or upload your own design to see it here.</p>
                                     )}
-                                    <div className="mt-auto grid grid-cols-2 gap-1.5 pt-2.5">
+                                    <div className="mt-auto flex gap-1.5 pt-2">
                                         <button
                                             type="button"
                                             onClick={() => document.getElementById('browse-styles')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                                            className="flex items-center justify-center gap-1 rounded-full bg-white px-2 py-1.5 text-[11px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6]"
+                                            className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#F3E9F8] px-2 py-1.5 text-[11px] font-semibold text-[#6A2385]"
                                         >
-                                            <Pencil size={12} /> Change Design
+                                            <Pencil size={12} /> Change
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => previewImg && window.open(previewImg, '_blank')}
                                             disabled={!previewImg}
-                                            className="flex items-center justify-center gap-1 rounded-full bg-white px-2 py-1.5 text-[11px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] disabled:opacity-50"
+                                            className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white px-2 py-1.5 text-[11px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] disabled:opacity-50"
                                         >
                                             <Maximize2 size={12} /> Full View
                                         </button>

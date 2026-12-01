@@ -42,6 +42,15 @@ const measurementExecutiveSchema = new mongoose.Schema(
       enum: ["online", "offline"],
       default: "offline",
     },
+    // Weekly schedule shown on the "Working Availability" screen
+    workingDays: {
+      type: [{ type: String, enum: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] }],
+      default: ["mon", "tue", "wed", "thu", "fri", "sat"],
+    },
+    workingHours: {
+      from: { type: String, default: "09:00" }, // HH:mm, 24h
+      to: { type: String, default: "18:00" },
+    },
     rating: {
       type: Number,
       default: 0,

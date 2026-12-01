@@ -86,14 +86,23 @@ async function runAssignmentEscalations() {
 
   for (const o of stuckOrders) {
     // Claim the escalation atomically so parallel servers don't double-notify
+    const cycle = o.status === "fabric-ready-for-pickup" ? "pickup" : "dropoff";
+    const now = new Date();
     const claimed = await Order.findOneAndUpdate(
       { _id: o._id, deliveryEscalatedAt: null },
-      { $set: { deliveryEscalatedAt: new Date() } },
+      {
+        $set: {
+          deliveryEscalatedAt: now,
+          "deliverySearch.cycle": cycle,
+          "deliverySearch.state": "escalated",
+          "deliverySearch.updatedAt": now,
+        },
+      },
       { new: true }
     );
     if (!claimed) continue;
-    const cycle = claimed.status === "fabric-ready-for-pickup" ? "pickup" : "dropoff";
     await alertAdminsDelivery(claimed, cycle, `no delivery partner accepted within ${adminEscalationMinutes} min`);
+    require("./deliveryAssignment.js").emitDeliveryState(claimed);
   }
 
   // ── Measurement: paid visit requests nobody accepted ──

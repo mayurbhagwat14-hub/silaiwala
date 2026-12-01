@@ -1069,6 +1069,8 @@ exports.updateOrderStatus = asyncHandler(async (req, res, next) => {
         if (deliveryMethod === "manual") {
           order.pendingPartnerCandidates = [];
           order.dropoffDeliveryStatus = "pending";
+          // UI shows "our team is assigning a partner" instead of an endless "searching"
+          require("../../../utils/deliveryAssignment.js").setSearchState(order, "dropoff", "escalated", { fresh: true });
           order.trackingHistory.push({
             status: order.status,
             timestamp: new Date(),
