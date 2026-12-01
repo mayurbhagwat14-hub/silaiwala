@@ -5,9 +5,11 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
+// eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import { ArrowLeft, User, Loader2, X } from 'lucide-react';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const ME_COLORS = {
     primary: '#6A2A8C',
     primaryDark: '#55206F',
@@ -21,7 +23,7 @@ export const PageHeader = ({ title, onBack, right = null, backTo }) => {
     const navigate = useNavigate();
     const handleBack = onBack || (() => (backTo ? navigate(backTo) : navigate(-1)));
     return (
-        <header className="sticky top-0 z-30 flex items-center gap-3 bg-white/95 px-4 pt-app-navbar pb-3.5 backdrop-blur md:static md:bg-transparent md:px-0">
+        <header className="sticky top-0 z-30 mb-3 flex items-center gap-3 bg-white/95 px-4 pt-app-navbar pb-4 backdrop-blur md:static md:mb-4 md:bg-transparent md:px-0">
             <button
                 type="button"
                 onClick={handleBack}
@@ -43,6 +45,7 @@ export const Screen = ({ children, className = '' }) => (
     </div>
 );
 
+// eslint-disable-next-line no-unused-vars
 export const Card = ({ children, className = '', onClick, as: Tag = 'div' }) => (
     <Tag
         onClick={onClick}
