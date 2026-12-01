@@ -1,330 +1,283 @@
-import React, { useState, useEffect } from 'react';
-import {
-    Package,
-    IndianRupee,
-    ArrowUpRight,
-    MapPin,
-    Clock,
-    ChevronRight,
-    TrendingUp,
-    CheckCircle2,
-    Check,
-    X,
-    Navigation,
-    Loader2,
-    Store,
-    AlertCircle,
-    User,
-    ChevronLeft,
-    ShieldCheck,
-    PhoneCall,
-    Info,
-    Bell,
-    Wallet,
-    Star,
-    Box,
-    ScanLine,
-    Headset,
-    FileText,
-    ShieldAlert
-} from 'lucide-react';
-import { MdTwoWheeler } from "react-icons/md";
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
+import PullToRefresh from 'react-simple-pull-to-refresh';
+import { toast } from 'react-hot-toast';
+import {
+    Bell, ShieldAlert, IndianRupee, Package, CheckCircle2, ChevronRight, Navigation, MapPin, Clock,
+    RectangleEllipsis, Bike, Headset, CalendarClock, Wallet, TrendingUp, Gift,
+} from 'lucide-react';
 import useAuthStore from '../../../../store/authStore';
 import useSocketStore from '../../../../store/socketStore';
+import useBrandingStore from '../../../../store/brandingStore';
 import deliveryService from '../../services/deliveryService';
-import { Power } from 'lucide-react';
-import { toast } from 'react-hot-toast';
 import { isPendingAcceptanceTask, isAcceptedActiveTask } from '../../utils/taskStatus';
+import { getTaskStops } from '../../utils/taskStops';
+import { money, shortOrderId, area } from '../../utils/format';
+import { Card, Loading, Toggle } from '../../components/ui';
+
+const greeting = () => {
+    const h = new Date().getHours();
+    if (h < 12) return 'Good Morning';
+    if (h < 17) return 'Good Afternoon';
+    return 'Good Evening';
+};
+
+/** Small stylised route thumbnail used on the active delivery card */
+const RouteThumb = () => (
+    <svg viewBox="0 0 96 64" className="h-16 w-24 shrink-0 rounded-xl bg-[#F1EAF6]" aria-hidden="true">
+        <path d="M0 18h96M0 44h96M30 0v64M70 0v64" stroke="#fff" strokeWidth="5" />
+        <path d="M16 50 C 34 50, 34 26, 52 26 S 74 14, 80 14" fill="none" stroke="#6A2A8C" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="16" cy="50" r="4.5" fill="#6A2A8C" />
+        <circle cx="80" cy="14" r="5" fill="#E5243B" stroke="#fff" strokeWidth="2" />
+    </svg>
+);
+
+const StatCard = ({ icon: Icon, value, label, tint, onClick }) => (
+    <button type="button" onClick={onClick} className={`flex items-center gap-2 rounded-2xl p-2.5 text-left ring-1 ${tint}`}>
+        <Icon size={22} strokeWidth={1.9} className="shrink-0" />
+        <span className="min-w-0">
+            <span className="block text-[17px] font-bold leading-tight">{value}</span>
+            <span className="block text-[10.5px] leading-tight opacity-75">{label}</span>
+        </span>
+    </button>
+);
+
+const QuickAction = ({ icon: Icon, label, onClick }) => (
+    <button
+        type="button"
+        onClick={onClick}
+        className="flex flex-col items-center gap-1.5 rounded-2xl bg-white px-1 py-3.5 shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6] active:scale-[0.97]"
+    >
+        <Icon size={25} strokeWidth={1.7} className="text-[#6A2A8C]" />
+        <span className="text-center text-[11px] font-semibold leading-tight text-[#1E1529]">{label}</span>
+    </button>
+);
+
+const ProgressDonut = ({ percent }) => {
+    const r = 34;
+    const c = 2 * Math.PI * r;
+    return (
+        <div className="relative h-[88px] w-[88px] shrink-0">
+            <svg viewBox="0 0 88 88" className="h-full w-full -rotate-90">
+                <circle cx="44" cy="44" r={r} fill="none" stroke="#EEE2F6" strokeWidth="9" />
+                <circle cx="44" cy="44" r={r} fill="none" stroke="#6A2A8C" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - percent / 100)} />
+            </svg>
+            <span className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-[18px] font-bold leading-none">{percent}%</span>
+                <span className="mt-0.5 text-[9.5px] text-gray-500">Completion</span>
+            </span>
+        </div>
+    );
+};
 
 const DeliveryDashboard = () => {
     const navigate = useNavigate();
     const { socket } = useSocketStore();
-    const { isLoaded } = useOutletContext() || { isOnline: true, isLoaded: false };
     const { user } = useAuthStore();
-    const [loading, setLoading] = useState(true);
-    const [dashboardData, setDashboardData] = useState({
-        profile: null,
-        activeOrders: [],
-        availableOrders: [],
-        stats: {
-            activeTasks: 0,
-            earnings: 0,
-            totalPickups: 0
-        }
-    });
+    const appName = useBrandingStore((s) => s.appName) || 'Sewzella';
+    const { isOnline, toggleAvailability, unreadCount = 0, openSOS } = useOutletContext() || {};
 
-    const fetchDashboardData = async () => {
+    const [loading, setLoading] = useState(true);
+    const [stats, setStats] = useState({});
+    const [orders, setOrders] = useState([]);
+    const [available, setAvailable] = useState([]);
+
+    const load = useCallback(async () => {
         try {
-            const [statsRes, ordersRes, availableRes] = await Promise.all([
+            const [s, o, a] = await Promise.allSettled([
                 deliveryService.getStats(),
                 deliveryService.getAssignedOrders(),
-                deliveryService.getAvailableOrders()
+                deliveryService.getAvailableOrders(),
             ]);
-
-            if (statsRes.success && ordersRes.success && availableRes.success) {
-                setDashboardData({
-                    profile: {
-                        rating: statsRes.data.rating,
-                        isAvailable: statsRes.data.isAvailable,
-                        totalDeliveries: statsRes.data.totalDeliveries
-                    },
-                    activeOrders: ordersRes.data,
-                    availableOrders: availableRes.data,
-                    stats: {
-                        activeTasks: statsRes.data.activeDeliveries || ordersRes.data.length,
-                        earnings: statsRes.data.walletBalance || 0,
-                        totalPickups: statsRes.data.totalDeliveries,
-                        todayEarnings: statsRes.data.todayEarnings || 0,
-                        todayCount: statsRes.data.todayCount || 0,
-                        growth: statsRes.data.growth || 0
-                    }
-                });
-            }
-        } catch (error) {
-            import('axios').then(({ default: axios }) => {
-                if (!axios.isCancel(error)) {
-                    console.error('Error fetching dashboard data:', error);
-                }
-            });
+            if (s.status === 'fulfilled' && s.value?.success) setStats(s.value.data || {});
+            if (o.status === 'fulfilled' && o.value?.success) setOrders(o.value.data || []);
+            if (a.status === 'fulfilled' && a.value?.success) setAvailable(a.value.data || []);
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
     useEffect(() => {
-        fetchDashboardData();
+        load();
+        if (!socket) return undefined;
+        const refresh = () => load();
+        ['new_task', 'new_order', 'receive_new_order', 'new_notification', 'task_claimed'].forEach((e) => socket.on(e, refresh));
+        return () => ['new_task', 'new_order', 'receive_new_order', 'new_notification', 'task_claimed'].forEach((e) => socket.off(e, refresh));
+    }, [socket, load]);
 
-        const handleNewTask = () => {
-            toast.success('New delivery task available!', { icon: '🚚' });
-            fetchDashboardData();
-        };
+    const active = useMemo(() => orders.filter((t) => isAcceptedActiveTask(t, user)), [orders, user]);
+    const pending = useMemo(
+        () => orders.filter((t) => isPendingAcceptanceTask(t, user)).length + available.length,
+        [orders, available, user]
+    );
 
-        const handleNewNotification = (data) => {
-            if (data?.message) {
-                toast.success(data.message, { icon: '🔔' });
-            }
-            fetchDashboardData();
-        };
+    if (loading) return <Loading label="Loading dashboard…" />;
 
-        const handleTaskClaimed = () => fetchDashboardData();
+    const current = active[0] || null;
+    const stops = current ? getTaskStops(current) : null;
+    const completedToday = stats.todayCount || 0;
+    const assigned = active.length + pending;
+    const percent = completedToday + active.length > 0 ? Math.round((completedToday / (completedToday + active.length)) * 100) : 0;
+    const km = Number(current?.deliveryDistance) || null;
+    const name = user?.name || 'Partner';
 
-        if (socket) {
-            socket.on('new_task', handleNewTask);
-            socket.on('new_order', handleNewTask);
-            socket.on('receive_new_order', handleNewTask);
-            socket.on('new_notification', handleNewNotification);
-            socket.on('task_claimed', handleTaskClaimed);
+    const openActive = (suffix = '') => {
+        if (!current) {
+            toast('No active delivery right now', { icon: '📦' });
+            navigate('/delivery/tasks');
+            return;
         }
-
-        return () => {
-            if (socket) {
-                socket.off('new_task', handleNewTask);
-                socket.off('new_order', handleNewTask);
-                socket.off('receive_new_order', handleNewTask);
-                socket.off('new_notification', handleNewNotification);
-                socket.off('task_claimed', handleTaskClaimed);
-            }
-        };
-    }, [socket]);
-
-    if (loading) {
-        return (
-            <div className="min-h-[60vh] flex flex-col items-center justify-center space-y-4">
-                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Loading Dashboard...</p>
-            </div>
-        );
-    }
-
-    const { stats: dashboardStats, activeOrders, availableOrders, profile } = dashboardData;
-
-    const formatAddress = (addr) => {
-        if (!addr) return 'Address not specified';
-        if (typeof addr === 'string') return addr;
-        if (typeof addr === 'object') {
-            if (typeof addr.address === 'string' && addr.address) return addr.address;
-            const parts = [addr.street, addr.city, addr.state, addr.zipCode].filter(Boolean);
-            if (parts.length > 0) return parts.join(', ');
-            if (addr.receiverName || addr.name) return `${addr.receiverName || addr.name}${addr.phone ? ' (' + addr.phone + ')' : ''}`;
-        }
-        return 'Address not specified';
+        navigate(`/delivery/orders/${current.orderId || current._id}${suffix}`);
     };
-
-    const getTaskType = (task) => {
-        if (task.taskType === 'fabric-pickup') return 'Fabric Collection';
-        if (task.taskType === 'order-delivery') return 'Final Delivery';
-        if (task.status?.includes('fabric')) return 'Fabric Pickup';
-        return 'Dispatch Task';
-    };
-
-    // Home card: ONLY after Accept. Pending requests use the swipe popup only.
-    const activeTasksList = activeOrders.filter((t) => isAcceptedActiveTask(t, user));
-    const currentTask = activeTasksList[0] || null;
-    const hasPendingPopupOnly =
-        activeOrders.some((t) => isPendingAcceptanceTask(t, user)) || (availableOrders?.length > 0);
 
     return (
-        <div className="animate-in fade-in duration-700 bg-white min-h-screen pb-24 w-full pt-4">
-            <div className="px-5 space-y-6">
-                {/* Main Earnings Card */}
-                <div className="bg-gradient-to-br from-[#6B2F7E] to-[#843D9B] rounded-[24px] p-6 shadow-xl relative overflow-hidden mb-2">
-                    {/* Decorative Elements */}
-                    <div className="absolute right-0 top-0 w-40 h-40 bg-white/5 rounded-full blur-2xl -mr-10 -mt-10" />
-                    <div className="absolute left-10 bottom-0 w-32 h-32 bg-indigo-500/20 rounded-full blur-xl -mb-10" />
-                    
-                    <div className="relative z-10">
-                        <p className="text-[10px] font-black text-white/70 uppercase tracking-widest mb-1">Today's Amount</p>
-                        <h3 className="text-5xl font-black text-white mb-2 tracking-tighter">₹{dashboardStats.todayEarnings || 0}</h3>
-                        <p className="text-[11px] font-medium text-white/80 mb-6 max-w-[200px] leading-relaxed">
-                            Earnings will update once you complete a delivery task immediately.
-                        </p>
-                        
-                        <button onClick={() => navigate('/delivery/wallet')} className="bg-white text-[#843D9B] text-[10px] font-black uppercase tracking-widest px-5 py-2.5 rounded-full flex items-center gap-1 w-fit shadow-lg shadow-black/10 active:scale-95 transition-transform">
-                            VIEW DETAILS <ChevronRight size={14} />
+        <PullToRefresh onRefresh={load}>
+            <div className="min-h-[100dvh] bg-gradient-to-b from-[#F7F0FB] via-white to-white px-4 pb-28 pt-app-navbar">
+                {/* App bar */}
+                <div className="flex items-center justify-between">
+                    <div>
+                        <p className="text-[17px] font-bold leading-tight text-[#6A2A8C]">{appName}</p>
+                        <p className="text-[11.5px] text-gray-500">Delivery Partner</p>
+                    </div>
+                    <div className="flex items-center gap-1">
+                        <button type="button" onClick={openSOS} aria-label="Emergency SOS" className="flex h-10 w-10 items-center justify-center rounded-full text-rose-500 hover:bg-rose-50">
+                            <ShieldAlert size={21} />
                         </button>
-                    </div>
-
-                    {/* Floating accents */}
-                    <div className="absolute right-6 bottom-6 w-24 h-24 bg-[#5a246b] rounded-2xl rotate-12 opacity-50 backdrop-blur-sm border border-white/10 flex items-center justify-center shadow-2xl">
-                        <div className="w-4 h-4 rounded-full border-2 border-white/20" />
-                    </div>
-                    <div className="absolute right-24 bottom-4 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-yellow-900 font-bold text-xs shadow-lg rotate-12">
-                        ₹
-                    </div>
-                    <div className="absolute right-4 bottom-20 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center text-yellow-900 font-bold text-[10px] shadow-lg -rotate-12">
-                        ₹
+                        <button type="button" onClick={() => navigate('/delivery/notifications')} aria-label="Notifications" className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#6A2A8C] hover:bg-[#F5EEF9]">
+                            <Bell size={22} />
+                            {unreadCount > 0 && <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-rose-500" />}
+                        </button>
                     </div>
                 </div>
 
-                {/* Quick Stats Grid */}
-                <div className="grid grid-cols-4 gap-3 bg-white p-4 rounded-3xl shadow-sm border border-slate-100">
-                    <div className="flex flex-col items-center justify-center text-center space-y-1">
-                        <div className="w-10 h-10 bg-indigo-50 text-[#843D9B] rounded-2xl flex items-center justify-center mb-1 border border-indigo-100">
-                            <Box size={18} />
-                        </div>
-                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Today</span>
-                        <span className="text-sm font-black text-slate-900">{dashboardStats.todayCount || 0}</span>
-                        <span className="text-[8px] text-slate-500">Deliveries</span>
+                {/* Greeting */}
+                <Card className="mt-3 flex items-center gap-3 p-3.5">
+                    {user?.profileImage ? (
+                        <img src={user.profileImage} alt={name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
+                    ) : (
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6A2A8C] text-lg font-bold text-white">{name.charAt(0).toUpperCase()}</span>
+                    )}
+                    <div className="min-w-0 flex-1">
+                        <p className="text-[12px] text-gray-500">{greeting()},</p>
+                        <p className="truncate text-[16px] font-bold">{name} 👋</p>
                     </div>
-                    
-                    <div className="flex flex-col items-center justify-center text-center space-y-1">
-                        <div className="w-10 h-10 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mb-1 border border-amber-100">
-                            <Wallet size={18} />
-                        </div>
-                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Wallet</span>
-                        <span className="text-sm font-black text-slate-900">₹{dashboardStats.earnings || 0}</span>
-                        <span className="text-[8px] text-slate-500">Balance</span>
+                    <div className="flex flex-col items-end gap-1">
+                        <Toggle checked={Boolean(isOnline)} onChange={() => toggleAvailability?.()} label="Online status" />
+                        <span className={`text-[11px] font-semibold ${isOnline ? 'text-emerald-600' : 'text-gray-400'}`}>{isOnline ? 'Online' : 'Offline'}</span>
                     </div>
+                </Card>
 
-                    <div className="flex flex-col items-center justify-center text-center space-y-1">
-                        <div className="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-1 border border-emerald-100">
-                            <Package size={18} />
-                        </div>
-                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Total</span>
-                        <span className="text-sm font-black text-slate-900">{profile?.totalDeliveries || 0}</span>
-                        <span className="text-[8px] text-slate-500">Deliveries</span>
-                    </div>
-
-                    <div className="flex flex-col items-center justify-center text-center space-y-1">
-                        <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-1 border border-blue-100">
-                            <Star size={18} />
-                        </div>
-                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Rating</span>
-                        <span className="text-sm font-black text-slate-900">{profile?.rating || '4.8'}</span>
-                        <span className="text-[8px] text-emerald-500 font-bold">Excellent</span>
-                    </div>
+                {/* Stats */}
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                    <StatCard icon={IndianRupee} value={money(stats.todayEarnings)} label="Today's Earnings" tint="bg-[#F5EEF9] text-[#6A2A8C] ring-[#EADCF3]" onClick={() => navigate('/delivery/earnings')} />
+                    <StatCard icon={Package} value={assigned} label="Assigned Tasks" tint="bg-[#EAF8EF] text-emerald-700 ring-[#D3F0DD]" onClick={() => navigate('/delivery/tasks')} />
+                    <StatCard icon={CheckCircle2} value={completedToday} label="Completed" tint="bg-[#FFF4E5] text-[#C26A06] ring-[#FBE6C7]" onClick={() => navigate('/delivery/tasks?tab=completed')} />
                 </div>
 
-                {/* Active Dispatch — only after Accept (pending = swipe popup only) */}
-                {currentTask ? (
-                    <div 
-                        className="bg-white rounded-[2rem] p-5 border border-slate-100 shadow-sm relative overflow-hidden cursor-pointer"
-                        onClick={() => navigate(`/delivery/orders/${currentTask.orderId || currentTask._id}`)}
-                    >
-                        <div className="flex justify-between items-start mb-4">
-                            <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-[#843D9B] rounded-full animate-pulse"></div>
-                                <span className="text-[10px] font-black text-[#843D9B] bg-indigo-50 uppercase tracking-widest px-2 py-1 rounded-md">
-                                    Active Dispatch
-                                </span>
-                            </div>
-                            <div className="w-10 h-10 bg-indigo-50 text-[#843D9B] rounded-xl flex items-center justify-center border border-indigo-100">
-                                <MdTwoWheeler size={20} />
-                            </div>
+                {/* Active delivery */}
+                <button type="button" onClick={() => navigate('/delivery/tasks')} className="mt-5 flex w-full items-center justify-between">
+                    <h2 className="text-[15px] font-bold">Active Delivery</h2>
+                    <ChevronRight size={18} className="text-gray-400" />
+                </button>
+                {current ? (
+                    <Card className="mt-2 p-3.5">
+                        <div className="flex items-center justify-between">
+                            <p className="flex items-center gap-1.5 text-[14px] font-bold text-[#6A2A8C]"><Package size={16} /> #{shortOrderId(current)}</p>
+                            <span className="rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[11px] font-semibold text-[#6A2A8C]">In Progress</span>
                         </div>
-
-                        <h3 className="text-xl font-black text-slate-900 tracking-tight capitalize mb-6">{getTaskType(currentTask)}</h3>
-
-                        <div className="relative pl-6 space-y-6">
-                            <div className="absolute left-2.5 top-2 bottom-2 w-px bg-indigo-100 border-l border-dashed border-[#843D9B]/20"></div>
-                            
-                            {/* Source */}
-                            <div className="relative">
-                                <div className="absolute -left-[30px] top-1 w-4 h-4 bg-white border-2 border-[#843D9B] rounded-full flex items-center justify-center z-10 shadow-sm">
-                                    <div className="w-1.5 h-1.5 bg-[#843D9B] rounded-full"></div>
-                                </div>
-                                <div className="flex justify-between items-start gap-4">
-                                    <div>
-                                        <p className="text-[9px] font-black text-[#843D9B] uppercase tracking-widest mb-1">Pickup (Source)</p>
-                                        <p className="text-sm font-medium text-slate-600 leading-snug">
-                                            {(() => {
-                                                const isFabric = currentTask.taskType === 'fabric-pickup';
-                                                return isFabric ? formatAddress(currentTask.deliveryAddress) : formatAddress(currentTask.tailor?.location?.address);
-                                            })()}
-                                        </p>
+                        <div className="mt-3 flex gap-3">
+                            <div className="min-w-0 flex-1 space-y-2.5">
+                                <div className="flex gap-2">
+                                    <MapPin size={16} className="mt-0.5 shrink-0 text-[#6A2A8C]" />
+                                    <div className="min-w-0">
+                                        <p className="truncate text-[12.5px]"><b>Pickup:</b> {stops?.pickup?.name}</p>
+                                        <p className="truncate text-[11.5px] text-gray-500">{area(stops?.pickup?.address)}</p>
                                     </div>
-                                    <div className="bg-indigo-50 px-2 py-1 rounded text-[9px] font-black text-[#843D9B] shrink-0 uppercase tracking-widest">
-                                        Pickup
+                                </div>
+                                <div className="flex gap-2">
+                                    <MapPin size={16} className="mt-0.5 shrink-0 text-rose-500" />
+                                    <div className="min-w-0">
+                                        <p className="truncate text-[12.5px]"><b>Deliver to:</b> {stops?.dropoff?.name}</p>
+                                        <p className="truncate text-[11.5px] text-gray-500">{area(stops?.dropoff?.address)}</p>
                                     </div>
                                 </div>
                             </div>
-
-                            {/* Destination */}
-                            <div className="relative">
-                                <div className="absolute -left-[30px] top-1 w-4 h-4 bg-white border-2 border-[#843D9B] rounded-full flex items-center justify-center z-10 shadow-sm"></div>
-                                <div className="flex justify-between items-start gap-4">
-                                    <div>
-                                        <p className="text-[9px] font-black text-[#843D9B] uppercase tracking-widest mb-1">Drop-off (Destination)</p>
-                                        <p className="text-sm font-black text-slate-900 leading-snug mb-1">
-                                            {(() => {
-                                                const isFabric = currentTask.taskType === 'fabric-pickup';
-                                                return isFabric ? currentTask.tailor?.shopName : currentTask.customer?.name;
-                                            })()}
-                                        </p>
-                                        <p className="text-[11px] text-slate-500 font-medium leading-snug">
-                                            {(() => {
-                                                const isFabric = currentTask.taskType === 'fabric-pickup';
-                                                return isFabric ? formatAddress(currentTask.tailor?.location?.address) : formatAddress(currentTask.deliveryAddress);
-                                            })()}
-                                        </p>
-                                    </div>
-                                    <div className="bg-indigo-50 px-2 py-1 rounded text-[9px] font-black text-[#843D9B] shrink-0 uppercase tracking-widest">
-                                        Drop-off
-                                    </div>
-                                </div>
+                            <RouteThumb />
+                        </div>
+                        {km && (
+                            <div className="mt-3 flex items-center gap-4 border-t border-[#F3ECF7] pt-2.5 text-[12.5px] text-[#4B3A57]">
+                                <span className="flex items-center gap-1.5"><Navigation size={14} className="text-[#6A2A8C]" /> {km.toFixed(1)} km</span>
+                                <span className="flex items-center gap-1.5"><Clock size={14} className="text-[#6A2A8C]" /> ~{Math.round(km * 3) + 2} mins</span>
                             </div>
-                        </div>
-
-                        <button className="w-full bg-[#843D9B] text-white rounded-2xl py-4 mt-6 text-[11px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:bg-primary-dark transition-all active:scale-95 shadow-xl shadow-indigo-900/10">
-                            View Dispatch Details <ChevronRight size={14} />
-                        </button>
-                    </div>
-                ) : (
-                    <div className="bg-white rounded-[2rem] p-8 border border-slate-100 shadow-sm flex flex-col items-center justify-center text-center">
-                        <div className="w-16 h-16 bg-slate-50 text-slate-300 rounded-full flex items-center justify-center mb-4">
-                            <Package size={32} />
-                        </div>
-                        {hasPendingPopupOnly ? (
-                            <p className="text-slate-500 font-bold text-sm">
-                                New request waiting — swipe to accept on the popup.
-                            </p>
-                        ) : (
-                            <p className="text-slate-500 font-bold text-sm">No active tasks at the moment.</p>
                         )}
-                    </div>
+                        <button
+                            type="button"
+                            onClick={() => openActive('/tracking')}
+                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] py-3 text-[14px] font-semibold text-white hover:bg-[#55206F]"
+                        >
+                            <Navigation size={16} fill="currentColor" /> Navigate
+                        </button>
+                        <button type="button" onClick={() => openActive()} className="mt-1.5 w-full py-1.5 text-[12.5px] font-semibold text-[#6A2A8C]">
+                            View order details
+                        </button>
+                    </Card>
+                ) : (
+                    <Card className="mt-2 flex flex-col items-center px-6 py-7 text-center">
+                        <span className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5EEF9] text-[#6A2A8C]"><Package size={22} /></span>
+                        <p className="text-[14px] font-semibold">{pending > 0 ? `${pending} new request${pending > 1 ? 's' : ''} waiting` : 'No active delivery'}</p>
+                        <p className="mt-0.5 text-[12px] text-gray-500">
+                            {pending > 0 ? 'Open Tasks to accept one.' : isOnline ? 'New requests will pop up here.' : 'Go online to receive requests.'}
+                        </p>
+                        {pending > 0 && (
+                            <button type="button" onClick={() => navigate('/delivery/tasks?tab=pending')} className="mt-3 rounded-xl bg-[#6A2A8C] px-5 py-2.5 text-[13px] font-semibold text-white">
+                                View requests
+                            </button>
+                        )}
+                    </Card>
                 )}
+
+                {/* Quick actions */}
+                <h2 className="mt-5 text-[15px] font-bold">Quick Actions</h2>
+                <div className="mt-2 grid grid-cols-3 gap-2.5">
+                    <QuickAction icon={RectangleEllipsis} label="Enter OTP" onClick={() => openActive()} />
+                    <QuickAction icon={Bike} label="My Routes" onClick={() => navigate('/delivery/routes')} />
+                    <QuickAction icon={Headset} label="Help & Support" onClick={() => navigate('/delivery/support')} />
+                    <QuickAction icon={CalendarClock} label="Shift & Availability" onClick={() => navigate('/delivery/shift')} />
+                    <QuickAction icon={Wallet} label="Earnings" onClick={() => navigate('/delivery/earnings')} />
+                    <QuickAction icon={TrendingUp} label="Performance" onClick={() => navigate('/delivery/performance')} />
+                </div>
+
+                {/* Today's progress */}
+                <h2 className="mt-5 text-[15px] font-bold">Today's Progress</h2>
+                <Card className="mt-2 flex items-center gap-4 p-4">
+                    <ProgressDonut percent={percent} />
+                    <div className="flex-1 space-y-2 text-[13px]">
+                        {[
+                            ['Assigned', assigned, 'bg-[#6A2A8C]'],
+                            ['Completed', completedToday, 'bg-emerald-500'],
+                            ['Pending', pending, 'bg-amber-400'],
+                        ].map(([label, value, dot]) => (
+                            <div key={label} className="flex items-center justify-between">
+                                <span className="flex items-center gap-2 text-[#4B3A57]"><span className={`h-2.5 w-2.5 rounded-full ${dot}`} />{label}</span>
+                                <span className="font-bold">{value}</span>
+                            </div>
+                        ))}
+                    </div>
+                </Card>
+
+                <button
+                    type="button"
+                    onClick={() => navigate('/delivery/performance')}
+                    className="mt-4 flex w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#7B35A0] to-[#5A1F78] px-4 py-3.5 text-left text-white"
+                >
+                    <span>
+                        <span className="block text-[14px] font-bold">Complete More Deliveries</span>
+                        <span className="block text-[12px] text-white/80">Earn higher rewards &amp; better ratings</span>
+                    </span>
+                    <Gift size={30} strokeWidth={1.6} className="shrink-0 text-amber-300" />
+                </button>
             </div>
-        </div>
+        </PullToRefresh>
     );
 };
 

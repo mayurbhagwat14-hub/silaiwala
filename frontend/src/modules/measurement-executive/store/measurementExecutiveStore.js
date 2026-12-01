@@ -152,12 +152,29 @@ const useMeasurementStore = create((set, get) => ({
         }
     },
 
-    verifyOTP: async (id, otp) => {
-        try {
-            await api.post(`/measurement-executive/requests/${id}/verify-otp`, { otp });
-        } catch (error) {
-            throw error;
-        }
+    verifyOTP: async (id, otp, consents) => {
+        await api.post(`/measurement-executive/requests/${id}/verify-otp`, { otp, consents });
+    },
+
+    // Visit
+    markArrival: async (id) => {
+        const res = await api.put(`/measurement-executive/requests/${id}/arrive`);
+        return res.data?.data;
+    },
+
+    rescheduleRequest: async (id, payload) => {
+        const res = await api.put(`/measurement-executive/requests/${id}/reschedule`, payload);
+        return res.data?.data;
+    },
+
+    /** New + active + completed requests in one go (Appointments / Home / History) */
+    fetchAllRequests: async () => {
+        const get = (status) =>
+            api.get(`/measurement-executive/requests?status=${status}`)
+                .then((r) => r.data?.data || [])
+                .catch(() => []);
+        const [pending, active, completed] = await Promise.all([get('pending'), get('active'), get('completed')]);
+        return { pending, active, completed };
     },
 
     // Upload

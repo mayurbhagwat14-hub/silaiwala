@@ -11,6 +11,7 @@ import { cn } from '../../../utils/cn';
 import LiveDeliveryTracker from '../../../shared/components/LiveDeliveryTracker';
 import CustomerDropoffTracker from '../../../shared/components/CustomerDropoffTracker';
 import TailorLiveDeliveryTracker from '../../../shared/components/TailorLiveDeliveryTracker';
+import { getDeliveryView } from '../../../shared/utils/deliverySearchState';
 import toast from 'react-hot-toast';
 import MeasurementDetail from './MeasurementDetail';
 import MeasurementDataDisplay from '../../../components/Common/MeasurementDataDisplay';
@@ -399,6 +400,7 @@ const Orders = () => {
             if (data.pickupDeliveryStatus !== undefined) patch.pickupDeliveryStatus = data.pickupDeliveryStatus;
             if (data.dropoffDeliveryStatus !== undefined) patch.dropoffDeliveryStatus = data.dropoffDeliveryStatus;
             if (data.deliveryStatus !== undefined) patch.deliveryStatus = data.deliveryStatus;
+            if (data.deliverySearch !== undefined) patch.deliverySearch = data.deliverySearch;
             if (data.dropoffDeliveryOtp !== undefined) patch.dropoffDeliveryOtp = data.dropoffDeliveryOtp;
             if (data.pickupDeliveryOtp !== undefined) patch.pickupDeliveryOtp = data.pickupDeliveryOtp;
             if (data.dropoffOtpVerified !== undefined) patch.dropoffOtpVerified = data.dropoffOtpVerified;
@@ -1197,19 +1199,9 @@ const Orders = () => {
                     })()}
 
                     {(() => {
-                        const isPickupPhaseStatus = ['fabric-ready-for-pickup', 'fabric-picked-up'].includes(order.status);
-                        const isDropoffPhaseStatus = ['ready-for-delivery', 'out-for-delivery'].includes(order.status);
-                        const hasActivePickupPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.pickupDeliveryStatus);
-                        const hasActiveDropoffPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.dropoffDeliveryStatus);
-                        // Also show "Searching" state when partner has been notified (pending) but not yet accepted
-                        const isSearchingPickup = order.pickupDeliveryStatus === 'pending' || order.pickupDeliveryStatus === 'searching';
-                        const isSearchingDropoff = order.dropoffDeliveryStatus === 'pending' || order.dropoffDeliveryStatus === 'searching';
+                        const deliveryView = getDeliveryView(order);
 
-                        const isCustomerDelivering = order.fabricDeliveryPreference === 'customer' && order.status === 'accepted';
-                        const shouldShowForPickup = (isPickupPhaseStatus || hasActivePickupPartner || isSearchingPickup) && order.fabricDeliveryPreference === 'partner' || isCustomerDelivering;
-                        const shouldShowForDropoff = (isDropoffPhaseStatus || hasActiveDropoffPartner || isSearchingDropoff) && order.deliveryMethod !== 'self' && order.deliveryMethod !== 'shiprocket';
-
-                        if (order.status === 'out-for-delivery' && order.deliveryMethod === 'tailor') {
+                        if (deliveryView.kind === 'tailor-self') {
                             return <TailorLiveDeliveryTracker 
                                 order={order} 
                                 socket={socketInstance} 
@@ -1220,8 +1212,17 @@ const Orders = () => {
                             />;
                         }
 
-                        if (shouldShowForPickup || shouldShowForDropoff) {
-                            return <LiveDeliveryTracker order={order} socket={socketInstance} />;
+                        if (deliveryView.kind !== 'hidden') {
+                            return (
+                                <LiveDeliveryTracker
+                                    order={order}
+                                    socket={socketInstance}
+                                    onRetrySearch={async () => {
+                                        await api.post(`/orders/${order._id}/delivery/retry-search`);
+                                        await fetchOrders();
+                                    }}
+                                />
+                            );
                         }
                         return null;
                     })()}

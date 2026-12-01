@@ -173,6 +173,7 @@ exports.updateProfile = asyncHandler(async (req, res, next) => {
   const allowedFields = [
     "address", "serviceRadius", "profilePhoto", "aadharNumber",
     "emergencyContact", "bankDetails", "documents",
+    "workingDays", "workingHours",
   ];
 
   const updateData = {};
@@ -181,6 +182,26 @@ exports.updateProfile = asyncHandler(async (req, res, next) => {
       updateData[field] = req.body[field];
     }
   });
+
+  // Working schedule validation
+  if (updateData.workingDays !== undefined) {
+    const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    if (!Array.isArray(updateData.workingDays) || updateData.workingDays.some((d) => !DAYS.includes(d))) {
+      return next(new ErrorResponse("workingDays must be a list of mon…sun", 400));
+    }
+    updateData.workingDays = DAYS.filter((d) => updateData.workingDays.includes(d));
+  }
+  if (updateData.workingHours !== undefined) {
+    const { from, to } = updateData.workingHours || {};
+    const isTime = (t) => typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+    if (!isTime(from) || !isTime(to)) {
+      return next(new ErrorResponse("Working hours must be in HH:mm format", 400));
+    }
+    if (from >= to) {
+      return next(new ErrorResponse("Working hours 'From' must be earlier than 'To'", 400));
+    }
+    updateData.workingHours = { from, to };
+  }
 
   const profile = await MeasurementExecutive.findOneAndUpdate(
     { user: req.user.id },
@@ -549,6 +570,141 @@ exports.rejectRequest = asyncHandler(async (req, res, next) => {
 });
 
 // ───────────────────────────────────────────────────────────────────────────────
+// VISIT: ARRIVAL & RESCHEDULE
+// ───────────────────────────────────────────────────────────────────────────────
+
+/**
+ * @desc    Executive reached the customer's address ("Mark Arrival").
+ *          Does not change the request status — it only records the time and tells the customer.
+ * @route   PUT /api/v1/measurement-executive/requests/:id/arrive
+ * @access  Private (measurement_executive)
+ */
+exports.markArrival = asyncHandler(async (req, res, next) => {
+  const request = await MeasurementRequest.findById(req.params.id);
+  if (!request) return next(new ErrorResponse("Measurement request not found", 404));
+  if (request.executive?.toString() !== req.user.id) {
+    return next(new ErrorResponse("This request is not assigned to you", 403));
+  }
+  if (request.status !== "accepted") {
+    return next(new ErrorResponse("You can mark arrival only after accepting the visit", 400));
+  }
+
+  if (!request.arrivedAt) {
+    request.arrivedAt = new Date();
+    await request.save();
+
+    const order = await Order.findById(request.order).select("orderId trackingHistory status");
+    if (order) {
+      order.trackingHistory.push({
+        status: order.status,
+        message: "Measurement executive has arrived at your address.",
+        timestamp: new Date(),
+      });
+      await order.save();
+    }
+
+    const execUser = await User.findById(req.user.id).select("name").lean();
+    await sendNotification({
+      recipient: request.customer,
+      type: "MEASUREMENT_EXECUTIVE_ARRIVED",
+      title: "Measurement Executive Arrived 📍",
+      message: `${execUser?.name || "Your measurement executive"} has reached your address for order ${order?.orderId || ""}.`,
+      data: { orderId: order?._id, targetUrl: "/user/orders" },
+    });
+
+    const io = getIO();
+    if (io) {
+      const payload = { requestId: request._id, orderId: order?.orderId, arrivedAt: request.arrivedAt };
+      io.to(`user_${request.customer}`).emit("measurement_executive_arrived", payload);
+      if (order?._id) io.to(`order_${order._id}`).emit("measurement_executive_arrived", payload);
+    }
+  }
+
+  res.status(200).json({ success: true, message: "Arrival marked", data: request });
+});
+
+/**
+ * @desc    Move the visit to another date / time slot (before measurements are taken)
+ * @route   PUT /api/v1/measurement-executive/requests/:id/reschedule
+ * @body    { scheduledDate: "YYYY-MM-DD", scheduledTimeSlot: "10:00 AM - 12:00 PM", reason? }
+ * @access  Private (measurement_executive)
+ */
+exports.rescheduleRequest = asyncHandler(async (req, res, next) => {
+  const { scheduledDate, scheduledTimeSlot, reason } = req.body || {};
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(scheduledDate || "")) {
+    return next(new ErrorResponse("Please choose a valid date", 400));
+  }
+  if (!scheduledTimeSlot || typeof scheduledTimeSlot !== "string") {
+    return next(new ErrorResponse("Please choose a time slot", 400));
+  }
+  const todayStr = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  if (scheduledDate < todayStr) {
+    return next(new ErrorResponse("The new date can't be in the past", 400));
+  }
+
+  const request = await MeasurementRequest.findById(req.params.id);
+  if (!request) return next(new ErrorResponse("Measurement request not found", 404));
+  if (request.executive?.toString() !== req.user.id) {
+    return next(new ErrorResponse("This request is not assigned to you", 403));
+  }
+  if (!["assigned", "accepted"].includes(request.status)) {
+    return next(new ErrorResponse("This visit can no longer be rescheduled", 400));
+  }
+
+  request.rescheduleHistory.push({
+    fromDate: request.scheduledDate,
+    fromSlot: request.scheduledTimeSlot,
+    toDate: scheduledDate,
+    toSlot: scheduledTimeSlot,
+    reason: typeof reason === "string" ? reason.slice(0, 200) : undefined,
+  });
+  request.scheduledDate = scheduledDate;
+  request.scheduledTimeSlot = scheduledTimeSlot;
+  request.scheduledTime = null;
+  request.arrivedAt = null;
+  await request.save();
+
+  const label = `${scheduledDate} (${scheduledTimeSlot})`;
+  const order = await Order.findById(request.order);
+  if (order) {
+    order.scheduledDate = scheduledDate;
+    order.scheduledTimeSlot = scheduledTimeSlot;
+    order.trackingHistory.push({
+      status: order.status,
+      message: `Measurement visit rescheduled to ${label}${reason ? ` — ${reason}` : ""}.`,
+      timestamp: new Date(),
+    });
+    await order.save();
+  }
+
+  const notifyData = { orderId: order?._id, requestId: request._id };
+  await sendNotification({
+    recipient: request.customer,
+    type: "MEASUREMENT_RESCHEDULED",
+    title: "Measurement Visit Rescheduled 📅",
+    message: `Your measurement visit for order ${order?.orderId || ""} is now on ${label}.`,
+    data: { ...notifyData, targetUrl: "/user/orders" },
+  });
+  await sendNotification({
+    recipient: request.tailor,
+    type: "MEASUREMENT_RESCHEDULED",
+    title: "Measurement Visit Rescheduled",
+    message: `Measurement visit for order ${order?.orderId || ""} moved to ${label}.`,
+    data: { ...notifyData, targetUrl: "/orders" },
+  });
+
+  const io = getIO();
+  if (io && order) {
+    const payload = { orderId: order.orderId, _id: order._id, status: order.status, scheduledDate, scheduledTimeSlot };
+    io.to(`user_${request.customer}`).emit("order_status_updated", payload);
+    io.to(`user_${request.tailor}`).emit("order_status_updated", payload);
+  }
+
+  res.status(200).json({ success: true, message: `Visit rescheduled to ${label}`, data: request });
+});
+
+// ───────────────────────────────────────────────────────────────────────────────
 // OTP
 // ───────────────────────────────────────────────────────────────────────────────
 
@@ -666,6 +822,16 @@ exports.verifyOTP = asyncHandler(async (req, res, next) => {
   request.otpVerified = true;
   request.status = "otp_verified";
   request.otp = undefined; // Clear OTP after verification
+  // Consents ticked on the "Verify Customer" screen (optional for older app versions)
+  const { consents } = req.body;
+  if (consents && typeof consents === "object") {
+    request.consents = {
+      measurement: Boolean(consents.measurement),
+      privacy: Boolean(consents.privacy),
+      confirmation: Boolean(consents.confirmation),
+      acceptedAt: new Date(),
+    };
+  }
   await request.save();
 
   // Update order
@@ -1207,6 +1373,10 @@ exports.adminAssignExecutive = asyncHandler(async (req, res, next) => {
 exports.getDashboardStats = asyncHandler(async (req, res, next) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+  // Week starts on Monday
+  const weekStart = new Date(today);
+  weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
 
   let profile = await MeasurementExecutive.findOne({ user: req.user.id }).populate("user", "name email phoneNumber profileImage");
   if (!profile) {
@@ -1251,6 +1421,8 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
             _id: null,
             total: { $sum: "$amount" },
             today: { $sum: { $cond: [{ $gte: ["$createdAt", today] }, "$amount", 0] } },
+            week: { $sum: { $cond: [{ $gte: ["$createdAt", weekStart] }, "$amount", 0] } },
+            month: { $sum: { $cond: [{ $gte: ["$createdAt", monthStart] }, "$amount", 0] } },
           },
         },
       ]),
@@ -1274,6 +1446,8 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
       profile,
       stats: {
         todayEarnings,
+        weekEarnings: Math.round(earningsAgg[0]?.week || 0),
+        monthEarnings: Math.round(earningsAgg[0]?.month || 0),
         totalEarnings,
         totalPending,
         totalAccepted,

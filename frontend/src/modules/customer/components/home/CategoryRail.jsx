@@ -7,7 +7,7 @@ import { DressFormIcon, AlterationIcon, LehengaIcon, FlowerIcon, FabricIcon } fr
 const BagIcon = ({ size }) => <ShoppingBag size={size} strokeWidth={1.4} />;
 const MoreIcon = ({ size }) => <LayoutGrid size={size} strokeWidth={1.4} />;
 
-/** Quick shortcuts under the hero — seven fit in one row on a phone. */
+/** Quick shortcuts under the hero — horizontal slider, ~4.5 visible on a phone. */
 const ITEMS = [
     { label: 'Stitching', icon: DressFormIcon, to: '/user/services' },
     { label: 'Alteration', icon: AlterationIcon, to: '/user/alteration' },
@@ -22,26 +22,26 @@ const CategoryRail = () => {
     const navigate = useNavigate();
 
     return (
-        <section className="mt-5 px-2 md:px-6">
-            <div className="grid grid-cols-7 gap-0.5">
+        <section className="mt-5">
+            <div className="no-scrollbar flex snap-x snap-mandatory gap-1 overflow-x-auto scroll-px-4 px-4 pb-2 pt-2 md:scroll-px-6 md:px-6">
                 {ITEMS.map(({ label, icon: ItemIcon, to, badge }) => (
                     <motion.button
                         key={label}
                         type="button"
                         whileTap={{ scale: 0.92 }}
                         onClick={() => navigate(to)}
-                        className="flex min-w-0 flex-col items-center gap-1.5"
+                        className="flex w-[21%] min-w-[72px] max-w-[96px] shrink-0 snap-start flex-col items-center gap-2"
                     >
-                        <span className="relative flex h-[50px] w-[50px] items-center justify-center rounded-full bg-white text-[#6A2385] shadow-[0_8px_18px_-8px_rgba(90,31,110,0.35)] ring-1 ring-[#F3ECF7] sm:h-[64px] sm:w-[64px]">
-                            <ItemIcon size={28} />
+                        <span className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full bg-white text-[#6A2385] shadow-[0_8px_18px_-8px_rgba(90,31,110,0.35)] ring-1 ring-[#F3ECF7] sm:h-[68px] sm:w-[68px]">
+                            <ItemIcon size={30} />
                             {badge && (
-                                <span className="absolute -right-1.5 -top-1.5 rounded-full bg-[#E5243B] px-1.5 py-px text-[8.5px] font-bold text-white shadow">
+                                <span className="absolute -right-1 -top-1.5 rounded-full bg-[#E5243B] px-1.5 py-px text-[9px] font-bold text-white shadow">
                                     {badge}
                                 </span>
                             )}
                         </span>
-                        <span className="w-full whitespace-pre-line break-words text-center text-[9.5px] font-semibold leading-tight tracking-[-0.01em] text-[#1A1523] sm:text-[12px]">
-                            {label}
+                        <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight text-[#1A1523] sm:text-[12px]">
+                            {label.replace('\n', ' ')}
                         </span>
                     </motion.button>
                 ))}

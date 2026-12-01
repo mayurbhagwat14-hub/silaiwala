@@ -9,6 +9,7 @@ import { SOCKET_URL } from '../../../config/constants';
 import { getToken } from '../../../utils/auth';
 import OrderTrackingTimeline from '../components/OrderTrackingTimeline';
 import LiveDeliveryTracker from '../../../shared/components/LiveDeliveryTracker';
+import { shouldShowDeliveryWidget } from '../../../shared/utils/deliverySearchState';
 import { formatOrderItemsTitle } from '../../../utils/orderItems';
 import MeasurementDataDisplay from '../../../components/Common/MeasurementDataDisplay';
 
@@ -937,20 +938,9 @@ const AdminOrders = () => {
                                 </div>
 
                                 {/* Live Tracking */}
-                                {(() => {
-                                    const isPickupPhaseStatus = ['fabric-ready-for-pickup', 'fabric-picked-up'].includes(manageOrderData.status);
-                                    const isDropoffPhaseStatus = ['ready-for-delivery', 'out-for-delivery'].includes(manageOrderData.status);
-                                    const hasActivePickupPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(manageOrderData.pickupDeliveryStatus);
-                                    const hasActiveDropoffPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(manageOrderData.dropoffDeliveryStatus);
-
-                                    const shouldShowForPickup = (isPickupPhaseStatus || hasActivePickupPartner) && manageOrderData.fabricDeliveryPreference === 'partner';
-                                    const shouldShowForDropoff = isDropoffPhaseStatus || hasActiveDropoffPartner;
-
-                                    if (shouldShowForPickup || shouldShowForDropoff) {
-                                        return <LiveDeliveryTracker order={manageOrderData} socket={socketInstance} />;
-                                    }
-                                    return null;
-                                })()}
+                                {shouldShowDeliveryWidget(manageOrderData) && (
+                                    <LiveDeliveryTracker order={manageOrderData} socket={socketInstance} />
+                                )}
 
                                 {/* Order Items */}
                                 <div>

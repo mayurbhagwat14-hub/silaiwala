@@ -16,7 +16,63 @@ const toValidCoord = (loc) => {
   return { lat, lng };
 };
 
-const RIDER_BIKE_ICON = 'https://cdn-icons-png.flaticon.com/512/2972/2972185.png';
+// Rider on a scooter (inline, so the map never depends on a third-party image host)
+const RIDER_BIKE_ICON = `data:image/svg+xml;utf-8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="22" fill="#6A2A8C" fill-opacity="0.22"/>
+  <circle cx="24" cy="24" r="16" fill="#6A2A8C" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="17.5" cy="28.5" r="3" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="30.5" cy="28.5" r="3" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M17.5 28.5h6l3-7h3.5M26.5 21.5l4 7M21 21.5h4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`)}`;
+
+// Re-route only when the rider really moved or the route got old (saves Directions calls
+// and stops the map from jumping on every GPS tick)
+const REROUTE_DISTANCE_M = 120;
+const REROUTE_AFTER_MS = 60000;
+
+const metersBetween = (a, b) => {
+  if (!a || !b) return Infinity;
+  const R = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+
+/** Glides a marker from its last position to the new one instead of jumping */
+const useAnimatedPosition = (target, durationMs = 1000) => {
+  const [pos, setPos] = useState(target);
+  const fromRef = useRef(target);
+  const frameRef = useRef(null);
+
+  useEffect(() => {
+    if (!target) { setPos(null); fromRef.current = null; return undefined; }
+    const from = fromRef.current;
+    // First fix, or a big jump (e.g. GPS correction): place directly
+    if (!from || metersBetween(from, target) > 500) {
+      fromRef.current = target;
+      setPos(target);
+      return undefined;
+    }
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / durationMs);
+      const ease = t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2;
+      const next = { lat: from.lat + (target.lat - from.lat) * ease, lng: from.lng + (target.lng - from.lng) * ease };
+      fromRef.current = next;
+      setPos(next);
+      if (t < 1) frameRef.current = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameRef.current);
+  }, [target?.lat, target?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return pos;
+};
 
 const EXECUTIVE_MARKER_SVG = `data:image/svg+xml;utf-8,${encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
@@ -78,11 +134,23 @@ const DeliveryBoyLiveMap = ({
 
   const activeOrigin = toValidCoord(rawOrigin);
   const activeDest = toValidCoord(destination);
+  const animatedOrigin = useAnimatedPosition(activeOrigin);
+
+  // Where / when / to what the current route was computed
+  const lastRouteRef = useRef({ origin: null, at: 0, destKey: null });
+  const destKey = activeDest ? `${activeDest.lat.toFixed(5)},${activeDest.lng.toFixed(5)}` : destinationAddress || null;
 
   const runNavRoute = useCallback(async () => {
     if (!isLoaded || !window.google?.maps?.DirectionsService) return;
     if (!activeOrigin) return;
     if (!activeDest && !destinationAddress) return;
+
+    const last = lastRouteRef.current;
+    const sameDest = last.destKey === destKey;
+    const movedLittle = metersBetween(last.origin, activeOrigin) < REROUTE_DISTANCE_M;
+    const fresh = Date.now() - last.at < REROUTE_AFTER_MS;
+    if (sameDest && movedLittle && fresh) return;
+    lastRouteRef.current = { origin: activeOrigin, at: Date.now(), destKey };
 
     setIsCalculatingRoute(true);
     const directionsService = new window.google.maps.DirectionsService();
@@ -130,8 +198,9 @@ const DeliveryBoyLiveMap = ({
     activeDest?.lat,
     activeDest?.lng,
     destinationAddress,
+    destKey,
     isLoaded,
-  ]);
+  ]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     runNavRoute();
@@ -166,7 +235,16 @@ const DeliveryBoyLiveMap = ({
 
   const markerDest = routeEndLocation || activeDest;
 
-  // Fit bounds cleanly with comfortable padding
+  // Keep the moving rider on screen without re-fitting the whole route every GPS tick
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !activeOrigin || !window.google) return;
+    const bounds = map.getBounds?.();
+    if (bounds && !bounds.contains(activeOrigin)) map.panTo(activeOrigin);
+  }, [activeOrigin?.lat, activeOrigin?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Fit bounds cleanly with comfortable padding: on a new route, a new destination or "recenter"
+  const hasOrigin = Boolean(activeOrigin);
   useEffect(() => {
     if (!mapRef.current || !window.google) return;
 
@@ -201,7 +279,7 @@ const DeliveryBoyLiveMap = ({
         right: 70,
       });
     }
-  }, [directions, previewDirections, activeOrigin?.lat, activeOrigin?.lng, markerDest?.lat, markerDest?.lng, recenterKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [directions, previewDirections, hasOrigin, markerDest?.lat, markerDest?.lng, recenterKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!isLoaded) {
     return (
@@ -298,17 +376,17 @@ const DeliveryBoyLiveMap = ({
         )}
 
         {/* Active Origin / Moving Partner Marker */}
-        {activeOrigin && (
+        {animatedOrigin && (
           <Marker
-            position={activeOrigin}
+            position={animatedOrigin}
             icon={window.google ? {
               url: trackingType === 'measurement' ? EXECUTIVE_MARKER_SVG : RIDER_BIKE_ICON,
               scaledSize: trackingType === 'measurement'
                 ? new window.google.maps.Size(44, 44)
-                : new window.google.maps.Size(38, 38),
+                : new window.google.maps.Size(44, 44),
               anchor: trackingType === 'measurement'
                 ? new window.google.maps.Point(22, 22)
-                : new window.google.maps.Point(19, 19),
+                : new window.google.maps.Point(22, 22),
             } : undefined}
             zIndex={100}
           />

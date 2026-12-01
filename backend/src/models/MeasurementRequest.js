@@ -98,6 +98,26 @@ const measurementRequestSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    // Executive tapped "Mark Arrival" at the customer's address
+    arrivedAt: { type: Date, default: null },
+    // Every time the executive moved the visit to another date / slot
+    rescheduleHistory: [
+      {
+        fromDate: String,
+        fromSlot: String,
+        toDate: String,
+        toSlot: String,
+        reason: String,
+        at: { type: Date, default: Date.now },
+      },
+    ],
+    // Confirmed by the executive with the customer on the verification screen
+    consents: {
+      measurement: { type: Boolean, default: false },
+      privacy: { type: Boolean, default: false },
+      confirmation: { type: Boolean, default: false },
+      acceptedAt: { type: Date },
+    },
   },
   {
     timestamps: true,

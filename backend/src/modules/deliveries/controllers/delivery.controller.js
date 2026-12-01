@@ -46,7 +46,7 @@ exports.getMyProfile = asyncHandler(async (req, res, next) => {
  * @access  Private (Delivery)
  */
 exports.updateProfile = asyncHandler(async (req, res, next) => {
-  const { vehicleType, vehicleNumber, name, email, phoneNumber, bankDetails, emergencyContact, profileImage } = req.body;
+  const { vehicleType, vehicleNumber, vehicleModel, shift, name, email, phoneNumber, bankDetails, emergencyContact, profileImage } = req.body;
 
   let delivery = await Delivery.findOne({ user: req.user.id });
 
@@ -56,7 +56,20 @@ exports.updateProfile = asyncHandler(async (req, res, next) => {
 
   // Update Delivery fields
   if (vehicleType) delivery.vehicleType = vehicleType;
-  if (vehicleNumber) delivery.vehicleNumber = vehicleNumber;
+  if (vehicleNumber) delivery.vehicleNumber = String(vehicleNumber).toUpperCase();
+  if (vehicleModel !== undefined) delivery.vehicleModel = vehicleModel;
+  if (shift) {
+    const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    const isTime = (t) => typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+    const days = Array.isArray(shift.workingDays) ? shift.workingDays : null;
+    if (!days || days.some((d) => !DAYS.includes(d))) {
+      return next(new ErrorResponse("shift.workingDays must be a list of mon…sun", 400));
+    }
+    if (!isTime(shift.from) || !isTime(shift.to) || shift.from >= shift.to) {
+      return next(new ErrorResponse("Working hours must be HH:mm and 'from' before 'to'", 400));
+    }
+    delivery.shift = { workingDays: DAYS.filter((d) => days.includes(d)), from: shift.from, to: shift.to };
+  }
   if (bankDetails) {
     delivery.bankDetails = {
       ...delivery.bankDetails,
@@ -1476,6 +1489,12 @@ exports.acceptOrder = asyncHandler(async (req, res, next) => {
   const otherCandidates = (order.pendingPartnerCandidates || []).filter(c => c.toString() !== req.user.id);
   order.pendingPartnerCandidates = [];
   order.requestSentAt = undefined;
+  // Partner found → the "searching" card on customer/tailor screens switches to live tracking
+  require("../../../utils/deliveryAssignment.js").setSearchState(
+    order,
+    taskType === "fabric-pickup" ? "pickup" : "dropoff",
+    "idle"
+  );
 
   await order.save();
 
@@ -1567,15 +1586,20 @@ exports.submitDocuments = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Delivery profile not found", 404));
   }
 
-  // Update or append documents
-  // Documents should have structure { name: 'Aadhar', url: 'http://...' }
-  const formattedDocs = documents.map(doc => ({
-    name: doc.name,
-    url: doc.url,
-    status: 'pending'
-  }));
+  // Merge by document name: a re-uploaded file goes back to "pending",
+  // untouched documents keep their verification status.
+  const invalid = documents.find((doc) => !doc?.name || !doc?.url || /^blob:/.test(doc.url));
+  if (invalid) {
+    return next(new ErrorResponse("Each document needs a name and an uploaded file URL", 400));
+  }
+  const existing = new Map((delivery.documents || []).map((d) => [d.name, d]));
+  for (const doc of documents) {
+    const prev = existing.get(doc.name);
+    if (prev && prev.url === doc.url) continue;
+    existing.set(doc.name, { name: doc.name, url: doc.url, status: "pending" });
+  }
 
-  delivery.documents = formattedDocs;
+  delivery.documents = [...existing.values()];
   await delivery.save();
 
   res.status(200).json({
@@ -1624,6 +1648,20 @@ exports.rejectOrder = asyncHandler(async (req, res, next) => {
   if (!isAssignedHere) {
     return next(new ErrorResponse("You are not assigned to this order", 403));
   }
+  // "Reject this request" buttons (popup / task list / offer screen) send onlyIfPending.
+  // If this partner has already accepted the task, that must not silently drop it — only an
+  // explicit "Cancel trip" (no flag) may do that.
+  if (req.body?.onlyIfPending) {
+    const ACCEPTED = ["accepted", "reached-pickup", "picked-up", "reached-dropoff", "delivered"];
+    const alreadyMine =
+      (order.pickupPartner?.toString() === req.user.id && ACCEPTED.includes(order.pickupDeliveryStatus)) ||
+      (order.dropoffPartner?.toString() === req.user.id && ACCEPTED.includes(order.dropoffDeliveryStatus)) ||
+      (order.deliveryPartner?.toString() === req.user.id && ACCEPTED.includes(order.deliveryStatus));
+    if (alreadyMine) {
+      return next(new ErrorResponse("You already accepted this task — use Cancel Trip if you can't do it", 409));
+    }
+  }
+
   // Once the fabric / parcel is in hand the trip can't be dropped from the app
   const inHandStatuses = ["picked-up", "reached-dropoff", "delivered"];
   if (
@@ -1685,7 +1723,8 @@ exports.rejectOrder = asyncHandler(async (req, res, next) => {
       });
       await order.save();
       const { autoAssignDelivery } = require("../../../utils/deliveryAssignment.js");
-      await autoAssignDelivery(order._id, cycle);
+      // Keep the current (possibly widened) radius instead of shrinking back to the default
+      await autoAssignDelivery(order._id, cycle, { radiusM: order.currentSearchRadius });
     } catch (reassignErr) {
       console.error("Re-assignment after reject failed:", reassignErr.message);
     }
@@ -1822,6 +1861,12 @@ exports.completeDeliveryFlow = asyncHandler(async (req, res, next) => {
   try {
 
   const { otp: rawOtp, openBoxPhoto, deliveryProofPhoto, paymentMethod } = req.body;
+  // Optional: receiver signature + note from the "Delivery Proof" screen
+  const deliverySignature =
+    typeof req.body.signature === "string" && req.body.signature.startsWith("data:image/") && req.body.signature.length < 600000
+      ? req.body.signature
+      : undefined;
+  const deliveryNote = typeof req.body.note === "string" ? req.body.note.trim().slice(0, 300) : undefined;
   const otp = String(rawOtp || '').trim();
   if (!otp) {
       await session.abortTransaction();
@@ -1968,6 +2013,8 @@ exports.completeDeliveryFlow = asyncHandler(async (req, res, next) => {
     order.deliveryPartner = null;
 
     if (deliveryProofPhoto) order.deliveryProof = deliveryProofPhoto;
+    if (deliverySignature) order.deliverySignature = deliverySignature;
+    if (deliveryNote) order.deliveryNote = deliveryNote;
     
     // Credit Wallet for Pickup
     await creditDeliveryWallet(req.user.id, earnings, `Earnings for Pickup of order ${order.orderId}`);
@@ -2017,6 +2064,8 @@ exports.completeDeliveryFlow = asyncHandler(async (req, res, next) => {
       order.pendingPartnerCandidates = [];
 
       if (deliveryProofPhoto) order.deliveryProof = deliveryProofPhoto;
+      if (deliverySignature) order.deliverySignature = deliverySignature;
+      if (deliveryNote) order.deliveryNote = deliveryNote;
       
       // Credit Wallet for Fabric Delivery Trip
       await creditDeliveryWallet(req.user.id, earnings, `Earnings for Fabric Delivery of order ${order.orderId}`);
@@ -2089,6 +2138,8 @@ exports.completeDeliveryFlow = asyncHandler(async (req, res, next) => {
       order.deliveredAt = new Date();
       
       if (deliveryProofPhoto) order.deliveryProof = deliveryProofPhoto;
+      if (deliverySignature) order.deliverySignature = deliverySignature;
+      if (deliveryNote) order.deliveryNote = deliveryNote;
 
       // Credit Wallet for Final Dropoff
       await creditDeliveryWallet(req.user.id, earnings, `Earnings for Delivery of order ${order.orderId}`);
@@ -2259,3 +2310,70 @@ exports.completeDeliveryFlow = asyncHandler(async (req, res, next) => {
   }
 });
 
+
+/**
+ * @desc    Performance + earnings history for the partner app
+ *          (Performance screen and Earnings History screen).
+ * @route   GET /api/v1/deliveries/insights
+ * @access  Private (Delivery)
+ *
+ * Response:
+ *   performance: { rating, totalDeliveries, monthDeliveries, declined, completionRate }
+ *   earnings: { daily: [{ key, amount, count }] (14 days), weekly: (8 weeks), monthly: (6 months), monthTotal }
+ */
+exports.getInsights = asyncHandler(async (req, res, next) => {
+  const WalletTransaction = require("../../../models/WalletTransaction.js");
+  const userId = new mongoose.Types.ObjectId(req.user.id);
+  const TZ = "Asia/Kolkata";
+
+  const delivery = await Delivery.findOne({ user: req.user.id }).select("rating totalDeliveries").lean();
+  if (!delivery) return next(new ErrorResponse("Delivery profile not found", 404));
+
+  const DONE = ["delivered", "fabric-delivered", "fabric-received", "order-completed", "product-delivered"];
+  const mine = { $or: [{ deliveryPartner: userId }, { pickupPartner: userId }, { dropoffPartner: userId }] };
+  const monthStart = new Date();
+  monthStart.setDate(1);
+  monthStart.setHours(0, 0, 0, 0);
+
+  const [completed, monthDeliveries, declined] = await Promise.all([
+    Order.countDocuments({ ...mine, status: { $in: DONE } }),
+    Order.countDocuments({ ...mine, status: { $in: DONE }, updatedAt: { $gte: monthStart } }),
+    Order.countDocuments({ rejectedBy: userId }),
+  ]);
+  const totalDeliveries = Math.max(completed, delivery.totalDeliveries || 0);
+  const completionRate = totalDeliveries + declined > 0
+    ? Math.round((totalDeliveries / (totalDeliveries + declined)) * 100)
+    : 100;
+
+  // Earnings credited to the wallet, grouped by local day / ISO week / month
+  const since = new Date();
+  since.setMonth(since.getMonth() - 6);
+  const credits = { user: userId, type: "credit", category: { $in: ["order_earnings", "delivery_earnings"] }, createdAt: { $gte: since } };
+  const group = (format) => WalletTransaction.aggregate([
+    { $match: credits },
+    { $group: { _id: { $dateToString: { format, date: "$createdAt", timezone: TZ } }, amount: { $sum: "$amount" }, count: { $sum: 1 } } },
+    { $sort: { _id: -1 } },
+  ]);
+  const [daily, weekly, monthly] = await Promise.all([group("%Y-%m-%d"), group("%G-W%V"), group("%Y-%m")]);
+  const shape = (rows, n) => rows.slice(0, n).map((r) => ({ key: r._id, amount: Math.round(r.amount), count: r.count }));
+  const thisMonthKey = new Date().toLocaleDateString("en-CA", { timeZone: TZ }).slice(0, 7);
+
+  res.status(200).json({
+    success: true,
+    data: {
+      performance: {
+        rating: delivery.rating || 0,
+        totalDeliveries,
+        monthDeliveries,
+        declined,
+        completionRate,
+      },
+      earnings: {
+        daily: shape(daily, 14),
+        weekly: shape(weekly, 8),
+        monthly: shape(monthly, 6),
+        monthTotal: Math.round(monthly.find((m) => m._id === thisMonthKey)?.amount || 0),
+      },
+    },
+  });
+});

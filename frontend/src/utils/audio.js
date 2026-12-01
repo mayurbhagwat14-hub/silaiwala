@@ -1,4 +1,13 @@
+/** Per-app mute switch, set from the partner apps' Settings screen */
+export const isNotificationSoundMuted = (role) => {
+    try { return localStorage.getItem(`notif_sound_muted_${role}`) === '1'; } catch { return false; }
+};
+export const setNotificationSoundMuted = (role, muted) => {
+    try { localStorage.setItem(`notif_sound_muted_${role}`, muted ? '1' : '0'); } catch { /* storage blocked */ }
+};
+
 export const playNotificationSound = (role = 'customer') => {
+    if (isNotificationSoundMuted(role)) return;
     try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!AudioContext) return;

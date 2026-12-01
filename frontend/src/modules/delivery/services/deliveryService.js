@@ -1,5 +1,11 @@
 import api from '../../../utils/api';
 
+/** Tell every screen (e.g. the new-task popup) that this task is now mine */
+export const announceTaskAccepted = (...ids) => {
+    const list = ids.flatMap((v) => (v && typeof v === 'object' ? [v._id, v.orderId] : [v])).filter(Boolean).map(String);
+    try { window.dispatchEvent(new CustomEvent('delivery:task-accepted', { detail: { ids: list } })); } catch { /* no window */ }
+};
+
 const deliveryService = {
     // Profile
     getProfile: async () => {
@@ -25,6 +31,20 @@ const deliveryService = {
     getStats: async () => {
         const response = await api.get('/deliveries/stats');
         return response.data;
+    },
+
+    /** { performance, earnings: { daily, weekly, monthly, monthTotal } } */
+    getInsights: async () => {
+        const response = await api.get('/deliveries/insights');
+        return response.data;
+    },
+
+    /** Upload one image (KYC, vehicle docs) → URL */
+    uploadImage: async (file) => {
+        const formData = new FormData();
+        formData.append('image', file);
+        const response = await api.post('/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+        return response.data?.data;
     },
 
     // Orders

@@ -297,17 +297,21 @@ export const useDeliveryAuthStore = create(
       },
       _lastLocationUpdate: 0,
       updateLocation: async (latitude, longitude, eta, distanceRemaining, address = null) => {
+        // The web app signs in through authStore, so `deliveryBoy` may be empty here —
+        // still send the position (customers track the rider from it). Skip only when we
+        // know the partner is offline.
         const current = get().deliveryBoy;
-        if (!current || current.status === 'offline') return;
+        if (current?.status === 'offline') return;
+        if (!Number.isFinite(Number(latitude)) || !Number.isFinite(Number(longitude))) return;
         // Throttle: max once per 5 seconds for smoother live tracking
         const now = Date.now();
-        if (now - get()._lastLocationUpdate < 5000) return;
+        if (now - (get()._lastLocationUpdate || 0) < 5000) return;
         set({ _lastLocationUpdate: now });
         try {
           const payload = { lat: latitude, lng: longitude, eta, distanceRemaining };
           if (address) payload.address = address;
           const res = await api.patch('/deliveries/status', payload);
-          set({ deliveryBoy: normalizeDeliveryBoy({ ...current, ...(res.data || res) }) });
+          if (current) set({ deliveryBoy: normalizeDeliveryBoy({ ...current, ...(res.data || res) }) });
         } catch (e) { console.error("Location Update Failed", e); }
       },
 
@@ -367,6 +371,7 @@ export const useDeliveryAuthStore = create(
         set({ isUpdatingOrderStatus: true });
         try {
           const res = await api.post(`/deliveries/orders/${id}/accept`, opt);
+          announceTaskAccepted(id, res.data?.data);
           const payload = res.data?.data || res.data || res;
           const order = normalizeOrder(payload.order || payload);
 
@@ -385,7 +390,8 @@ export const useDeliveryAuthStore = create(
       rejectOrder: async (id) => {
         set({ isUpdatingOrderStatus: true });
         try {
-          const res = await api.post(`/deliveries/orders/${id}/reject`);
+          // Declining an offer must never drop a task I already accepted (see backend onlyIfPending)
+          const res = await api.post(`/deliveries/orders/${id}/reject`, { onlyIfPending: true });
           // Remove order from active orders list locally
           set({
             orders: get().orders.filter(o => o.id !== id),
@@ -460,10 +466,10 @@ export const useDeliveryAuthStore = create(
           set({ isUpdatingOrderStatus: false, selectedOrder: order }); return data;
         } catch (e) { set({ isUpdatingOrderStatus: false }); throw e; }
       },
-      completeDeliveryFlow: async (id, { otp, openBoxPhoto, deliveryProofPhoto, paymentMethod }) => {
+      completeDeliveryFlow: async (id, { otp, openBoxPhoto, deliveryProofPhoto, paymentMethod, signature, note }) => {
         set({ isUpdatingOrderStatus: true });
         try {
-          const res = await api.patch(`/deliveries/orders/${id}/complete`, { otp, openBoxPhoto, deliveryProofPhoto, paymentMethod });
+          const res = await api.patch(`/deliveries/orders/${id}/complete`, { otp, openBoxPhoto, deliveryProofPhoto, paymentMethod, signature, note });
           const data = res.data?.data || res.data || res;
           const order = normalizeOrder(data.order || data);
           if (data.rider) set({ deliveryBoy: normalizeDeliveryBoy({ ...get().deliveryBoy, ...data.rider }) });

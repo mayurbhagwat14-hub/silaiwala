@@ -8,10 +8,7 @@ import {
     ArrowLeft,
     Check,
     RotateCcw,
-    SlidersHorizontal,
-    Info,
-    ChevronLeft,
-    Pencil
+    ChevronLeft
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -163,18 +160,20 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
     }, [categoryName, catalogAddons, selectedCustomizations]);
 
     const [isStudioOpen, setIsStudioOpen] = useState(false);
+    // Full-size preview of a catalog option: { slotKey, opt }
+    const [preview, setPreview] = useState(null);
     const [activeSlotKey, setActiveSlotKey] = useState(() => availableSlots[0]?.key || 'neck');
 
     // Lock body scroll when studio modal is open
     useEffect(() => {
-        if (isStudioOpen) {
+        if (isStudioOpen || preview) {
             const originalOverflow = document.body.style.overflow;
             document.body.style.overflow = 'hidden';
             return () => {
                 document.body.style.overflow = originalOverflow;
             };
         }
-    }, [isStudioOpen]);
+    }, [isStudioOpen, preview]);
 
     // Keep activeSlotKey synchronized with availableSlots
     useEffect(() => {
@@ -293,31 +292,27 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
     return (
         <>
             {/* 1. In-page "Detailed Customizations": each slot with its catalog options as picture tiles */}
-            <div className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
-                <div className="mb-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
-                            <SlidersHorizontal size={18} />
-                        </span>
-                        <div className="min-w-0">
-                            <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Detailed Customizations</h3>
-                            <p className="text-[11.5px] text-gray-500">
-                                {totalActiveCount > 0 ? `${totalActiveCount} selected${totalCustomizationPrice > 0 ? ` · +₹${totalCustomizationPrice}` : ''}` : 'Choose neck, sleeves, work and more'}
-                            </p>
-                        </div>
+            <div className="rounded-[20px] bg-white p-3.5 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+                <div className="mb-1 flex items-baseline justify-between gap-3">
+                    <div className="min-w-0">
+                        <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Detailed Customizations</h3>
+                        <p className="mt-0.5 text-[11.5px] text-gray-500">
+                            {totalActiveCount > 0
+                                ? <span className="font-semibold text-[#6A2385]">{totalActiveCount} selected{totalCustomizationPrice > 0 ? ` · +₹${totalCustomizationPrice}` : ''}</span>
+                                : 'Tap a style to add it to your outfit'}
+                        </p>
                     </div>
                     <button
                         type="button"
                         onClick={() => openStudioAtSlot(availableSlots[0].key)}
-                        className="flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] transition-colors hover:bg-[#F8F1FB] cursor-pointer"
+                        className="shrink-0 text-[12px] font-semibold text-[#6A2385] hover:underline cursor-pointer"
                     >
-                        <Pencil size={12} /> Edit All
+                        Edit all
                     </button>
                 </div>
 
                 <div className="divide-y divide-[#F3ECF7]">
                     {availableSlots.map((slot) => {
-                        const SlotIcon = slot.Icon || Scissors;
                         const slotData = selectedCustomizations[slot.key] || { name: '', price: 0, refImage: '', enabled: false };
                         const isSelected = slotData.enabled && (slotData.name || slotData.refImage || slotData.notes);
                         const optional = ['embroidery', 'lacePiping', 'lining'].includes(slot.key);
@@ -326,65 +321,154 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                             if (isStyleAddon || a.customizationType !== slot.key || a.isActive === false) return false;
                             return matchesCategory(a.category, categoryName);
                         });
+                        const customChosen = isSelected && slotData.isCustom;
 
                         return (
-                            <div key={slot.key} className="py-2.5 first:pt-0 last:pb-0">
+                            <div key={slot.key} className="flex items-start gap-3 py-3">
+                                {/* Slot name + current choice */}
                                 <button
                                     type="button"
                                     onClick={() => openStudioAtSlot(slot.key)}
-                                    className="flex w-full items-center gap-2.5 text-left cursor-pointer"
+                                    className="w-[86px] shrink-0 pt-1 text-left cursor-pointer"
                                 >
-                                    <SlotIcon className="h-5 w-5 shrink-0 text-[#6A2385]" strokeWidth={1.8} />
-                                    <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-[#1A1523]">
-                                        {slot.label}
-                                        {optional && <span className="ml-1 text-[11px] font-medium text-gray-400">(Optional)</span>}
-                                    </span>
-                                    <span className="flex min-w-0 shrink items-center gap-0.5 text-[12px] font-semibold text-[#6A2385]">
-                                        <span className="truncate">
-                                            {isSelected ? (slotData.name || 'Custom') : 'Select'}
-                                            {isSelected && slotData.price > 0 ? ` (+₹${slotData.price})` : ''}
-                                        </span>
-                                        <ChevronRight size={15} className="shrink-0" />
-                                    </span>
+                                    <p className="text-[13px] font-bold leading-tight text-[#1A1523]">{slot.label}</p>
+                                    <p className={`mt-1 line-clamp-2 text-[10.5px] leading-snug ${isSelected ? 'font-semibold text-[#6A2385]' : 'text-gray-400'}`}>
+                                        {isSelected
+                                            ? `${slotData.name || 'Custom'}${slotData.price > 0 ? ` · +₹${slotData.price}` : ''}`
+                                            : optional ? 'Optional' : 'Not selected'}
+                                    </p>
                                 </button>
 
-                                {options.length > 0 && (
-                                    <div className="no-scrollbar -mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-0.5">
-                                        {options.map((opt) => {
-                                            const chosen = slotData.enabled && !slotData.isCustom && slotData.name === opt.name;
-                                            return (
-                                                <button
-                                                    key={opt._id || opt.name}
-                                                    type="button"
-                                                    onClick={() => handleSelectCatalogOption(slot.key, opt)}
-                                                    className={`relative w-[66px] shrink-0 overflow-hidden rounded-xl bg-white text-center transition-all cursor-pointer ${chosen ? 'ring-[1.5px] ring-[#CBA8DD]' : 'ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}
-                                                >
-                                                    <div className="aspect-square bg-[#FBF7FD]">
+                                {/* Options */}
+                                <div className="no-scrollbar -my-1 flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 pr-1">
+                                    {options.map((opt) => {
+                                        const chosen = slotData.enabled && !slotData.isCustom && slotData.name === opt.name;
+                                        return (
+                                            <div key={opt._id || opt.name} className="w-[62px] shrink-0 text-center">
+                                                <div className={`relative h-[62px] w-[62px] overflow-hidden rounded-xl bg-[#FBF7FD] transition-all ${chosen ? 'ring-2 ring-[#6A2385]' : 'ring-1 ring-[#EFE8F4] hover:ring-[#D9C2E6]'}`}>
+                                                    {/* Tap image → full-size preview */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => (opt.image ? setPreview({ slotKey: slot.key, opt }) : handleSelectCatalogOption(slot.key, opt))}
+                                                        className="block h-full w-full cursor-zoom-in"
+                                                        aria-label={`View ${opt.name}`}
+                                                    >
                                                         {opt.image ? (
                                                             <img src={opt.image} alt={opt.name} className="h-full w-full object-cover" />
                                                         ) : (
-                                                            <span className="flex h-full w-full items-center justify-center text-[#C9A8D8]"><SlotIcon className="h-6 w-6" /></span>
+                                                            <span className="flex h-full w-full items-center justify-center text-[18px] font-bold text-[#C9A8D8]">
+                                                                {(opt.name || '?').charAt(0).toUpperCase()}
+                                                            </span>
                                                         )}
-                                                    </div>
-                                                    <p className={`truncate px-1 py-1 text-[10px] font-semibold ${chosen ? 'bg-[#F3E9F8] text-[#5A1A78]' : 'text-[#2A1F33]'}`}>{opt.name}</p>
-                                                    {Number(opt.price) > 0 && (
-                                                        <span className="absolute left-1 top-1 rounded-md bg-white/95 px-1 text-[9px] font-bold text-[#6A2385] shadow-sm">+₹{opt.price}</span>
-                                                    )}
-                                                    {chosen && (
-                                                        <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#6A2385] text-white">
-                                                            <Check size={10} strokeWidth={3} />
+                                                    </button>
+                                                    {/* Tap circle → select / unselect */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleSelectCatalogOption(slot.key, opt)}
+                                                        aria-label={chosen ? `Remove ${opt.name}` : `Select ${opt.name}`}
+                                                        className="absolute right-0 top-0 p-1 cursor-pointer"
+                                                    >
+                                                        <span className={`flex h-[18px] w-[18px] items-center justify-center rounded-full shadow-sm ${chosen ? 'bg-[#6A2385] text-white' : 'bg-white/90 ring-1 ring-[#D9C2E6]'}`}>
+                                                            {chosen && <Check size={11} strokeWidth={3} />}
                                                         </span>
-                                                    )}
+                                                    </button>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleSelectCatalogOption(slot.key, opt)}
+                                                    className="w-full cursor-pointer"
+                                                >
+                                                    <p className={`mt-1 truncate text-[10px] font-semibold capitalize leading-tight ${chosen ? 'text-[#5A1A78]' : 'text-[#2A1F33]'}`}>
+                                                        {(opt.name || '').toLowerCase()}
+                                                    </p>
+                                                    <p className="text-[9.5px] font-medium leading-tight text-gray-500">
+                                                        {Number(opt.price) > 0 ? `+₹${opt.price}` : 'Free'}
+                                                    </p>
                                                 </button>
-                                            );
-                                        })}
-                                    </div>
-                                )}
+                                            </div>
+                                        );
+                                    })}
+
+                                    {/* Describe your own */}
+                                    <button
+                                        type="button"
+                                        onClick={() => openStudioAtSlot(slot.key)}
+                                        className="w-[62px] shrink-0 text-center cursor-pointer"
+                                    >
+                                        <div className={`flex h-[62px] w-[62px] items-center justify-center rounded-xl border border-dashed text-[22px] font-light ${customChosen ? 'border-[#6A2385] bg-[#F3E9F8] text-[#6A2385]' : 'border-[#D9C2E6] text-[#A77BBE] hover:bg-[#FBF7FD]'}`}>
+                                            {customChosen ? <Check size={18} strokeWidth={2.5} /> : '+'}
+                                        </div>
+                                        <p className="mt-1 text-[10px] font-semibold leading-tight text-[#6A2385]">Custom</p>
+                                    </button>
+                                </div>
                             </div>
                         );
                     })}
                 </div>
             </div>
+
+            {/* 1b. Full-size option preview (tap on an option image) */}
+            <AnimatePresence>
+                {preview && (() => {
+                    const { slotKey, opt } = preview;
+                    const slotLabel = CUSTOMIZATION_SLOTS.find((s) => s.key === slotKey)?.label;
+                    const current = selectedCustomizations[slotKey];
+                    const chosen = Boolean(current?.enabled && !current.isCustom && current.name === opt.name);
+                    return (
+                        <motion.div
+                            key="option-preview"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setPreview(null)}
+                            onKeyDown={(e) => e.key === 'Escape' && setPreview(null)}
+                            tabIndex={-1}
+                            ref={(el) => el?.focus()}
+                            className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-black/85 p-4 outline-none"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={opt.name}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setPreview(null)}
+                                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 cursor-pointer"
+                                aria-label="Close preview"
+                            >
+                                <X size={20} />
+                            </button>
+
+                            <motion.img
+                                initial={{ scale: 0.94 }}
+                                animate={{ scale: 1 }}
+                                exit={{ scale: 0.94 }}
+                                src={opt.image}
+                                alt={opt.name}
+                                onClick={(e) => e.stopPropagation()}
+                                className="max-h-[68vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+                            />
+
+                            <div
+                                onClick={(e) => e.stopPropagation()}
+                                className="mt-4 flex w-full max-w-sm items-center justify-between gap-3 rounded-2xl bg-white p-3"
+                            >
+                                <div className="min-w-0">
+                                    {slotLabel && <p className="text-[10.5px] font-medium text-gray-500">{slotLabel}</p>}
+                                    <p className="truncate text-[14px] font-bold capitalize text-[#1A1523]">{(opt.name || '').toLowerCase()}</p>
+                                    <p className="text-[12px] font-semibold text-[#6A2385]">{Number(opt.price) > 0 ? `+₹${opt.price}` : 'Free'}</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => { handleSelectCatalogOption(slotKey, opt); setPreview(null); }}
+                                    className={`shrink-0 rounded-full px-5 py-2.5 text-[13px] font-bold cursor-pointer ${chosen ? 'bg-[#F3E9F8] text-[#6A2385]' : 'bg-[#6A2385] text-white'}`}
+                                >
+                                    {chosen ? 'Remove' : 'Select'}
+                                </button>
+                            </div>
+                        </motion.div>
+                    );
+                })()}
+            </AnimatePresence>
 
             {/* 2. Ultra-Aesthetic Full-Page Customization Studio Modal */}
             <AnimatePresence>

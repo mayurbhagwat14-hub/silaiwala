@@ -16,6 +16,7 @@ import { SOCKET_URL } from '../../../config/constants';
 import { getToken } from '../../../utils/auth';
 import ReviewModal from '../components/orders/ReviewModal';
 import LiveDeliveryTracker from '../../../shared/components/LiveDeliveryTracker';
+import { shouldShowDeliveryWidget } from '../../../shared/utils/deliverySearchState';
 import LiveMeasurementTracker from '../../../shared/components/LiveMeasurementTracker';
 import ExchangeRequestModal from '../components/orders/ExchangeRequestModal';
 import OrderHelpModal from '../components/orders/OrderHelpModal';
@@ -1015,36 +1016,16 @@ const OrderTracking = () => {
                 )}
 
                 {/* Live Delivery Tracker Widget */}
-                {(() => {
-                    const hasActivePickupPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.pickupDeliveryStatus);
-                    const hasActiveDropoffPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.dropoffDeliveryStatus);
-
-                    const isInvalidSearchState = ['pending', 'reviewing', 'quoted', 'cancelled'].includes(order.status);
-
-                    const isSearchingPickup = !isInvalidSearchState && (order.pickupDeliveryStatus === 'pending' || order.pickupDeliveryStatus === 'searching') && 
-                        (['pickup-assigned', 'fabric-ready-for-pickup'].includes(order.status) || 
-                         (order.status === 'accepted' && (order.advancePaymentStatus === 'paid' || !order.advancePaymentAmount))) &&
-                        order.fabricDeliveryPreference === 'partner';
-
-                    const isSearchingDropoff = !isInvalidSearchState && (order.dropoffDeliveryStatus === 'pending' || order.dropoffDeliveryStatus === 'searching') && 
-                        ['ready-for-delivery', 'ready-for-pickup', 'delivery-assigned'].includes(order.status) &&
-                        order.deliveryMethod !== 'self' && order.deliveryMethod !== 'tailor';
-
-                    const shouldShowForPickup = hasActivePickupPartner || isSearchingPickup;
-                    const shouldShowForDropoff = hasActiveDropoffPartner || isSearchingDropoff;
-                    const isTailorSelfDelivery = order.status === 'out-for-delivery' && order.deliveryMethod === 'tailor';
-
-                    if (shouldShowForPickup || shouldShowForDropoff || isTailorSelfDelivery) {
-                        return (
-                            <LiveDeliveryTracker 
-                                order={order} 
-                                socket={socketInstance} 
-                                forceSearching={(isSearchingPickup || isSearchingDropoff) && !isTailorSelfDelivery} 
-                            />
-                        );
-                    }
-                    return null;
-                })()}
+                {shouldShowDeliveryWidget(order) && (
+                    <LiveDeliveryTracker
+                        order={order}
+                        socket={socketInstance}
+                        onRetrySearch={async () => {
+                            await api.post(`/orders/${order._id}/delivery/retry-search`);
+                            await fetchOrderDetails();
+                        }}
+                    />
+                )}
 
                 {/* Contact Actions Bar (Always accessible) */}
                 <div className="grid grid-cols-2 gap-3">

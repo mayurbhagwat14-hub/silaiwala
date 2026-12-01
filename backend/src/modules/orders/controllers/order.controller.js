@@ -1873,6 +1873,46 @@ exports.changeTailorRequest = asyncHandler(async (req, res, next) => {
  * @route   POST /api/v1/orders/:id/delivery-preference
  * @access  Private (Customer)
  */
+/**
+ * @desc    Restart the delivery-partner search after it was escalated to the admin
+ *          (nobody accepted even at the max radius). Starts again at the default radius
+ *          and gives partners who declined earlier another chance.
+ * @route   POST /api/v1/orders/:id/delivery/retry-search
+ * @access  Private (customer or tailor of this order)
+ */
+exports.retryDeliverySearch = asyncHandler(async (req, res, next) => {
+  const order = await Order.findById(req.params.id);
+  if (!order) return next(new ErrorResponse("Order not found", 404));
+
+  const uid = String(req.user.id);
+  const isOwner = String(order.customer) === uid || String(order.tailor) === uid;
+  if (!isOwner && req.user.role !== "admin") {
+    return next(new ErrorResponse("Not authorized to update this order", 403));
+  }
+
+  const { searchableCycle, autoAssignDelivery } = require("../../../utils/deliveryAssignment.js");
+  const cycle = searchableCycle(order);
+  if (!cycle) {
+    return next(new ErrorResponse("This order is not waiting for a delivery partner", 400));
+  }
+  if (order.deliverySearch?.state === "searching") {
+    return next(new ErrorResponse("We are already searching for a delivery partner", 409));
+  }
+
+  order.rejectedBy = [];
+  order.trackingHistory.push({
+    status: "searching-delivery-partner",
+    message: `${req.user.role === "tailor" ? "Tailor" : "Customer"} restarted the delivery partner search.`,
+    timestamp: new Date(),
+  });
+  await order.save();
+
+  await autoAssignDelivery(order._id, cycle, { fresh: true });
+
+  const updated = await Order.findById(order._id).select("deliverySearch pickupDeliveryStatus dropoffDeliveryStatus status");
+  res.status(200).json({ success: true, message: "Searching for a delivery partner again", data: updated });
+});
+
 exports.updateDeliveryPreference = asyncHandler(async (req, res, next) => {
   const { preference } = req.body;
   const orderId = req.params.id;
@@ -1924,6 +1964,9 @@ exports.updateDeliveryPreference = asyncHandler(async (req, res, next) => {
 
   if (preference === 'self') {
     order.status = 'waiting-for-customer-dropoff';
+    if (order.deliverySearch?.state) {
+      require("../../../utils/deliveryAssignment.js").setSearchState(order, "pickup", "idle");
+    }
     order.dropoffDeliveryOtp = isDefaultOtpEnabled() ? '123456' : Math.floor(100000 + Math.random() * 900000).toString();
     order.dropoffOtpVerified = false;
     order.trackingHistory.push({

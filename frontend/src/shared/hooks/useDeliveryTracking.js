@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useDeliveryAuthStore } from '../../modules/delivery/store/deliveryStore';
 import useUnifiedLocation from './useUnifiedLocation';
 
@@ -37,10 +37,10 @@ export const useDeliveryTracking = (riderId, activeTasks = []) => {
       onLocationUpdate: handleLocationUpdate
   });
 
-  return {
-      lat: location.lat || initialLoc.lat,
-      lng: location.lng || initialLoc.lng
-  };
+  // Same object until the position really changes (callers use it in effect dependencies)
+  const lat = location.lat || initialLoc.lat;
+  const lng = location.lng || initialLoc.lng;
+  return useMemo(() => ({ lat, lng }), [lat, lng]);
 };
 
 export default useDeliveryTracking;

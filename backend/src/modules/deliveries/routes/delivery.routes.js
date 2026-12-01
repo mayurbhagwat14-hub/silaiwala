@@ -13,7 +13,8 @@ const {
   submitDocuments,
   rejectOrder,
   resendDeliveryOtp,
-  completeDeliveryFlow
+  completeDeliveryFlow,
+  getInsights,
 } = require("../controllers/delivery.controller.js");
 const { requestCashDeposit, getMyDepositHistory, createRazorpayDepositOrder, verifyRazorpayDeposit } = require("../controllers/cashDeposit.controller.js");
 const { protect, authorize } = require("../../../middlewares/auth.middleware.js");
@@ -24,6 +25,7 @@ router.use(authorize("delivery"));
 
 router.get("/me", getMyProfile);
 router.get("/stats", getDashboardStats);
+router.get("/insights", getInsights);
 router.patch("/profile", updateProfile);
 router.patch("/status", updateStatus);
 router.get("/orders", getAssignedOrders);

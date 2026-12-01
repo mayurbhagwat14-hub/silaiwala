@@ -46,6 +46,17 @@ const orderSchema = new mongoose.Schema(
       type: Number,
       default: 15000 // 15km in meters
     },
+    // Single source of truth for the "finding a delivery partner" UI.
+    //   searching → broadcast is live (radius grows every few minutes via cron)
+    //   escalated → max radius reached / nobody accepted; admin has been asked to assign
+    //   idle      → no search running (partner accepted / assigned, or search not needed)
+    // No defaults on purpose: older orders without this field fall back to legacy rules in the UI.
+    deliverySearch: {
+      cycle: { type: String, enum: ["pickup", "dropoff"] },
+      state: { type: String, enum: ["idle", "searching", "escalated"] },
+      startedAt: { type: Date },
+      updatedAt: { type: Date },
+    },
     items: [
       {
         product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
@@ -314,6 +325,9 @@ const orderSchema = new mongoose.Schema(
       currentStatus: String
     },
     deliveryProof: String,
+    // Optional extra proof from the delivery partner app ("Delivery Proof" screen)
+    deliverySignature: String, // image (data URL / uploaded URL) of the receiver's signature
+    deliveryNote: { type: String, trim: true, maxlength: 300 },
     couponCode: String,
     discountAmount: {
       type: Number,

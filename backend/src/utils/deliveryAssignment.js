@@ -9,12 +9,62 @@ const { coordsFromLocation, resolvePickupStartCoords, resolveDropoffStartCoords 
 
 const DEFAULT_SEARCH_RADIUS_M = 15000; // 15km
 
+// Radius expansion: if nobody accepts within EXPAND_AFTER_MS the broadcast is repeated with
+// a radius RADIUS_STEP_M larger, up to MAX_SEARCH_RADIUS_M. After that the admin is alerted.
+const EXPAND_AFTER_MS = 5 * 60 * 1000;
+const RADIUS_STEP_M = 10000;
+const MAX_SEARCH_RADIUS_M = 35000;
+
+const PICKUP_PHASE_STATUSES = ["fabric-ready-for-pickup"];
+const DROPOFF_PHASE_STATUSES = ["ready", "ready-for-delivery", "ready-for-pickup"];
+
+const maxRadiusFor = (baseM) => Math.max(MAX_SEARCH_RADIUS_M, baseM);
+
+/**
+ * Updates order.deliverySearch (does not save). Keeps the original startedAt while the
+ * same cycle keeps searching, so "searching since" survives radius expansions.
+ */
+function setSearchState(order, cycle, state, { fresh = false } = {}) {
+  const prev = order.deliverySearch || {};
+  const continuing = !fresh && prev.cycle === cycle && ["searching", "escalated"].includes(prev.state);
+  const now = new Date();
+  order.deliverySearch = {
+    cycle,
+    state,
+    startedAt: continuing && prev.startedAt ? prev.startedAt : now,
+    updatedAt: now,
+  };
+}
+exports.setSearchState = setSearchState;
+
+/** Pushes the latest delivery-search state to the customer + tailor screens. */
+function emitDeliveryState(order) {
+  const io = tryGetIO();
+  if (!io) return;
+  const payload = {
+    orderId: order.orderId,
+    _id: order._id,
+    status: order.status,
+    pickupDeliveryStatus: order.pickupDeliveryStatus,
+    dropoffDeliveryStatus: order.dropoffDeliveryStatus,
+    deliverySearch: order.deliverySearch,
+  };
+  const tailorId = order.tailor?._id || order.tailor;
+  const customerId = order.customer?._id || order.customer;
+  if (tailorId) io.to(`user_${tailorId}`).emit("order_status_updated", payload);
+  if (customerId) io.to(`user_${customerId}`).emit("order_status_updated", payload);
+}
+exports.emitDeliveryState = emitDeliveryState;
+
 /**
  * Broadcasts a delivery job request to all available, in-radius partners.
  * @param {ObjectId} orderId - The Order ID
  * @param {String} cycle - "pickup" (Customer -> Tailor) or "dropoff" (Tailor -> Customer)
+ * @param {Object} [opts]
+ * @param {Number} [opts.radiusM] - search radius in metres (default: admin setting)
+ * @param {Boolean} [opts.fresh] - start a new search (resets "searching since")
  */
-exports.autoAssignDelivery = async (orderId, cycle = "pickup") => {
+exports.autoAssignDelivery = async (orderId, cycle = "pickup", opts = {}) => {
   try {
     const order = await Order.findById(orderId).populate("tailor customer");
     if (!order) return false;
@@ -113,7 +163,9 @@ exports.autoAssignDelivery = async (orderId, cycle = "pickup") => {
     // Broadcast range is set by admin (Settings → Partner Assignment)
     const { getAssignmentConfig } = require("./assignmentEscalation.js");
     const { deliveryRadiusKm } = await getAssignmentConfig();
-    const searchRadius = Math.round(deliveryRadiusKm * 1000) || DEFAULT_SEARCH_RADIUS_M;
+    const baseRadius = Math.round(deliveryRadiusKm * 1000) || DEFAULT_SEARCH_RADIUS_M;
+    const maxRadius = maxRadiusFor(baseRadius);
+    const searchRadius = Math.min(Math.max(Number(opts.radiusM) || baseRadius, baseRadius), maxRadius);
 
     if (startCoords) {
       try {
@@ -186,6 +238,7 @@ exports.autoAssignDelivery = async (orderId, cycle = "pickup") => {
       order.requestSentAt = new Date();
       order.currentSearchRadius = searchRadius;
       order.deliveryEscalatedAt = null; // new broadcast → may escalate again after the timeout
+      setSearchState(order, cycle, "searching", { fresh: opts.fresh });
 
       // Clean any stale assignments from previous cycle/failure (must $unset, not undefined)
       if (cycle === "pickup") {
@@ -326,51 +379,45 @@ exports.autoAssignDelivery = async (orderId, cycle = "pickup") => {
           },
         }).catch(err => console.error("FCM broadcast error for delivery partners:", err));
 
-        io.to(`user_${order.tailor?._id || order.tailor}`).emit("order_status_updated", {
-          orderId: order.orderId,
-          _id: order._id,
-          status: order.status,
-          pickupDeliveryStatus: order.pickupDeliveryStatus,
-          dropoffDeliveryStatus: order.dropoffDeliveryStatus,
-        });
-
-        io.to(`user_${order.customer?._id || order.customer}`).emit("order_status_updated", {
-          orderId: order.orderId,
-          _id: order._id,
-          status: order.status,
-          pickupDeliveryStatus: order.pickupDeliveryStatus,
-          dropoffDeliveryStatus: order.dropoffDeliveryStatus,
-        });
       }
 
+      emitDeliveryState(order);
       return true;
     }
 
     console.log(`No delivery partner available in radius for order ${order.orderId} (${cycle})`);
 
-    // Still mark as searching so UI stays consistent; leave candidates empty for open-pool polling
+    // Nobody in range. While the radius can still grow, keep "searching" — the cron widens it
+    // every few minutes. Once the max radius is reached, hand over to the admin.
+    const canExpand = searchRadius < maxRadius;
     order.pendingPartnerCandidates = [];
     order.requestSentAt = new Date();
+    order.currentSearchRadius = searchRadius;
     if (cycle === "pickup") {
       order.pickupDeliveryStatus = "pending";
     } else {
       order.dropoffDeliveryStatus = "pending";
     }
     order.deliveryEscalatedAt = null;
+    setSearchState(order, cycle, canExpand ? "searching" : "escalated", { fresh: opts.fresh });
     order.trackingHistory.push({
       status: "searching-delivery-partner",
-      message: `No delivery partners available within ${searchRadius / 1000}km. Admin has been asked to assign one.`,
+      message: canExpand
+        ? `No delivery partners available within ${searchRadius / 1000}km. Search area will be widened shortly.`
+        : `No delivery partners available within ${searchRadius / 1000}km. Admin has been asked to assign one.`,
       timestamp: new Date(),
     });
     await order.save();
 
-    // Nobody in range → alert admins right away (don't wait for the timeout)
-    try {
-      const { escalateDeliveryNow } = require("./assignmentEscalation.js");
-      await escalateDeliveryNow(order._id, cycle, `no delivery partner online within ${searchRadius / 1000} km`);
-    } catch (escErr) {
-      console.error("Admin escalation (no partners) failed:", escErr.message);
+    if (!canExpand) {
+      try {
+        const { escalateDeliveryNow } = require("./assignmentEscalation.js");
+        await escalateDeliveryNow(order._id, cycle, `no delivery partner online within ${searchRadius / 1000} km`);
+      } catch (escErr) {
+        console.error("Admin escalation (no partners) failed:", escErr.message);
+      }
     }
+    emitDeliveryState(order);
     return false;
   } catch (error) {
     console.error("Auto-assignment failed:", error.message);
@@ -379,60 +426,88 @@ exports.autoAssignDelivery = async (orderId, cycle = "pickup") => {
 };
 
 /**
- * Checks for orders that have been awaiting delivery partner acceptance for too long,
- * expands their search radius, and triggers a new broadcast.
+ * Cron (every minute): searches nobody accepted within EXPAND_AFTER_MS are rebroadcast with a
+ * wider radius. Once the max radius has had its turn, the search is escalated to the admin.
  */
-exports.checkStuckDeliveryAssignments = async () => {
+exports.expandStuckDeliverySearches = async () => {
   try {
-    const TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes timeout
-    const thresholdTime = new Date(Date.now() - TIMEOUT_MS);
-    const MAX_SEARCH_RADIUS_M = 35000; // 35km max radius
+    const threshold = new Date(Date.now() - EXPAND_AFTER_MS);
+    const { getAssignmentConfig } = require("./assignmentEscalation.js");
+    const { deliveryRadiusKm } = await getAssignmentConfig();
+    const baseRadius = Math.round(deliveryRadiusKm * 1000) || DEFAULT_SEARCH_RADIUS_M;
+    const maxRadius = maxRadiusFor(baseRadius);
 
     const stuckOrders = await Order.find({
-      status: {
-        $in: ["fabric-ready-for-pickup", "ready", "ready-for-delivery", "ready-for-pickup"],
-      },
-      requestSentAt: { $lt: thresholdTime },
-      $or: [
-        { pickupPartner: null, status: "fabric-ready-for-pickup" },
-        {
-          dropoffPartner: null,
-          status: { $in: ["ready", "ready-for-delivery", "ready-for-pickup"] },
-        },
-      ],
-    }).limit(10);
-
-    if (stuckOrders.length === 0) return;
-
-    console.log(
-      `⏳ [Cron] Found ${stuckOrders.length} stuck delivery assignments. Processing expansion...`
-    );
+      "deliverySearch.state": "searching",
+      requestSentAt: { $lt: threshold },
+    })
+      .select("orderId status tailor customer deliverySearch requestSentAt currentSearchRadius pickupPartner dropoffPartner")
+      .limit(20);
 
     for (const order of stuckOrders) {
-      const isFabricPhase = order.status === "fabric-ready-for-pickup";
-      const cycle = isFabricPhase ? "pickup" : "dropoff";
+      const cycle = order.deliverySearch?.cycle;
+      const phaseStatuses = cycle === "pickup" ? PICKUP_PHASE_STATUSES : DROPOFF_PHASE_STATUSES;
+      const partner = cycle === "pickup" ? order.pickupPartner : order.dropoffPartner;
 
-      const currentRadius = order.currentSearchRadius || DEFAULT_SEARCH_RADIUS_M;
-      if (currentRadius >= MAX_SEARCH_RADIUS_M) {
-        // Max radius reached; defer re-check by updating requestSentAt without expanding
-        order.requestSentAt = new Date();
-        await order.save();
+      // Search no longer relevant (partner found, order moved on) → close it quietly
+      if (!cycle || partner || !phaseStatuses.includes(order.status)) {
+        await Order.updateOne(
+          { _id: order._id },
+          { $set: { "deliverySearch.state": "idle", "deliverySearch.updatedAt": new Date() } }
+        );
         continue;
       }
 
-      const nextRadius = Math.min(currentRadius + 10000, MAX_SEARCH_RADIUS_M);
-      order.currentSearchRadius = nextRadius;
-      order.requestSentAt = new Date();
-      order.trackingHistory.push({
-        status: "searching-delivery-partner",
-        message: `No partner accepted within timeout. Expanding search radius to ${nextRadius / 1000}km and rebroadcasting.`,
-        timestamp: new Date(),
-      });
-      await order.save();
+      // Claim this tick atomically so parallel servers don't double-broadcast
+      const claimed = await Order.updateOne(
+        { _id: order._id, requestSentAt: order.requestSentAt, "deliverySearch.state": "searching" },
+        { $set: { requestSentAt: new Date() } }
+      );
+      if (claimed.modifiedCount === 0) continue;
 
-      await exports.autoAssignDelivery(order._id, cycle);
+      const currentRadius = order.currentSearchRadius || baseRadius;
+      if (currentRadius < maxRadius) {
+        const nextRadius = Math.min(currentRadius + RADIUS_STEP_M, maxRadius);
+        console.log(`⏳ [Cron] ${order.orderId}: no ${cycle} partner yet, widening search to ${nextRadius / 1000}km`);
+        await exports.autoAssignDelivery(order._id, cycle, { radiusM: nextRadius });
+      } else {
+        await exports.escalateDeliverySearch(order._id, cycle, `no delivery partner accepted within ${maxRadius / 1000} km`);
+      }
     }
   } catch (error) {
-    console.error("❌ Error in checkStuckDeliveryAssignments:", error);
+    console.error("❌ Error in expandStuckDeliverySearches:", error);
   }
+};
+
+/** Marks the search as escalated, alerts admins (once) and updates the customer/tailor UI. */
+exports.escalateDeliverySearch = async (orderId, cycle, reason) => {
+  const order = await Order.findById(orderId);
+  if (!order) return;
+  setSearchState(order, cycle, "escalated");
+  order.trackingHistory.push({
+    status: "searching-delivery-partner",
+    message: "No delivery partner accepted yet. Our team has been asked to assign one.",
+    timestamp: new Date(),
+  });
+  await order.save();
+
+  const { escalateDeliveryNow } = require("./assignmentEscalation.js");
+  await escalateDeliveryNow(order._id, cycle, reason);
+  emitDeliveryState(order);
+};
+
+/** Cycle whose partner search can be (re)started right now, or null. */
+exports.searchableCycle = (order) => {
+  if (PICKUP_PHASE_STATUSES.includes(order.status) && !order.pickupPartner && order.fabricDeliveryPreference === "partner") {
+    return "pickup";
+  }
+  if (
+    DROPOFF_PHASE_STATUSES.includes(order.status) &&
+    !order.dropoffPartner &&
+    // "manual" = tailor asked the admin to pick a partner; partners can't self-claim those
+    !["self", "tailor", "shiprocket", "manual"].includes(order.deliveryMethod)
+  ) {
+    return "dropoff";
+  }
+  return null;
 };
