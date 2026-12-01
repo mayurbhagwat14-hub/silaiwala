@@ -32,6 +32,7 @@ const RouteThumb = () => (
     </svg>
 );
 
+// eslint-disable-next-line no-unused-vars
 const StatCard = ({ icon: Icon, value, label, tint, onClick }) => (
     <button type="button" onClick={onClick} className={`flex items-center gap-2 rounded-2xl p-2.5 text-left ring-1 ${tint}`}>
         <Icon size={22} strokeWidth={1.9} className="shrink-0" />
@@ -42,6 +43,7 @@ const StatCard = ({ icon: Icon, value, label, tint, onClick }) => (
     </button>
 );
 
+// eslint-disable-next-line no-unused-vars
 const QuickAction = ({ icon: Icon, label, onClick }) => (
     <button
         type="button"
@@ -132,7 +134,7 @@ const DeliveryDashboard = () => {
 
     return (
         <PullToRefresh onRefresh={load}>
-            <div className="min-h-[100dvh] bg-gradient-to-b from-[#F7F0FB] via-white to-white px-4 pb-28 pt-app-navbar">
+            <div className="min-h-[100dvh] bg-gradient-to-b from-[#F7F0FB] via-white to-white px-4 pb-28 pt-4">
                 {/* App bar */}
                 <div className="flex items-center justify-between">
                     <div>
