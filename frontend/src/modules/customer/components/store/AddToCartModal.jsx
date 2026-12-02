@@ -20,9 +20,8 @@ import { useNavigate } from 'react-router-dom';
 import useCartStore from '../../../../store/cartStore';
 import useWishlistStore from '../../../../store/wishlistStore';
 import useBrandingStore from '../../../../store/brandingStore';
-import { getImageUrl } from '../../../../utils/imageUrl';
 import { cn } from '../../../../utils/cn';
-import SafeImage from '../../../../components/Common/SafeImage';
+import ProductGallery from './ProductGallery';
 
 const SPEC_ICONS = {
     fabric: Shirt,
@@ -37,7 +36,6 @@ const SPEC_ICONS = {
 
 const AddToCartModal = ({ isOpen, onClose, product }) => {
     const [isAdding, setIsAdding] = useState(false);
-    const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [selectedSize, setSelectedSize] = useState(null);
     const [selectedColor, setSelectedColor] = useState(null);
     const [specsOpen, setSpecsOpen] = useState(true);
@@ -48,7 +46,6 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        setCurrentImageIndex(0);
         setSelectedSize(null);
         setSelectedColor(null);
         setSpecsOpen(false);
@@ -206,17 +203,11 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                     >
                         {/* Scrollable body */}
                         <div className="flex-1 overflow-y-auto overscroll-contain pb-36">
-                            {/* Hero */}
-                            <div className="relative w-full aspect-[5/4] max-h-[260px] bg-gradient-to-br from-primary/5 via-gray-100 to-gray-50">
-                                <SafeImage
-                                    src={getImageUrl(displayImages[currentImageIndex])}
-                                    alt={productTitle}
-                                    className="absolute inset-0 w-full h-full"
-                                    fallback="https://placehold.co/600x480/e6e8f0/843d9b?text=Product"
-                                />
-                                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAFAFB] to-transparent pointer-events-none" />
-
-                                <div className="absolute top-0 inset-x-0 px-3.5 py-3 flex items-start justify-between z-20">
+                            <ProductGallery
+                                images={displayImages}
+                                alt={productTitle}
+                                overlay={
+                                    <div className="px-3.5 py-3 flex items-start justify-between">
                                     <button
                                         type="button"
                                         onClick={onClose}
@@ -253,61 +244,20 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                         </button>
                                     </div>
                                 </div>
-
-                                <div className="absolute bottom-5 right-3.5 z-20 bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
+                                }
+                                badge={
+                                    <div className="bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
                                     <Star size={11} className="fill-amber-400 text-amber-400" />
                                     <span className="text-[11px] font-black text-gray-900">{rating.toFixed(1)}</span>
                                     <span className="text-[9px] font-semibold text-gray-400">
                                         · {reviewCount}
                                     </span>
                                 </div>
-
-                                {displayImages.length > 1 && (
-                                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
-                                        {displayImages.map((_, idx) => (
-                                            <button
-                                                key={idx}
-                                                type="button"
-                                                onClick={() => setCurrentImageIndex(idx)}
-                                                className={cn(
-                                                    'h-1.5 rounded-full transition-all',
-                                                    currentImageIndex === idx
-                                                        ? 'w-5 bg-primary'
-                                                        : 'w-1.5 bg-white/80'
-                                                )}
-                                                aria-label={`Image ${idx + 1}`}
-                                            />
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
+                                }
+                            />
 
                             {/* Content sheet */}
-                            <div className="relative -mt-3 px-4 space-y-3.5">
-                                {displayImages.length > 1 && (
-                                    <div className="flex gap-2 overflow-x-auto pb-0.5 -mx-0.5 px-0.5">
-                                        {displayImages.map((img, idx) => (
-                                            <button
-                                                key={idx}
-                                                type="button"
-                                                onClick={() => setCurrentImageIndex(idx)}
-                                                className={cn(
-                                                    'w-12 h-12 rounded-xl overflow-hidden border-2 shrink-0 transition-all bg-white',
-                                                    currentImageIndex === idx
-                                                        ? 'border-primary shadow-sm'
-                                                        : 'border-white opacity-75'
-                                                )}
-                                            >
-                                                <img
-                                                    src={getImageUrl(img)}
-                                                    alt=""
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            </button>
-                                        ))}
-                                    </div>
-                                )}
-
+                            <div className="relative mt-3 px-4 space-y-3.5">
                                 {/* Title card */}
                                 <div className="bg-white rounded-2xl border border-gray-100/80 shadow-sm p-4">
                                     <div className="flex items-start justify-between gap-3">

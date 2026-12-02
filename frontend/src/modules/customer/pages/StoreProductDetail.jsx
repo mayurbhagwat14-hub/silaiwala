@@ -20,7 +20,7 @@ import useWishlistStore from '../../../store/wishlistStore';
 import api from '../../../utils/api';
 import useBrandingStore from '../../../store/brandingStore';
 import { useRequireAuth } from '../../../hooks/useRequireAuth';
-import { getImageUrl } from '../../../utils/imageUrl';
+import ProductGallery from '../components/store/ProductGallery';
 import { cn } from '../../../utils/cn';
 import VariantSelector from '../components/store-detail/VariantSelector';
 import PincodeCheck from '../components/store-detail/PincodeCheck';
@@ -32,7 +32,6 @@ const StoreProductDetail = () => {
     const [selectedColor, setSelectedColor] = useState(null);
     const [toast, setToast] = useState(null);
     const [productData, setProductData] = useState(null);
-    const [activeImage, setActiveImage] = useState(0);
     const [specsOpen, setSpecsOpen] = useState(false);
     const appName = useBrandingStore((state) => state.appName);
 
@@ -47,7 +46,6 @@ const StoreProductDetail = () => {
                 const res = await api.get(`/products/${id}`);
                 if (res.data.success) {
                     setProductData(res.data.data);
-                    setActiveImage(0);
                 }
             } catch (error) {
                 console.error('Error fetching product details:', error);
@@ -182,19 +180,11 @@ const StoreProductDetail = () => {
                 </div>
             )}
 
-            {/* Hero */}
-            <div className="relative w-full aspect-[5/4] max-h-[260px] bg-gradient-to-br from-primary/5 via-gray-100 to-gray-50">
-                <img
-                    src={getImageUrl(images[activeImage])}
-                    alt={productTitle}
-                    className="absolute inset-0 w-full h-full object-cover"
-                    onError={(e) => {
-                        e.currentTarget.src = 'https://placehold.co/600x480/e6e8f0/843d9b?text=Product';
-                    }}
-                />
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FAFAFB] to-transparent pointer-events-none" />
-
-                <div className="absolute top-0 inset-x-0 px-3.5 py-3 flex items-start justify-between z-20">
+            <ProductGallery
+                images={images}
+                alt={productTitle}
+                overlay={
+                    <div className="px-3.5 py-3 flex items-start justify-between">
                     <button
                         type="button"
                         onClick={() => navigate(-1)}
@@ -229,33 +219,17 @@ const StoreProductDetail = () => {
                         </button>
                     </div>
                 </div>
-
-                <div className="absolute bottom-5 right-3.5 z-20 bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
+                }
+                badge={
+                    <div className="bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
                     <Star size={11} className="fill-amber-400 text-amber-400" />
                     <span className="text-[11px] font-black text-gray-900">{rating.toFixed(1)}</span>
                     <span className="text-[9px] font-semibold text-gray-400">· {reviewCount}</span>
                 </div>
-            </div>
+                }
+            />
 
-            <div className="relative -mt-3 px-4 space-y-3.5">
-                {images.length > 1 && (
-                    <div className="flex gap-2 overflow-x-auto">
-                        {images.map((img, idx) => (
-                            <button
-                                key={idx}
-                                type="button"
-                                onClick={() => setActiveImage(idx)}
-                                className={cn(
-                                    'w-12 h-12 rounded-xl overflow-hidden border-2 shrink-0 transition-all bg-white',
-                                    activeImage === idx ? 'border-primary shadow-sm' : 'border-white opacity-75'
-                                )}
-                            >
-                                <img src={getImageUrl(img)} alt="" className="w-full h-full object-cover" />
-                            </button>
-                        ))}
-                    </div>
-                )}
-
+            <div className="relative mt-3 px-4 space-y-3.5">
                 <div className="bg-white rounded-2xl border border-gray-100/80 shadow-sm p-4">
                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">{brandLabel}</p>
                     <h1 className="mt-1 text-xl font-black text-gray-900 tracking-tight leading-snug">
