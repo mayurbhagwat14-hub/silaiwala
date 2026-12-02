@@ -104,6 +104,8 @@ exports.getCustomDesigns = asyncHandler(async (req, res, next) => {
        if (tailorProfile && tailorProfile.location) {
            cdObj.tailor.location = tailorProfile.location;
        }
+       // Shop name for the order cards ("Tailor: Laila The Boutique")
+       if (tailorProfile?.shopName) cdObj.tailor.shopName = tailorProfile.shopName;
      }
      return cdObj;
   });

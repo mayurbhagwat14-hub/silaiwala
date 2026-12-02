@@ -1,10 +1,10 @@
 import React from 'react';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../../utils/razorpay';
-import { Ruler, ChevronRight, Calendar, Truck, CheckCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../../utils/api';
 import toast from 'react-hot-toast';
 import RequestDetailsSheet from './RequestDetailsSheet';
+import RequestCard, { requestState } from './RequestCard';
 
 const AlterationCard = ({ alteration, onPaymentSuccess }) => {
     const navigate = useNavigate();
@@ -87,21 +87,8 @@ const AlterationCard = ({ alteration, onPaymentSuccess }) => {
         } catch (err) { toast.error('Failed to initialize payment.'); }
     };
 
-    const getStatusBadgeStyle = (statusStr) => {
-        const s = statusStr?.toLowerCase() || '';
-        if (['accepted', 'paid'].includes(s)) return 'bg-green-50 text-green-600 border border-green-100';
-        if (['pending'].includes(s)) return 'bg-orange-50 text-orange-500 border border-orange-100';
-        if (['rejected'].includes(s)) return 'bg-red-50 text-red-500 border border-red-100';
-        if (['quoted'].includes(s)) return 'bg-blue-50 text-blue-600 border border-blue-100';
-        return 'bg-[#F8F5FF] text-[#843D9B] border border-[#843D9B]/10';
-    };
 
-    const formattedDate = alteration.createdAt ? new Date(alteration.createdAt).toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'short', year: 'numeric'
-    }) : "Date Unknown";
 
-    const mainImage = alteration.images?.[0] || "https://placehold.co/400x500/e6e8f0/843d9b?text=Alteration";
-    const statusText = alteration.quotationStatus?.replace(/-/g, ' ').toUpperCase() || 'PENDING';
     
     // Action Logic
     const isPaid = alteration.quotationStatus === 'accepted' && alteration.paymentStatus === 'paid';
@@ -114,96 +101,27 @@ const AlterationCard = ({ alteration, onPaymentSuccess }) => {
     };
 
     return (
-        <div className="bg-white rounded-[1.25rem] p-3 border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-all group block relative">
-            <div 
-                className="flex gap-3 cursor-pointer"
-                role="button"
-                tabIndex={0}
-                onClick={navigateToTrack}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateToTrack(); } }}
-            >
-                {/* Left: Large Image */}
-                <div className="w-[85px] shrink-0">
-                    <div className="w-full aspect-[3/4] rounded-xl overflow-hidden bg-gray-50 border border-gray-100 relative">
-                        <img
-                            src={mainImage}
-                            alt="Garment"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/400x500/e6e8f0/843d9b?text=Alteration'; }}
-                        />
-                    </div>
-                </div>
-
-                {/* Right: Content Stack */}
-                <div className="flex-1 min-w-0 flex flex-col">
-                    {/* Row 1: Status, ID, Price */}
-                    <div className="flex items-start justify-between gap-1 mb-1">
-                        <div className="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-                            <span className={`text-[8px] sm:text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap ${getStatusBadgeStyle(alteration.quotationStatus)}`}>
-                                {statusText}
-                            </span>
-                            <span className="text-[9px] font-bold text-gray-400 whitespace-nowrap">
-                                #{alteration.alterationId}
-                            </span>
-                        </div>
-                        {alteration.quoteAmount && (
-                            <span className="text-[13px] font-black text-[#843D9B] shrink-0 ml-1">₹{alteration.quoteAmount}</span>
-                        )}
-                    </div>
-
-                    {/* Row 2: Title & Arrow */}
-                    <div className="flex justify-between items-center mb-1.5 mt-0.5">
-                        <h3 className="text-[13px] sm:text-sm font-black text-gray-900 uppercase tracking-tight line-clamp-1 pr-2">
-                            GARMENT ALTERATION
-                        </h3>
-                        <ChevronRight size={14} className="text-gray-300 shrink-0 group-hover:text-[#843D9B] transition-colors" />
-                    </div>
-
-                    {/* Row 3: Date and Detail */}
-                    <div className="flex items-center gap-3.5 text-[9px] sm:text-[10px] font-semibold text-gray-500 mb-2">
-                        <div className="flex items-center gap-1 shrink-0">
-                            <Calendar size={11} className="text-gray-400" />
-                            {formattedDate}
-                        </div>
-                        <div className="flex items-center gap-1 truncate text-gray-400">
-                            Tailor: <span className="font-bold text-gray-700 truncate">{alteration.tailor?.shopName || 'Assigned'}</span>
-                        </div>
-                    </div>
-                    <p className="text-[10px] text-gray-500 line-clamp-2 mb-2 italic">"{alteration.description}"</p>
-
-                    {/* Row 4: Action Button or Info */}
-                    <div className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-gray-50/50">
-                        {isPaid ? (
-                            <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-green-50 text-green-600 text-[8px] font-black uppercase tracking-wider shrink-0 shadow-sm border border-green-100">
-                                <CheckCircle size={10} /> Paid ₹{alteration.quoteAmount}
-                            </div>
-                        ) : alteration.quotationStatus === 'quoted' ? (
-                            <div className="flex items-center gap-1 px-2 py-1 rounded-full border border-blue-100 text-blue-600 text-[8px] font-black uppercase tracking-wider bg-blue-50 shrink-0">
-                                <CheckCircle size={10} /> Quote ready — review &amp; pay
-                            </div>
-                        ) : alteration.quotationStatus === 'rejected' ? (
-                            <div className="flex items-center gap-1 px-2 py-1 rounded-full border border-red-100 text-red-500 text-[8px] font-black uppercase tracking-wider bg-red-50 shrink-0">
-                                Declined by tailor
-                            </div>
-                        ) : (
-                            <div className="flex items-center gap-1 px-2 py-1 rounded-full border border-gray-200 text-gray-500 text-[8px] font-black uppercase tracking-wider bg-gray-50 shrink-0">
-                                <Ruler size={10} /> Needs Tailor Review
-                            </div>
-                        )}
-                    </div>
-                </div>
-            </div>
-
+        <RequestCard
+            image={alteration.images?.[0]}
+            title="Garment Alteration"
+            displayId={alteration.alterationId}
+            createdAt={alteration.createdAt}
+            tailorName={alteration.tailor?.shopName}
+            price={alteration.quoteAmount}
+            state={requestState(alteration.quotationStatus, isPaid)}
+            note={alteration.description}
+            onOpen={navigateToTrack}
+        >
             {/* Payment Summary Box (Only if quoted) */}
             {alteration.quotationStatus === 'quoted' && (
-                <div className="mt-3 pt-3 border-t border-gray-100">
+                <div className="mt-3 border-t border-[#F3ECF7] pt-3">
                     <div className="bg-gray-50/80 rounded-xl p-3 border border-gray-100 mb-2">
                         <div className="flex justify-between items-center mb-1">
                             <span className="text-[10px] font-semibold text-gray-500">Service Quote</span>
                             <span className="text-[10px] font-bold text-gray-900">₹{baseAmount}</span>
                         </div>
                         <div className="flex justify-between items-center mb-1">
-                            <span className="text-[10px] font-semibold text-gray-500">Delivery & Pickup {distanceKm > 0 && `(${distanceKm.toFixed(1)} km)`}</span>
+                            <span className="text-[10px] font-semibold text-gray-500">Delivery & Pickup {distanceKm >= 0.1 && `(${distanceKm.toFixed(1)} km)`}</span>
                             <span className="text-[10px] font-bold text-gray-900">₹{deliveryFee}</span>
                         </div>
                         <div className="flex justify-between items-center mb-1">
@@ -235,7 +153,7 @@ const AlterationCard = ({ alteration, onPaymentSuccess }) => {
                 request={alteration}
                 paymentStatus={alteration.paymentStatus}
             />
-        </div>
+        </RequestCard>
     );
 };
 

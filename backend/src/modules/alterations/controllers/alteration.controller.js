@@ -94,15 +94,19 @@ exports.getAlterations = asyncHandler(async (req, res, next) => {
     .populate('linkedOrderId')
     .sort('-createdAt');
 
-  const tailorUserIds = alterations.map(a => a.tailor._id);
+  // tailor can be missing (deleted account / not assigned) — never crash the whole list
+  const tailorUserIds = alterations.map(a => a.tailor?._id).filter(Boolean);
   const tailors = await Tailor.find({ user: { $in: tailorUserIds } });
 
   const data = alterations.map(alt => {
      const altObj = alt.toObject();
+     if (!altObj.tailor) return altObj;
      const tailorProfile = tailors.find(t => t.user.toString() === altObj.tailor._id.toString());
      if (tailorProfile && tailorProfile.location) {
          altObj.tailor.location = tailorProfile.location;
      }
+     // Shop name for the order cards ("Tailor: Laila The Boutique")
+     if (tailorProfile?.shopName) altObj.tailor.shopName = tailorProfile.shopName;
      return altObj;
   });
 
