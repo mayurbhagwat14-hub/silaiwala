@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShoppingBag, LayoutGrid } from 'lucide-react';
-import { DressFormIcon, AlterationIcon, LehengaIcon, FlowerIcon, FabricIcon } from './ServiceIcons';
+import { DressFormIcon, AlterationIcon, LehengaIcon, FlowerIcon } from './ServiceIcons';
 
 const BagIcon = ({ size }) => <ShoppingBag size={size} strokeWidth={1.4} />;
 const MoreIcon = ({ size }) => <LayoutGrid size={size} strokeWidth={1.4} />;
@@ -13,8 +13,7 @@ const ITEMS = [
     { label: 'Alteration', icon: AlterationIcon, to: '/user/alteration' },
     { label: 'Bridal\nWear', icon: LehengaIcon, to: '/user/tailors?service=bridal' },
     { label: 'Embroidery', icon: FlowerIcon, to: '/user/embroidery' },
-    { label: 'Readymade', icon: BagIcon, to: '/user/store', badge: 'New' },
-    { label: 'Fabric', icon: FabricIcon, to: '/user/store?type=fabric' },
+    { label: 'Shop', icon: BagIcon, to: '/user/store', badge: 'New' },
     { label: 'More', icon: MoreIcon, to: '/user/what-we-offer' },
 ];
 
