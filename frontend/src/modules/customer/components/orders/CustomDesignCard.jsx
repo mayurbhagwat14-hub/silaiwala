@@ -121,7 +121,7 @@ const CustomDesignCard = ({ design, onPaymentSuccess }) => {
     return (
         <div className="bg-white rounded-[1.25rem] p-3 border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-all group block relative">
             <div 
-                className="flex gap-3 h-full cursor-pointer"
+                className="flex gap-3 cursor-pointer"
                 role="button"
                 tabIndex={0}
                 onClick={navigateToTrack}

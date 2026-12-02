@@ -116,7 +116,7 @@ const AlterationCard = ({ alteration, onPaymentSuccess }) => {
     return (
         <div className="bg-white rounded-[1.25rem] p-3 border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-all group block relative">
             <div 
-                className="flex gap-3 h-full cursor-pointer"
+                className="flex gap-3 cursor-pointer"
                 role="button"
                 tabIndex={0}
                 onClick={navigateToTrack}
@@ -176,6 +176,14 @@ const AlterationCard = ({ alteration, onPaymentSuccess }) => {
                         {isPaid ? (
                             <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-green-50 text-green-600 text-[8px] font-black uppercase tracking-wider shrink-0 shadow-sm border border-green-100">
                                 <CheckCircle size={10} /> Paid ₹{alteration.quoteAmount}
+                            </div>
+                        ) : alteration.quotationStatus === 'quoted' ? (
+                            <div className="flex items-center gap-1 px-2 py-1 rounded-full border border-blue-100 text-blue-600 text-[8px] font-black uppercase tracking-wider bg-blue-50 shrink-0">
+                                <CheckCircle size={10} /> Quote ready — review &amp; pay
+                            </div>
+                        ) : alteration.quotationStatus === 'rejected' ? (
+                            <div className="flex items-center gap-1 px-2 py-1 rounded-full border border-red-100 text-red-500 text-[8px] font-black uppercase tracking-wider bg-red-50 shrink-0">
+                                Declined by tailor
                             </div>
                         ) : (
                             <div className="flex items-center gap-1 px-2 py-1 rounded-full border border-gray-200 text-gray-500 text-[8px] font-black uppercase tracking-wider bg-gray-50 shrink-0">

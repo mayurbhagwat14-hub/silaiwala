@@ -55,13 +55,13 @@ const TailorSelection = () => {
     return (
         <div className="min-h-screen bg-white pb-20 font-sans">
             {/* Header */}
-            <div className="sticky top-0 z-50 bg-[#843D9B] text-white px-4 py-4 flex items-center gap-3 pt-safe">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors">
+            <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-[#1E1529] backdrop-blur">
+                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
                 <div className="flex-1">
-                    <h1 className="text-lg font-bold">Select a Tailor</h1>
-                    <p className="text-[10px] text-gray-100">Choose an expert for your {(isBuyNowMode ? buyNowItem?.serviceDetails?.title : serviceDetails?.title) || 'service'}</p>
+                    <h1 className="text-[17px] font-bold">Select a Tailor</h1>
+                    <p className="text-[11.5px] text-gray-500">Choose an expert for your {(isBuyNowMode ? buyNowItem?.serviceDetails?.title : serviceDetails?.title) || 'service'}</p>
                 </div>
             </div>
 

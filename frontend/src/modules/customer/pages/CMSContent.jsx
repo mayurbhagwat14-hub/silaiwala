@@ -52,7 +52,7 @@ const CMSContentPage = ({ slug: slugProp, showBottomNav = true }) => {
         : null;
 
     return (
-        <div className={`min-h-screen bg-[#F7F5FA] font-sans text-gray-900 ${withNav ? 'pb-28' : 'pb-10'}`}>
+        <div className={`min-h-screen bg-white font-sans text-gray-900 ${withNav ? 'pb-28' : 'pb-10'}`}>
             {/* Header bar */}
             <header className="sticky top-0 z-30 border-b border-gray-100 bg-white/90 backdrop-blur-md">
                 <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3.5">

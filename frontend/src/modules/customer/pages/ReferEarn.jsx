@@ -29,29 +29,29 @@ const ReferEarn = () => {
 
     return (
         <div className="min-h-screen bg-white font-sans text-gray-900 pb-20">
-            <div className="sticky top-0 z-50 bg-primary text-white px-4 py-4 flex items-center gap-3">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors">
+            <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
+                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-lg font-bold">Refer & Earn</h1>
+                <h1 className="text-[17px] font-bold">Refer & Earn</h1>
             </div>
 
-            <div className="bg-primary text-white px-6 pb-12 pt-6 rounded-b-[3rem] text-center">
+            <div className="bg-white px-6 pb-6 pt-6 text-center text-[#1E1529]">
                 <motion.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="w-40 h-40 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm border border-white/20"
+                    className="w-36 h-36 bg-[#F3E9F9] rounded-full flex items-center justify-center mx-auto mb-5"
                 >
-                    <Gift size={80} className="text-yellow-400 drop-shadow-lg" />
+                    <Gift size={72} className="text-[#6A2A8C]" />
                 </motion.div>
-                <h2 className="text-2xl font-black mb-2 uppercase tracking-tighter">Refer a Friend</h2>
-                <p className="text-white/80 text-sm font-medium">
+                <h2 className="text-2xl font-bold mb-2 tracking-tight">Refer a Friend</h2>
+                <p className="text-gray-500 text-sm font-medium">
                     Earn {referrerPts} loyalty points when your friend signs up with your code.
                     They get {refereePts} points welcome bonus (1 point = ₹1).
                 </p>
             </div>
 
-            <div className="max-w-md mx-auto px-6 -mt-8">
+            <div className="max-w-md mx-auto px-6">
                 <div className="bg-white rounded-3xl p-6 shadow-xl border border-gray-100">
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center mb-4">Your Referral Code</p>
                     <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">

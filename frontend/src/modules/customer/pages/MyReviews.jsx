@@ -39,11 +39,11 @@ const MyReviews = () => {
     return (
         <div className="min-h-screen bg-white pb-20 font-sans text-gray-900">
             {/* Header */}
-            <div className="sticky top-0 z-50 bg-primary text-white px-4 py-4 flex items-center gap-3 shadow-lg">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors">
+            <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
+                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-lg font-bold">My Reviews</h1>
+                <h1 className="text-[17px] font-bold">My Reviews</h1>
             </div>
 
             <div className="max-w-xl mx-auto p-4 py-8">

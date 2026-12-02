@@ -19,12 +19,12 @@ const LanguageSettings = () => {
     return (
         <div className="min-h-screen bg-white pb-20 md:p-6 font-sans">
             {/* Header */}
-            <div className="sticky top-0 z-50 bg-primary md:bg-transparent md:mb-8 px-4 py-4 flex items-center gap-4 text-white md:text-gray-900 border-b border-white/10 md:border-0 backdrop-blur-md">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-2xl md:bg-white md:shadow-sm hover:bg-white/10 md:hover:bg-gray-50 transition-all">
+            <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur md:mb-8 md:border-0 md:bg-transparent">
+                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] md:bg-white md:shadow-sm transition-all">
                     <ArrowLeft size={20} />
                 </button>
                 <div className="flex-1">
-                    <h1 className="text-sm md:text-2xl font-black md:tracking-tight italic uppercase md:not-italic md:normal-case">Language</h1>
+                    <h1 className="text-[17px] font-bold md:text-2xl md:tracking-tight">Language</h1>
                 </div>
             </div>
 

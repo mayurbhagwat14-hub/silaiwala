@@ -1,16 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, UploadCloud, X, Loader2, Star, Plus, Trash2, Camera, ChevronRight } from 'lucide-react';
+import {
+    ArrowLeft, UploadCloud, X, Loader2, Star, Plus, Trash2, Camera, ChevronRight, Check, Shirt, Scissors,
+    Ruler, NotebookPen, MapPin, ImagePlus, Sparkles,
+} from 'lucide-react';
 import api from '../../../utils/api';
 import toast from 'react-hot-toast';
 import SafeImage from '../../../components/Common/SafeImage';
 import useUserStore from '../../../store/userStore';
 import AddressForm from '../components/checkout/address/AddressForm';
 import { getImageUrl } from '../../../utils/imageUrl';
+import { Sheet } from '../../../shared/components/PartnerUI';
 
 const DRAFT_KEY = 'custom-design-draft';
 const MAX_IMAGES = 10;
 const MAX_FILE_MB = 5;
+
+/** Quick picks shown in the "Customization Options" rows (sent to the tailor as text) */
+const OPTIONS = {
+    neck: { label: 'Neck Design', icon: Shirt, choices: ['Round Neck', 'V Neck', 'Boat Neck', 'Sweetheart', 'Square Neck', 'High Collar', 'Keyhole', 'Same as design'] },
+    sleeve: { label: 'Sleeve Style', icon: Scissors, choices: ['Full Sleeves', '3/4 Sleeves', 'Half Sleeves', 'Cap Sleeves', 'Sleeveless', 'Puff Sleeves', 'Bell Sleeves', 'Same as design'] },
+    fit: { label: 'Fit Type', icon: Ruler, choices: ['Slim', 'Regular', 'Loose'] },
+};
 
 const loadDraft = () => {
     try {
@@ -51,28 +62,48 @@ const extractUploadUrl = (res) => {
     return null;
 };
 
+const readAsDataUrl = (file) => new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.readAsDataURL(file);
+});
+
+/** Text the tailor receives: chosen options + free notes */
+const buildDescription = (choices, notes) => {
+    const lines = Object.entries(OPTIONS)
+        .filter(([key]) => choices[key])
+        .map(([key, o]) => `${o.label}: ${choices[key]}`);
+    if (notes.trim()) lines.push(lines.length ? `Notes: ${notes.trim()}` : notes.trim());
+    return lines.join('\n');
+};
+
+const SectionTitle = ({ children, right }) => (
+    <div className="mb-2.5 flex items-center justify-between">
+        <h2 className="text-[15px] font-bold text-[#1E1529]">{children}</h2>
+        {right}
+    </div>
+);
+
 const CustomDesignForm = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const preselectedTailorId = location.state?.tailorId || null;
     const draft = useRef(loadDraft()).current;
 
-    const [description, setDescription] = useState(draft?.description || '');
+    const [description, setDescription] = useState(draft?.description || ''); // free notes
+    const [choices, setChoices] = useState(draft?.choices || { neck: '', sleeve: '', fit: '' });
     const [images, setImages] = useState(
         Array.isArray(draft?.images)
-            ? draft.images.filter((img) => img?.url).map((img) => ({
-                url: img.url,
-                preview: img.preview || img.url,
-            }))
+            ? draft.images.filter((img) => img?.url).map((img) => ({ url: img.url, preview: img.preview || img.url }))
             : []
     );
+    const [activeImage, setActiveImage] = useState(0);
+    const [optionSheet, setOptionSheet] = useState(null); // 'neck' | 'sleeve' | 'fit'
     const [isUploading, setIsUploading] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [tailors, setTailors] = useState([]);
-    const [selectedTailorId, setSelectedTailorId] = useState(
-        preselectedTailorId || draft?.selectedTailorId || null
-    );
+    const [selectedTailorId, setSelectedTailorId] = useState(preselectedTailorId || draft?.selectedTailorId || null);
     const [selectedAddressId, setSelectedAddressId] = useState(draft?.selectedAddressId || null);
     const [isLoadingTailors, setIsLoadingTailors] = useState(true);
     const [isAddingAddress, setIsAddingAddress] = useState(false);
@@ -91,24 +122,20 @@ const CustomDesignForm = () => {
         return tailorDocId === targetId || userId === targetId;
     };
 
-    // Persist draft whenever form fields change (after hydrate)
-    useEffect(() => {
-        setDraftReady(true);
-    }, []);
+    useEffect(() => { setDraftReady(true); }, []);
 
+    // Persist draft whenever form fields change (after hydrate)
     useEffect(() => {
         if (!draftReady) return;
         saveDraft({
             description,
+            choices,
             selectedTailorId,
             selectedAddressId,
-            images: images.map((img) => ({
-                url: img.url,
-                preview: img.url || img.preview,
-            })),
+            images: images.map((img) => ({ url: img.url, preview: img.url || img.preview })),
             updatedAt: Date.now(),
         });
-    }, [description, images, selectedTailorId, selectedAddressId, draftReady]);
+    }, [description, choices, images, selectedTailorId, selectedAddressId, draftReady]);
 
     useEffect(() => {
         fetchProfile();
@@ -119,17 +146,10 @@ const CustomDesignForm = () => {
                 if (response.data.success) {
                     const fetchedTailors = response.data.data || [];
                     setTailors(fetchedTailors);
-
-                    if (preselectedTailorId) {
-                        const matched = fetchedTailors.find((t) => isMatchingTailor(t, preselectedTailorId));
-                        if (matched) {
-                            setSelectedTailorId(matched._id);
-                        }
-                    } else if (selectedTailorId) {
-                        const matched = fetchedTailors.find((t) => isMatchingTailor(t, selectedTailorId));
-                        if (matched) {
-                            setSelectedTailorId(matched._id);
-                        }
+                    const wanted = preselectedTailorId || selectedTailorId;
+                    if (wanted) {
+                        const matched = fetchedTailors.find((t) => isMatchingTailor(t, wanted));
+                        if (matched) setSelectedTailorId(matched._id);
                     } else if (fetchedTailors.length > 0) {
                         setSelectedTailorId(fetchedTailors[0]._id);
                     }
@@ -156,64 +176,34 @@ const CustomDesignForm = () => {
         formData.append('image', file);
         formData.append('file', file);
         formData.append('folder', 'custom_designs');
-
         let res;
         try {
-            res = await api.post('/upload', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' },
-            });
+            res = await api.post('/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
         } catch (err) {
             console.warn('Protected /upload failed, trying /upload/public:', err);
             try {
-                res = await api.post('/upload/public', formData, {
-                    headers: { 'Content-Type': 'multipart/form-data' },
-                });
+                res = await api.post('/upload/public', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
             } catch (pubErr) {
                 console.warn('Public upload failed, using base64 fallback:', pubErr);
-                const base64 = await new Promise((resolve) => {
-                    const reader = new FileReader();
-                    reader.onloadend = () => resolve(reader.result);
-                    reader.readAsDataURL(file);
-                });
-                return base64;
+                return readAsDataUrl(file);
             }
         }
-
-        const url = extractUploadUrl(res);
-        if (!url) {
-            const base64 = await new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onloadend = () => resolve(reader.result);
-                reader.readAsDataURL(file);
-            });
-            return base64;
-        }
-        return url;
+        return extractUploadUrl(res) || readAsDataUrl(file);
     };
 
     const handleImageUpload = async (e) => {
         const files = Array.from(e.target.files || []);
-        // Allow re-selecting the same file
-        e.target.value = '';
+        e.target.value = ''; // allow re-selecting the same file
         if (files.length === 0) return;
-
         if (images.length + files.length > MAX_IMAGES) {
             toast.error(`You can upload a maximum of ${MAX_IMAGES} images.`);
             return;
         }
-
-        const accepted = [];
-        for (const file of files) {
-            if (!file.type?.startsWith('image/')) {
-                toast.error(`${file.name || 'File'} is not an image.`);
-                continue;
-            }
-            if (file.size > MAX_FILE_MB * 1024 * 1024) {
-                toast.error(`${file.name || 'Image'} exceeds ${MAX_FILE_MB}MB limit.`);
-                continue;
-            }
-            accepted.push(file);
-        }
+        const accepted = files.filter((file) => {
+            if (!file.type?.startsWith('image/')) { toast.error(`${file.name || 'File'} is not an image.`); return false; }
+            if (file.size > MAX_FILE_MB * 1024 * 1024) { toast.error(`${file.name || 'Image'} exceeds ${MAX_FILE_MB}MB limit.`); return false; }
+            return true;
+        });
         if (accepted.length === 0) return;
 
         setIsUploading(true);
@@ -222,22 +212,19 @@ const CustomDesignForm = () => {
             for (const file of accepted) {
                 try {
                     const url = await uploadFile(file);
-                    uploaded.push({
-                        url,
-                        preview: getImageUrl(url) || url,
-                    });
+                    uploaded.push({ url, preview: getImageUrl(url) || url });
                 } catch (err) {
                     console.error('Upload error:', err);
                     toast.error(err.response?.data?.message || `Failed to upload ${file.name || 'image'}`);
                 }
             }
             if (uploaded.length > 0) {
-                setImages((prev) => [...prev, ...uploaded].slice(0, MAX_IMAGES));
-                toast.success(
-                    uploaded.length === 1
-                        ? 'Photo uploaded'
-                        : `${uploaded.length} photos uploaded`
-                );
+                setImages((prev) => {
+                    const next = [...prev, ...uploaded].slice(0, MAX_IMAGES);
+                    setActiveImage(Math.min(prev.length, next.length - 1));
+                    return next;
+                });
+                toast.success(uploaded.length === 1 ? 'Photo uploaded' : `${uploaded.length} photos uploaded`);
             }
         } finally {
             setIsUploading(false);
@@ -246,50 +233,34 @@ const CustomDesignForm = () => {
 
     const removeImage = (indexToRemove) => {
         setImages((prev) => prev.filter((_, index) => index !== indexToRemove));
+        setActiveImage((cur) => Math.max(0, cur >= indexToRemove ? cur - 1 : cur));
     };
 
+    const finalDescription = buildDescription(choices, description);
+
     const handleSendRequest = async () => {
-        if (!selectedTailorId) {
-            toast.error('Please select a tailor.');
-            return;
-        }
-        if (!description.trim()) {
-            toast.error('Please provide a description of the design.');
-            return;
-        }
-        if (images.length === 0) {
-            toast.error('Please upload at least one design image.');
-            return;
-        }
-
+        if (!selectedTailorId) return toast.error('Please select a tailor.');
+        if (images.length === 0) return toast.error('Please upload at least one design image.');
+        if (!finalDescription.trim()) return toast.error('Pick a customization option or add a note for the tailor.');
         const deliveryAddress = addresses?.find((a) => a._id === selectedAddressId);
-        if (!deliveryAddress) {
-            toast.error('Please add and select a delivery address.');
-            return;
-        }
-
+        if (!deliveryAddress) return toast.error('Please add and select a delivery address.');
         const validUrls = images.map((img) => img.url).filter(Boolean);
-        if (validUrls.length === 0) {
-            toast.error('Please upload at least one design image.');
-            return;
-        }
+        if (validUrls.length === 0) return toast.error('Please upload at least one design image.');
 
         setIsSubmitting(true);
         try {
             const selectedTailorObj = tailors.find((t) => isMatchingTailor(t, selectedTailorId));
-            const finalTailorIdToSend =
-                selectedTailorObj?.user?._id || selectedTailorObj?._id || selectedTailorId;
-
+            const finalTailorIdToSend = selectedTailorObj?.user?._id || selectedTailorObj?._id || selectedTailorId;
             const res = await api.post('/custom-designs/request', {
                 tailorId: finalTailorIdToSend,
-                description: description.trim(),
+                description: finalDescription,
                 images: validUrls,
                 deliveryAddress,
             });
-
             const createdDesign = res.data?.data;
             clearDraft();
             setDescription('');
+            setChoices({ neck: '', sleeve: '', fit: '' });
             setImages([]);
             toast.success('Custom Design requested successfully!');
             navigate('/user/checkout/success', {
@@ -310,307 +281,297 @@ const CustomDesignForm = () => {
     };
 
     const currentSelectedTailor = tailors.find((t) => isMatchingTailor(t, selectedTailorId));
+    const hero = images[activeImage] || images[0];
+    const canSend = !isSubmitting && !isUploading && selectedTailorId && images.length > 0 && finalDescription.trim();
+
+    const uploadButtons = (
+        <div className="flex gap-2">
+            <label className="relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] px-3 py-2.5 text-[13px] font-semibold text-white">
+                {isUploading ? <Loader2 size={16} className="animate-spin" /> : <Camera size={16} />} Camera
+                <input
+                    ref={cameraInputRef}
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    onClick={(e) => { e.target.value = null; }}
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    onChange={handleImageUpload}
+                    disabled={isUploading || isSubmitting || images.length >= MAX_IMAGES}
+                />
+            </label>
+            <label className="relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13px] font-semibold text-[#6A2A8C] ring-1 ring-[#D9C4E6]">
+                {isUploading ? <Loader2 size={16} className="animate-spin" /> : <UploadCloud size={16} />} Gallery
+                <input
+                    ref={galleryInputRef}
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    onClick={(e) => { e.target.value = null; }}
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    onChange={handleImageUpload}
+                    disabled={isUploading || isSubmitting || images.length >= MAX_IMAGES}
+                />
+            </label>
+        </div>
+    );
 
     return (
-        <div className="min-h-screen bg-white pb-20 font-sans">
+        <div className="min-h-screen bg-white pb-28 font-sans text-[#1E1529]">
             {/* Header */}
-            <div className="sticky top-0 z-50 bg-[#843D9B] text-white px-4 py-4 flex items-center gap-3 pt-safe shadow-md">
-                <button
-                    type="button"
-                    onClick={() => navigate(-1)}
-                    className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors"
-                >
-                    <ArrowLeft size={20} />
+            <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
+                <button type="button" onClick={() => navigate(-1)} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
+                    <ArrowLeft size={21} />
                 </button>
-                <div className="flex-1">
-                    <h1 className="text-lg font-bold">Custom Design Request</h1>
-                    <p className="text-[10px] text-indigo-200">
-                        Upload your dream design and get a quote
-                        {images.length > 0 || description ? ' · Draft saved' : ''}
+                <div className="min-w-0 flex-1">
+                    <h1 className="truncate text-[17px] font-bold leading-tight">Customize Your Outfit</h1>
+                    <p className="truncate text-[11.5px] text-gray-500">
+                        Share your design, get a quote from the tailor{images.length > 0 || description ? ' · Draft saved' : ''}
                     </p>
                 </div>
-            </div>
+            </header>
 
-            <div className="max-w-xl mx-auto p-4 space-y-6 mt-4">
-                {/* Tailor Selection */}
-                <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 space-y-4">
-                    <div className="flex items-center justify-between">
-                        <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                                1
-                            </span>
-                            Selected Tailor
-                        </h2>
-                        <button
-                            type="button"
-                            onClick={() => navigate('/user/tailors')}
-                            className="text-[10px] font-black text-[#843D9B] bg-[#843D9B]/10 hover:bg-[#843D9B]/15 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1 cursor-pointer active:scale-95 shadow-xs"
-                        >
-                            <span>All Tailors</span>
-                            <ChevronRight size={12} />
-                        </button>
-                    </div>
-
-                    {isLoadingTailors ? (
-                        <div className="flex justify-center p-4">
-                            <Loader2 size={24} className="text-[#843D9B] animate-spin" />
-                        </div>
-                    ) : currentSelectedTailor ? (
-                        <div className="p-3.5 rounded-2xl border border-[#843D9B] bg-[#843D9B]/5 ring-2 ring-[#843D9B]/15 flex items-center gap-3 shadow-xs">
-                            <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-gray-100 shadow-xs">
-                                <SafeImage
-                                    src={currentSelectedTailor.user?.profileImage}
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <div className="flex items-center justify-between">
-                                    <h3 className="text-xs font-bold text-gray-900 truncate">
-                                        {currentSelectedTailor.shopName || 'Tailor Partner'}
-                                    </h3>
-                                    <span className="text-[9px] font-black bg-[#843D9B] text-white px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
-                                        Selected
-                                    </span>
-                                </div>
-                                <p className="text-[10px] text-gray-500 flex items-center gap-1 mt-0.5">
-                                    <Star size={10} className="text-amber-400 fill-amber-400" />{' '}
-                                    {currentSelectedTailor.rating || 'New'}
-                                </p>
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="p-4 rounded-2xl border border-dashed border-gray-200 text-center space-y-2">
-                            <p className="text-xs text-gray-500 font-semibold">No tailor selected yet.</p>
-                            <button
-                                type="button"
-                                onClick={() => navigate('/user/tailors')}
-                                className="text-xs font-bold text-white bg-[#843D9B] px-4 py-2 rounded-xl shadow-sm hover:bg-[#6B2F7E] transition-colors"
-                            >
-                                Choose Tailor from Shops
-                            </button>
-                        </div>
-                    )}
-                </div>
-
-                {/* Upload Images */}
-                <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                    <h2 className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                            2
-                        </span>
-                        Upload Reference Images
-                    </h2>
-                    <p className="text-[10px] text-gray-500 mb-3">
-                        Photos upload immediately and stay saved if you refresh. Max {MAX_IMAGES} images,{' '}
-                        {MAX_FILE_MB}MB each.
-                    </p>
-
-                    <div className="flex flex-wrap gap-3 mb-3">
-                        {images.map((img, idx) => (
-                            <div
-                                key={`${img.url}-${idx}`}
-                                className="relative w-20 h-20 rounded-xl border border-gray-200 overflow-hidden group bg-gray-50"
-                            >
-                                <img
-                                    src={getImageUrl(img.preview || img.url)}
-                                    alt={`Design ${idx + 1}`}
-                                    className="w-full h-full object-cover"
-                                    onError={(e) => {
-                                        e.currentTarget.src =
-                                            'https://placehold.co/80x80/e6e8f0/843d9b?text=Photo';
-                                    }}
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => removeImage(idx)}
-                                    className="absolute top-1 right-1 bg-red-500/90 p-1 rounded-full text-white shadow-sm z-10 hover:bg-red-600 transition-colors"
-                                    aria-label="Remove photo"
-                                >
-                                    <X size={12} />
-                                </button>
-                            </div>
-                        ))}
-
-                        {images.length < MAX_IMAGES && (
-                            <div className="flex gap-2">
-                                <label className="relative w-20 h-20 rounded-xl border-2 border-dashed border-[#843D9B]/30 flex flex-col items-center justify-center text-[#843D9B] cursor-pointer hover:bg-indigo-50 transition-colors">
-                                    {isUploading ? (
-                                        <Loader2 size={20} className="animate-spin" />
-                                    ) : (
-                                        <Camera size={20} />
-                                    )}
-                                    <span className="text-[8px] font-bold mt-1 uppercase tracking-wider text-center leading-tight">
-                                        Camera
-                                    </span>
-                                    <input
-                                        ref={cameraInputRef}
-                                        type="file"
-                                        accept="image/*"
-                                        capture="environment"
-                                        onClick={(e) => { e.target.value = null; }}
-                                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                        onChange={handleImageUpload}
-                                        disabled={isUploading || isSubmitting}
+            <div className="mx-auto max-w-xl space-y-5 px-4 pt-4">
+                {/* Design hero */}
+                <section className="rounded-2xl bg-white p-3.5 shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6]">
+                    <div className="flex gap-3.5">
+                        <div className="relative h-[150px] w-[118px] shrink-0 overflow-hidden rounded-xl bg-[#F6F2F9]">
+                            {hero ? (
+                                <>
+                                    <img
+                                        src={getImageUrl(hero.preview || hero.url)}
+                                        alt="Your design"
+                                        className="h-full w-full object-cover"
+                                        onError={(e) => { e.currentTarget.src = 'https://placehold.co/240x300/f3e9f9/6a2a8c?text=Design'; }}
                                     />
-                                </label>
-                                <label className="relative w-20 h-20 rounded-xl border-2 border-dashed border-[#843D9B]/30 flex flex-col items-center justify-center text-[#843D9B] cursor-pointer hover:bg-indigo-50 transition-colors">
-                                    {isUploading ? (
-                                        <Loader2 size={20} className="animate-spin" />
-                                    ) : (
-                                        <UploadCloud size={20} />
-                                    )}
-                                    <span className="text-[8px] font-bold mt-1 uppercase tracking-wider text-center leading-tight">
-                                        Gallery
-                                    </span>
-                                    <input
-                                        ref={galleryInputRef}
-                                        type="file"
-                                        multiple
-                                        accept="image/*"
-                                        onClick={(e) => { e.target.value = null; }}
-                                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                        onChange={handleImageUpload}
-                                        disabled={isUploading || isSubmitting}
-                                    />
-                                </label>
-                            </div>
-                        )}
-                    </div>
-                    {isUploading && (
-                        <p className="text-[10px] text-[#843D9B] font-semibold flex items-center gap-1.5">
-                            <Loader2 size={12} className="animate-spin" /> Uploading photo…
-                        </p>
-                    )}
-                </div>
-
-                {/* Description */}
-                <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                    <h2 className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                            3
-                        </span>
-                        Design Requirements
-                    </h2>
-                    <textarea
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                        placeholder="E.g., I want this lehenga exactly like the image but with full sleeves. Fabric should be silk."
-                        className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs outline-none focus:ring-2 focus:ring-[#843D9B]/20 focus:border-[#843D9B] transition-all min-h-[120px] resize-none"
-                    />
-                </div>
-
-                {/* Address Selection */}
-                <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                    <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                                4
-                            </span>
-                            Pickup & Delivery Address
-                        </h2>
-                        {!isAddingAddress && (
-                            <button
-                                type="button"
-                                onClick={() => setIsAddingAddress(true)}
-                                className="text-[10px] font-bold text-[#843D9B] hover:bg-indigo-50 px-2 py-1 rounded transition-colors flex items-center gap-1"
-                            >
-                                <Plus size={12} /> Add New
-                            </button>
-                        )}
-                    </div>
-
-                    {isAddingAddress ? (
-                        <div className="mt-2">
-                            <AddressForm
-                                onCancel={() => setIsAddingAddress(false)}
-                                onSuccess={() => {
-                                    setIsAddingAddress(false);
-                                    fetchAddresses();
-                                }}
-                            />
-                        </div>
-                    ) : (
-                        <div className="space-y-3">
-                            {addresses?.map((addr) => (
-                                <div
-                                    key={addr._id}
-                                    onClick={() => setSelectedAddressId(addr._id)}
-                                    className={`p-3 rounded-xl border cursor-pointer transition-all ${
-                                        selectedAddressId === addr._id
-                                            ? 'border-[#843D9B] bg-indigo-50 ring-1 ring-[#843D9B]'
-                                            : 'border-gray-100 hover:border-indigo-200'
-                                    } relative group`}
-                                >
                                     <button
                                         type="button"
-                                        onClick={async (e) => {
-                                            e.stopPropagation();
-                                            if (window.confirm('Are you sure you want to delete this address?')) {
-                                                try {
-                                                    await removeAddress(addr._id);
-                                                    toast.success('Address deleted');
-                                                    if (selectedAddressId === addr._id) setSelectedAddressId(null);
-                                                } catch (err) {
-                                                    toast.error('Failed to delete address');
-                                                }
-                                            }
-                                        }}
-                                        className="absolute right-3 top-3 text-gray-400 hover:text-red-500 bg-white/80 p-1 rounded-md transition-colors"
-                                        title="Delete Address"
+                                        onClick={() => removeImage(activeImage)}
+                                        aria-label="Remove photo"
+                                        className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white"
                                     >
-                                        <Trash2 size={14} />
+                                        <X size={14} />
                                     </button>
-                                    <div className="flex items-center justify-between mb-1 pr-6">
-                                        <p className="font-bold text-gray-900 text-xs">
-                                            {addr.receiverName}{' '}
-                                            <span className="ml-2 px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded text-[9px] uppercase tracking-wider">
-                                                {addr.type}
-                                            </span>
-                                        </p>
-                                        {selectedAddressId === addr._id && (
-                                            <div className="w-3 h-3 rounded-full bg-[#843D9B]" />
-                                        )}
-                                    </div>
-                                    <p className="text-[10px] text-gray-600">
-                                        {addr.street}, {addr.city}, {addr.state} - {addr.zipCode}
-                                    </p>
-                                </div>
-                            ))}
-
-                            {(!addresses || addresses.length === 0) && (
-                                <div className="text-center p-4 rounded-xl border border-dashed border-gray-200 bg-gray-50">
-                                    <p className="text-xs text-gray-500 mb-2">No saved addresses found.</p>
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsAddingAddress(true)}
-                                        className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-xs font-bold text-[#843D9B] hover:bg-gray-50 transition-colors"
-                                    >
-                                        Add New Address
-                                    </button>
+                                </>
+                            ) : (
+                                <div className="flex h-full flex-col items-center justify-center gap-1.5 px-2 text-center text-[#A77BBE]">
+                                    <ImagePlus size={30} strokeWidth={1.6} />
+                                    <span className="text-[11px] font-medium">Add your design photo</span>
                                 </div>
                             )}
                         </div>
+                        <div className="flex min-w-0 flex-1 flex-col">
+                            <p className="text-[16px] font-bold leading-tight">Custom Outfit</p>
+                            <p className="mt-0.5 flex items-center gap-1 text-[12.5px] font-semibold text-[#6A2A8C]">
+                                <Sparkles size={13} /> Price: quote from tailor
+                            </p>
+                            <p className="mt-1.5 text-[11.5px] leading-snug text-gray-500">
+                                Upload clear photos (front, back, details). Up to {MAX_IMAGES} images, {MAX_FILE_MB}MB each.
+                            </p>
+                            <div className="mt-auto pt-2">{uploadButtons}</div>
+                        </div>
+                    </div>
+
+                    {images.length > 1 && (
+                        <div className="no-scrollbar -mx-1 mt-3 flex gap-2 overflow-x-auto px-1">
+                            {images.map((img, idx) => (
+                                <button
+                                    key={`${img.url}-${idx}`}
+                                    type="button"
+                                    onClick={() => setActiveImage(idx)}
+                                    className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg ${idx === activeImage ? 'ring-2 ring-[#6A2A8C]' : 'ring-1 ring-[#E6DAEE]'}`}
+                                >
+                                    <img src={getImageUrl(img.preview || img.url)} alt={`Design ${idx + 1}`} className="h-full w-full object-cover" />
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {isUploading && (
+                        <p className="mt-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-[#6A2A8C]">
+                            <Loader2 size={12} className="animate-spin" /> Uploading photo…
+                        </p>
+                    )}
+                </section>
+
+                {/* Tailor */}
+                <section>
+                    <SectionTitle
+                        right={
+                            <button type="button" onClick={() => navigate('/user/tailors')} className="flex items-center gap-0.5 text-[12.5px] font-semibold text-[#6A2A8C]">
+                                {currentSelectedTailor ? 'Change' : 'All Tailors'} <ChevronRight size={14} />
+                            </button>
+                        }
+                    >
+                        Tailor
+                    </SectionTitle>
+                    {isLoadingTailors ? (
+                        <div className="flex justify-center rounded-2xl p-4 ring-1 ring-[#F0E6F6]"><Loader2 size={22} className="animate-spin text-[#6A2A8C]" /></div>
+                    ) : currentSelectedTailor ? (
+                        <div className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-[#E3D0F0]">
+                            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-[#F0E6F6]">
+                                <SafeImage src={currentSelectedTailor.user?.profileImage} className="h-full w-full object-cover" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                                <p className="truncate text-[14px] font-bold">{currentSelectedTailor.shopName || 'Tailor Partner'}</p>
+                                <p className="flex items-center gap-1 text-[12px] text-gray-500">
+                                    <Star size={12} className="fill-amber-400 text-amber-400" /> {currentSelectedTailor.rating || 'New'}
+                                </p>
+                            </div>
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A2A8C] text-white"><Check size={14} strokeWidth={3} /></span>
+                        </div>
+                    ) : (
+                        <button type="button" onClick={() => navigate('/user/tailors')} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[13px] font-semibold text-[#6A2A8C]">
+                            Choose a tailor
+                        </button>
+                    )}
+                </section>
+
+                {/* Customization options */}
+                <section>
+                    <SectionTitle>Customization Options</SectionTitle>
+                    <div className="divide-y divide-[#F3ECF7] overflow-hidden rounded-2xl bg-white ring-1 ring-[#F0E6F6]">
+                        {Object.entries(OPTIONS).map(([key, opt]) => (
+                            <button
+                                key={key}
+                                type="button"
+                                onClick={() => setOptionSheet(key)}
+                                className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-[#FBF7FD]"
+                            >
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F9] text-[#6A2A8C]"><opt.icon size={18} /></span>
+                                <span className="flex-1 text-[14px] font-semibold">{opt.label}</span>
+                                <span className={`text-[13px] ${choices[key] ? 'font-semibold text-[#6A2A8C]' : 'text-gray-400'}`}>{choices[key] || 'Select'}</span>
+                                <ChevronRight size={17} className="text-gray-400" />
+                            </button>
+                        ))}
+                        <div className="px-4 py-3.5">
+                            <div className="mb-2 flex items-center gap-3">
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F9] text-[#6A2A8C]"><NotebookPen size={18} /></span>
+                                <span className="text-[14px] font-semibold">Add Notes</span>
+                            </div>
+                            <textarea
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
+                                rows={3}
+                                placeholder="e.g. Add lining, keep loose fit, fabric should be silk…"
+                                className="w-full resize-none rounded-2xl border border-transparent bg-[#F6F2F9] px-4 py-3 text-[14px] outline-none placeholder:text-[#A79BB2] focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10"
+                            />
+                        </div>
+                    </div>
+                </section>
+
+                {/* Address */}
+                <section>
+                    <SectionTitle
+                        right={!isAddingAddress && (
+                            <button type="button" onClick={() => setIsAddingAddress(true)} className="flex items-center gap-1 text-[12.5px] font-semibold text-[#6A2A8C]">
+                                <Plus size={14} /> Add New
+                            </button>
+                        )}
+                    >
+                        Pickup &amp; Delivery Address
+                    </SectionTitle>
+                    {isAddingAddress ? (
+                        <AddressForm
+                            onCancel={() => setIsAddingAddress(false)}
+                            onSuccess={() => { setIsAddingAddress(false); fetchAddresses(); }}
+                        />
+                    ) : (
+                        <div className="space-y-2.5">
+                            {addresses?.map((addr) => {
+                                const on = selectedAddressId === addr._id;
+                                return (
+                                    <div
+                                        key={addr._id}
+                                        role="button"
+                                        tabIndex={0}
+                                        onClick={() => setSelectedAddressId(addr._id)}
+                                        onKeyDown={(e) => { if (e.key === 'Enter') setSelectedAddressId(addr._id); }}
+                                        className={`relative flex cursor-pointer gap-3 rounded-2xl p-3.5 transition-all ${on ? 'bg-[#FBF7FD] ring-2 ring-[#6A2A8C]' : 'bg-white ring-1 ring-[#F0E6F6]'}`}
+                                    >
+                                        <MapPin size={18} className={`mt-0.5 shrink-0 ${on ? 'text-[#6A2A8C]' : 'text-gray-400'}`} />
+                                        <div className="min-w-0 flex-1 pr-7">
+                                            <p className="text-[13.5px] font-semibold">
+                                                {addr.receiverName}
+                                                <span className="ml-2 rounded bg-[#F3E9F9] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[#6A2A8C]">{addr.type}</span>
+                                            </p>
+                                            <p className="mt-0.5 text-[12px] leading-snug text-gray-500">{addr.street}, {addr.city}, {addr.state} - {addr.zipCode}</p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={async (e) => {
+                                                e.stopPropagation();
+                                                if (!window.confirm('Delete this address?')) return;
+                                                try {
+                                                    await removeAddress(addr._id);
+                                                    toast.success('Address deleted');
+                                                    if (on) setSelectedAddressId(null);
+                                                } catch {
+                                                    toast.error('Failed to delete address');
+                                                }
+                                            }}
+                                            className="absolute right-3 top-3 rounded-md p-1 text-gray-400 hover:text-red-500"
+                                            title="Delete address"
+                                        >
+                                            <Trash2 size={15} />
+                                        </button>
+                                    </div>
+                                );
+                            })}
+                            {(!addresses || addresses.length === 0) && (
+                                <button type="button" onClick={() => setIsAddingAddress(true)} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[13px] font-semibold text-[#6A2A8C]">
+                                    Add a delivery address
+                                </button>
+                            )}
+                        </div>
+                    )}
+                </section>
+            </div>
+
+            {/* Bottom action */}
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#F0E6F6] bg-white/95 backdrop-blur">
+                <div className="mx-auto max-w-xl px-4 pb-[max(env(safe-area-inset-bottom),14px)] pt-3">
+                    <button
+                        type="button"
+                        onClick={handleSendRequest}
+                        disabled={!canSend}
+                        className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[15px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(106,42,140,0.7)] transition-all active:scale-[0.99] disabled:opacity-45 disabled:shadow-none"
+                    >
+                        {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : 'Send Request'}
+                    </button>
+                    {!canSend && !isSubmitting && (
+                        <p className="mt-1.5 text-center text-[11px] text-gray-400">
+                            {images.length === 0 ? 'Add a design photo' : !finalDescription.trim() ? 'Pick an option or add a note' : !selectedTailorId ? 'Choose a tailor' : ''}
+                        </p>
                     )}
                 </div>
             </div>
 
-            {/* Bottom Action Bar */}
-            <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4 pb-safe flex gap-3 z-40 max-w-xl mx-auto shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-                <button
-                    type="button"
-                    onClick={handleSendRequest}
-                    disabled={
-                        isSubmitting ||
-                        isUploading ||
-                        !selectedTailorId ||
-                        !description.trim() ||
-                        images.length === 0
-                    }
-                    className="flex-1 bg-[#843D9B] text-white h-12 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#6B2F7E] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                    {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : 'Send Request'}
-                </button>
-            </div>
+            {/* Option picker */}
+            <Sheet
+                open={Boolean(optionSheet)}
+                onClose={() => setOptionSheet(null)}
+                icon={optionSheet ? OPTIONS[optionSheet].icon : undefined}
+                title={optionSheet ? OPTIONS[optionSheet].label : ''}
+                subtitle="Choose what you'd like — the tailor will confirm"
+            >
+                {optionSheet && (
+                    <div className="grid grid-cols-2 gap-2">
+                        {OPTIONS[optionSheet].choices.map((c) => {
+                            const on = choices[optionSheet] === c;
+                            return (
+                                <button
+                                    key={c}
+                                    type="button"
+                                    onClick={() => { setChoices((s) => ({ ...s, [optionSheet]: on ? '' : c })); setOptionSheet(null); }}
+                                    className={`flex items-center justify-between rounded-2xl px-3.5 py-3 text-left text-[13.5px] font-semibold ${on ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#2E2238]'}`}
+                                >
+                                    {c}
+                                    {on && <Check size={16} />}
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
+            </Sheet>
         </div>
     );
 };

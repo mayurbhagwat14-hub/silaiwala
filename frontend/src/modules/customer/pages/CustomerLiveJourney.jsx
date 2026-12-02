@@ -193,7 +193,7 @@ const CustomerLiveJourney = () => {
     const routePath = detailedRoutePath(directions);
 
     return (
-        <div className="fixed inset-0 bg-gray-50 z-50 flex flex-col font-sans">
+        <div className="fixed inset-0 bg-white z-50 flex flex-col font-sans">
             <div className="bg-white px-4 py-4 pt-safe pt-8 shadow-sm z-10 flex items-center justify-between sticky top-0 border-b border-gray-100">
                 <button onClick={() => navigate('/user/orders')} className="p-2 -ml-2 rounded-full hover:bg-gray-50">
                     <ChevronLeft size={24} className="text-gray-800" />

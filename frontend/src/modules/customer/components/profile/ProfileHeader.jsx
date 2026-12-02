@@ -29,16 +29,15 @@ const ProfileHeader = ({ user, stats }) => {
     const firstName = (user?.name || user?.email || 'Customer').split(' ')[0];
 
     return (
-        <div className="relative pt-6 md:pt-10 px-4 md:px-6 pb-20 md:pb-24 flex flex-col w-full max-w-[412px] mx-auto rounded-b-[2rem] bg-[#843D9B]">
+        <div className="relative pt-6 md:pt-10 px-4 md:px-6 pb-20 md:pb-24 flex flex-col w-full max-w-[412px] mx-auto bg-white">
             {/* Background Texture (Subtle) */}
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 rounded-b-[2rem]" />
             
             <div className="relative z-10 w-full">
                 {/* Second Row: Avatar, Info, Progress */}
                 <div className="flex flex-row items-center gap-3">
                     {/* Avatar */}
                     <div className="relative shrink-0">
-                        <div className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-2 border-white/80 shadow-lg overflow-hidden bg-white/10 flex items-center justify-center">
+                        <div className="w-16 h-16 md:w-[72px] md:h-[72px] rounded-full border-2 border-[#EEE2F6] shadow-sm overflow-hidden bg-[#F3E9F9] flex items-center justify-center">
                             {imgSrc && !imgError ? (
                                 <img 
                                     src={imgSrc} 
@@ -47,7 +46,7 @@ const ProfileHeader = ({ user, stats }) => {
                                     onError={() => setImgError(true)}
                                 />
                             ) : (
-                                <span className="text-2xl font-black text-white">{firstName.charAt(0).toUpperCase()}</span>
+                                <span className="text-2xl font-black text-[#6A2A8C]">{firstName.charAt(0).toUpperCase()}</span>
                             )}
                         </div>
                         <div className="absolute bottom-0 -right-1 bg-[#843D9B] border-2 border-white text-white p-1 rounded-full shadow-sm">
@@ -57,14 +56,14 @@ const ProfileHeader = ({ user, stats }) => {
 
                     {/* Middle Info */}
                     <div className="flex-1 min-w-0 flex flex-col justify-center">
-                        <h2 className="text-base font-bold text-white tracking-tight truncate">{user?.name || 'Customer'}</h2>
-                        <p className="text-[10px] md:text-[11px] font-medium text-white/80 mb-1.5 truncate">{formattedPhone}</p>
+                        <h2 className="text-base font-bold text-[#1E1529] tracking-tight truncate">{user?.name || 'Customer'}</h2>
+                        <p className="text-[10px] md:text-[11px] font-medium text-gray-500 mb-1.5 truncate">{formattedPhone}</p>
                         <div className="flex flex-wrap items-center gap-1">
-                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 bg-white text-green-600 text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap">
+                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 bg-green-50 text-green-600 text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm ring-1 ring-green-100 whitespace-nowrap">
                                 <span className="w-2.5 h-2.5 rounded-full bg-green-500 text-white flex items-center justify-center text-[5px]">✓</span>
                                 VERIFIED ACCOUNT
                             </span>
-                            <span className="px-1.5 py-0.5 bg-white text-[#843D9B] text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap">
+                            <span className="px-1.5 py-0.5 bg-[#F3E9F9] text-[#6A2A8C] text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm whitespace-nowrap">
                                 ELITE MEMBER
                             </span>
                         </div>
@@ -73,13 +72,13 @@ const ProfileHeader = ({ user, stats }) => {
                     {/* Right Info (Profile Complete & Edit) */}
                     <div className="flex flex-col items-end justify-center shrink-0 w-[100px] md:w-[110px]">
                         <div className="w-full flex justify-between items-center mb-1">
-                            <span className="text-[8px] md:text-[9px] font-medium text-white/90">Profile Complete</span>
-                            <span className="text-[9px] md:text-[10px] font-bold text-white">85%</span>
+                            <span className="text-[8px] md:text-[9px] font-medium text-gray-500">Profile Complete</span>
+                            <span className="text-[9px] md:text-[10px] font-bold text-[#1E1529]">85%</span>
                         </div>
-                        <div className="w-full h-1.5 bg-white/20 rounded-full mb-2.5 overflow-hidden">
-                            <div className="h-full bg-white rounded-full w-[85%]"></div>
+                        <div className="w-full h-1.5 bg-[#EEE2F6] rounded-full mb-2.5 overflow-hidden">
+                            <div className="h-full bg-[#6A2A8C] rounded-full w-[85%]"></div>
                         </div>
-                        <Link to="/user/profile/edit" className="w-full py-1.5 px-2 flex items-center justify-center gap-1.5 border border-white/40 rounded-lg text-white hover:bg-white/10 active:scale-95 transition-all">
+                        <Link to="/user/profile/edit" className="w-full py-1.5 px-2 flex items-center justify-center gap-1.5 border border-[#D9C4E6] rounded-lg text-[#6A2A8C] hover:bg-[#F5EEF9] active:scale-95 transition-all">
                             <Edit3 size={10} />
                             <span className="text-[9px] font-bold">Edit Profile</span>
                         </Link>

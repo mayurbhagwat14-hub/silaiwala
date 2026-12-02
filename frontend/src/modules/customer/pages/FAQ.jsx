@@ -153,15 +153,15 @@ const FAQ = () => {
 
     return (
         <div className="min-h-screen bg-white pb-28 font-sans">
-            <div className="sticky top-0 z-50 bg-[#843D9B] px-4 py-4 flex items-center gap-3 text-white shadow-md">
+            <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
                 <button
                     type="button"
                     onClick={() => navigate(-1)}
-                    className="p-2 -ml-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+                    className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors cursor-pointer"
                 >
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-sm font-black tracking-tight">Help &amp; FAQs</h1>
+                <h1 className="text-[17px] font-bold tracking-tight">Help &amp; FAQs</h1>
             </div>
 
             <div className="max-w-lg mx-auto px-4 py-6 space-y-4">

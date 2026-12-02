@@ -667,17 +667,13 @@ const ProfileSettings = ({ page = null }) => {
         <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-20">
             
             {/* ── MOBILE HEADER ── */}
-            <div className="md:hidden relative bg-gradient-to-br from-[#6B2F7E] via-[#843D9B] to-[#9B5BB0] pt-[max(1rem,env(safe-area-inset-top))] pb-20 px-4 text-white shrink-0 overflow-hidden">
-                <div className="relative z-10 flex items-center justify-between">
-                    <button onClick={() => isEditing ? setIsEditing(false) : navigate(-1)} className="p-1.5 -ml-1.5 text-white hover:bg-white/10 rounded-xl transition-colors">
-                        {isEditing ? <X size={20} /> : <ArrowLeft size={20} />}
-                    </button>
-                    <h1 className="text-base font-bold tracking-tight absolute left-1/2 -translate-x-1/2">
-                        {isEditing ? 'Edit Profile' : 'Profile Settings'}
-                    </h1>
-                </div>
-                {/* curved bottom edge, the avatar sits on it */}
-                <div aria-hidden="true" className="absolute -bottom-px -left-[15%] -right-[15%] h-12 bg-[#F5F5F5] rounded-t-[100%]" />
+            <div className="md:hidden sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-[#1E1529] backdrop-blur">
+                <button onClick={() => isEditing ? setIsEditing(false) : navigate(-1)} aria-label={isEditing ? 'Close' : 'Go back'} className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors">
+                    {isEditing ? <X size={20} /> : <ArrowLeft size={21} />}
+                </button>
+                <h1 className="text-[17px] font-bold tracking-tight">
+                    {isEditing ? 'Edit Profile' : 'Profile Settings'}
+                </h1>
             </div>
 
             <div className="flex-1 px-3 md:p-0">
@@ -694,7 +690,7 @@ const ProfileSettings = ({ page = null }) => {
                     <div className="flex-1 space-y-4 md:space-y-6">
                         
                         {/* Profile Overview Card */}
-                        <div className="bg-transparent md:bg-white rounded-2xl px-1 pb-1 pt-0 md:p-8 border-0 md:border md:border-gray-100 shadow-none md:shadow-sm relative z-10 group -mt-16 md:mt-0">
+                        <div className="bg-transparent md:bg-white rounded-2xl px-1 pb-1 pt-0 md:p-8 border-0 md:border md:border-gray-100 shadow-none md:shadow-sm relative z-10 group mt-4 md:mt-0">
                             
                             <div className="relative z-10 flex flex-col md:flex-row items-center gap-3 md:gap-6">
                                 <div className="h-24 w-24 bg-[#843D9B] rounded-full ring-4 ring-white flex items-center justify-center text-white shadow-lg shadow-[#843D9B]/25 relative">
