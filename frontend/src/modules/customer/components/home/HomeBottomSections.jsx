@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-    ArrowRight, Shirt, UserCheck, Gift, Home as HomeIcon, Star, Heart, Store, MapPin, X, Loader2, Send, Scissors,
+    ArrowRight, ShieldCheck, Lock, Truck, Award, Home as HomeIcon, Star, Heart, Store, MapPin, X, Loader2, Send, Scissors,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../../../utils/api';
@@ -36,31 +36,23 @@ const Head = ({ title, icon, to, linkLabel }) => (
     </div>
 );
 
-/** 1. How it works — three steps. */
-const HowItWorks = () => {
-    const steps = [
-        { icon: Shirt, title: 'Choose', sub: 'Your Service' },
-        { icon: UserCheck, title: 'Select a', sub: 'Verified Tailor' },
-        { icon: Gift, title: 'Get Your', sub: 'Perfect Fit Delivered' },
+/** 1. Trust strip — why customers can book with confidence. */
+const TrustStrip = () => {
+    const items = [
+        { icon: ShieldCheck, title: 'Verified Tailors', sub: 'Trusted & Reviewed' },
+        { icon: Lock, title: 'Secure Payments', sub: 'Safe & Hassle-Free' },
+        { icon: Truck, title: 'Doorstep Pickup & Delivery', sub: 'Convenient & On-Time' },
+        { icon: Award, title: 'Quality Promised', sub: 'Perfect Fit, Every Time' },
     ];
     return (
         <section className="px-4 md:px-6">
-            <div className="text-center">
-                <h2 className="text-[18px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>How Sewzella Works</h2>
-                <p className="text-[12px] text-gray-500">Get your perfect outfit in 3 simple steps</p>
-            </div>
-            <div className={`mt-3 flex items-center justify-between bg-gradient-to-r from-[#FBF7FD] to-[#F4EAF9] px-3 py-3.5 ${CARD}`}>
-                {steps.map(({ icon: Icon, title, sub }, i) => (
-                    <React.Fragment key={sub}>
-                        {i > 0 && <ArrowRight size={16} className="shrink-0 text-[#B98FCF]" />}
-                        <div className="flex min-w-0 flex-1 flex-col items-center text-center">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#6A2385] shadow-sm ring-1 ring-[#EFE8F4]">
-                                <Icon size={19} strokeWidth={1.8} />
-                            </span>
-                            <p className="mt-1.5 text-[12px] font-bold leading-tight text-[#1A1523]">{title}</p>
-                            <p className="text-[11px] font-semibold leading-tight text-[#1A1523]">{sub}</p>
-                        </div>
-                    </React.Fragment>
+            <div className={`grid grid-cols-4 bg-gradient-to-r from-[#FBF7FD] to-[#F4EAF9] px-1 py-3.5 ${CARD}`}>
+                {items.map(({ icon: Icon, title, sub }, i) => (
+                    <div key={title} className={`flex min-w-0 flex-col items-center px-1 text-center ${i > 0 ? 'border-l border-[#E2D0EC]' : ''}`}>
+                        <Icon size={26} strokeWidth={1.6} className="text-[#6A2385]" />
+                        <p className="mt-1.5 text-[11px] font-bold leading-tight text-[#1A1523] sm:text-[13px]">{title}</p>
+                        <p className="mt-0.5 text-[9.5px] leading-tight text-[#4B4453] sm:text-[11.5px]">{sub}</p>
+                    </div>
                 ))}
             </div>
         </section>
@@ -306,7 +298,7 @@ const SuggestTailor = () => {
 /** Bottom of the customer home page. Sections with no data (designs, reviews) hide themselves. */
 const HomeBottomSections = () => (
     <div className="mt-6 space-y-6">
-        <HowItWorks />
+        <TrustStrip />
         <DoorstepPromo />
         <TrendingDesigns />
         <CustomerLove />

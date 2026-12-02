@@ -8,6 +8,7 @@ import FeaturedTailors from '../components/home/FeaturedTailors';
 import BulkOrderPromo from '../components/home/BulkOrderPromo';
 import HomeBottomSections from '../components/home/HomeBottomSections';
 import BottomNav from '../components/BottomNav';
+import ActiveOrderBanner from '../components/ActiveOrderBanner';
 
 const Home = () => (
     <div className="min-h-screen bg-white pb-32 font-sans selection:bg-[#843D9B] selection:text-white md:pb-8">
@@ -34,9 +35,12 @@ const Home = () => (
             {/* 7. Bulk / event orders promo */}
             <BulkOrderPromo />
 
-            {/* 8. How it works, doorstep tailoring, trending designs, reviews, partner & suggest a tailor */}
+            {/* 8. Trust strip, doorstep tailoring, trending designs, reviews, partner & suggest a tailor */}
             <HomeBottomSections />
         </div>
+
+        {/* Running order — floats above the tab bar */}
+        <ActiveOrderBanner />
 
         <BottomNav />
     </div>

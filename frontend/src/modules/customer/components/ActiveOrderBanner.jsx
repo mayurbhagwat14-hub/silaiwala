@@ -1,107 +1,140 @@
-import React, { useState } from 'react';
-import { ChevronRight, Package, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+// Floating "order in progress" card on the home screen (Zomato style): sits just above the bottom
+// tab bar, shows the latest running order and opens its live tracking page.
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { cn } from '../../../utils/cn';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronRight, Package, X } from 'lucide-react';
+import useOrderStore from '../../../store/orderStore';
+import useAuthStore from '../../../store/authStore';
 import { formatOrderItemsTitle, getItemImage } from '../../../utils/orderItems';
 import { getImageUrl } from '../../../utils/imageUrl';
 
-const ActiveOrderBanner = ({ order }) => {
-    const navigate = useNavigate();
-    const [isExpanded, setIsExpanded] = useState(false);
+const FINISHED = ['delivered', 'product-delivered', 'order-completed', 'cancelled', 'failed-delivery', 'returned'];
+const DISMISS_KEY = 'home-active-order-dismissed';
+const REFRESH_MS = 60000;
 
-    if (!order) return null;
+/** Short, friendly line for the order's current stage. */
+const stageText = (raw) => {
+    const s = String(raw || 'pending').toLowerCase();
+    if (s === 'pending') return 'Waiting for tailor to accept';
+    if (s === 'accepted') return 'Tailor accepted your order';
+    if (s.startsWith('measurement')) return 'Measurement in progress';
+    if (s === 'fabric-picked-up') return 'Fabric picked up';
+    if (s.startsWith('fabric')) return 'Fabric on the way to tailor';
+    if (['pattern-making', 'cutting', 'in-progress'].includes(s)) return 'Cutting & pattern making';
+    if (['stitching', 'finishing'].includes(s)) return 'Your outfit is being stitched';
+    if (s === 'quality-check') return 'Quality check in progress';
+    if (['completed', 'ready', 'ready-for-pickup', 'ready-for-delivery'].includes(s)) return 'Ready — delivery partner coming soon';
+    if (s === 'out-for-delivery') return 'Out for delivery';
+    return s.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+};
+
+const ActiveOrderBanner = () => {
+    const navigate = useNavigate();
+    const user = useAuthStore((s) => s.user);
+    const orders = useOrderStore((s) => s.orders);
+    const fetchOrders = useOrderStore((s) => s.fetchOrders);
+    const [dismissed, setDismissed] = useState(() => sessionStorage.getItem(DISMISS_KEY) || '');
+
+    // Load on open, when the tab comes back into view, and once a minute.
+    useEffect(() => {
+        if (!user) return undefined;
+        fetchOrders();
+        const onVisible = () => { if (document.visibilityState === 'visible') fetchOrders(); };
+        document.addEventListener('visibilitychange', onVisible);
+        const timer = setInterval(onVisible, REFRESH_MS);
+        return () => {
+            document.removeEventListener('visibilitychange', onVisible);
+            clearInterval(timer);
+        };
+    }, [user, fetchOrders]);
+
+    const active = useMemo(
+        () => (user && Array.isArray(orders) ? orders.filter((o) => !FINISHED.includes(String(o.status || '').toLowerCase())) : []),
+        [orders, user],
+    );
+    const order = active[0];
+    // Dismissing hides the card until this order moves to a new stage.
+    const key = order ? `${order._id}:${order.status}` : '';
+    if (!order || dismissed === key) return null;
 
     const items = order.items || [];
-    const serviceTitle = formatOrderItemsTitle(items, { fallback: 'Custom stitching' });
-    const status = order.status?.replace(/-/g, ' ').toUpperCase() || "PENDING";
-    const serviceImage = getImageUrl(getItemImage(items[0])) || items[0]?.image;
+    const title = formatOrderItemsTitle(items, { fallback: 'Custom stitching order' });
+    const rawImg = getItemImage(items[0]);
+    const image = rawImg ? getImageUrl(rawImg) : '';
+    const outForDelivery = String(order.status).toLowerCase() === 'out-for-delivery';
+
+    const dismiss = (e) => {
+        e.stopPropagation();
+        sessionStorage.setItem(DISMISS_KEY, key);
+        setDismissed(key);
+    };
 
     return (
-        <AnimatePresence>
-            <div className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+6.25rem)] md:bottom-8 right-4 z-50 flex justify-end">
-                <motion.div 
-                    layout
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1, y: [0, -6, 0] }}
-                    exit={{ scale: 0.8, opacity: 0 }}
-                    transition={{ 
-                        y: { repeat: Infinity, duration: 2, ease: "easeInOut" },
-                        layout: { type: "spring", stiffness: 300, damping: 25 },
-                        default: { duration: 0.2 }
-                    }}
-                    onClick={() => isExpanded ? navigate(`/user/orders/${order._id}/track`) : setIsExpanded(true)}
-                    className={cn(
-                        "bg-primary text-white shadow-xl shadow-primary/30 flex items-center border border-primary-dark overflow-hidden cursor-pointer h-[64px]",
-                        isExpanded ? "rounded-[1.25rem] px-2.5 justify-between w-[calc(100vw-2rem)] max-w-sm" : "rounded-[1.25rem] p-1.5 justify-center w-[64px]"
-                    )}
+        <>
+            {/* keeps the last section of the page from hiding behind the card */}
+            <div aria-hidden className="h-20 md:h-16" />
+            <AnimatePresence>
+                <motion.div
+                    key={key}
+                    initial={{ y: 40, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: 40, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                    className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+72px)] z-40 mx-auto max-w-md md:bottom-6"
                 >
-                    <AnimatePresence mode="wait">
-                        {isExpanded ? (
-                            <motion.div 
-                                key="expanded"
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: 20 }}
-                                transition={{ duration: 0.2 }}
-                                className="flex items-center justify-between w-full h-full"
-                            >
-                                <div className="flex items-center gap-3 min-w-0">
-                                    {serviceImage ? (
-                                        <div className="w-[44px] h-[44px] bg-white rounded-xl overflow-hidden shrink-0 border-2 border-white/20 flex items-center justify-center relative">
-                                            <img src={serviceImage} alt="Order" className="w-full h-full object-cover" />
-                                            {items.length > 1 && (
-                                                <span className="absolute bottom-0 right-0 bg-primary text-[8px] font-black px-1 rounded-tl">
-                                                    {items.length}
-                                                </span>
-                                            )}
-                                        </div>
-                                    ) : (
-                                        <div className="w-[44px] h-[44px] bg-white/20 rounded-xl flex items-center justify-center shrink-0 border-2 border-white/20">
-                                            <Package size={22} className="text-white" />
-                                        </div>
-                                    )}
-                                    <div className="flex flex-col min-w-0 py-0.5 whitespace-nowrap">
-                                        <span className="font-black text-[13px] tracking-wide leading-tight">Track Order</span>
-                                        <span className="text-[10px] font-bold text-white/80 truncate mt-0.5 uppercase tracking-wider">
-                                            {serviceTitle} • {status}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div className="flex items-center shrink-0 pr-2 pl-2">
-                                    <ChevronRight size={20} className="text-white" />
-                                    <button 
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setIsExpanded(false);
-                                        }}
-                                        className="ml-2 p-1.5 hover:bg-white/20 rounded-full transition-colors"
+                    <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => navigate(`/user/orders/${order._id}/track`)}
+                        onKeyDown={(e) => { if (e.key === 'Enter') navigate(`/user/orders/${order._id}/track`); }}
+                        className="flex cursor-pointer items-center gap-3 rounded-2xl bg-white p-2.5 pr-2 shadow-[0_12px_30px_-10px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE6F4]"
+                    >
+                        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F6EEFA] text-[#6A2385]">
+                            {image ? <img src={image} alt="" className="h-full w-full object-cover" /> : <Package size={22} />}
+                            {items.length > 1 && (
+                                <span className="absolute bottom-0 right-0 rounded-tl-md bg-black/70 px-1 text-[9px] font-bold text-white">{items.length}</span>
+                            )}
+                        </span>
+
+                        <div className="min-w-0 flex-1">
+                            <p className={`flex items-center gap-1.5 text-[11.5px] font-semibold ${outForDelivery ? 'text-emerald-600' : 'text-[#6A2385]'}`}>
+                                <span className="relative flex h-2 w-2 shrink-0">
+                                    <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${outForDelivery ? 'bg-emerald-500' : 'bg-[#8E44AD]'}`} />
+                                    <span className={`relative inline-flex h-2 w-2 rounded-full ${outForDelivery ? 'bg-emerald-500' : 'bg-[#6A2385]'}`} />
+                                </span>
+                                <span className="truncate">{stageText(order.status)}</span>
+                            </p>
+                            <p className="mt-0.5 truncate text-[13.5px] font-bold capitalize text-[#1A1523]">{title.toLowerCase()}</p>
+                            <p className="truncate text-[11px] text-gray-400">
+                                #{order.orderId || String(order._id).slice(-6)}
+                                {active.length > 1 && (
+                                    <button
+                                        type="button"
+                                        onClick={(e) => { e.stopPropagation(); navigate('/user/orders'); }}
+                                        className="ml-1.5 font-semibold text-[#6A2385]"
                                     >
-                                        <X size={16} className="text-white/80" />
+                                        · +{active.length - 1} more
                                     </button>
-                                </div>
-                            </motion.div>
-                        ) : (
-                            <motion.div 
-                                key="collapsed"
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.8 }}
-                                transition={{ duration: 0.2 }}
-                                className="relative w-full h-full rounded-xl overflow-hidden flex items-center justify-center bg-white/10"
-                            >
-                                {serviceImage ? (
-                                    <img src={serviceImage} alt="Order" className="w-full h-full object-cover" />
-                                ) : (
-                                    <Package size={24} className="text-white" />
                                 )}
-                                <div className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-primary animate-pulse" />
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
+                            </p>
+                        </div>
+
+                        <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-2 pl-3 pr-2 text-[12px] font-semibold text-white">
+                            Track <ChevronRight size={15} />
+                        </span>
+                        <button
+                            type="button"
+                            onClick={dismiss}
+                            aria-label="Hide"
+                            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100"
+                        >
+                            <X size={15} />
+                        </button>
+                    </div>
                 </motion.div>
-            </div>
-        </AnimatePresence>
+            </AnimatePresence>
+        </>
     );
 };
 
