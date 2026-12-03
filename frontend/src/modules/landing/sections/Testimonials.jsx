@@ -67,16 +67,16 @@ const Testimonials = () => {
                   <Star key={s} size={15} className={s < Math.round(t.rating) ? 'fill-[#F5A524] text-[#F5A524]' : 'text-[#E3DCE8]'} />
                 ))}
               </div>
-              <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed text-[#2A2433]" style={{ fontFamily: SANS }}>
+              <blockquote className="mt-4 flex-1 text-[18.5px] leading-relaxed text-[#2A2433]" style={{ fontFamily: SANS }}>
                 &ldquo;{t.comment}&rdquo;
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-[#EDE5F3] pt-5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#843D9B] to-[#B46CCB] text-[13px] font-bold text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#843D9B] to-[#B46CCB] text-[14.5px] font-bold text-white">
                   {initials(t.name)}
                 </span>
                 <span>
-                  <span className="block text-[14px] font-bold text-[#1A1523]">{t.name}</span>
-                  <span className="block text-[12px] text-[#6B6575]">{t.context}</span>
+                  <span className="block text-[15.5px] font-bold text-[#1A1523]">{t.name}</span>
+                  <span className="block text-[13.5px] text-[#6B6575]">{t.context}</span>
                 </span>
               </figcaption>
             </motion.figure>

@@ -102,7 +102,7 @@ const WalletPage = () => {
                         </div>
                         
                         <div>
-                            <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-green-100/60 mb-2 underline decoration-green-100/20">Available Balance</p>
+                            <p className="text-[11.5px] md:text-xs font-black uppercase tracking-[0.2em] text-green-100/60 mb-2 underline decoration-green-100/20">Available Balance</p>
                             <h2 className="text-5xl md:text-6xl font-black text-white tracking-tighter flex items-start">
                                 <span className="text-2xl mt-2 mr-1">₹</span>
                                 {stats.balance.toLocaleString()}
@@ -116,7 +116,7 @@ const WalletPage = () => {
                             >
                                 Withdraw Funds
                             </button>
-                            <p className="text-[9px] text-white/40 font-bold uppercase tracking-widest italic hidden md:block">Safe & Secure Transactions</p>
+                            <p className="text-[10.5px] text-white/40 font-bold uppercase tracking-widest italic hidden md:block">Safe & Secure Transactions</p>
                         </div>
                     </div>
 
@@ -127,7 +127,7 @@ const WalletPage = () => {
                         </div>
                         <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Total Payouts</h3>
                         <p className="text-3xl font-black text-gray-900 tracking-tighter">₹{stats.totalWithdrawn.toLocaleString()}</p>
-                        <p className="text-[9px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded mt-3 uppercase tracking-wider italic">Lifetime Earnings</p>
+                        <p className="text-[10.5px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded mt-3 uppercase tracking-wider italic">Lifetime Earnings</p>
                     </div>
                 </div>
 
@@ -138,7 +138,7 @@ const WalletPage = () => {
                             <History size={18} className="text-primary" />
                             Journal Records
                         </h3>
-                        <button className="text-[10px] font-black text-primary flex items-center gap-1 uppercase tracking-widest hover:underline">
+                        <button className="text-[11.5px] font-black text-primary flex items-center gap-1 uppercase tracking-widest hover:underline">
                             <Download size={14} /> Export CSV
                         </button>
                     </div>
@@ -159,7 +159,7 @@ const WalletPage = () => {
                                     <div className="flex justify-between items-start">
                                         <div>
                                             <h4 className="text-xs font-black text-gray-900 line-clamp-1">{txn.description || 'Transaction Record'}</h4>
-                                            <p className="text-[10px] text-gray-400 font-bold uppercase mt-0.5">
+                                            <p className="text-[11.5px] text-gray-400 font-bold uppercase mt-0.5">
                                                 {new Date(txn.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                                             </p>
                                         </div>
@@ -167,7 +167,7 @@ const WalletPage = () => {
                                             <p className={`text-sm font-black tracking-tight ${txn.type === 'credit' ? 'text-green-600' : 'text-red-600'}`}>
                                                 {txn.type === 'credit' ? '+' : '-'} ₹{txn.amount.toLocaleString()}
                                             </p>
-                                            <span className={`text-[8px] font-black uppercase px-2 py-0.5 rounded-full border tracking-tighter italic ${getStatusStyle(txn.status)}`}>
+                                            <span className={`text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full border tracking-tighter italic ${getStatusStyle(txn.status)}`}>
                                                 {txn.status}
                                             </span>
                                         </div>
@@ -206,7 +206,7 @@ const WalletPage = () => {
 
                             <form onSubmit={handleWithdraw} className="mt-8 space-y-6">
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2 block">Enter Amount (INR)</label>
+                                    <label className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-2 block">Enter Amount (INR)</label>
                                     <div className="relative">
                                         <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-bold text-gray-400">₹</span>
                                         <input 
@@ -218,11 +218,11 @@ const WalletPage = () => {
                                         />
                                     </div>
                                     <div className="flex justify-between items-center mt-3">
-                                        <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Balance: ₹{stats.balance.toLocaleString()}</span>
+                                        <span className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider">Balance: ₹{stats.balance.toLocaleString()}</span>
                                         <button 
                                             type="button"
                                             onClick={() => setAmount(stats.balance.toString())}
-                                            className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline"
+                                            className="text-[11.5px] font-black text-primary uppercase tracking-widest hover:underline"
                                         >
                                             Max
                                         </button>

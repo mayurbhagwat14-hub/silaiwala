@@ -99,7 +99,7 @@ const OfflineOrderTrackPage = () => {
                 {data && (
                     <div className="space-y-4">
                         <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm">
-                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                            <p className="text-[11.5px] font-black uppercase tracking-[0.2em] text-primary">
                                 {data.orderId}
                             </p>
                             <h2 className="text-lg font-black text-gray-900 mt-1">{data.garmentType}</h2>
@@ -107,14 +107,14 @@ const OfflineOrderTrackPage = () => {
 
                             <div className="mt-4 flex flex-wrap gap-2">
                                 <span
-                                    className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border ${offlineStatusStyle(data.status)}`}
+                                    className={`px-3 py-1.5 rounded-xl text-[11.5px] font-black uppercase tracking-wider border ${offlineStatusStyle(data.status)}`}
                                 >
                                     {data.statusLabel || getOfflineStatusLabel(data.status)}
                                 </span>
-                                <span className="px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border bg-gray-50 text-gray-600 border-gray-100">
+                                <span className="px-3 py-1.5 rounded-xl text-[11.5px] font-black uppercase tracking-wider border bg-gray-50 text-gray-600 border-gray-100">
                                     {data.paymentStatus}
                                 </span>
-                                <span className="px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider border bg-indigo-50 text-indigo-700 border-indigo-100">
+                                <span className="px-3 py-1.5 rounded-xl text-[11.5px] font-black uppercase tracking-wider border bg-indigo-50 text-indigo-700 border-indigo-100">
                                     {data.fulfillmentMethod === 'home_delivery'
                                         ? data.fulfillmentStatus === 'out_for_delivery'
                                             ? 'Out for delivery'
@@ -141,13 +141,13 @@ const OfflineOrderTrackPage = () => {
 
                             <div className="mt-5 grid grid-cols-2 gap-3">
                                 <div className="bg-gray-50 rounded-2xl p-3 text-center">
-                                    <p className="text-[10px] text-gray-400 font-bold uppercase">Total</p>
+                                    <p className="text-[11.5px] text-gray-400 font-bold uppercase">Total</p>
                                     <p className="text-lg font-black text-gray-900">
                                         ₹{(data.totalAmount || 0).toLocaleString()}
                                     </p>
                                 </div>
                                 <div className="bg-gray-50 rounded-2xl p-3 text-center">
-                                    <p className="text-[10px] text-gray-400 font-bold uppercase">Balance</p>
+                                    <p className="text-[11.5px] text-gray-400 font-bold uppercase">Balance</p>
                                     <p className="text-lg font-black text-amber-700">
                                         ₹{(data.balanceDue || 0).toLocaleString()}
                                     </p>
@@ -157,7 +157,7 @@ const OfflineOrderTrackPage = () => {
 
                         {pipeline.length > 0 && data.status !== 'cancelled' && (
                             <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm">
-                                <h3 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">
+                                <h3 className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-4">
                                     Production progress
                                 </h3>
                                 <div className="space-y-0">
@@ -176,7 +176,7 @@ const OfflineOrderTrackPage = () => {
                                                     {step.state === 'done' ? (
                                                         <Check size={12} strokeWidth={3} />
                                                     ) : (
-                                                        <span className="text-[9px] font-black">{idx + 1}</span>
+                                                        <span className="text-[10.5px] font-black">{idx + 1}</span>
                                                     )}
                                                 </div>
                                                 {idx < pipeline.length - 1 && (
@@ -202,13 +202,13 @@ const OfflineOrderTrackPage = () => {
 
                         <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm">
                             <div className="flex items-center justify-between mb-4">
-                                <h3 className="text-[10px] font-black uppercase tracking-widest text-gray-400 flex items-center gap-2">
+                                <h3 className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 flex items-center gap-2">
                                     <Clock size={12} /> Updates
                                 </h3>
                                 <button
                                     type="button"
                                     onClick={fetchStatus}
-                                    className="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1"
+                                    className="text-[11.5px] font-black text-primary uppercase tracking-wider flex items-center gap-1"
                                 >
                                     <RefreshCw size={12} /> Refresh
                                 </button>
@@ -228,10 +228,10 @@ const OfflineOrderTrackPage = () => {
                                                     {h.label || getOfflineStatusLabel(h.status)}
                                                 </p>
                                                 {h.message && (
-                                                    <p className="text-[10px] text-gray-500 mt-0.5">{h.message}</p>
+                                                    <p className="text-[11.5px] text-gray-500 mt-0.5">{h.message}</p>
                                                 )}
                                                 {h.timestamp && (
-                                                    <p className="text-[10px] text-gray-400 mt-0.5">
+                                                    <p className="text-[11.5px] text-gray-400 mt-0.5">
                                                         {new Date(h.timestamp).toLocaleString()}
                                                     </p>
                                                 )}
@@ -243,7 +243,7 @@ const OfflineOrderTrackPage = () => {
                         </div>
 
                         {lastUpdated && (
-                            <p className="text-[10px] text-center text-gray-400">
+                            <p className="text-[11.5px] text-center text-gray-400">
                                 {liveConnected ? 'Live updates on' : 'Polling'} · Last updated{' '}
                                 {lastUpdated.toLocaleTimeString()}
                             </p>
@@ -251,7 +251,7 @@ const OfflineOrderTrackPage = () => {
                     </div>
                 )}
 
-                <p className="text-center mt-8 text-[10px] text-gray-400">
+                <p className="text-center mt-8 text-[11.5px] text-gray-400">
                     <Link to="/" className="text-primary font-bold hover:underline">
                         Sewzella / Silaiwala
                     </Link>

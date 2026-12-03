@@ -179,16 +179,16 @@ const Signup = () => {
 
             {/* Title & Subtitle */}
             <div className="text-center mb-5 w-full">
-                <h1 className="text-2xl sm:text-[26px] font-bold text-[#0F172A] tracking-tight mb-1">
+                <h1 className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tracking-tight mb-1">
                     {step === 'info' ? 'Create Account' : 'Verify Code'}
                 </h1>
                 {step === 'info' ? (
-                    <p className="text-xs sm:text-[13px] font-medium text-[#64748B] max-w-[250px] mx-auto leading-relaxed">
+                    <p className="text-xs sm:text-[14.5px] font-medium text-[#64748B] max-w-[250px] mx-auto leading-relaxed">
                         Create your account to get started with our amazing services
                     </p>
                 ) : (
                     <div className="text-center">
-                        <p className="text-xs sm:text-[13px] font-medium text-[#64748B] block mb-0.5">
+                        <p className="text-xs sm:text-[14.5px] font-medium text-[#64748B] block mb-0.5">
                             Enter the 6-digit code sent to
                         </p>
                         <p className="text-xs sm:text-sm font-bold text-[#843D9B] block">

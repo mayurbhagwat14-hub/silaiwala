@@ -19,8 +19,8 @@ const Row = ({ icon: Icon, label, children }) => (
             <Icon size={15} />
         </span>
         <div className="min-w-0 flex-1">
-            <p className="text-[10.5px] font-semibold uppercase tracking-wide text-gray-400">{label}</p>
-            <div className="mt-0.5 break-words text-[13px] font-medium text-[#1A1523]">{children}</div>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-gray-400">{label}</p>
+            <div className="mt-0.5 break-words text-[14.5px] font-medium text-[#1A1523]">{children}</div>
         </div>
     </div>
 );
@@ -58,8 +58,8 @@ const RequestDetailsSheet = ({ open, onClose, title, requestId, request, payment
                 {/* Header */}
                 <div className="flex items-center justify-between gap-3 border-b border-[#F1EAF5] px-5 py-4">
                     <div className="min-w-0">
-                        <h3 className="truncate text-[16px] font-bold text-[#1A1523]">{title}</h3>
-                        {requestId && <p className="text-[11px] font-semibold text-gray-400">#{requestId}</p>}
+                        <h3 className="truncate text-[17.5px] font-bold text-[#1A1523]">{title}</h3>
+                        {requestId && <p className="text-[12.5px] font-semibold text-gray-400">#{requestId}</p>}
                     </div>
                     <button
                         type="button"
@@ -96,10 +96,10 @@ const RequestDetailsSheet = ({ open, onClose, title, requestId, request, payment
                     )}
 
                     <div className="mb-2 flex flex-wrap items-center gap-2">
-                        <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ring-1 ${STATUS_STYLES[status] || 'bg-[#F8F5FF] text-[#843D9B] ring-[#843D9B]/10'}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-[11.5px] font-bold uppercase tracking-wider ring-1 ${STATUS_STYLES[status] || 'bg-[#F8F5FF] text-[#843D9B] ring-[#843D9B]/10'}`}>
                             {status.replace(/-/g, ' ')}
                         </span>
-                        <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ring-1 ${paymentStatus === 'paid' ? STATUS_STYLES.paid : 'bg-gray-50 text-gray-500 ring-gray-200'}`}>
+                        <span className={`rounded-full px-2.5 py-1 text-[11.5px] font-bold uppercase tracking-wider ring-1 ${paymentStatus === 'paid' ? STATUS_STYLES.paid : 'bg-gray-50 text-gray-500 ring-gray-200'}`}>
                             Payment: {paymentStatus || 'pending'}
                         </span>
                     </div>

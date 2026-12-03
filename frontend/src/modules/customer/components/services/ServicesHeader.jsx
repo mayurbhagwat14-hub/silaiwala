@@ -73,7 +73,7 @@ const ServicesHeader = ({ searchQuery, setSearchQuery, activeFilter, setActiveFi
                         <h1 className="text-lg font-black text-gray-900 tracking-tight leading-tight">
                             {basketCount > 0 ? 'Add another garment' : 'Stitching Services'}
                         </h1>
-                        <p className="text-[11px] text-gray-500 font-medium">
+                        <p className="text-[12.5px] text-gray-500 font-medium">
                             {basketCount > 0
                                 ? 'Same tailor · select service for your order'
                                 : 'Find the perfect tailor for your style'}

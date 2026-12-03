@@ -50,10 +50,10 @@ const MeasurementCompleted = ({ request, onBackToAppointments, justCompleted = f
     return (
         <div className="px-4 pt-6 text-center">
             <SuccessBadge />
-            <h2 className="mx-auto mt-4 max-w-[260px] text-[21px] font-bold leading-tight">
+            <h2 className="mx-auto mt-4 max-w-[260px] text-[23px] font-bold leading-tight">
                 {justCompleted ? 'Measurement Submitted Successfully' : 'Measurement Completed'}
             </h2>
-            <p className="mx-auto mt-2 max-w-[290px] text-[13px] text-gray-500">
+            <p className="mx-auto mt-2 max-w-[290px] text-[14.5px] text-gray-500">
                 Measurements for {refLabel(request)} have been saved and shared with the tailor.
             </p>
 
@@ -66,13 +66,13 @@ const MeasurementCompleted = ({ request, onBackToAppointments, justCompleted = f
                 <div className="mt-5 space-y-3 text-left">
                     {sections.map((s) => (
                         <Card key={s.title} className="p-3.5">
-                            <h3 className="mb-1 text-[14px] font-bold">{s.title}</h3>
+                            <h3 className="mb-1 text-[15.5px] font-bold">{s.title}</h3>
                             {s.rows.length === 0 ? (
-                                <p className="text-[12px] text-gray-500">No values recorded.</p>
+                                <p className="text-[13.5px] text-gray-500">No values recorded.</p>
                             ) : (
                                 <dl className="divide-y divide-[#F3ECF7]">
                                     {s.rows.map(([label, value]) => (
-                                        <div key={label} className="flex justify-between py-2 text-[13px]">
+                                        <div key={label} className="flex justify-between py-2 text-[14.5px]">
                                             <dt className="text-gray-600">{label}</dt>
                                             <dd className="font-semibold">{value}</dd>
                                         </div>
@@ -83,8 +83,8 @@ const MeasurementCompleted = ({ request, onBackToAppointments, justCompleted = f
                     ))}
                     {request.report?.notes && (
                         <Card className="p-3.5">
-                            <h3 className="mb-1 text-[14px] font-bold">Notes</h3>
-                            <p className="text-[13px] text-gray-600">{request.report.notes}</p>
+                            <h3 className="mb-1 text-[15.5px] font-bold">Notes</h3>
+                            <p className="text-[14.5px] text-gray-600">{request.report.notes}</p>
                         </Card>
                     )}
                 </div>

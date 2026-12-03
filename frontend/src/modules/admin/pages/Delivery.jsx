@@ -207,7 +207,7 @@ const AdminDelivery = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
                     <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Total Pending</p>
+                        <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-1">Total Pending</p>
                         <h3 className="text-2xl font-black text-gray-900">{stats.totalPending}</h3>
                     </div>
                     <div className="w-12 h-12 bg-orange-50 text-orange-500 rounded-xl flex items-center justify-center">
@@ -216,7 +216,7 @@ const AdminDelivery = () => {
                 </div>
                 <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
                     <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Active Partners</p>
+                        <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-1">Active Partners</p>
                         <h3 className="text-2xl font-black text-gray-900">{stats.activePartners}</h3>
                     </div>
                     <div className="w-12 h-12 bg-green-50 text-green-500 rounded-xl flex items-center justify-center">
@@ -225,7 +225,7 @@ const AdminDelivery = () => {
                 </div>
                 <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex items-center justify-between">
                     <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Total Delivered</p>
+                        <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-1">Total Delivered</p>
                         <h3 className="text-2xl font-black text-gray-900">{stats.totalDelivered}</h3>
                     </div>
                     <div className="w-12 h-12 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center">
@@ -245,17 +245,17 @@ const AdminDelivery = () => {
                         >
                             {tab}
                             {tab === 'Manual Assignment' && (
-                                <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
+                                <span className={`px-1.5 py-0.5 rounded-full text-[10.5px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
                                     {unassignedTasks.length}
                                 </span>
                             )}
                             {tab === 'Pending Applications' && (
-                                <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
+                                <span className={`px-1.5 py-0.5 rounded-full text-[10.5px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
                                     {pendingData.length}
                                 </span>
                             )}
                             {tab === 'COD Deposits' && codDeposits.filter(d => d.status === 'pending').length > 0 && (
-                                <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
+                                <span className={`px-1.5 py-0.5 rounded-full text-[10.5px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
                                     {codDeposits.filter(d => d.status === 'pending').length}
                                 </span>
                             )}
@@ -288,7 +288,7 @@ const AdminDelivery = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     <th className="px-6 py-4">Rider Details</th>
                                     <th className="px-6 py-4">Vehicle Info</th>
                                     <th className="px-6 py-4">Performance</th>
@@ -315,7 +315,7 @@ const AdminDelivery = () => {
                                                             <ShieldCheck size={12} className="text-primary fill-pink-50" />
                                                         )}
                                                     </div>
-                                                    <span className="text-[10px] text-gray-400 font-medium">{partner.phone}</span>
+                                                    <span className="text-[11.5px] text-gray-400 font-medium">{partner.phone}</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -324,10 +324,10 @@ const AdminDelivery = () => {
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col gap-1">
-                                                <div className="flex items-center gap-1 text-[11px] font-bold text-orange-500">
+                                                <div className="flex items-center gap-1 text-[12.5px] font-bold text-orange-500">
                                                     <Star size={12} className="fill-orange-500" /> {partner.rating}
                                                 </div>
-                                                <span className="text-[10px] text-gray-500 font-medium">{partner.totalDeliveries} Deliveries</span>
+                                                <span className="text-[11.5px] text-gray-500 font-medium">{partner.totalDeliveries} Deliveries</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
@@ -336,17 +336,17 @@ const AdminDelivery = () => {
                                                     ₹{partner.codWalletBalance.toLocaleString()}
                                                 </span>
                                                 {partner.cashBlocked && (
-                                                    <span className="text-[9px] font-black uppercase text-red-500 tracking-wider">Blocked</span>
+                                                    <span className="text-[10.5px] font-black uppercase text-red-500 tracking-wider">Blocked</span>
                                                 )}
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider flex w-max items-center gap-1.5 ${getStatusStyle(partner.status)}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider flex w-max items-center gap-1.5 ${getStatusStyle(partner.status)}`}>
                                                 <span className={`block w-1.5 h-1.5 rounded-full ${partner.status === 'Online' ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`} />
                                                 {partner.status}
                                             </span>
                                             {partner.accountStatus === 'Suspended' && (
-                                                <span className="block mt-1 text-[9px] font-black text-red-500 uppercase tracking-widest">Suspended</span>
+                                                <span className="block mt-1 text-[10.5px] font-black text-red-500 uppercase tracking-widest">Suspended</span>
                                             )}
                                         </td>
                                     </tr>
@@ -363,7 +363,7 @@ const AdminDelivery = () => {
                                         <div className="h-12 w-12 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center text-primary font-black text-lg">
                                             {app.name.charAt(0)}
                                         </div>
-                                        <span className="px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider bg-orange-100 text-orange-700 border-orange-200">
+                                        <span className="px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider bg-orange-100 text-orange-700 border-orange-200">
                                             Pending Review
                                         </span>
                                     </div>
@@ -371,7 +371,7 @@ const AdminDelivery = () => {
                                     <div className="flex items-center gap-1.5 mt-1 text-xs text-gray-500 font-medium">
                                         <Truck size={12} className="text-gray-400" /> {app.vehicle} {app.vehicleNumber ? `(${app.vehicleNumber})` : ''}
                                     </div>
-                                    <div className="flex gap-4 mt-4 text-[10px] text-gray-400 font-bold">
+                                    <div className="flex gap-4 mt-4 text-[11.5px] text-gray-400 font-bold">
                                         <div className="flex items-center gap-1">
                                             <Phone size={12} /> {app.phone}
                                         </div>
@@ -409,8 +409,8 @@ const AdminDelivery = () => {
                             <div key={order.fullId} className="bg-white border text-left border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row justify-between sm:items-center gap-4">
                                 <div>
                                     <div className="flex items-center gap-2 mb-2">
-                                        <span className="text-[10px] font-black uppercase text-primary">{order.id}</span>
-                                        <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider ${order.type === 'Pickup' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-primary'}`}>
+                                        <span className="text-[11.5px] font-black uppercase text-primary">{order.id}</span>
+                                        <span className={`px-2 py-0.5 rounded text-[10.5px] font-black uppercase tracking-wider ${order.type === 'Pickup' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-primary'}`}>
                                             {order.type}
                                         </span>
                                     </div>
@@ -418,7 +418,7 @@ const AdminDelivery = () => {
                                         <div className="flex items-start gap-1.5">
                                             <MapPin size={14} className="text-gray-400 mt-0.5 shrink-0" />
                                             <div>
-                                                <p className="text-[9px] text-gray-400 uppercase tracking-widest">From</p>
+                                                <p className="text-[10.5px] text-gray-400 uppercase tracking-widest">From</p>
                                                 <p>{order.from}</p>
                                             </div>
                                         </div>
@@ -426,14 +426,14 @@ const AdminDelivery = () => {
                                         <div className="flex items-start gap-1.5">
                                             <MapPin size={14} className="text-primary mt-0.5 shrink-0" />
                                             <div>
-                                                <p className="text-[9px] text-gray-400 uppercase tracking-widest">To</p>
+                                                <p className="text-[10.5px] text-gray-400 uppercase tracking-widest">To</p>
                                                 <p>{order.to}</p>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="flex flex-col gap-3 min-w-[200px]">
-                                    <p className="text-[10px] text-gray-500 font-bold flex items-center justify-end gap-1"><Clock size={12} /> {order.timeSlot}</p>
+                                    <p className="text-[11.5px] text-gray-500 font-bold flex items-center justify-end gap-1"><Clock size={12} /> {order.timeSlot}</p>
                                     <select 
                                         className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold text-gray-700 outline-none w-full"
                                         value={pendingAssignments[order.fullId] || ''}
@@ -447,7 +447,7 @@ const AdminDelivery = () => {
                                     <button 
                                         onClick={() => handleAssignTask(order.fullId, pendingAssignments[order.fullId])}
                                         disabled={isAssigning || !pendingAssignments[order.fullId]}
-                                        className="w-full py-2 bg-primary text-white text-[10px] font-black rounded-lg hover:bg-primary-dark transition-colors uppercase tracking-widest disabled:opacity-50"
+                                        className="w-full py-2 bg-primary text-white text-[11.5px] font-black rounded-lg hover:bg-primary-dark transition-colors uppercase tracking-widest disabled:opacity-50"
                                     >
                                         {isAssigning ? 'Assigning...' : 'Assign Task'}
                                     </button>
@@ -472,7 +472,7 @@ const AdminDelivery = () => {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left whitespace-nowrap">
                                     <thead>
-                                        <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                        <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                             <th className="px-6 py-4">Request Date</th>
                                             <th className="px-6 py-4">Partner Details</th>
                                             <th className="px-6 py-4">Amount</th>
@@ -485,16 +485,16 @@ const AdminDelivery = () => {
                                         {codDeposits.map((deposit) => (
                                             <tr key={deposit._id} className="hover:bg-primary/5 transition-colors">
                                                 <td className="px-6 py-4">
-                                                    <span className="text-[10px] text-gray-500 font-bold uppercase">{new Date(deposit.createdAt).toLocaleString()}</span>
+                                                    <span className="text-[11.5px] text-gray-500 font-bold uppercase">{new Date(deposit.createdAt).toLocaleString()}</span>
                                                 </td>
                                                 <td className="px-6 py-4">
                                                      <div className="flex flex-col">
                                                          <span className="text-xs font-black text-gray-900">
                                                              {deposit.deliveryPartner?.user?.name || deposit.tailor?.user?.name || 'Unknown Partner'}
-                                                             {deposit.tailor && <span className="ml-1.5 text-[8px] bg-[#843D9B]/10 text-[#843D9B] px-1 py-0.5 rounded font-black">TAILOR</span>}
-                                                             {deposit.deliveryPartner && <span className="ml-1.5 text-[8px] bg-slate-100 text-slate-600 px-1 py-0.5 rounded font-black">RIDER</span>}
+                                                             {deposit.tailor && <span className="ml-1.5 text-[9.5px] bg-[#843D9B]/10 text-[#843D9B] px-1 py-0.5 rounded font-black">TAILOR</span>}
+                                                             {deposit.deliveryPartner && <span className="ml-1.5 text-[9.5px] bg-slate-100 text-slate-600 px-1 py-0.5 rounded font-black">RIDER</span>}
                                                          </span>
-                                                         <span className="text-[9px] font-bold text-gray-400">
+                                                         <span className="text-[10.5px] font-bold text-gray-400">
                                                              {deposit.deliveryPartner?.user?.phoneNumber || deposit.tailor?.user?.phoneNumber || ''}
                                                          </span>
                                                      </div>
@@ -506,7 +506,7 @@ const AdminDelivery = () => {
                                                     <span className="text-xs font-medium text-gray-500">{deposit.remarks || '-'}</span>
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${
+                                                    <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${
                                                         deposit.status === 'approved' ? 'bg-green-100 text-green-700 border-green-200' :
                                                         deposit.status === 'rejected' ? 'bg-red-100 text-red-700 border-red-200' :
                                                         'bg-orange-100 text-orange-700 border-orange-200'
@@ -519,13 +519,13 @@ const AdminDelivery = () => {
                                                         <div className="flex items-center justify-end gap-2">
                                                             <button
                                                                 onClick={() => handleDepositStatus(deposit._id, 'rejected')}
-                                                                className="px-3 py-1.5 bg-red-50 text-red-600 text-[10px] font-black rounded-lg hover:bg-red-100 transition-colors uppercase"
+                                                                className="px-3 py-1.5 bg-red-50 text-red-600 text-[11.5px] font-black rounded-lg hover:bg-red-100 transition-colors uppercase"
                                                             >
                                                                 Reject
                                                             </button>
                                                             <button
                                                                 onClick={() => handleDepositStatus(deposit._id, 'approved')}
-                                                                className="px-3 py-1.5 bg-green-50 text-green-600 text-[10px] font-black rounded-lg hover:bg-green-100 transition-colors uppercase"
+                                                                className="px-3 py-1.5 bg-green-50 text-green-600 text-[11.5px] font-black rounded-lg hover:bg-green-100 transition-colors uppercase"
                                                             >
                                                                 Approve
                                                             </button>
@@ -569,7 +569,7 @@ const AdminDelivery = () => {
                                     <div>
                                         <h2 className="text-xl font-black tracking-tight">{selectedPartner.name}</h2>
                                         <p className="text-xs text-white/60 font-bold mt-1">ID: {selectedPartner.id}</p>
-                                        <div className="mt-2 inline-block px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-bold bg-white/10 text-white border border-white/20">
+                                        <div className="mt-2 inline-block px-2 py-0.5 rounded text-[10.5px] uppercase tracking-wider font-bold bg-white/10 text-white border border-white/20">
                                             {selectedPartner.vehicle} {selectedPartner.vehicleNumber ? `• ${selectedPartner.vehicleNumber}` : ''}
                                         </div>
                                     </div>
@@ -591,11 +591,11 @@ const AdminDelivery = () => {
                                             <div className="p-1.5 bg-orange-50 text-orange-500 rounded-lg">
                                                 <Banknote size={16} />
                                             </div>
-                                            <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">COD Balance</p>
+                                            <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest">COD Balance</p>
                                         </div>
                                         <p className="text-xl font-black text-gray-900">₹{selectedPartner.codWalletBalance.toLocaleString()}</p>
                                         {selectedPartner.cashBlocked && (
-                                            <span className="text-[9px] font-black uppercase text-red-500 tracking-wider mt-1 block">Blocked Limit Exceeded</span>
+                                            <span className="text-[10.5px] font-black uppercase text-red-500 tracking-wider mt-1 block">Blocked Limit Exceeded</span>
                                         )}
                                     </div>
                                     <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-center">
@@ -603,7 +603,7 @@ const AdminDelivery = () => {
                                             <div className="p-1.5 bg-indigo-50 text-primary rounded-lg">
                                                 <Truck size={16} />
                                             </div>
-                                            <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Live Status</p>
+                                            <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest">Live Status</p>
                                         </div>
                                         <p className="text-sm font-black text-gray-900">{selectedPartner.status}</p>
                                         <div className="text-left mt-1">
@@ -617,18 +617,18 @@ const AdminDelivery = () => {
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm text-center">
                                         <div className="flex justify-center mb-1 text-orange-500"><Star size={20} className="fill-orange-500" /></div>
                                         <p className="text-2xl font-black text-gray-900">{selectedPartner.rating}</p>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Rating</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Rating</p>
                                     </div>
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm text-center">
                                         <div className="flex justify-center mb-1 text-primary"><Package size={20} /></div>
                                         <p className="text-2xl font-black text-gray-900">{selectedPartner.totalDeliveries}</p>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Total Deliveries</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Total Deliveries</p>
                                     </div>
                                 </div>
 
                                 {/* Contact Info */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                         <User size={12} /> Contact & Info
                                     </h3>
                                     <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3">
@@ -655,7 +655,7 @@ const AdminDelivery = () => {
                                 {/* Bank Details */}
                                 {selectedPartner.bankDetails && (selectedPartner.bankDetails.accountNumber || selectedPartner.bankDetails.upiId) && (
                                     <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-2">
-                                        <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
+                                        <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
                                             <CreditCard size={12} /> Bank Information
                                         </h3>
                                         {selectedPartner.bankDetails.accountName && (
@@ -771,7 +771,7 @@ const AdminDelivery = () => {
 
                                     {/* Application KYC Details */}
                                     <div className="bg-gray-50/70 p-4 rounded-2xl border border-gray-100 space-y-2.5">
-                                        <h4 className="text-[10px] font-black uppercase tracking-wider text-gray-400 mb-2">Rider KYC & Info</h4>
+                                        <h4 className="text-[11.5px] font-black uppercase tracking-wider text-gray-400 mb-2">Rider KYC & Info</h4>
                                         <div className="flex justify-between items-center text-xs">
                                             <span className="text-gray-500 font-medium">Aadhaar Number</span>
                                             <span className="font-black text-gray-900 tracking-wider bg-white px-3 py-1 rounded-lg border border-gray-200">

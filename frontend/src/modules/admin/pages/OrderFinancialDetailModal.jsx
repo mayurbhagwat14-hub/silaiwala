@@ -53,7 +53,7 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
-                        <button onClick={() => window.print()} className="print:hidden flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-600 text-[10px] font-black rounded-xl hover:bg-gray-50 transition-all uppercase tracking-widest">
+                        <button onClick={() => window.print()} className="print:hidden flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-600 text-[11.5px] font-black rounded-xl hover:bg-gray-50 transition-all uppercase tracking-widest">
                             <Download size={14} /> Invoice
                         </button>
                         <button onClick={onClose} className="print:hidden p-2 hover:bg-gray-100 rounded-xl transition-colors">
@@ -69,7 +69,7 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                         <div className="lg:col-span-2 space-y-8">
                             {/* Value Split */}
                             <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Value Breakdown</h3>
+                                <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Value Breakdown</h3>
                                 
                                 <div className="space-y-3">
                                     <div className="flex justify-between text-sm font-bold text-gray-600">
@@ -99,13 +99,13 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
 
                             {/* Revenue Distribution */}
                             <div className="bg-primary/5 rounded-2xl p-6 border border-primary/10">
-                                <h3 className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-4">Revenue Distribution</h3>
+                                <h3 className="text-[11.5px] font-black text-primary uppercase tracking-[0.2em] mb-4">Revenue Distribution</h3>
                                 
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-center p-3 bg-white rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-black text-gray-900">Tailor Share</p>
-                                            <p className="text-[10px] text-gray-500 font-bold uppercase">{data.tailor?.shopName || data.tailor?.name || 'N/A'}</p>
+                                            <p className="text-[11.5px] text-gray-500 font-bold uppercase">{data.tailor?.shopName || data.tailor?.name || 'N/A'}</p>
                                         </div>
                                         <span className="text-sm font-black text-green-600">₹{data.distribution.tailorShare}</span>
                                     </div>
@@ -113,7 +113,7 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                     <div className="flex justify-between items-center p-3 bg-white rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-black text-gray-900">Delivery Share</p>
-                                            <p className="text-[10px] text-gray-500 font-bold uppercase">{data.deliveryPartner?.name || 'N/A'}</p>
+                                            <p className="text-[11.5px] text-gray-500 font-bold uppercase">{data.deliveryPartner?.name || 'N/A'}</p>
                                         </div>
                                         <span className="text-sm font-black text-green-600">₹{data.distribution.deliveryPartnerShare}</span>
                                     </div>
@@ -121,7 +121,7 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                     <div className="flex justify-between items-center p-3 bg-primary text-white rounded-xl shadow-lg">
                                         <div>
                                             <p className="text-xs font-black text-white">Net Platform Revenue</p>
-                                            <p className="text-[10px] text-primary-100 font-bold uppercase">Platform Fee (₹{data.breakdown.platformFee}) + GST (₹{data.breakdown.gstAmount})</p>
+                                            <p className="text-[11.5px] text-primary-100 font-bold uppercase">Platform Fee (₹{data.breakdown.platformFee}) + GST (₹{data.breakdown.gstAmount})</p>
                                         </div>
                                         <span className="text-lg font-black text-white">₹{data.distribution.platformRevenue}</span>
                                     </div>
@@ -130,12 +130,12 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
 
                             {/* Ledger Entries */}
                             <div>
-                                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Payment Ledger Entries</h3>
+                                <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Payment Ledger Entries</h3>
                                 {data.ledgerEntries?.length > 0 ? (
                                     <div className="border border-gray-100 rounded-2xl overflow-hidden bg-white">
                                         <table className="w-full text-left whitespace-nowrap">
                                             <thead className="bg-gray-50">
-                                                <tr className="text-[9px] font-black text-gray-400 uppercase tracking-widest">
+                                                <tr className="text-[10.5px] font-black text-gray-400 uppercase tracking-widest">
                                                     <th className="px-4 py-3">Type</th>
                                                     <th className="px-4 py-3">Txn ID</th>
                                                     <th className="px-4 py-3">Method</th>
@@ -146,10 +146,10 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                                 {data.ledgerEntries.map(entry => (
                                                     <tr key={entry._id}>
                                                         <td className="px-4 py-3">
-                                                            <span className="text-[10px] font-bold bg-gray-100 px-2 py-1 rounded text-gray-600 uppercase">{entry.paymentType}</span>
+                                                            <span className="text-[11.5px] font-bold bg-gray-100 px-2 py-1 rounded text-gray-600 uppercase">{entry.paymentType}</span>
                                                         </td>
                                                         <td className="px-4 py-3 text-xs font-bold text-gray-800">{entry.transactionId}</td>
-                                                        <td className="px-4 py-3 text-[10px] font-bold text-gray-500 uppercase">{entry.paymentMethod}</td>
+                                                        <td className="px-4 py-3 text-[11.5px] font-bold text-gray-500 uppercase">{entry.paymentMethod}</td>
                                                         <td className="px-4 py-3 text-right text-xs font-black text-primary">₹{entry.totalPaid}</td>
                                                     </tr>
                                                 ))}
@@ -167,24 +167,24 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                             
                             {/* Payment Status */}
                             <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-                                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Payment Status</h3>
+                                <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Payment Status</h3>
                                 <div className="space-y-4">
                                     <div className="flex justify-between items-center pb-3 border-b border-gray-50">
                                         <span className="text-xs font-bold text-gray-500">Overall Status</span>
-                                        <span className="text-[10px] font-black bg-green-100 text-green-700 px-2 py-1 rounded uppercase tracking-wider">{data.payment.overallStatus}</span>
+                                        <span className="text-[11.5px] font-black bg-green-100 text-green-700 px-2 py-1 rounded uppercase tracking-wider">{data.payment.overallStatus}</span>
                                     </div>
                                     <div className="flex flex-col gap-1 pb-3 border-b border-gray-50">
                                         <span className="text-xs font-bold text-gray-500">Advance Status</span>
                                         <div className="flex justify-between items-center mt-1">
-                                            <span className="text-[10px] font-black text-gray-900 uppercase">₹{data.partialPayment.advanceAmount}</span>
-                                            <span className="text-[10px] font-black text-gray-400 uppercase">{data.partialPayment.advanceStatus || 'N/A'}</span>
+                                            <span className="text-[11.5px] font-black text-gray-900 uppercase">₹{data.partialPayment.advanceAmount}</span>
+                                            <span className="text-[11.5px] font-black text-gray-400 uppercase">{data.partialPayment.advanceStatus || 'N/A'}</span>
                                         </div>
                                     </div>
                                     <div className="flex flex-col gap-1">
                                         <span className="text-xs font-bold text-gray-500">Remaining Status</span>
                                         <div className="flex justify-between items-center mt-1">
-                                            <span className="text-[10px] font-black text-gray-900 uppercase">₹{data.partialPayment.remainingAmount}</span>
-                                            <span className="text-[10px] font-black text-gray-400 uppercase">{data.partialPayment.remainingStatus || 'N/A'}</span>
+                                            <span className="text-[11.5px] font-black text-gray-900 uppercase">₹{data.partialPayment.remainingAmount}</span>
+                                            <span className="text-[11.5px] font-black text-gray-400 uppercase">{data.partialPayment.remainingStatus || 'N/A'}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -192,7 +192,7 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
 
                             {/* Wallet Transactions */}
                             <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-                                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Partner Wallet Activity</h3>
+                                <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Partner Wallet Activity</h3>
                                 <div className="space-y-3">
                                     {data.walletTransactions?.length > 0 ? data.walletTransactions.map(wt => (
                                         <div key={wt._id} className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
@@ -201,32 +201,32 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex justify-between items-center">
-                                                    <span className="text-[10px] font-black uppercase tracking-wider text-gray-900">{wt.userRole}</span>
+                                                    <span className="text-[11.5px] font-black uppercase tracking-wider text-gray-900">{wt.userRole}</span>
                                                     <span className={`text-xs font-black ${wt.type === 'credit' ? 'text-green-600' : 'text-red-600'}`}>
                                                         {wt.type === 'credit' ? '+' : '-'}₹{wt.amount}
                                                     </span>
                                                 </div>
-                                                <p className="text-[9px] font-medium text-gray-500 mt-1">{wt.description}</p>
+                                                <p className="text-[10.5px] font-medium text-gray-500 mt-1">{wt.description}</p>
                                             </div>
                                         </div>
                                     )) : (
-                                        <p className="text-[10px] font-bold text-gray-400 uppercase text-center py-4">No wallet activity</p>
+                                        <p className="text-[11.5px] font-bold text-gray-400 uppercase text-center py-4">No wallet activity</p>
                                     )}
                                 </div>
                             </div>
                             
                             {/* Withdrawals */}
                             <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-                                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Recent Withdrawals</h3>
+                                <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Recent Withdrawals</h3>
                                 
                                 {data.withdrawals.tailor?.length > 0 && (
                                     <div className="mb-4">
-                                        <h4 className="text-[9px] font-bold text-gray-400 uppercase mb-2">Tailor</h4>
+                                        <h4 className="text-[10.5px] font-bold text-gray-400 uppercase mb-2">Tailor</h4>
                                         <div className="space-y-2">
                                             {data.withdrawals.tailor.map(w => (
                                                 <div key={w._id} className="flex justify-between items-center border border-gray-100 rounded-lg p-2">
                                                     <span className="text-xs font-black">₹{w.amount}</span>
-                                                    <span className="text-[9px] font-black text-gray-500 uppercase">{w.status}</span>
+                                                    <span className="text-[10.5px] font-black text-gray-500 uppercase">{w.status}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -235,12 +235,12 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                 
                                 {data.withdrawals.delivery?.length > 0 && (
                                     <div>
-                                        <h4 className="text-[9px] font-bold text-gray-400 uppercase mb-2">Delivery</h4>
+                                        <h4 className="text-[10.5px] font-bold text-gray-400 uppercase mb-2">Delivery</h4>
                                         <div className="space-y-2">
                                             {data.withdrawals.delivery.map(w => (
                                                 <div key={w._id} className="flex justify-between items-center border border-gray-100 rounded-lg p-2">
                                                     <span className="text-xs font-black">₹{w.amount}</span>
-                                                    <span className="text-[9px] font-black text-gray-500 uppercase">{w.status}</span>
+                                                    <span className="text-[10.5px] font-black text-gray-500 uppercase">{w.status}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -248,7 +248,7 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                 )}
                                 
                                 {!data.withdrawals.tailor?.length && !data.withdrawals.delivery?.length && (
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase text-center py-2">No withdrawal history</p>
+                                    <p className="text-[11.5px] font-bold text-gray-400 uppercase text-center py-2">No withdrawal history</p>
                                 )}
                             </div>
 

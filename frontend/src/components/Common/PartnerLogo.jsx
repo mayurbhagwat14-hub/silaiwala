@@ -36,7 +36,7 @@ const PartnerLogo = ({ className = "", textColor = "text-white", scale = 1, show
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.8, duration: 0.8 }}
-                    className="text-[14px] tracking-[0.6em] font-black uppercase mt-[-5px]"
+                    className="text-[15.5px] tracking-[0.6em] font-black uppercase mt-[-5px]"
                     style={{
                         background: 'linear-gradient(135deg, #BF953F, #FCF6BA, #AA771C)',
                         WebkitBackgroundClip: 'text',
@@ -59,7 +59,7 @@ const PartnerLogo = ({ className = "", textColor = "text-white", scale = 1, show
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 0.8 }}
                             transition={{ delay: 1.8, duration: 1 }}
-                            className="text-[#F9F4E0] text-[12px] font-medium tracking-wider opacity-60"
+                            className="text-[#F9F4E0] text-[13.5px] font-medium tracking-wider opacity-60"
                         >
                             Stitching perfection, delivered with care.
                         </motion.p>

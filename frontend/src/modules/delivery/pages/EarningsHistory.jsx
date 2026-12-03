@@ -58,8 +58,8 @@ const EarningsHistory = () => {
                 <Card className="p-4">
                     <div className="flex items-start justify-between">
                         <div>
-                            <p className="text-[26px] font-bold leading-none">{money(headline)}</p>
-                            <p className="mt-1 text-[12px] text-gray-500">{headlineLabel}</p>
+                            <p className="text-[28px] font-bold leading-none">{money(headline)}</p>
+                            <p className="mt-1 text-[13.5px] text-gray-500">{headlineLabel}</p>
                         </div>
                     </div>
                     {chart.length > 0 ? (
@@ -71,12 +71,12 @@ const EarningsHistory = () => {
                                         style={{ height: `${Math.max(6, (r.amount / max) * 100)}%` }}
                                         title={`${labelFor(r.key, mode)}: ${money(r.amount)}`}
                                     />
-                                    <span className="text-[10px] text-gray-500">{shortLabel(r.key, mode)}</span>
+                                    <span className="text-[11.5px] text-gray-500">{shortLabel(r.key, mode)}</span>
                                 </div>
                             ))}
                         </div>
                     ) : (
-                        <p className="mt-4 rounded-xl bg-[#F6F2F9] px-3 py-6 text-center text-[12.5px] text-gray-500">No earnings in this period yet.</p>
+                        <p className="mt-4 rounded-xl bg-[#F6F2F9] px-3 py-6 text-center text-[14px] text-gray-500">No earnings in this period yet.</p>
                     )}
                 </Card>
 
@@ -87,10 +87,10 @@ const EarningsHistory = () => {
                         {rows.map((r) => (
                             <div key={r.key} className="flex items-center justify-between py-3">
                                 <div>
-                                    <p className="text-[14px] font-semibold">{labelFor(r.key, mode)}</p>
-                                    <p className="text-[12px] text-gray-500">{r.count} {r.count === 1 ? 'Delivery' : 'Deliveries'}</p>
+                                    <p className="text-[15.5px] font-semibold">{labelFor(r.key, mode)}</p>
+                                    <p className="text-[13.5px] text-gray-500">{r.count} {r.count === 1 ? 'Delivery' : 'Deliveries'}</p>
                                 </div>
-                                <p className="text-[14.5px] font-bold text-emerald-600">+{money(r.amount)}</p>
+                                <p className="text-[16px] font-bold text-emerald-600">+{money(r.amount)}</p>
                             </div>
                         ))}
                     </Card>

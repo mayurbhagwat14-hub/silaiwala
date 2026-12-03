@@ -19,14 +19,14 @@ const ReferEarnBanner = () => {
 
                 {/* Text Content */}
                 <div className="flex-1 relative z-10">
-                    <h3 className="text-white font-black text-[13px] tracking-tight">Refer & Earn</h3>
-                    <p className="text-white/90 text-[9px] font-bold mt-0.5 leading-tight pr-2">
+                    <h3 className="text-white font-black text-[14.5px] tracking-tight">Refer & Earn</h3>
+                    <p className="text-white/90 text-[10.5px] font-bold mt-0.5 leading-tight pr-2">
                     Refer your friends — earn loyalty points when they sign up with your code
                     </p>
                 </div>
 
                 {/* CTA Button */}
-                <button className="shrink-0 bg-white text-[#843D9B] px-3 py-2 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1 hover:bg-gray-50 transition-colors relative z-10 shadow-sm">
+                <button className="shrink-0 bg-white text-[#843D9B] px-3 py-2 rounded-full text-[10.5px] font-black uppercase tracking-widest flex items-center gap-1 hover:bg-gray-50 transition-colors relative z-10 shadow-sm">
                     Refer Now <ArrowRight size={10} />
                 </button>
                 

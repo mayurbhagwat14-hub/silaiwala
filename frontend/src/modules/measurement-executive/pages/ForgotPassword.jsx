@@ -135,10 +135,10 @@ const MEForgotPassword = () => {
 
             {/* Title & Subtitle */}
             <div className="text-center mb-6 w-full">
-                <h1 className="text-2xl sm:text-[26px] font-bold text-[#0F172A] tracking-tight mb-1">
+                <h1 className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tracking-tight mb-1">
                     {step === 'request' ? 'Executive Password Reset' : step === 'verify' ? 'Verify OTP' : 'Set New Password'}
                 </h1>
-                <p className="text-xs sm:text-[13px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
+                <p className="text-xs sm:text-[14.5px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
                     {step === 'request' 
                         ? 'Enter your registered mobile number to receive a verification code.' 
                         : step === 'verify' 

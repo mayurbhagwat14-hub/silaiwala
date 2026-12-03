@@ -380,7 +380,7 @@ const EditProfile = () => {
                 {/* 3. Form Fields */}
                 <div className="space-y-6">
                     <div className="space-y-1.5">
-                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
+                        <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
                         <div className={`flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border ${errors.name ? 'border-red-300' : 'border-gray-100'} focus-within:border-[#843D9B] focus-within:bg-white transition-all`}>
                             <User size={18} className="text-gray-400" />
                             <input
@@ -391,11 +391,11 @@ const EditProfile = () => {
                                 placeholder="Enter your name"
                             />
                         </div>
-                        {errors.name && <p className="text-[10px] text-red-500 font-bold ml-2">{errors.name}</p>}
+                        {errors.name && <p className="text-[11.5px] text-red-500 font-bold ml-2">{errors.name}</p>}
                     </div>
 
                     <div className="space-y-1.5">
-                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Email Address</label>
+                        <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-1">Email Address</label>
                         <div className={`flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border ${errors.email ? 'border-red-300' : 'border-gray-100'} focus-within:border-[#843D9B] focus-within:bg-white transition-all`}>
                             <Mail size={18} className="text-gray-400" />
                             <input
@@ -406,13 +406,13 @@ const EditProfile = () => {
                                 placeholder="Enter email"
                             />
                         </div>
-                        {errors.email && <p className="text-[10px] text-red-500 font-bold ml-2">{errors.email}</p>}
+                        {errors.email && <p className="text-[11.5px] text-red-500 font-bold ml-2">{errors.email}</p>}
                     </div>
 
                     <div className="space-y-1.5">
                         <div className="flex justify-between items-center ml-1">
-                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Phone Number</label>
-                            <span className="text-[9px] font-bold text-gray-400">{formData.phone?.length || 0}/10 digits</span>
+                            <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Phone Number</label>
+                            <span className="text-[10.5px] font-bold text-gray-400">{formData.phone?.length || 0}/10 digits</span>
                         </div>
                         <div className={`flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border ${errors.phone || (formData.phone && formData.phone.length > 0 && formData.phone.length < 10) ? 'border-red-300' : 'border-gray-100'} focus-within:border-[#843D9B] focus-within:bg-white transition-all`}>
                             <Phone size={18} className="text-gray-400" />
@@ -429,18 +429,18 @@ const EditProfile = () => {
                             />
                         </div>
                         {formData.phone && formData.phone.length > 0 && formData.phone.length < 10 && (
-                            <p className="text-[10px] text-red-500 font-bold ml-2">Must be exactly 10 digits</p>
+                            <p className="text-[11.5px] text-red-500 font-bold ml-2">Must be exactly 10 digits</p>
                         )}
-                        {errors.phone && <p className="text-[10px] text-red-500 font-bold ml-2">{errors.phone}</p>}
+                        {errors.phone && <p className="text-[11.5px] text-red-500 font-bold ml-2">{errors.phone}</p>}
                     </div>
 
                     <div className="space-y-1.5" ref={suggestionsRef}>
                         <div className="flex justify-between items-center ml-1">
-                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">City / Location</label>
+                            <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">City / Location</label>
                             <button
                                 type="button"
                                 onClick={() => setShowLocationModal(true)}
-                                className="text-[10px] font-extrabold text-[#843D9B] hover:underline flex items-center gap-1 uppercase tracking-wider"
+                                className="text-[11.5px] font-extrabold text-[#843D9B] hover:underline flex items-center gap-1 uppercase tracking-wider"
                             >
                                 <Map size={11} /> Select on Map
                             </button>
@@ -477,7 +477,7 @@ const EditProfile = () => {
                                     type="button"
                                     onClick={handleDetectLocation}
                                     disabled={isLocating}
-                                    className="absolute right-2 px-3 py-1.5 bg-[#843D9B] text-white rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 hover:bg-[#6B2F7E] transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                                    className="absolute right-2 px-3 py-1.5 bg-[#843D9B] text-white rounded-xl text-[11.5px] font-black uppercase tracking-wider flex items-center gap-1.5 hover:bg-[#6B2F7E] transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
                                 >
                                     {isLocating ? (
                                         <>
@@ -517,7 +517,7 @@ const EditProfile = () => {
                                                     {suggestion.mainText}
                                                 </p>
                                                 {suggestion.secondaryText && (
-                                                    <p className="text-[10px] text-gray-400 font-medium truncate mt-0.5">
+                                                    <p className="text-[11.5px] text-gray-400 font-medium truncate mt-0.5">
                                                         {suggestion.secondaryText}
                                                     </p>
                                                 )}

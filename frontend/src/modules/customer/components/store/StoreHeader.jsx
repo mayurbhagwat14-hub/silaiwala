@@ -38,7 +38,7 @@ const StoreHeader = ({ searchQuery, setSearchQuery, onOpenFilter }) => {
                             <h1 className="text-[1.35rem] sm:text-2xl font-black text-primary leading-none tracking-tight truncate">
                                 {displayName}
                             </h1>
-                            <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 block mt-1 tracking-tight truncate">
+                            <span className="text-[11.5px] sm:text-[12.5px] font-semibold text-slate-500 block mt-1 tracking-tight truncate">
                                 The Future of Tailoring
                             </span>
                         </div>
@@ -51,7 +51,7 @@ const StoreHeader = ({ searchQuery, setSearchQuery, onOpenFilter }) => {
                         >
                             <Heart size={18} className={wishlistCount > 0 ? 'fill-rose-500 text-rose-500' : ''} />
                             {wishlistCount > 0 && (
-                                <span className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-rose-500 text-white text-[9px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
+                                <span className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-rose-500 text-white text-[10.5px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
                                     {wishlistCount}
                                 </span>
                             )}
@@ -63,7 +63,7 @@ const StoreHeader = ({ searchQuery, setSearchQuery, onOpenFilter }) => {
                         >
                             <ShoppingBag size={18} />
                             {cartCount > 0 && (
-                                <span className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-primary text-white text-[9px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
+                                <span className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-primary text-white text-[10.5px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
                                     {cartCount}
                                 </span>
                             )}

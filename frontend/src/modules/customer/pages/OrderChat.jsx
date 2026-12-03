@@ -117,11 +117,11 @@ const OrderChat = () => {
             <div className="flex min-h-screen flex-col items-center justify-center bg-white p-6 text-center">
                 <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-rose-50 text-rose-500"><Info size={28} /></span>
                 <h2 className="text-lg font-bold">Chat not available</h2>
-                <p className="mt-1 max-w-xs text-[13px] text-gray-500">{error}</p>
+                <p className="mt-1 max-w-xs text-[14.5px] text-gray-500">{error}</p>
                 <button
                     type="button"
                     onClick={() => navigate(`/user/orders/${id}/track`)}
-                    className="mt-5 rounded-xl bg-[#6A2A8C] px-6 py-2.5 text-[13px] font-semibold text-white"
+                    className="mt-5 rounded-xl bg-[#6A2A8C] px-6 py-2.5 text-[14.5px] font-semibold text-white"
                 >
                     Back to order
                 </button>
@@ -144,10 +144,10 @@ const OrderChat = () => {
                 </button>
                 <TailorAvatar tailor={tailor} size={40} />
                 <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-1 truncate text-[15.5px] font-bold leading-tight">
+                    <p className="flex items-center gap-1 truncate text-[17px] font-bold leading-tight">
                         {tailorName} <BadgeCheck size={16} className="shrink-0 fill-emerald-500 text-white" />
                     </p>
-                    <p className="truncate text-[11.5px] text-gray-500">Order #{order?.orderId || id}</p>
+                    <p className="truncate text-[13px] text-gray-500">Order #{order?.orderId || id}</p>
                 </div>
             </header>
 
@@ -156,8 +156,8 @@ const OrderChat = () => {
                 {messages.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center text-center">
                         <TailorAvatar tailor={tailor} size={64} />
-                        <p className="mt-3 text-[15px] font-bold">Chat with {tailorName}</p>
-                        <p className="mt-1 max-w-[260px] text-[12.5px] text-gray-500">Ask about your design, fit or delivery. The tailor replies here.</p>
+                        <p className="mt-3 text-[16.5px] font-bold">Chat with {tailorName}</p>
+                        <p className="mt-1 max-w-[260px] text-[14px] text-gray-500">Ask about your design, fit or delivery. The tailor replies here.</p>
                     </div>
                 ) : (
                     messages.map((msg, index) => {
@@ -169,14 +169,14 @@ const OrderChat = () => {
                             <React.Fragment key={msg._id || index}>
                                 {showDay && (
                                     <div className="py-1 text-center">
-                                        <span className="rounded-full bg-[#F6F2F9] px-3 py-1 text-[11px] font-semibold text-gray-500">{day}</span>
+                                        <span className="rounded-full bg-[#F6F2F9] px-3 py-1 text-[12.5px] font-semibold text-gray-500">{day}</span>
                                     </div>
                                 )}
                                 <div className={`flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'}`}>
                                     {!isMe && <TailorAvatar tailor={tailor} size={28} />}
                                     <div className={`max-w-[78%] rounded-2xl px-3.5 py-2.5 ${isMe ? 'rounded-br-md bg-[#EEE2F6] text-[#1E1529]' : 'rounded-bl-md bg-[#F6F2F9] text-[#1E1529]'}`}>
-                                        <p className="whitespace-pre-line break-words text-[14px] leading-relaxed">{msg.message}</p>
-                                        <p className="mt-1 text-right text-[10.5px] text-gray-500">{timeOf(msg.createdAt)}</p>
+                                        <p className="whitespace-pre-line break-words text-[15.5px] leading-relaxed">{msg.message}</p>
+                                        <p className="mt-1 text-right text-[12px] text-gray-500">{timeOf(msg.createdAt)}</p>
                                     </div>
                                 </div>
                             </React.Fragment>
@@ -195,7 +195,7 @@ const OrderChat = () => {
                             type="button"
                             disabled={isSending}
                             onClick={() => send(q.text)}
-                            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-[12px] font-semibold text-[#6A2A8C] ring-1 ring-[#D9C4E6] disabled:opacity-50"
+                            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-[13.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#D9C4E6] disabled:opacity-50"
                         >
                             <q.icon size={14} /> {q.text}
                         </button>
@@ -207,7 +207,7 @@ const OrderChat = () => {
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         placeholder="Type a message…"
-                        className="h-12 flex-1 rounded-full border border-transparent bg-[#F6F2F9] px-5 text-[14.5px] outline-none placeholder:text-[#A79BB2] focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10"
+                        className="h-12 flex-1 rounded-full border border-transparent bg-[#F6F2F9] px-5 text-[16px] outline-none placeholder:text-[#A79BB2] focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10"
                     />
                     <button
                         type="submit"

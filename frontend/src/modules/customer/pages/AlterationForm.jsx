@@ -40,13 +40,13 @@ const Stepper = ({ current, lastLabel }) => {
                             {i > 0 && <span className={`mt-[15px] h-[2px] flex-1 rounded-full ${n <= current ? 'bg-[#6A2385]' : 'bg-[#E4D6EC]'}`} />}
                             <div className="flex w-[84px] shrink-0 flex-col items-center">
                                 <span
-                                    className={`flex h-8 w-8 items-center justify-center rounded-full text-[13px] font-bold ${
+                                    className={`flex h-8 w-8 items-center justify-center rounded-full text-[14.5px] font-bold ${
                                         done || active ? 'bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.9)]' : 'bg-white text-[#6A2385] ring-2 ring-[#D9C2E6]'
                                     }`}
                                 >
                                     {done ? <Check size={15} strokeWidth={3} /> : n}
                                 </span>
-                                <span className={`mt-1.5 whitespace-nowrap text-[12px] ${active || done ? 'font-semibold text-[#1A1523]' : 'font-medium text-[#6A2385]'}`}>{label}</span>
+                                <span className={`mt-1.5 whitespace-nowrap text-[13.5px] ${active || done ? 'font-semibold text-[#1A1523]' : 'font-medium text-[#6A2385]'}`}>{label}</span>
                             </div>
                         </React.Fragment>
                     );
@@ -59,11 +59,11 @@ const Stepper = ({ current, lastLabel }) => {
 const SectionTitle = ({ n, title, subtitle, action }) => (
     <div className="mb-4 flex items-start gap-3">
         {n ? (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-[16px] font-bold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.9)]">{n}</span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-[17.5px] font-bold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.9)]">{n}</span>
         ) : null}
         <div className="min-w-0 flex-1">
-            <h2 className="text-[17px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>{title}</h2>
-            {subtitle && <p className="mt-0.5 text-[12.5px] text-gray-500">{subtitle}</p>}
+            <h2 className="text-[18.5px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>{title}</h2>
+            {subtitle && <p className="mt-0.5 text-[14px] text-gray-500">{subtitle}</p>}
         </div>
         {action}
     </div>
@@ -82,8 +82,8 @@ const Header = ({ onBack }) => (
                 <button type="button" onClick={onBack} aria-label="Back" className="-ml-1.5 mb-2 flex h-9 w-9 items-center justify-center text-[#6A2385] active:scale-95">
                     <ArrowLeft size={24} strokeWidth={2.2} />
                 </button>
-                <h1 className="text-[24px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>Request Alteration</h1>
-                <p className="mt-1 max-w-[260px] text-[13px] leading-snug text-gray-500">Get quick quotes from verified tailors for your alteration needs</p>
+                <h1 className="text-[26px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>Request Alteration</h1>
+                <p className="mt-1 max-w-[260px] text-[14.5px] leading-snug text-gray-500">Get quick quotes from verified tailors for your alteration needs</p>
             </div>
             <div className="relative mt-3 flex h-[92px] w-[92px] shrink-0 items-center justify-center rounded-[28px] bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-white shadow-[0_16px_30px_-16px_rgba(90,26,120,0.9)]">
                 <Scissors size={40} strokeWidth={1.6} />
@@ -287,7 +287,7 @@ const AlterationForm = () => {
                         title="Select a Tailor"
                         subtitle="Choose a trusted tailor for your alteration"
                         action={tailors.length > 6 && (
-                            <button type="button" onClick={() => setShowAllTailors((v) => !v)} className="flex shrink-0 items-center gap-1 pt-1 text-[12.5px] font-semibold text-[#6A2385]">
+                            <button type="button" onClick={() => setShowAllTailors((v) => !v)} className="flex shrink-0 items-center gap-1 pt-1 text-[14px] font-semibold text-[#6A2385]">
                                 {showAllTailors ? 'Show Less' : 'View All Tailors'} <ArrowRight size={14} />
                             </button>
                         )}
@@ -298,7 +298,7 @@ const AlterationForm = () => {
                             <Loader2 size={24} className="animate-spin text-[#843D9B]" />
                         </div>
                     ) : tailors.length === 0 ? (
-                        <p className="rounded-2xl bg-[#FBF7FD] p-4 text-center text-[12.5px] text-gray-500">No tailors available near you right now.</p>
+                        <p className="rounded-2xl bg-[#FBF7FD] p-4 text-center text-[14px] text-gray-500">No tailors available near you right now.</p>
                     ) : (
                         <div className={showAllTailors ? 'grid grid-cols-2 gap-3 sm:grid-cols-3' : 'no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:-mx-5 sm:px-5'}>
                             {visibleTailors.map((tailor, index) => {
@@ -332,10 +332,10 @@ const AlterationForm = () => {
                                             <SafeImage src={tailor.user?.profileImage} alt={tailor.shopName} className="h-full w-full object-cover" />
                                         </span>
                                         <span className="mt-2 flex w-full items-center justify-center gap-1">
-                                            <span className="truncate text-[13.5px] font-bold text-[#1A1523]">{tailor.shopName || 'Tailor Partner'}</span>
+                                            <span className="truncate text-[15px] font-bold text-[#1A1523]">{tailor.shopName || 'Tailor Partner'}</span>
                                             <BadgeCheck size={15} className="shrink-0 fill-[#6A2385] text-white" />
                                         </span>
-                                        <span className="mt-0.5 flex items-center gap-1 text-[12px] text-gray-600">
+                                        <span className="mt-0.5 flex items-center gap-1 text-[13.5px] text-gray-600">
                                             {rating > 0 && reviews > 0 ? (
                                                 <><Star size={12} className="fill-[#F5A623] text-[#F5A623]" /> {rating.toFixed(1)} <span className="text-gray-400">({reviews})</span></>
                                             ) : (
@@ -343,7 +343,7 @@ const AlterationForm = () => {
                                             )}
                                         </span>
                                         {tag && (
-                                            <span className="mt-2 flex max-w-full items-center gap-1 truncate rounded-full bg-[#F3E9F8] px-2.5 py-1 text-[11px] font-semibold text-[#6A2385]">
+                                            <span className="mt-2 flex max-w-full items-center gap-1 truncate rounded-full bg-[#F3E9F8] px-2.5 py-1 text-[12.5px] font-semibold text-[#6A2385]">
                                                 <TagIcon size={12} className="shrink-0" /> <span className="truncate">{tag.label}</span>
                                             </span>
                                         )}
@@ -364,7 +364,7 @@ const AlterationForm = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowGuide((v) => !v)}
-                                className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC]"
+                                className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC]"
                             >
                                 <Camera size={14} /> Image Guide
                             </button>
@@ -372,7 +372,7 @@ const AlterationForm = () => {
                     />
 
                     {showGuide && (
-                        <div className="mb-3 flex gap-2.5 rounded-2xl bg-[#FBF7FD] p-3 text-[12px] leading-relaxed text-[#4B4453] ring-1 ring-[#EFE8F4]">
+                        <div className="mb-3 flex gap-2.5 rounded-2xl bg-[#FBF7FD] p-3 text-[13.5px] leading-relaxed text-[#4B4453] ring-1 ring-[#EFE8F4]">
                             <Info size={16} className="mt-0.5 shrink-0 text-[#6A2385]" />
                             <p>Add a full front view, a back view and close-ups of the area to change (sleeve, waist, neckline). Use daylight and lay the garment flat.</p>
                         </div>
@@ -382,8 +382,8 @@ const AlterationForm = () => {
                         {images.length < MAX_IMAGES && (
                             <label className="relative flex aspect-square cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#D9C2E6] bg-[#FDFBFE] text-center text-[#6A2385] transition-colors hover:bg-[#F8F1FB]">
                                 <UploadCloud size={26} />
-                                <span className="mt-1 text-[12px] font-bold">Upload Photos</span>
-                                <span className="text-[10px] text-gray-500">JPG, PNG (Max {MAX_IMAGE_MB} MB)</span>
+                                <span className="mt-1 text-[13.5px] font-bold">Upload Photos</span>
+                                <span className="text-[11.5px] text-gray-500">JPG, PNG (Max {MAX_IMAGE_MB} MB)</span>
                                 <input
                                     type="file"
                                     multiple
@@ -397,7 +397,7 @@ const AlterationForm = () => {
                         {images.map((img, idx) => (
                             <div key={img.preview} className="relative aspect-square overflow-hidden rounded-2xl ring-1 ring-[#EFE8F4]">
                                 <img src={img.preview} alt={`Garment photo ${idx + 1}`} className="h-full w-full object-cover" />
-                                <span className="absolute inset-x-0 bottom-0 bg-[#5A1A78]/90 py-1 text-center text-[10.5px] font-semibold text-white">Photo {idx + 1}</span>
+                                <span className="absolute inset-x-0 bottom-0 bg-[#5A1A78]/90 py-1 text-center text-[12px] font-semibold text-white">Photo {idx + 1}</span>
                                 <button
                                     type="button"
                                     onClick={() => removeImage(idx)}
@@ -409,7 +409,7 @@ const AlterationForm = () => {
                             </div>
                         ))}
                     </div>
-                    <p className="mt-2 text-right text-[11px] text-gray-400">{images.length}/{MAX_IMAGES} photos</p>
+                    <p className="mt-2 text-right text-[12.5px] text-gray-400">{images.length}/{MAX_IMAGES} photos</p>
                 </Card>
 
                 {/* 3. Details */}
@@ -423,13 +423,13 @@ const AlterationForm = () => {
                                 maxLength={MAX_DESC}
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder="E.g., Take in the waist by 2 inches, shorten the sleeves, or fix the neckline."
-                                className="min-h-[84px] w-full resize-none bg-transparent text-[13px] text-[#1A1523] outline-none placeholder:text-gray-400"
+                                className="min-h-[84px] w-full resize-none bg-transparent text-[14.5px] text-[#1A1523] outline-none placeholder:text-gray-400"
                             />
                         </div>
-                        <p className="text-right text-[11px] text-gray-400">{description.length}/{MAX_DESC}</p>
+                        <p className="text-right text-[12.5px] text-gray-400">{description.length}/{MAX_DESC}</p>
                     </div>
 
-                    <p className="mb-2 mt-4 text-[12.5px] font-bold text-[#1A1523]">Common Alterations (Quick Select)</p>
+                    <p className="mb-2 mt-4 text-[14px] font-bold text-[#1A1523]">Common Alterations (Quick Select)</p>
                     <div className="flex flex-wrap gap-2">
                         {QUICK_ALTERATIONS.map((chip) => {
                             const Icon = chip.icon;
@@ -439,7 +439,7 @@ const AlterationForm = () => {
                                     key={chip.label}
                                     type="button"
                                     onClick={() => toggleChip(chip)}
-                                    className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-semibold transition-colors ${
+                                    className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-[13.5px] font-semibold transition-colors ${
                                         active ? 'bg-[#6A2385] text-white' : 'bg-white text-[#6A2385] ring-1 ring-[#E4D6EC] hover:ring-[#B98FCF]'
                                     }`}
                                 >
@@ -457,7 +457,7 @@ const AlterationForm = () => {
                         title="Pickup Address"
                         subtitle="We'll pick up the garment from here"
                         action={addresses.length > 0 && (
-                            <button type="button" onClick={() => navigate('/user/profile/addresses')} className="flex shrink-0 items-center gap-1 pt-1 text-[12.5px] font-semibold text-[#6A2385]">
+                            <button type="button" onClick={() => navigate('/user/profile/addresses')} className="flex shrink-0 items-center gap-1 pt-1 text-[14px] font-semibold text-[#6A2385]">
                                 <Plus size={14} /> Add New
                             </button>
                         )}
@@ -465,11 +465,11 @@ const AlterationForm = () => {
                     {addresses.length === 0 ? (
                         <div className="rounded-2xl bg-[#FBF7FD] p-4 text-center ring-1 ring-[#EFE8F4]">
                             <MapPin size={24} className="mx-auto mb-2 text-[#B98FCF]" />
-                            <p className="mb-3 text-[12.5px] text-gray-500">No addresses found.</p>
+                            <p className="mb-3 text-[14px] text-gray-500">No addresses found.</p>
                             <button
                                 type="button"
                                 onClick={() => navigate('/user/profile/addresses')}
-                                className="rounded-full bg-[#6A2385] px-4 py-2 text-[12px] font-semibold text-white"
+                                className="rounded-full bg-[#6A2385] px-4 py-2 text-[13.5px] font-semibold text-white"
                             >
                                 Add New Address
                             </button>
@@ -489,11 +489,11 @@ const AlterationForm = () => {
                                             <MapPin size={15} />
                                         </span>
                                         <span className="min-w-0 flex-1">
-                                            <span className="flex items-center gap-2 text-[13px] font-bold text-[#1A1523]">
+                                            <span className="flex items-center gap-2 text-[14.5px] font-bold text-[#1A1523]">
                                                 <span className="truncate">{addr.receiverName}</span>
-                                                {addr.type && <span className="rounded-md bg-[#F3E9F8] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#6A2385]">{addr.type}</span>}
+                                                {addr.type && <span className="rounded-md bg-[#F3E9F8] px-2 py-0.5 text-[11.5px] font-semibold uppercase text-[#6A2385]">{addr.type}</span>}
                                             </span>
-                                            <span className="mt-0.5 block text-[12px] leading-snug text-gray-500">{[addr.street, addr.city, addr.state].filter(Boolean).join(', ')}{addr.zipCode ? ` - ${addr.zipCode}` : ''}</span>
+                                            <span className="mt-0.5 block text-[13.5px] leading-snug text-gray-500">{[addr.street, addr.city, addr.state].filter(Boolean).join(', ')}{addr.zipCode ? ` - ${addr.zipCode}` : ''}</span>
                                         </span>
                                         {isSelected && <Check size={18} className="mt-1 shrink-0 text-[#6A2385]" strokeWidth={3} />}
                                     </button>
@@ -511,7 +511,7 @@ const AlterationForm = () => {
                         type="button"
                         onClick={handleSubmitRequest}
                         disabled={!canSubmit}
-                        className="flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-[15px] font-bold text-white shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)] transition-all active:scale-[0.98] disabled:opacity-50"
+                        className="flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-[16.5px] font-bold text-white shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)] transition-all active:scale-[0.98] disabled:opacity-50"
                     >
                         {isSubmitting ? (
                             <><Loader2 size={19} className="animate-spin" /> Sending Request...</>
@@ -562,15 +562,15 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                             <Check size={24} strokeWidth={3} />
                         </span>
                         <div className="min-w-0">
-                            <h2 className="text-[17px] font-bold leading-tight text-[#5A1A78]" style={{ fontFamily: SANS }}>Alteration Request Submitted!</h2>
-                            <p className="mt-0.5 text-[12.5px] leading-snug text-gray-600">Your request has been sent to the selected tailor. You'll receive a quote soon.</p>
+                            <h2 className="text-[18.5px] font-bold leading-tight text-[#5A1A78]" style={{ fontFamily: SANS }}>Alteration Request Submitted!</h2>
+                            <p className="mt-0.5 text-[14px] leading-snug text-gray-600">Your request has been sent to the selected tailor. You'll receive a quote soon.</p>
                         </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-sm ring-1 ring-[#EFE8F4]">
                         <ClipboardList size={22} className="text-[#6A2385]" />
                         <div>
-                            <p className="text-[10.5px] text-gray-500">Request ID</p>
-                            <p className="text-[14px] font-bold text-[#1A1523]">{id}</p>
+                            <p className="text-[12px] text-gray-500">Request ID</p>
+                            <p className="text-[15.5px] font-bold text-[#1A1523]">{id}</p>
                         </div>
                         <button type="button" onClick={copyId} aria-label="Copy request ID" className="ml-1 text-[#6A2385]">
                             <Copy size={16} />
@@ -584,8 +584,8 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                         <Clock size={22} />
                     </span>
                     <div className="min-w-0 flex-1">
-                        <p className="text-[14px] font-bold text-[#1A1523]">The tailor will review your request</p>
-                        <p className="text-[12px] text-gray-500">We'll notify you as soon as they send a quote.</p>
+                        <p className="text-[15.5px] font-bold text-[#1A1523]">The tailor will review your request</p>
+                        <p className="text-[13.5px] text-gray-500">We'll notify you as soon as they send a quote.</p>
                     </div>
                     <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#6A2385] ring-1 ring-[#EFE8F4]">
                         <Bell size={18} />
@@ -599,19 +599,19 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                 <Card>
                     <div className="mb-3 flex items-center gap-2">
                         <FileText size={19} className="text-[#6A2385]" />
-                        <h3 className="text-[15.5px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>Request Summary</h3>
+                        <h3 className="text-[17px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>Request Summary</h3>
                     </div>
                     <div className="flex gap-3">
                         {images[0] && <img src={images[0]} alt="Garment" className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]" />}
                         <div className="min-w-0 flex-1">
-                            <p className="text-[14px] font-bold text-[#1A1523]">Alteration Request</p>
-                            <p className="mt-0.5 line-clamp-2 text-[12px] text-gray-500">{description}</p>
+                            <p className="text-[15.5px] font-bold text-[#1A1523]">Alteration Request</p>
+                            <p className="mt-0.5 line-clamp-2 text-[13.5px] text-gray-500">{description}</p>
                             {chips.length > 0 && (
                                 <div className="mt-2 flex flex-wrap gap-1.5">
                                     {chips.map((c) => {
                                         const Icon = c.icon;
                                         return (
-                                            <span key={c.label} className="flex items-center gap-1 rounded-full bg-[#F3E9F8] px-2 py-0.5 text-[10.5px] font-semibold text-[#6A2385]">
+                                            <span key={c.label} className="flex items-center gap-1 rounded-full bg-[#F3E9F8] px-2 py-0.5 text-[12px] font-semibold text-[#6A2385]">
                                                 <Icon size={11} /> {c.label}
                                             </span>
                                         );
@@ -626,7 +626,7 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                                 <div key={src} className="relative h-14 w-14 overflow-hidden rounded-xl ring-1 ring-[#EFE8F4]">
                                     <img src={src} alt={`Garment ${i + 2}`} className="h-full w-full object-cover" />
                                     {i === 2 && extra > 0 && (
-                                        <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-[13px] font-bold text-white">+{extra}</span>
+                                        <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-[14.5px] font-bold text-white">+{extra}</span>
                                     )}
                                 </div>
                             ))}
@@ -639,24 +639,24 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                     <Card>
                         <div className="mb-3 flex items-center gap-2">
                             <Users size={19} className="text-[#6A2385]" />
-                            <h3 className="text-[15.5px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>Selected Tailor</h3>
+                            <h3 className="text-[17px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>Selected Tailor</h3>
                         </div>
                         <div className="flex items-center gap-3 rounded-2xl p-3 ring-1 ring-[#EFE8F4]">
                             <span className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#F6EEFA]">
                                 <SafeImage src={tailor.user?.profileImage} alt={tailor.shopName} className="h-full w-full object-cover" />
                             </span>
                             <div className="min-w-0 flex-1">
-                                <p className="flex items-center gap-1 text-[14px] font-bold text-[#1A1523]">
+                                <p className="flex items-center gap-1 text-[15.5px] font-bold text-[#1A1523]">
                                     <span className="truncate">{tailor.shopName || 'Tailor Partner'}</span>
                                     <BadgeCheck size={15} className="shrink-0 fill-[#6A2385] text-white" />
                                 </p>
-                                <p className="flex items-center gap-1 text-[12px] text-gray-600">
+                                <p className="flex items-center gap-1 text-[13.5px] text-gray-600">
                                     {rating > 0 && reviews > 0
                                         ? <><Star size={12} className="fill-[#F5A623] text-[#F5A623]" /> {rating.toFixed(1)} <span className="text-gray-400">({reviews})</span></>
                                         : <><Sparkles size={12} className="text-[#6A2385]" /> New</>}
                                 </p>
                             </div>
-                            <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#F3E9F8] px-3 py-1.5 text-[11.5px] font-semibold text-[#6A2385]">
+                            <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#F3E9F8] px-3 py-1.5 text-[13px] font-semibold text-[#6A2385]">
                                 <Check size={13} strokeWidth={3} /> Selected
                             </span>
                         </div>
@@ -667,7 +667,7 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                 <Card>
                     <div className="mb-4 flex items-center gap-2">
                         <Mail size={19} className="text-[#6A2385]" />
-                        <h3 className="text-[15.5px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>What Happens Next?</h3>
+                        <h3 className="text-[17px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>What Happens Next?</h3>
                     </div>
                     <div className="flex items-start">
                         {NEXT_STEPS.map((s, i) => {
@@ -680,7 +680,7 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                                         <span className={`flex h-11 w-11 items-center justify-center rounded-full ${first ? 'bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-white shadow-[0_8px_18px_-10px_rgba(90,26,120,0.9)]' : 'bg-white text-gray-400 ring-1 ring-[#E4D6EC]'}`}>
                                             <Icon size={19} />
                                         </span>
-                                        <span className={`mt-1.5 text-[11px] leading-tight ${first ? 'font-bold text-[#1A1523]' : 'text-gray-500'}`}>{s.label}</span>
+                                        <span className={`mt-1.5 text-[12.5px] leading-tight ${first ? 'font-bold text-[#1A1523]' : 'text-gray-500'}`}>{s.label}</span>
                                     </div>
                                 </React.Fragment>
                             );
@@ -694,14 +694,14 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                     <button
                         type="button"
                         onClick={() => navigate('/user', { replace: true })}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-full bg-white py-3.5 text-[14px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6]"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-full bg-white py-3.5 text-[15.5px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6]"
                     >
                         <Home size={17} /> Back to Home
                     </button>
                     <button
                         type="button"
                         onClick={() => navigate('/user/orders', { replace: true, state: { activeTab: 'alterations' } })}
-                        className="flex flex-[1.2] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] py-3.5 text-[14px] font-bold text-white shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)]"
+                        className="flex flex-[1.2] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] py-3.5 text-[15.5px] font-bold text-white shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)]"
                     >
                         <FileText size={17} /> View Request <ArrowRight size={16} />
                     </button>

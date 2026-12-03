@@ -14,8 +14,8 @@ const OptionList = ({ options, value }) => (
     <div className="space-y-2">
         {options.map((o) => (
             <div key={o.label} className={`flex items-center justify-between rounded-2xl px-4 py-3.5 ${o.label === value ? 'bg-[#F3E9F9] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] opacity-60'}`}>
-                <span className="text-[14px] font-semibold">{o.label}</span>
-                {o.label === value ? <Check size={18} className="text-[#6A2A8C]" /> : <span className="text-[11.5px] text-gray-500">{o.note}</span>}
+                <span className="text-[15.5px] font-semibold">{o.label}</span>
+                {o.label === value ? <Check size={18} className="text-[#6A2A8C]" /> : <span className="text-[13px] text-gray-500">{o.note}</span>}
             </div>
         ))}
     </div>
@@ -64,13 +64,13 @@ const Settings = () => {
         }
     };
 
-    const value = (text) => <span className="mr-1 text-[12.5px] text-gray-500">{text}</span>;
+    const value = (text) => <span className="mr-1 text-[14px] text-gray-500">{text}</span>;
 
     return (
         <div className="min-h-[100dvh] bg-white pb-10">
             <PageHeader title="Settings" />
             <div className="space-y-4 px-4">
-                <p className="px-1 text-[12px] font-bold uppercase tracking-wider text-[#A79BB2]">App Settings</p>
+                <p className="px-1 text-[13.5px] font-bold uppercase tracking-wider text-[#A79BB2]">App Settings</p>
                 <Card className="divide-y divide-[#F3ECF7] overflow-hidden">
                     <MenuRow icon={Globe} title="Language" right={value('English')} onClick={() => setSheet('language')} />
                     <MenuRow icon={SunMedium} title="App Theme" right={value('Light')} onClick={() => setSheet('theme')} />
@@ -101,8 +101,8 @@ const Settings = () => {
                 <div className="space-y-3">
                     <div className="flex items-center justify-between rounded-2xl bg-[#F6F2F9] px-4 py-3.5">
                         <div>
-                            <p className="text-[14px] font-semibold">Alert sound</p>
-                            <p className="text-[12px] text-gray-500">Play a sound for new tasks and updates</p>
+                            <p className="text-[15.5px] font-semibold">Alert sound</p>
+                            <p className="text-[13.5px] text-gray-500">Play a sound for new tasks and updates</p>
                         </div>
                         <Toggle
                             checked={soundOn}
@@ -110,17 +110,17 @@ const Settings = () => {
                             onChange={(on) => { setSoundOn(on); setNotificationSoundMuted('delivery', !on); }}
                         />
                     </div>
-                    <button type="button" onClick={sendTestPush} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-3 text-[13.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#E6DAEE]">
+                    <button type="button" onClick={sendTestPush} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-3 text-[15px] font-semibold text-[#6A2A8C] ring-1 ring-[#E6DAEE]">
                         <BellRing size={16} /> Send a test notification
                     </button>
                 </div>
             </Sheet>
 
             <Sheet open={sheet === 'about'} onClose={() => setSheet(null)} icon={Info} title={`About ${appName}`}>
-                <p className="text-[13.5px] leading-relaxed text-[#4B3A57]">
+                <p className="text-[15px] leading-relaxed text-[#4B3A57]">
                     {appName} Delivery Partner helps you pick up fabric and stitched outfits from customers and tailors and deliver them safely.
                 </p>
-                <p className="mt-3 text-[12.5px] text-gray-500">Version {APP_VERSION}</p>
+                <p className="mt-3 text-[14px] text-gray-500">Version {APP_VERSION}</p>
             </Sheet>
 
             <Sheet
@@ -130,13 +130,13 @@ const Settings = () => {
                 title="Delete Account?"
                 subtitle="This can't be undone"
                 footer={
-                    <button type="button" onClick={doDelete} disabled={deleteText !== 'DELETE' || deleting} className="w-full rounded-xl bg-rose-600 py-3.5 text-[14px] font-semibold text-white disabled:opacity-40">
+                    <button type="button" onClick={doDelete} disabled={deleteText !== 'DELETE' || deleting} className="w-full rounded-xl bg-rose-600 py-3.5 text-[15.5px] font-semibold text-white disabled:opacity-40">
                         {deleting ? 'Deleting…' : 'Delete Forever'}
                     </button>
                 }
             >
                 <div className="space-y-4">
-                    <div className="flex items-start gap-2.5 rounded-2xl bg-rose-50 px-3.5 py-3 text-[12.5px] leading-snug text-rose-700">
+                    <div className="flex items-start gap-2.5 rounded-2xl bg-rose-50 px-3.5 py-3 text-[14px] leading-snug text-rose-700">
                         <AlertTriangle size={17} className="mt-px shrink-0" />
                         Your profile, delivery history and earnings records will be permanently removed.
                     </div>

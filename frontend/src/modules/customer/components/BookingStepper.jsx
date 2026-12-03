@@ -55,7 +55,7 @@ const BookingStepper = ({ currentStepId }) => {
                                 )}
                             </motion.div>
                             <span className={cn(
-                                "text-[8px] font-black uppercase tracking-tighter transition-colors",
+                                "text-[9.5px] font-black uppercase tracking-tighter transition-colors",
                                 isActive ? "text-primary" : "text-gray-400"
                             )}>
                                 {step.label}

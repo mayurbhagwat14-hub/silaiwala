@@ -97,11 +97,11 @@ const LiveMeasurementTracker = ({ order, socket }) => {
     <div className="bg-white rounded-3xl p-5 border border-purple-100 shadow-sm space-y-4 animate-in fade-in duration-300">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-        <span className="text-[10px] font-black text-purple-700 uppercase tracking-widest bg-purple-50 px-2.5 py-1 rounded-full border border-purple-100 flex items-center gap-1.5">
+        <span className="text-[11.5px] font-black text-purple-700 uppercase tracking-widest bg-purple-50 px-2.5 py-1 rounded-full border border-purple-100 flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse" />
           Measurement Executive On The Way
         </span>
-        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+        <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">
           Home Visit
         </span>
       </div>
@@ -164,7 +164,7 @@ const LiveMeasurementTracker = ({ order, socket }) => {
             <h4 className="text-sm font-black text-gray-900 truncate">
               {execUser?.name || 'Measurement Executive'}
             </h4>
-            <p className="text-[11px] text-gray-500 font-medium">Custom Tailoring Specialist</p>
+            <p className="text-[12.5px] text-gray-500 font-medium">Custom Tailoring Specialist</p>
           </div>
         </div>
 

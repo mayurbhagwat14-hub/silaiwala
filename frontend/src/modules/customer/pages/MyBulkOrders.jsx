@@ -87,7 +87,7 @@ const MyBulkOrders = () => {
                 </button>
                 <div className="flex-1 min-w-0 leading-none">
                     <h1 className="text-base font-black text-gray-900 truncate">Bulk Orders</h1>
-                    <p className="text-[8px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Wholesale Tracking</p>
+                    <p className="text-[9.5px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Wholesale Tracking</p>
                 </div>
             </div>
 
@@ -101,7 +101,7 @@ const MyBulkOrders = () => {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search organization or ID..."
-                            className="w-full pl-9 pr-3 py-2 bg-white border border-gray-100 rounded-xl text-[10px] font-medium outline-none"
+                            className="w-full pl-9 pr-3 py-2 bg-white border border-gray-100 rounded-xl text-[11.5px] font-medium outline-none"
                         />
                     </div>
                     <button onClick={() => setShowFilters(!showFilters)} className={`p-2.5 bg-white border ${showFilters ? 'border-[#843D9B] text-[#843D9B]' : 'border-gray-100 text-gray-400'} rounded-xl transition-colors`}>
@@ -120,7 +120,7 @@ const MyBulkOrders = () => {
                             <div className="flex flex-wrap gap-2 p-3 bg-white rounded-xl border border-gray-100">
                                 <button 
                                     onClick={() => setStatusFilter('all')} 
-                                    className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-colors ${statusFilter === 'all' ? 'bg-[#843D9B] text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
+                                    className={`px-3 py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-widest transition-colors ${statusFilter === 'all' ? 'bg-[#843D9B] text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
                                 >
                                     All
                                 </button>
@@ -128,7 +128,7 @@ const MyBulkOrders = () => {
                                     <button 
                                         key={status}
                                         onClick={() => setStatusFilter(status)} 
-                                        className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-colors ${statusFilter === status ? 'bg-[#843D9B] text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
+                                        className={`px-3 py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-widest transition-colors ${statusFilter === status ? 'bg-[#843D9B] text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
                                     >
                                         {statusConfig[status].label}
                                     </button>
@@ -144,10 +144,10 @@ const MyBulkOrders = () => {
                             <ClipboardList size={28} />
                         </div>
                         <h3 className="text-lg font-black text-gray-900 leading-tight">No Bulk Inquiries Found</h3>
-                        <p className="text-[11px] text-gray-400 font-bold uppercase tracking-widest mt-2">Scale your team's look Today</p>
+                        <p className="text-[12.5px] text-gray-400 font-bold uppercase tracking-widest mt-2">Scale your team's look Today</p>
                         <button
                             onClick={() => navigate('/user/bulk-order')}
-                            className="mt-8 px-8 py-3 bg-[#843D9B] text-white rounded-xl font-black text-[10px] uppercase tracking-widest active:scale-95 transition-all shadow-lg shadow-[#843D9B]/20"
+                            className="mt-8 px-8 py-3 bg-[#843D9B] text-white rounded-xl font-black text-[11.5px] uppercase tracking-widest active:scale-95 transition-all shadow-lg shadow-[#843D9B]/20"
                         >
                             Start First Bulk Request
                         </button>
@@ -167,7 +167,7 @@ const MyBulkOrders = () => {
                                     {/* Quote Available Badge - Compact Version */}
                                     {order.status === 'quoted' && (
                                         <div className="absolute top-0 right-0 p-1.5 px-3 bg-gradient-to-l from-[#843D9B] to-[#ff8da8] text-white rounded-bl-xl shadow-md z-10 transition-transform group-hover:scale-105">
-                                            <span className="text-[7px] sm:text-[9px] font-black uppercase tracking-widest whitespace-nowrap flex items-center gap-1">
+                                            <span className="text-[8.5px] sm:text-[10.5px] font-black uppercase tracking-widest whitespace-nowrap flex items-center gap-1">
                                                 <Sparkles size={8} /> Quote Ready
                                             </span>
                                         </div>
@@ -180,10 +180,10 @@ const MyBulkOrders = () => {
                                         <div className="flex-1 min-w-0">
                                             <h3 className="text-xs font-black text-gray-900 leading-none truncate mb-0.5">{order.organizationName || order.contactPerson}</h3>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-[7px] text-gray-400 font-bold uppercase tracking-tight">#{order.orderId.slice(-6)}</span>
+                                                <span className="text-[8.5px] text-gray-400 font-bold uppercase tracking-tight">#{order.orderId.slice(-6)}</span>
                                                 <div className={`px-1.5 py-0.5 rounded-md flex items-center gap-1 ${config.bg} ${config.color} border border-current/5`}>
                                                     {React.cloneElement(config.icon, { size: 8 })}
-                                                    <span className="text-[6px] font-black uppercase tracking-tight">{config.label}</span>
+                                                    <span className="text-[7.5px] font-black uppercase tracking-tight">{config.label}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -191,19 +191,19 @@ const MyBulkOrders = () => {
 
                                     <div className="grid grid-cols-2 gap-1.5 mb-2">
                                         <div className="bg-gray-50/30 px-2 py-1.5 rounded-lg border border-gray-50/50 flex justify-between items-center">
-                                            <span className="text-[6px] text-gray-400 font-black uppercase tracking-tight">Item</span>
-                                            <span className="text-[8px] font-black text-gray-900 truncate max-w-[50%]">{order.serviceType}</span>
+                                            <span className="text-[7.5px] text-gray-400 font-black uppercase tracking-tight">Item</span>
+                                            <span className="text-[9.5px] font-black text-gray-900 truncate max-w-[50%]">{order.serviceType}</span>
                                         </div>
                                         <div className="bg-gray-50/30 px-2 py-1.5 rounded-lg border border-gray-50/50 flex justify-between items-center">
-                                            <span className="text-[6px] text-gray-400 font-black uppercase tracking-tight">Units</span>
-                                            <span className="text-[8px] font-black text-gray-900">{order.estimatedQuantity}</span>
+                                            <span className="text-[7.5px] text-gray-400 font-black uppercase tracking-tight">Units</span>
+                                            <span className="text-[9.5px] font-black text-gray-900">{order.estimatedQuantity}</span>
                                         </div>
                                     </div>
 
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-1">
                                             <Calendar className="text-gray-300" size={8} />
-                                            <span className="text-[7px] font-bold text-gray-400 uppercase">{new Date(order.createdAt).toLocaleDateString()}</span>
+                                            <span className="text-[8.5px] font-bold text-gray-400 uppercase">{new Date(order.createdAt).toLocaleDateString()}</span>
                                         </div>
                                         <div className="w-5 h-5 rounded-full bg-indigo-50 flex items-center justify-center text-[#843D9B]">
                                             <ChevronRight size={10} />
@@ -238,11 +238,11 @@ const MyBulkOrders = () => {
                                     <div>
                                         <h2 className="text-base sm:text-lg font-black text-gray-900 tracking-tight flex items-center gap-2">
                                             {selectedOrder.orderId}
-                                            <span className={`px-2 py-0.5 rounded-full text-[6px] sm:text-[8px] uppercase tracking-widest font-black border ${statusConfig[selectedOrder.status].bg} ${statusConfig[selectedOrder.status].color}`}>
+                                            <span className={`px-2 py-0.5 rounded-full text-[7.5px] sm:text-[9.5px] uppercase tracking-widest font-black border ${statusConfig[selectedOrder.status].bg} ${statusConfig[selectedOrder.status].color}`}>
                                                 {statusConfig[selectedOrder.status].label}
                                             </span>
                                         </h2>
-                                        <p className="text-[8px] sm:text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Submitted: {new Date(selectedOrder.createdAt).toLocaleDateString()}</p>
+                                        <p className="text-[9.5px] sm:text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Submitted: {new Date(selectedOrder.createdAt).toLocaleDateString()}</p>
                                     </div>
                                     <button
                                         onClick={() => setSelectedOrder(null)}
@@ -259,7 +259,7 @@ const MyBulkOrders = () => {
                                     {selectedOrder.status === 'quoted' && selectedOrder.quote && (
                                         <section className="bg-gradient-to-br from-[#843D9B]/10 to-indigo-50 p-5 sm:p-7 rounded-[2rem] sm:rounded-[2.5rem] border border-[#843D9B]/20 shadow-xl shadow-indigo-100/50 relative overflow-hidden group">
                                             <div className="absolute -right-4 -top-4 w-20 sm:w-24 h-20 sm:h-24 bg-white/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-1000" />
-                                            <h3 className="text-[10px] sm:text-sm font-black uppercase text-[#843D9B] tracking-[0.2em] mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3 italic">
+                                            <h3 className="text-[11.5px] sm:text-sm font-black uppercase text-[#843D9B] tracking-[0.2em] mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3 italic">
                                                 <div className="px-1.5 py-0.5 bg-[#843D9B] rounded text-white italic scale-x-[-1]">
                                                     <FileText size={10} strokeWidth={3} />
                                                 </div>
@@ -267,21 +267,21 @@ const MyBulkOrders = () => {
                                             </h3>
                                             <div className="grid grid-cols-2 gap-3 sm:gap-6 relative z-10">
                                                 <div className="bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-sm border border-[#843D9B]/10">
-                                                    <p className="text-[8px] sm:text-[10px] text-gray-400 font-black uppercase tracking-widest mb-1 sm:mb-1.5">Unit Price</p>
+                                                    <p className="text-[9.5px] sm:text-[11.5px] text-gray-400 font-black uppercase tracking-widest mb-1 sm:mb-1.5">Unit Price</p>
                                                     <p className="text-md sm:text-xl font-black text-gray-900 tracking-tight">₹{selectedOrder.quote.pricePerUnit.toLocaleString()}</p>
                                                 </div>
                                                 <div className="bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-sm border border-[#843D9B]/10">
-                                                    <p className="text-[8px] sm:text-[10px] text-gray-400 font-black uppercase tracking-widest mb-1 sm:mb-1.5">Total Quote</p>
+                                                    <p className="text-[9.5px] sm:text-[11.5px] text-gray-400 font-black uppercase tracking-widest mb-1 sm:mb-1.5">Total Quote</p>
                                                     <p className="text-md sm:text-xl font-black text-[#843D9B] tracking-tight">₹{selectedOrder.quote.totalAmount.toLocaleString()}</p>
                                                 </div>
                                                 <div className="bg-white p-4 sm:p-6 rounded-[2rem] border border-[#843D9B]/20 flex flex-col items-center justify-center col-span-2 mt-2 shadow-inner bg-indigo-50/30">
-                                                    <p className="text-[10px] text-[#843D9B] font-black uppercase tracking-[0.2em] mb-1">Security Deposit Required</p>
+                                                    <p className="text-[11.5px] text-[#843D9B] font-black uppercase tracking-[0.2em] mb-1">Security Deposit Required</p>
                                                     <p className="text-2xl sm:text-3xl font-black text-[#843D9B] tracking-tighter">₹{selectedOrder.quote.depositRequired?.toLocaleString() || '0'}</p>
-                                                    <p className="text-[8px] sm:text-[9px] text-gray-400 font-bold uppercase mt-1 tracking-widest text-center">Pay this amount to confirm your order & start production</p>
+                                                    <p className="text-[9.5px] sm:text-[10.5px] text-gray-400 font-bold uppercase mt-1 tracking-widest text-center">Pay this amount to confirm your order & start production</p>
                                                 </div>
                                             </div>
                                             {selectedOrder.quote.adminNotes && (
-                                                <div className="mt-4 p-3 bg-white/60 backdrop-blur-sm rounded-xl border border-white text-[10px] text-gray-600 font-medium leading-relaxed italic text-center">
+                                                <div className="mt-4 p-3 bg-white/60 backdrop-blur-sm rounded-xl border border-white text-[11.5px] text-gray-600 font-medium leading-relaxed italic text-center">
                                                     " {selectedOrder.quote.adminNotes} "
                                                 </div>
                                             )}
@@ -290,7 +290,7 @@ const MyBulkOrders = () => {
 
                                     {/* Location Section */}
                                     <section className="space-y-2">
-                                        <h3 className="text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] flex items-center gap-2 italic">
+                                        <h3 className="text-[10.5px] font-black uppercase text-gray-400 tracking-[0.2em] flex items-center gap-2 italic">
                                             <Building2 size={12} className="text-[#843D9B]" /> Service Location
                                         </h3>
                                         <div className="bg-gray-50/50 p-3 rounded-2xl border border-gray-100 flex items-start gap-3">
@@ -298,24 +298,24 @@ const MyBulkOrders = () => {
                                                 <Info size={14} className="text-gray-400" />
                                             </div>
                                             <div>
-                                                <p className="text-[11px] font-bold text-gray-800 leading-snug">{selectedOrder.location.address}</p>
-                                                <p className="text-[9px] text-gray-400 font-bold uppercase mt-0.5">{selectedOrder.location.city}, {selectedOrder.location.pincode}</p>
+                                                <p className="text-[12.5px] font-bold text-gray-800 leading-snug">{selectedOrder.location.address}</p>
+                                                <p className="text-[10.5px] text-gray-400 font-bold uppercase mt-0.5">{selectedOrder.location.city}, {selectedOrder.location.pincode}</p>
                                             </div>
                                         </div>
                                     </section>
 
                                     {/* Measurement Details */}
                                     <section className="space-y-3">
-                                        <h3 className="text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] flex items-center gap-2 italic">
+                                        <h3 className="text-[10.5px] font-black uppercase text-gray-400 tracking-[0.2em] flex items-center gap-2 italic">
                                             <Scissors size={12} className="text-[#843D9B]" /> Measurement Strategy
                                         </h3>
                                         <div className="bg-white p-4 rounded-[2rem] border border-gray-100 shadow-sm border-l-4 border-l-[#843D9B]">
-                                            <p className="text-[10px] font-black text-gray-900 uppercase mb-1">
+                                            <p className="text-[11.5px] font-black text-gray-900 uppercase mb-1">
                                                 {selectedOrder.measurementMethod === 'standard-sizes' ? 'Standard Sizing' :
                                                     selectedOrder.measurementMethod === 'custom-sheet' ? 'Custom Measurement Sheet' :
                                                         'On-site Professional Measurement'}
                                             </p>
-                                            <p className="text-[9px] text-gray-400 font-medium leading-tight mb-4">
+                                            <p className="text-[10.5px] text-gray-400 font-medium leading-tight mb-4">
                                                 {selectedOrder.measurementMethod === 'standard-sizes' ? 'We will stitch based on the size distribution provided below.' :
                                                     selectedOrder.measurementMethod === 'custom-sheet' ? 'Customer will provide an Excel/CSV sheet with detailed body measurements.' :
                                                         `${appName} will send a professional tailor to the customer location for measurements.`}
@@ -326,8 +326,8 @@ const MyBulkOrders = () => {
                                                     {Object.entries(selectedOrder.sizeDistribution).map(([size, qty]) => (
                                                         qty > 0 && (
                                                             <div key={size} className="text-center bg-white py-1.5 rounded-lg border border-gray-100 shadow-sm">
-                                                                <p className="text-[8px] font-black text-[#843D9B] mb-0.5">{size}</p>
-                                                                <p className="text-[10px] font-black text-gray-900">{qty}</p>
+                                                                <p className="text-[9.5px] font-black text-[#843D9B] mb-0.5">{size}</p>
+                                                                <p className="text-[11.5px] font-black text-gray-900">{qty}</p>
                                                             </div>
                                                         )
                                                     ))}
@@ -338,18 +338,18 @@ const MyBulkOrders = () => {
 
                                     {/* Request Section */}
                                     <section className="space-y-3">
-                                        <h3 className="text-[9px] sm:text-[11px] font-black uppercase text-gray-400 tracking-[0.2em] flex items-center gap-2 italic">
+                                        <h3 className="text-[10.5px] sm:text-[12.5px] font-black uppercase text-gray-400 tracking-[0.2em] flex items-center gap-2 italic">
                                             <ClipboardList size={12} className="text-[#843D9B]" /> Requirements
                                         </h3>
                                         <div className="bg-white p-4 sm:p-6 rounded-[2rem] sm:rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-100/50 space-y-4">
                                             <div className="flex justify-between items-start">
                                                 <div className="min-w-0">
                                                     <p className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight leading-none mb-1.5 truncate">{selectedOrder.serviceType}</p>
-                                                    <p className="text-[9px] sm:text-[11px] font-bold text-[#843D9B] uppercase tracking-[0.2em] italic">{selectedOrder.orderType} Category</p>
+                                                    <p className="text-[10.5px] sm:text-[12.5px] font-bold text-[#843D9B] uppercase tracking-[0.2em] italic">{selectedOrder.orderType} Category</p>
                                                 </div>
                                                 <div className="text-right shrink-0">
                                                     <p className="text-md sm:text-lg font-black text-gray-900 leading-none">{selectedOrder.estimatedQuantity}</p>
-                                                    <p className="text-[7px] sm:text-[9px] font-black text-gray-400 uppercase tracking-widest mt-0.5">Units</p>
+                                                    <p className="text-[8.5px] sm:text-[10.5px] font-black text-gray-400 uppercase tracking-widest mt-0.5">Units</p>
                                                 </div>
                                             </div>
                                             <div className="h-px bg-gray-50 w-full" />
@@ -358,13 +358,13 @@ const MyBulkOrders = () => {
                                                     <Info size={12} />
                                                 </div>
                                                 <div>
-                                                    <p className="text-[8px] font-black text-gray-400 uppercase tracking-widest">Fabric Choice</p>
-                                                    <p className="text-[10px] font-bold text-gray-700 capitalize">{selectedOrder.fabricPreference.replace(/-/g, ' ')}</p>
+                                                    <p className="text-[9.5px] font-black text-gray-400 uppercase tracking-widest">Fabric Choice</p>
+                                                    <p className="text-[11.5px] font-bold text-gray-700 capitalize">{selectedOrder.fabricPreference.replace(/-/g, ' ')}</p>
                                                 </div>
                                             </div>
                                             {selectedOrder.notes && (
                                                 <div className="p-3.5 bg-gray-50/50 rounded-xl border border-dashed border-gray-200">
-                                                    <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                                                    <p className="text-[10.5px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
                                                         <FileText size={10} /> My Notes
                                                     </p>
                                                     <p className="text-xs text-gray-600 font-medium leading-relaxed italic">
@@ -381,7 +381,7 @@ const MyBulkOrders = () => {
                                     <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-white/80 backdrop-blur-xl border-t border-gray-100 flex gap-3 sm:gap-4">
                                         <button
                                             onClick={() => navigate('/user/checkout/summary', { state: { bulkOrderId: selectedOrder._id } })}
-                                            className="flex-1 py-3.5 sm:py-4 bg-[#843D9B] text-white rounded-xl sm:rounded-2xl font-black text-[10px] sm:text-xs uppercase tracking-widest shadow-xl shadow-indigo-200 active:scale-95 transition-all"
+                                            className="flex-1 py-3.5 sm:py-4 bg-[#843D9B] text-white rounded-xl sm:rounded-2xl font-black text-[11.5px] sm:text-xs uppercase tracking-widest shadow-xl shadow-indigo-200 active:scale-95 transition-all"
                                         >
                                             Accept Quote & Pay
                                         </button>
@@ -398,8 +398,8 @@ const MyBulkOrders = () => {
                         <Info size={20} />
                     </div>
                     <div className="text-center sm:text-left">
-                        <h4 className="text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1">About Bulk Pricing</h4>
-                        <p className="text-[9px] text-gray-500 font-medium leading-tight">
+                        <h4 className="text-[11.5px] font-black text-gray-900 uppercase tracking-widest mb-1">About Bulk Pricing</h4>
+                        <p className="text-[10.5px] text-gray-500 font-medium leading-tight">
                             Orders are manually reviewed. Once quoted, approve to start production.
                         </p>
                     </div>

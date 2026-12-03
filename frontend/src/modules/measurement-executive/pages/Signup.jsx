@@ -165,10 +165,10 @@ const Signup = () => {
 
             {/* Title & Subtitle */}
             <div className="text-center mb-5 w-full">
-                <h1 className="text-2xl sm:text-[26px] font-bold text-[#0F172A] tracking-tight mb-1">
+                <h1 className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tracking-tight mb-1">
                     Create Executive Account
                 </h1>
-                <p className="text-xs sm:text-[13px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
+                <p className="text-xs sm:text-[14.5px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
                     Register as a certified measurement executive
                 </p>
             </div>
@@ -262,7 +262,7 @@ const Signup = () => {
                                 type="button"
                                 onClick={handleAutoLocation}
                                 disabled={isLocating}
-                                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#F4EFFF] border border-[#E9DFFE] text-[#843D9B] text-[10px] font-bold rounded-lg hover:bg-[#ebdcfb] transition-all disabled:opacity-50 cursor-pointer"
+                                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#F4EFFF] border border-[#E9DFFE] text-[#843D9B] text-[11.5px] font-bold rounded-lg hover:bg-[#ebdcfb] transition-all disabled:opacity-50 cursor-pointer"
                             >
                                 <Navigation size={11} className={isLocating ? "animate-spin" : ""} />
                                 {isLocating ? "Detecting..." : "Detect Location"}
@@ -293,7 +293,7 @@ const Signup = () => {
                             </div>
                         )}
                         {formData.coordinates && formData.coordinates[0] !== 77.2090 && (
-                            <p className="text-[10px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+                            <p className="text-[11.5px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
                                 ✓ Location pinned: {formData.coordinates[1]?.toFixed(4)}, {formData.coordinates[0]?.toFixed(4)}
                             </p>
                         )}

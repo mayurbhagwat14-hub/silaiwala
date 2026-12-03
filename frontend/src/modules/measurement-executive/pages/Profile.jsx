@@ -7,7 +7,6 @@ import {
 import useMeasurementStore from '../store/measurementExecutiveStore';
 import api from '../../../utils/api';
 import { removeToken } from '../../../utils/auth';
-import { openAdminWhatsApp } from '../../../utils/whatsapp';
 import { PageHeader, Screen, Card, Loading, Sheet, PrimaryButton, Field, inputClass, textareaClass, Avatar } from '../components/ui';
 import { imageUrl } from '../utils/format';
 
@@ -17,8 +16,8 @@ const Row = ({ icon: Icon, title, subtitle, onClick, danger = false }) => (
             <Icon size={22} strokeWidth={1.8} />
         </span>
         <span className="min-w-0 flex-1">
-            <span className={`block text-[14px] font-semibold ${danger ? 'text-rose-600' : 'text-[#1E1529]'}`}>{title}</span>
-            {subtitle && <span className="block text-[12px] text-gray-500">{subtitle}</span>}
+            <span className={`block text-[15.5px] font-semibold ${danger ? 'text-rose-600' : 'text-[#1E1529]'}`}>{title}</span>
+            {subtitle && <span className="block text-[13.5px] text-gray-500">{subtitle}</span>}
         </span>
         <ChevronRight size={18} className="shrink-0 text-gray-400" />
     </button>
@@ -88,14 +87,14 @@ const PersonalInfoSheet = ({ open, onClose, user, profile, onSave }) => {
                 </Field>
             </div>
 
-            <p className="mb-3 mt-6 text-[11.5px] font-bold uppercase tracking-wider text-[#A79BB2]">Emergency contact</p>
+            <p className="mb-3 mt-6 text-[13px] font-bold uppercase tracking-wider text-[#A79BB2]">Emergency contact</p>
             <div className="space-y-4">
                 <Field label="Contact name" optional error={errors.emergencyContactName}>
                     <input value={form.emergencyContactName || ''} onChange={set('emergencyContactName')} placeholder="e.g. Family member" className={inputClass} />
                 </Field>
                 <Field label="Contact phone" optional error={errors.emergencyContactPhone}>
                     <div className="flex gap-2">
-                        <span className="flex h-[50px] items-center rounded-2xl bg-[#F6F2F9] px-3.5 text-[15px] font-medium text-[#4B3A57]">+91</span>
+                        <span className="flex h-[50px] items-center rounded-2xl bg-[#F6F2F9] px-3.5 text-[16.5px] font-medium text-[#4B3A57]">+91</span>
                         <input value={form.emergencyContactPhone || ''} onChange={(e) => setForm((f) => ({ ...f, emergencyContactPhone: e.target.value.replace(/\D/g, '') }))} maxLength={10} inputMode="numeric" placeholder="10-digit mobile" className={inputClass} />
                     </div>
                 </Field>
@@ -142,12 +141,12 @@ const BankSheet = ({ open, onClose, profile, onSave }) => {
             subtitle="Your earnings are paid out to this account"
             footer={<PrimaryButton loading={saving} onClick={submit}>Save Details</PrimaryButton>}
         >
-            <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#F1FAF4] px-3.5 py-3 text-[12px] leading-snug text-emerald-800">
+            <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#F1FAF4] px-3.5 py-3 text-[13.5px] leading-snug text-emerald-800">
                 <ShieldCheck size={17} className="mt-px shrink-0 text-emerald-600" />
                 Details are stored securely and only used for your payouts.
             </div>
 
-            <p className="mb-3 text-[11.5px] font-bold uppercase tracking-wider text-[#A79BB2]">Bank account</p>
+            <p className="mb-3 text-[13px] font-bold uppercase tracking-wider text-[#A79BB2]">Bank account</p>
             <div className="space-y-4">
                 <Field label="Account holder name" hint="As printed on your passbook">
                     <input value={form.accountName || ''} onChange={set('accountName')} placeholder="Full name" autoComplete="name" className={inputClass} />
@@ -163,7 +162,7 @@ const BankSheet = ({ open, onClose, profile, onSave }) => {
                 </Field>
             </div>
 
-            <div className="my-5 flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-wider text-[#A79BB2]">
+            <div className="my-5 flex items-center gap-3 text-[13px] font-bold uppercase tracking-wider text-[#A79BB2]">
                 <span className="h-px flex-1 bg-[#EEE6F3]" /> or <span className="h-px flex-1 bg-[#EEE6F3]" />
             </div>
 
@@ -171,7 +170,7 @@ const BankSheet = ({ open, onClose, profile, onSave }) => {
                 <input value={form.upiId || ''} onChange={set('upiId', (v) => v.trim())} placeholder="name@upi" autoCapitalize="none" className={inputClass} />
             </Field>
 
-            {error && <p className="mt-4 rounded-xl bg-rose-50 px-3.5 py-2.5 text-[12.5px] font-medium text-rose-600">{error}</p>}
+            {error && <p className="mt-4 rounded-xl bg-rose-50 px-3.5 py-2.5 text-[14px] font-medium text-rose-600">{error}</p>}
         </Sheet>
     );
 };
@@ -246,9 +245,9 @@ const Profile = () => {
                         <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[#6A2A8C] text-xl font-bold text-white">{name.charAt(0).toUpperCase()}</span>
                     )}
                     <div className="min-w-0 flex-1">
-                        <p className="truncate text-[16px] font-bold">{name}</p>
-                        {phone && <p className="text-[12.5px] text-gray-500">+91 {phone}</p>}
-                        <p className="mt-1 flex items-center gap-1 text-[11.5px] font-semibold text-[#6A2A8C]">
+                        <p className="truncate text-[17.5px] font-bold">{name}</p>
+                        {phone && <p className="text-[14px] text-gray-500">+91 {phone}</p>}
+                        <p className="mt-1 flex items-center gap-1 text-[13px] font-semibold text-[#6A2A8C]">
                             <BadgeCheck size={14} /> {profile.verificationStatus === 'verified' ? 'Verified Executive' : 'Under review'}
                             <span className="text-gray-400">· {profile.totalMeasurements || 0} measurements</span>
                         </p>
@@ -260,7 +259,7 @@ const Profile = () => {
                     <Row icon={Landmark} title="Bank Account Details" subtitle={bankSub} onClick={() => setSheet('bank')} />
                     <Row icon={MapPin} title="Assigned Service Area" subtitle="View your zones & working hours" onClick={() => navigate('/executive/availability')} />
                     <Row icon={Bell} title="Notifications" subtitle="Manage alerts & updates" onClick={() => navigate('/executive/notifications')} />
-                    <Row icon={Headphones} title="Help & Support" subtitle="Raise a ticket or get help" onClick={() => openAdminWhatsApp('Hi Sewzella team, I need help with the Measurement Executive app.')} />
+                    <Row icon={Headphones} title="Help & Support" subtitle="Raise a ticket or get help" onClick={() => navigate('/executive/support')} />
                     <Row icon={ShieldCheck} title="Privacy & Terms" subtitle="Legal policies" onClick={() => navigate('/executive/legal/privacy-policy')} />
                 </Card>
 
@@ -290,14 +289,14 @@ const Profile = () => {
                         type="button"
                         onClick={handleDelete}
                         disabled={deleteText !== 'DELETE' || deleting}
-                        className="w-full rounded-xl bg-rose-600 py-3.5 text-[14px] font-semibold text-white disabled:opacity-40"
+                        className="w-full rounded-xl bg-rose-600 py-3.5 text-[15.5px] font-semibold text-white disabled:opacity-40"
                     >
                         {deleting ? 'Deleting…' : 'Delete Forever'}
                     </button>
                 }
             >
                 <div className="space-y-4">
-                    <div className="flex items-start gap-2.5 rounded-2xl bg-rose-50 px-3.5 py-3 text-[12.5px] leading-snug text-rose-700">
+                    <div className="flex items-start gap-2.5 rounded-2xl bg-rose-50 px-3.5 py-3 text-[14px] leading-snug text-rose-700">
                         <AlertTriangle size={17} className="mt-px shrink-0" />
                         Your profile, measurement history and earnings records will be permanently removed.
                     </div>

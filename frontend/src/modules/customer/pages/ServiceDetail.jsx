@@ -40,7 +40,7 @@ const FAQItem = ({ question, answer }) => {
                 animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
                 className="overflow-hidden"
             >
-                <p className="text-[11px] text-gray-500 pb-4 leading-relaxed font-medium">{answer}</p>
+                <p className="text-[12.5px] text-gray-500 pb-4 leading-relaxed font-medium">{answer}</p>
             </motion.div>
         </div>
     );
@@ -1236,17 +1236,17 @@ const ServiceDetail = () => {
                                 aria-label={`${serviceItems.length} items in basket`}
                             >
                                 <ShoppingBag size={16} />
-                                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-black text-[#6A2385] shadow">{serviceItems.length}</span>
+                                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-white px-1 text-[11.5px] font-black text-[#6A2385] shadow">{serviceItems.length}</span>
                             </button>
                         ) : (
                             <span className="w-9 shrink-0" />
                         )}
                     </div>
                     <div className="-mt-1 px-2 text-center">
-                        <h1 className="text-[18px] font-extrabold leading-tight tracking-tight text-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                        <h1 className="text-[19.5px] font-extrabold leading-tight tracking-tight text-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                             {isAlteration ? 'Alteration Order' : 'Stitching Order Configuration'}
                         </h1>
-                        <p className="mx-auto mt-0.5 text-[11px] leading-snug text-white/80">Customize your outfit, add details and get it stitched by top tailors</p>
+                        <p className="mx-auto mt-0.5 text-[12.5px] leading-snug text-white/80">Customize your outfit, add details and get it stitched by top tailors</p>
                     </div>
 
                     {/* Current service */}
@@ -1262,22 +1262,22 @@ const ServiceDetail = () => {
                             />
                         </div>
                         <div className="min-w-0 flex-1">
-                            <h2 className="truncate text-[15px] font-bold leading-tight text-[#1A1523]">{serviceData.title}</h2>
-                            <p className="mt-0.5 flex items-center gap-1 truncate text-[11.5px] text-gray-500">
+                            <h2 className="truncate text-[16.5px] font-bold leading-tight text-[#1A1523]">{serviceData.title}</h2>
+                            <p className="mt-0.5 flex items-center gap-1 truncate text-[13px] text-gray-500">
                                 <Scissors size={12} className="shrink-0 text-[#6A2385]" />
                                 <span className="truncate">{preSelectedTailor?.shopName ? `By ${preSelectedTailor.shopName}` : (isAlteration ? 'Alteration Service' : 'Stitching Service')}</span>
                             </p>
                             <button
                                 type="button"
                                 onClick={handleSaveAndAddAnother}
-                                className="mt-1.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6] transition-colors hover:bg-[#F6EEFA]"
+                                className="mt-1.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[12.5px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6] transition-colors hover:bg-[#F6EEFA]"
                             >
                                 <ShoppingBag size={12} /> Add Another Service
                             </button>
                         </div>
                         <div className="shrink-0 self-start text-right">
-                            <p className="whitespace-nowrap text-[10px] font-medium text-gray-500">Starting from</p>
-                            <p className="text-[19px] font-extrabold leading-tight text-[#5A1A78]">₹{(serviceData.basePrice || 0).toLocaleString('en-IN')}</p>
+                            <p className="whitespace-nowrap text-[11.5px] font-medium text-gray-500">Starting from</p>
+                            <p className="text-[21px] font-extrabold leading-tight text-[#5A1A78]">₹{(serviceData.basePrice || 0).toLocaleString('en-IN')}</p>
                         </div>
                     </div>
                 </div>
@@ -1290,16 +1290,16 @@ const ServiceDetail = () => {
 
                 {/* Summary of what's chosen so far */}
                 <div className="flex flex-wrap items-center gap-1.5 px-0.5">
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[12.5px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
                         {fabricSource === 'platform' ? 'Tailor fabric' : 'Your fabric'}
                     </span>
                     {selectedStyle?.name && (
-                        <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
+                        <span className="rounded-full bg-white px-2.5 py-1 text-[12.5px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
                             {selectedStyle.name}
                         </span>
                     )}
                     <span className={cn(
-                        'rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1',
+                        'rounded-full px-2.5 py-1 text-[12.5px] font-semibold ring-1',
                         isMeasurementValid ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-amber-50 text-amber-700 ring-amber-100'
                     )}>
                         {isMeasurementValid ? 'Measurements added ✓' : 'Measurements required'}
@@ -1315,14 +1315,14 @@ const ServiceDetail = () => {
                                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
                                         <ShoppingBag size={18} />
                                     </span>
-                                    <h3 className="truncate text-[15px] font-bold leading-tight text-[#1A1523]">
+                                    <h3 className="truncate text-[16.5px] font-bold leading-tight text-[#1A1523]">
                                         Your order basket ({serviceItems.length})
                                     </h3>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={handleCheckoutBasket}
-                                    className="shrink-0 text-[11px] font-bold bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white px-3.5 py-1.5 rounded-full shadow-[0_8px_18px_-10px_rgba(90,26,120,0.9)] active:scale-95"
+                                    className="shrink-0 text-[12.5px] font-bold bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white px-3.5 py-1.5 rounded-full shadow-[0_8px_18px_-10px_rgba(90,26,120,0.9)] active:scale-95"
                                 >
                                     Checkout
                                 </button>
@@ -1377,15 +1377,15 @@ const ServiceDetail = () => {
                                                     )}
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <p className="text-[13px] font-bold text-[#1A1523] truncate">
+                                                    <p className="text-[14.5px] font-bold text-[#1A1523] truncate">
                                                         {idx + 1}. {item.serviceDetails?.title}
                                                     </p>
-                                                    <p className="text-[10.5px] text-gray-500 font-semibold capitalize mt-0.5">
+                                                    <p className="text-[12px] text-gray-500 font-semibold capitalize mt-0.5">
                                                         {item.configuration?.pending
                                                             ? 'Pending · tap to fill measurements'
                                                             : `₹${Number(item.pricing?.total || 0).toLocaleString()} · ${String(measureType).replace(/-/g, ' ')}`}
                                                     </p>
-                                                    <p className="text-[10.5px] text-[#6A2385] font-semibold mt-0.5">
+                                                    <p className="text-[12px] text-[#6A2385] font-semibold mt-0.5">
                                                         {editBasketIndex === idx
                                                             ? 'Editing this item · measurements below'
                                                             : 'Tap to view / edit measurements →'}
@@ -1398,7 +1398,7 @@ const ServiceDetail = () => {
                                                     e.stopPropagation();
                                                     handleRemoveBasketItem(idx);
                                                 }}
-                                                className="px-3 py-1.5 text-[11px] font-bold text-red-500 bg-red-50 ring-1 ring-red-100 hover:bg-red-100 rounded-full transition-all active:scale-95 shrink-0"
+                                                className="px-3 py-1.5 text-[12.5px] font-bold text-red-500 bg-red-50 ring-1 ring-red-100 hover:bg-red-100 rounded-full transition-all active:scale-95 shrink-0"
                                             >
                                                 Remove
                                             </button>
@@ -1412,12 +1412,12 @@ const ServiceDetail = () => {
                                 <button
                                     type="button"
                                     onClick={handleSaveAndAddAnother}
-                                    className="w-full py-3 rounded-full bg-white text-[#6A2385] font-bold text-[13px] ring-1 ring-[#D9C2E6] active:scale-[0.98] hover:bg-[#F8F1FB] transition-all flex items-center justify-center gap-2"
+                                    className="w-full py-3 rounded-full bg-white text-[#6A2385] font-bold text-[14.5px] ring-1 ring-[#D9C2E6] active:scale-[0.98] hover:bg-[#F8F1FB] transition-all flex items-center justify-center gap-2"
                                 >
                                     <ShoppingBag size={14} />
                                     + Add another service
                                 </button>
-                            <p className="text-[10.5px] text-gray-400 font-medium text-center leading-relaxed">
+                            <p className="text-[12px] text-gray-400 font-medium text-center leading-relaxed">
                                 Only this tailor’s services can be added. Highlighted row = item you’re editing below.
                             </p>
                             </div>
@@ -1450,8 +1450,8 @@ const ServiceDetail = () => {
                                     <Shirt size={18} />
                                 </span>
                                 <div className="min-w-0">
-                                    <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Browse Styles</h3>
-                                    <p className="text-[11.5px] text-gray-500">Pick a style or upload your own design</p>
+                                    <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Browse Styles</h3>
+                                    <p className="text-[13px] text-gray-500">Pick a style or upload your own design</p>
                                 </div>
                             </div>
 
@@ -1480,7 +1480,7 @@ const ServiceDetail = () => {
                                                         <span className="flex h-full w-full items-center justify-center text-[#C9A8D8]"><Shirt size={28} /></span>
                                                     )}
                                                 </div>
-                                                <p className={`truncate px-2 py-1.5 text-center text-[11.5px] font-semibold ${isSelected ? 'text-[#5A1A78]' : 'text-[#1A1523]'}`}>{styleName}</p>
+                                                <p className={`truncate px-2 py-1.5 text-center text-[13px] font-semibold ${isSelected ? 'text-[#5A1A78]' : 'text-[#1A1523]'}`}>{styleName}</p>
                                                 {isSelected && (
                                                     <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#6A2385] text-white shadow">
                                                         <CheckCircle2 size={14} />
@@ -1497,8 +1497,8 @@ const ServiceDetail = () => {
                                 <div className="flex items-center gap-3 rounded-2xl bg-[#FBF7FD] p-3 ring-[1.5px] ring-[#CBA8DD]">
                                     <img src={selectedStyle.image} alt="Your design" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-[13px] font-bold text-[#1A1523]">Your Design Uploaded</p>
-                                        <p className="text-[11.5px] text-gray-500">The tailor will stitch it like this photo</p>
+                                        <p className="text-[14.5px] font-bold text-[#1A1523]">Your Design Uploaded</p>
+                                        <p className="text-[13px] text-gray-500">The tailor will stitch it like this photo</p>
                                     </div>
                                     <button
                                         type="button"
@@ -1515,8 +1515,8 @@ const ServiceDetail = () => {
                                         {isUploadingCustomStyle ? <Loader2 size={20} className="animate-spin" /> : <Upload size={20} />}
                                     </span>
                                     <span className="min-w-0 flex-1">
-                                        <span className="block text-[13px] font-bold text-[#1A1523]">{isUploadingCustomStyle ? 'Uploading...' : 'Upload Your Design'}</span>
-                                        <span className="block text-[11.5px] text-gray-500">Have a design? Upload it and get it stitched</span>
+                                        <span className="block text-[14.5px] font-bold text-[#1A1523]">{isUploadingCustomStyle ? 'Uploading...' : 'Upload Your Design'}</span>
+                                        <span className="block text-[13px] text-gray-500">Have a design? Upload it and get it stitched</span>
                                     </span>
                                     <ChevronRight size={18} className="shrink-0 text-[#6A2385]" />
                                     <input
@@ -1553,9 +1553,9 @@ const ServiceDetail = () => {
                                 <div className="flex min-w-0 flex-1 flex-col">
                                     <div className="flex items-center gap-1.5">
                                         <SlidersHorizontal size={14} className="shrink-0 text-[#6A2385]" />
-                                        <h3 className="truncate text-[14px] font-bold leading-tight text-[#1A1523]">Customize Your Outfit</h3>
+                                        <h3 className="truncate text-[15.5px] font-bold leading-tight text-[#1A1523]">Customize Your Outfit</h3>
                                     </div>
-                                    <p className="mt-0.5 flex items-center gap-1 truncate text-[11.5px] text-gray-500">
+                                    <p className="mt-0.5 flex items-center gap-1 truncate text-[13px] text-gray-500">
                                         <Eye size={12} className="shrink-0 text-[#6A2385]" />
                                         {selectedStyle?.name
                                             ? <span className="truncate font-semibold text-[#5A1A78]">{selectedStyle.name}</span>
@@ -1580,7 +1580,7 @@ const ServiceDetail = () => {
                                         <button
                                             type="button"
                                             onClick={() => document.getElementById('browse-styles')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                                            className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#F3E9F8] px-2 py-1.5 text-[11px] font-semibold text-[#6A2385]"
+                                            className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#F3E9F8] px-2 py-1.5 text-[12.5px] font-semibold text-[#6A2385]"
                                         >
                                             <Pencil size={12} /> Change
                                         </button>
@@ -1588,7 +1588,7 @@ const ServiceDetail = () => {
                                             type="button"
                                             onClick={() => previewImg && window.open(previewImg, '_blank')}
                                             disabled={!previewImg}
-                                            className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white px-2 py-1.5 text-[11px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] disabled:opacity-50"
+                                            className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white px-2 py-1.5 text-[12.5px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] disabled:opacity-50"
                                         >
                                             <Maximize2 size={12} /> Full View
                                         </button>
@@ -1618,7 +1618,7 @@ const ServiceDetail = () => {
                             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
                                 <Shirt size={18} />
                             </span>
-                            <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Fit Preference</h3>
+                            <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Fit Preference</h3>
                         </div>
                         <div className="grid grid-cols-3 gap-2">
                             {[
@@ -1643,8 +1643,8 @@ const ServiceDetail = () => {
                                             {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
                                         </span>
                                         <span className="min-w-0">
-                                            <span className="block text-[12px] font-semibold text-[#1A1523]">{fit.name}</span>
-                                            {fit.note && <span className="block text-[9.5px] text-gray-500">({fit.note})</span>}
+                                            <span className="block text-[13.5px] font-semibold text-[#1A1523]">{fit.name}</span>
+                                            {fit.note && <span className="block text-[11px] text-gray-500">({fit.note})</span>}
                                         </span>
                                     </button>
                                 );
@@ -1656,7 +1656,7 @@ const ServiceDetail = () => {
                 {!isAlteration && (
                     <section id="measurement-section" className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                         {editBasketIndex != null && (
-                            <p className="mb-2 px-1 text-[11.5px] font-semibold text-[#6A2385]">
+                            <p className="mb-2 px-1 text-[13px] font-semibold text-[#6A2385]">
                                 Editing measurements for {editBasketIndex + 1}. {serviceItems[editBasketIndex]?.serviceDetails?.title || serviceData?.title || 'Item'}
                             </p>
                         )}
@@ -1754,15 +1754,15 @@ const ServiceDetail = () => {
                                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
                                     <Wand2 size={18} />
                                 </span>
-                                <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">
-                                    Add-Ons <span className="text-[11.5px] font-medium text-gray-400">(Optional)</span>
+                                <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">
+                                    Add-Ons <span className="text-[13px] font-medium text-gray-400">(Optional)</span>
                                 </h3>
                             </div>
                             {inlineAddons.length > 4 && (
                                 <button
                                     type="button"
                                     onClick={() => setIsAddonModalOpen(true)}
-                                    className="shrink-0 text-[12px] font-semibold text-[#6A2385]"
+                                    className="shrink-0 text-[13.5px] font-semibold text-[#6A2385]"
                                 >
                                     View All
                                 </button>
@@ -1782,10 +1782,10 @@ const ServiceDetail = () => {
                                             className="h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-[#6A2385]"
                                         />
                                         <span className="min-w-0 flex-1">
-                                            <span className="block truncate text-[13px] font-semibold text-[#1A1523]">{addon.name}</span>
-                                            {addon.description && <span className="block truncate text-[11px] text-gray-500">{addon.description}</span>}
+                                            <span className="block truncate text-[14.5px] font-semibold text-[#1A1523]">{addon.name}</span>
+                                            {addon.description && <span className="block truncate text-[12.5px] text-gray-500">{addon.description}</span>}
                                         </span>
-                                        <span className={`shrink-0 text-[13px] font-bold ${Number(addon.price) > 0 ? 'text-[#5A1A78]' : 'text-emerald-600'}`}>
+                                        <span className={`shrink-0 text-[14.5px] font-bold ${Number(addon.price) > 0 ? 'text-[#5A1A78]' : 'text-emerald-600'}`}>
                                             {Number(addon.price) > 0 ? `+₹${Number(addon.price)}` : 'FREE'}
                                         </span>
                                     </label>
@@ -1793,7 +1793,7 @@ const ServiceDetail = () => {
                             })}
                         </div>
                         {selectedAddons.filter((a) => !inlineAddons.slice(0, 4).some((x) => x._id === a._id || x.name === a.name)).length > 0 && (
-                            <p className="mt-1 text-[11px] text-gray-500">
+                            <p className="mt-1 text-[12.5px] text-gray-500">
                                 Also selected: {selectedAddons.filter((a) => !inlineAddons.slice(0, 4).some((x) => x._id === a._id || x.name === a.name)).map((a) => a.name).join(', ')}
                             </p>
                         )}
@@ -1806,9 +1806,9 @@ const ServiceDetail = () => {
                         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
                             <ClipboardList size={18} />
                         </span>
-                        <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Order Summary</h3>
+                        <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Order Summary</h3>
                     </div>
-                    <div className="space-y-1.5 text-[12.5px] text-[#2A1F33]">
+                    <div className="space-y-1.5 text-[14px] text-[#2A1F33]">
                         <div className="flex justify-between gap-3"><span className="truncate">{serviceData.title} (Stitching)</span><span className="shrink-0">₹{basePrice.toLocaleString('en-IN')}</span></div>
                         {Object.entries(selectedCustomizations || {})
                             .filter(([, c]) => c && c.enabled && Number(c.price) > 0)
@@ -1829,8 +1829,8 @@ const ServiceDetail = () => {
                         <div className="flex justify-between gap-3 text-gray-500"><span>Platform fee &amp; GST</span><span>Included in total</span></div>
                     </div>
                     <div className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#F8F1FB] to-[#F1E4F7] px-3 py-2.5">
-                        <span className="text-[14px] font-bold text-[#5A1A78]">Total Estimated Price</span>
-                        <span className="text-[18px] font-bold text-[#5A1A78]">₹{grandTotal.toLocaleString('en-IN')}</span>
+                        <span className="text-[15.5px] font-bold text-[#5A1A78]">Total Estimated Price</span>
+                        <span className="text-[19.5px] font-bold text-[#5A1A78]">₹{grandTotal.toLocaleString('en-IN')}</span>
                     </div>
                 </section>
 
@@ -1842,10 +1842,10 @@ const ServiceDetail = () => {
                                 <ShoppingBag size={20} />
                             </span>
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-[14.5px] font-bold leading-tight text-[#1A1523]">
+                                <h3 className="text-[16px] font-bold leading-tight text-[#1A1523]">
                                     {serviceItems.length > 0 ? `${serviceItems.length + 1} outfits in this order` : 'Want more than one outfit?'}
                                 </h3>
-                                <p className="mt-0.5 text-[11.5px] leading-snug text-gray-500">
+                                <p className="mt-0.5 text-[13px] leading-snug text-gray-500">
                                     Add another service from {preSelectedTailor?.shopName || 'this tailor'} to the same order — one pickup, one delivery, one payment.
                                 </p>
                             </div>
@@ -1853,12 +1853,12 @@ const ServiceDetail = () => {
                         <button
                             type="button"
                             onClick={handleSaveAndAddAnother}
-                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white py-3 text-[13px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6] transition-all hover:bg-[#F8F1FB] active:scale-[0.98]"
+                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white py-3 text-[14.5px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6] transition-all hover:bg-[#F8F1FB] active:scale-[0.98]"
                         >
                             + Save this & Add Another Service
                         </button>
                         {!isMeasurementValid && (
-                            <p className="mt-2 text-center text-[11px] text-gray-400">Add measurements for this outfit first</p>
+                            <p className="mt-2 text-center text-[12.5px] text-gray-400">Add measurements for this outfit first</p>
                         )}
                     </section>
                 )}
@@ -1878,20 +1878,20 @@ const ServiceDetail = () => {
                             {/* Estimated price + breakdown toggle */}
                             <div className="mb-2.5 flex items-center justify-between gap-3">
                                 <div className="min-w-0">
-                                    <p className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-500">
+                                    <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-gray-500">
                                         Estimated Price
                                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                                         <span className="flex items-center gap-0.5 text-[#6A2385]"><Clock size={10} /> {getDeliveryDays()} days</span>
                                     </p>
-                                    <p className="text-[22px] font-bold leading-tight text-[#1A1523]">
+                                    <p className="text-[24px] font-bold leading-tight text-[#1A1523]">
                                         ₹{grandTotal.toLocaleString('en-IN')}
-                                        <span className="ml-1 text-[10px] font-semibold text-gray-400">incl. GST</span>
+                                        <span className="ml-1 text-[11.5px] font-semibold text-gray-400">incl. GST</span>
                                     </p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setShowPriceBreakdown(!showPriceBreakdown)}
-                                    className="flex shrink-0 items-center gap-1 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC]"
+                                    className="flex shrink-0 items-center gap-1 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC]"
                                 >
                                     View Breakdown {showPriceBreakdown ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
                                 </button>
@@ -1990,7 +1990,7 @@ const ServiceDetail = () => {
                                 <button
                                     onClick={handleBuyNow}
                                     className={cn(
-                                        "w-full py-3.5 rounded-full font-bold text-[14.5px] flex items-center justify-center gap-2 transition-all cursor-pointer min-h-[52px]",
+                                        "w-full py-3.5 rounded-full font-bold text-[16px] flex items-center justify-center gap-2 transition-all cursor-pointer min-h-[52px]",
                                         isMeasurementValid
                                             ? "bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)] active:scale-[0.98]"
                                             : "bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white opacity-90 shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)]"

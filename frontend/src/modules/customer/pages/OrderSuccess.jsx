@@ -231,7 +231,7 @@ const OrderSuccess = () => {
                     </div>
 
                     {/* Main Title */}
-                    <h1 className="text-2xl sm:text-[26px] font-extrabold text-gray-900 tracking-tight mb-2">
+                    <h1 className="text-2xl sm:text-[28px] font-extrabold text-gray-900 tracking-tight mb-2">
                         {titleText}
                     </h1>
 
@@ -261,14 +261,14 @@ const OrderSuccess = () => {
                             <h4 className="font-bold text-gray-900 text-xs sm:text-sm leading-snug">
                                 {isAlteration || isCustomDesign ? "Tailor will review and provide quote" : "Tailor will respond within 30–60 minutes"}
                             </h4>
-                            <p className="text-[11px] sm:text-xs text-gray-600 font-medium mt-0.5">
+                            <p className="text-[12.5px] sm:text-xs text-gray-600 font-medium mt-0.5">
                                 We’ll notify you as soon as your request is updated.
                             </p>
                         </div>
                     </div>
                     <div className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/10 flex items-center justify-center relative shrink-0">
                         <Bell size={20} className="text-primary" />
-                        <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px] font-bold border-2 border-white">
+                        <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10.5px] font-bold border-2 border-white">
                             ✓
                         </div>
                     </div>
@@ -287,10 +287,10 @@ const OrderSuccess = () => {
                                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-primary/10 flex items-center justify-center text-primary shadow-2xs">
                                     {step.icon}
                                 </div>
-                                <div className="w-4 h-4 rounded-full bg-primary text-white text-[9px] font-bold flex items-center justify-center -mt-1.5 shadow-2xs">
+                                <div className="w-4 h-4 rounded-full bg-primary text-white text-[10.5px] font-bold flex items-center justify-center -mt-1.5 shadow-2xs">
                                     {idx + 1}
                                 </div>
-                                <span className="text-[10px] sm:text-[11px] font-semibold text-gray-700 leading-tight mt-1.5 max-w-[65px]">
+                                <span className="text-[11.5px] sm:text-[12.5px] font-semibold text-gray-700 leading-tight mt-1.5 max-w-[65px]">
                                     {step.label}
                                 </span>
                             </div>

@@ -192,7 +192,7 @@ const TailorIssueDetails = () => {
                     <h1 className="text-sm font-black text-gray-900 uppercase tracking-tight truncate">
                         {issue.issueId ? `${issue.issueId} - ` : ''}{issue.customer?.name || 'Customer'}
                     </h1>
-                    <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                    <p className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider">
                         Status: <span className="text-primary">{issue.status.replace(/_/g, ' ')}</span>
                     </p>
                 </div>
@@ -202,10 +202,10 @@ const TailorIssueDetails = () => {
                 <div className="bg-white rounded-3xl border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-5">
                     {issue.status === 'pending' && (
                         <div className="flex gap-2 mb-5">
-                            <button onClick={handleAcceptIssue} className="flex-1 bg-primary text-white py-3.5 rounded-2xl text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-lg shadow-primary/20">
+                            <button onClick={handleAcceptIssue} className="flex-1 bg-primary text-white py-3.5 rounded-2xl text-[12.5px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-lg shadow-primary/20">
                                 <CheckCircle2 size={16} /> Accept Issue
                             </button>
-                            <button onClick={() => setShowRejectModal(true)} className="flex-1 bg-red-50 text-red-600 py-3.5 rounded-2xl text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 active:scale-95 transition-transform border border-red-100 hover:bg-red-100">
+                            <button onClick={() => setShowRejectModal(true)} className="flex-1 bg-red-50 text-red-600 py-3.5 rounded-2xl text-[12.5px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 active:scale-95 transition-transform border border-red-100 hover:bg-red-100">
                                 <XCircle size={16} /> Reject
                             </button>
                         </div>
@@ -214,11 +214,11 @@ const TailorIssueDetails = () => {
                         <div className="mb-5">
                             <button
                                 onClick={() => openDispatchModal('pickup')}
-                                className="w-full bg-indigo-600 text-white py-3.5 rounded-2xl text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-200 active:scale-95 transition-transform hover:bg-indigo-700"
+                                className="w-full bg-indigo-600 text-white py-3.5 rounded-2xl text-[12.5px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-200 active:scale-95 transition-transform hover:bg-indigo-700"
                             >
                                 <Truck size={16} /> Assign Partner — Pickup from Customer
                             </button>
-                            <p className="text-[10px] text-gray-500 font-medium mt-2 text-center">
+                            <p className="text-[11.5px] text-gray-500 font-medium mt-2 text-center">
                                 Delivery charge (distance-based) will be deducted from your wallet
                             </p>
                         </div>
@@ -227,11 +227,11 @@ const TailorIssueDetails = () => {
                         <div className="mb-5">
                             <button
                                 onClick={handleMarkReworkComplete}
-                                className="w-full bg-[#843D9B] text-white py-3.5 rounded-2xl text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition-transform"
+                                className="w-full bg-[#843D9B] text-white py-3.5 rounded-2xl text-[12.5px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition-transform"
                             >
                                 <CheckCircle2 size={16} /> Mark Rework Complete
                             </button>
-                            <p className="text-[10px] text-gray-500 font-medium mt-2 text-center">
+                            <p className="text-[11.5px] text-gray-500 font-medium mt-2 text-center">
                                 Garment received — finish stitching, then mark complete to assign return delivery
                             </p>
                         </div>
@@ -240,7 +240,7 @@ const TailorIssueDetails = () => {
                         <div className="mb-5">
                             <button
                                 onClick={() => openDispatchModal('dropoff')}
-                                className="w-full bg-emerald-600 text-white py-3.5 rounded-2xl text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-200 active:scale-95 transition-transform hover:bg-emerald-700"
+                                className="w-full bg-emerald-600 text-white py-3.5 rounded-2xl text-[12.5px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-200 active:scale-95 transition-transform hover:bg-emerald-700"
                             >
                                 <Truck size={16} /> Assign Partner — Return to Customer
                             </button>
@@ -255,7 +255,7 @@ const TailorIssueDetails = () => {
                                     <h3 className="text-xs font-black uppercase tracking-widest text-gray-400">Delivery OTPs</h3>
                                     <div className="flex justify-between items-center bg-blue-50 p-4 rounded-2xl border border-blue-100">
                                         <div>
-                                            <p className="text-[10px] font-bold text-blue-500 uppercase tracking-widest">Dropoff to Tailor OTP</p>
+                                            <p className="text-[11.5px] font-bold text-blue-500 uppercase tracking-widest">Dropoff to Tailor OTP</p>
                                             <p className="text-xs font-medium text-blue-900 mt-0.5">Give to rider when receiving garment</p>
                                         </div>
                                         <p className="text-2xl font-black text-blue-700 tracking-widest bg-white px-4 py-1.5 rounded-xl border border-blue-100 shadow-sm">
@@ -269,7 +269,7 @@ const TailorIssueDetails = () => {
                                     <h3 className="text-xs font-black uppercase tracking-widest text-gray-400">Delivery OTPs</h3>
                                     <div className="flex justify-between items-center bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
                                         <div>
-                                            <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Pickup from Tailor OTP</p>
+                                            <p className="text-[11.5px] font-bold text-emerald-600 uppercase tracking-widest">Pickup from Tailor OTP</p>
                                             <p className="text-xs font-medium text-emerald-900 mt-0.5">Give to rider when returning fixed garment</p>
                                         </div>
                                         <p className="text-2xl font-black text-emerald-700 tracking-widest bg-white px-4 py-1.5 rounded-xl border border-emerald-100 shadow-sm">
@@ -288,7 +288,7 @@ const TailorIssueDetails = () => {
                                 <h3 className="text-xs font-black uppercase tracking-widest text-gray-400">Original Order Items</h3>
                                 <button 
                                     onClick={() => navigate('/partner/orders', { state: { highlightOrderId: issue.originalOrder._id, status: 'all' } })} 
-                                    className="text-[10px] font-black uppercase text-primary active:scale-95 transition-transform flex items-center gap-1 hover:underline"
+                                    className="text-[11.5px] font-black uppercase text-primary active:scale-95 transition-transform flex items-center gap-1 hover:underline"
                                 >
                                     View Order Details <ChevronRight size={14} />
                                 </button>
@@ -304,9 +304,9 @@ const TailorIssueDetails = () => {
                                             )}
                                         </div>
                                         <div className="flex-1">
-                                            <h4 className="text-[13px] font-black text-gray-900 leading-snug">{item.service?.title || item.product?.name || item.alterationRef?.title || item.customDesignRef?.title || 'Custom Garment'}</h4>
+                                            <h4 className="text-[14.5px] font-black text-gray-900 leading-snug">{item.service?.title || item.product?.name || item.alterationRef?.title || item.customDesignRef?.title || 'Custom Garment'}</h4>
                                             <div className="flex gap-2 mt-1.5">
-                                                <span className="text-[9px] font-black uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
+                                                <span className="text-[10.5px] font-black uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
                                                     Size: {item.measurements?.type === 'slip' ? 'Slip' : 'Custom'}
                                                 </span>
                                             </div>
@@ -330,7 +330,7 @@ const TailorIssueDetails = () => {
 
                 <div className="flex items-center gap-3 py-2 opacity-50">
                     <div className="h-px bg-gray-200 flex-1"></div>
-                    <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Conversation</span>
+                    <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-widest">Conversation</span>
                     <div className="h-px bg-gray-200 flex-1"></div>
                 </div>
 
@@ -348,8 +348,8 @@ const TailorIssueDetails = () => {
                                     {msg.imageUrl && (
                                         <img src={msg.imageUrl} alt="attachment" className="w-full h-auto rounded-xl mb-3" />
                                     )}
-                                    {msg.message && <p className="text-[13px] font-medium leading-relaxed">{msg.message}</p>}
-                                    <p className={`text-[9px] font-bold mt-2 tracking-wider uppercase ${isMe ? 'text-white/70' : 'text-gray-400'}`}>
+                                    {msg.message && <p className="text-[14.5px] font-medium leading-relaxed">{msg.message}</p>}
+                                    <p className={`text-[10.5px] font-bold mt-2 tracking-wider uppercase ${isMe ? 'text-white/70' : 'text-gray-400'}`}>
                                         {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                     </p>
                                 </div>
@@ -399,12 +399,12 @@ const TailorIssueDetails = () => {
                         ) : deliveryQuote && (
                             <>
                                 <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4 mb-4 text-sm">
-                                    <p className="font-black text-amber-900 uppercase text-[10px] tracking-widest mb-2">Delivery charge (from your wallet)</p>
+                                    <p className="font-black text-amber-900 uppercase text-[11.5px] tracking-widest mb-2">Delivery charge (from your wallet)</p>
                                     <p className="text-2xl font-black text-gray-900">₹{deliveryQuote.deliveryFee}</p>
-                                    <p className="text-[11px] text-gray-600 mt-1">
+                                    <p className="text-[12.5px] text-gray-600 mt-1">
                                         ~{deliveryQuote.distanceKm} km × ₹{deliveryQuote.perKmRate}/km + ₹{deliveryQuote.baseFee} base
                                     </p>
-                                    <p className="text-[11px] font-bold mt-2 text-gray-700">
+                                    <p className="text-[12.5px] font-bold mt-2 text-gray-700">
                                         Wallet balance: ₹{deliveryQuote.walletBalance}
                                         {!deliveryQuote.canAfford && (
                                             <span className="text-red-600 block mt-1">Insufficient balance — add funds first</span>
@@ -422,7 +422,7 @@ const TailorIssueDetails = () => {
                                         <Radio size={20} className="text-blue-600 shrink-0" />
                                         <div>
                                             <h4 className="text-sm font-black text-blue-900">Broadcast to Partners</h4>
-                                            <p className="text-[10px] font-bold text-blue-600/70">Notify nearby delivery agents</p>
+                                            <p className="text-[11.5px] font-bold text-blue-600/70">Notify nearby delivery agents</p>
                                         </div>
                                     </button>
                                     <button
@@ -434,7 +434,7 @@ const TailorIssueDetails = () => {
                                         <User size={20} className="text-amber-600 shrink-0" />
                                         <div>
                                             <h4 className="text-sm font-black text-amber-900">Manual Assignment</h4>
-                                            <p className="text-[10px] font-bold text-amber-600/70">Admin selects a partner</p>
+                                            <p className="text-[11.5px] font-bold text-amber-600/70">Admin selects a partner</p>
                                         </div>
                                     </button>
                                 </div>

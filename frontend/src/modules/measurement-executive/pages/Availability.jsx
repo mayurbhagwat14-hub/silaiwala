@@ -37,11 +37,11 @@ const Toggle = ({ checked, onChange, disabled }) => (
 
 const Select = ({ value, onChange, options, label }) => (
     <label className="relative block">
-        <span className="mb-1.5 block text-[12px] text-gray-500">{label}</span>
+        <span className="mb-1.5 block text-[13.5px] text-gray-500">{label}</span>
         <select
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full appearance-none rounded-xl bg-white px-3.5 py-3 pr-9 text-[14px] font-medium outline-none ring-1 ring-[#E6DAEE] focus:ring-2 focus:ring-[#6A2A8C]/40"
+            className="w-full appearance-none rounded-xl bg-white px-3.5 py-3 pr-9 text-[15.5px] font-medium outline-none ring-1 ring-[#E6DAEE] focus:ring-2 focus:ring-[#6A2A8C]/40"
         >
             {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
@@ -131,14 +131,14 @@ const Availability = () => {
             <div className="space-y-4 px-4">
                 <Card className="flex items-center justify-between px-4 py-3.5">
                     <div>
-                        <p className="text-[14.5px] font-semibold">I am Available</p>
-                        <p className="text-[11.5px] text-gray-500">{isOnline ? 'You are receiving new visit requests' : 'Turn on to receive visit requests'}</p>
+                        <p className="text-[16px] font-semibold">I am Available</p>
+                        <p className="text-[13px] text-gray-500">{isOnline ? 'You are receiving new visit requests' : 'Turn on to receive visit requests'}</p>
                     </div>
                     {toggling ? <Loader2 size={22} className="animate-spin text-[#6A2A8C]" /> : <Toggle checked={isOnline} onChange={handleToggle} />}
                 </Card>
 
                 <div>
-                    <h3 className="mb-2 text-[14px] font-bold">Working Days</h3>
+                    <h3 className="mb-2 text-[15.5px] font-bold">Working Days</h3>
                     <div className="grid grid-cols-7 gap-1.5">
                         {DAYS.map((d) => {
                             const on = days.includes(d.id);
@@ -147,7 +147,7 @@ const Availability = () => {
                                     <span className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${on ? 'bg-[#6A2A8C] text-white' : 'bg-white ring-1 ring-[#D9C4E6]'}`}>
                                         {on && <Check size={17} strokeWidth={3} />}
                                     </span>
-                                    <span className="text-[11.5px] text-[#4B3A57]">{d.label}</span>
+                                    <span className="text-[13px] text-[#4B3A57]">{d.label}</span>
                                 </button>
                             );
                         })}
@@ -155,7 +155,7 @@ const Availability = () => {
                 </div>
 
                 <div>
-                    <h3 className="mb-2 text-[14px] font-bold">Working Hours</h3>
+                    <h3 className="mb-2 text-[15.5px] font-bold">Working Hours</h3>
                     <div className="grid grid-cols-2 gap-3">
                         <Select label="From" value={from} onChange={setFrom} options={TIME_OPTIONS} />
                         <Select label="To" value={to} onChange={setTo} options={TIME_OPTIONS} />
@@ -163,11 +163,11 @@ const Availability = () => {
                 </div>
 
                 <div>
-                    <h3 className="mb-2 text-[14px] font-bold">Service Area</h3>
+                    <h3 className="mb-2 text-[15.5px] font-bold">Service Area</h3>
                     <Card className="space-y-3 p-3.5">
                         <div className="flex items-start gap-2.5">
                             <MapPin size={17} className="mt-0.5 shrink-0 text-[#6A2A8C]" />
-                            <p className="min-w-0 flex-1 text-[13px] text-[#4B3A57]">{profile.address || 'Location not set yet'}</p>
+                            <p className="min-w-0 flex-1 text-[14.5px] text-[#4B3A57]">{profile.address || 'Location not set yet'}</p>
                             <button
                                 type="button"
                                 onClick={handleLocate}

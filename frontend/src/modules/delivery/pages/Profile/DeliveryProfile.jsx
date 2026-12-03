@@ -90,7 +90,7 @@ const PersonalSheet = ({ open, onClose, profile, onSaved }) => {
                 <Field label="Full name"><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputClass} /></Field>
                 <Field label="Mobile number">
                     <div className="flex gap-2">
-                        <span className="flex h-[50px] items-center rounded-2xl bg-[#F6F2F9] px-3.5 text-[15px] font-medium text-[#4B3A57]">+91</span>
+                        <span className="flex h-[50px] items-center rounded-2xl bg-[#F6F2F9] px-3.5 text-[16.5px] font-medium text-[#4B3A57]">+91</span>
                         <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })} inputMode="numeric" className={inputClass} />
                     </div>
                 </Field>
@@ -143,9 +143,9 @@ const DeliveryProfile = () => {
                             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#6A2A8C] text-2xl font-bold text-white">{name.charAt(0).toUpperCase()}</span>
                         )}
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-[17px] font-bold">{name}</p>
-                            {profile.user?.phoneNumber && <p className="text-[12.5px] text-gray-500">+91 {profile.user.phoneNumber}</p>}
-                            <p className="mt-1 flex items-center gap-2 text-[12px]">
+                            <p className="truncate text-[18.5px] font-bold">{name}</p>
+                            {profile.user?.phoneNumber && <p className="text-[14px] text-gray-500">+91 {profile.user.phoneNumber}</p>}
+                            <p className="mt-1 flex items-center gap-2 text-[13.5px]">
                                 <span className="flex items-center gap-0.5 font-semibold text-amber-600"><Star size={13} className="fill-amber-400 text-amber-400" /> {profile.rating ? Number(profile.rating).toFixed(1) : 'New'}</span>
                                 <span className="text-gray-300">•</span>
                                 <span className="text-gray-500">{profile.totalDeliveries || 0} deliveries</span>
@@ -153,7 +153,7 @@ const DeliveryProfile = () => {
                         </div>
                     </div>
                     <div className="mt-4 flex items-center justify-between rounded-xl bg-[#F6F2F9] px-3.5 py-2.5">
-                        <span className="flex items-center gap-2 text-[13px] font-semibold">
+                        <span className="flex items-center gap-2 text-[14.5px] font-semibold">
                             <span className={`h-2.5 w-2.5 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-gray-400'}`} />
                             {isOnline ? 'Online — receiving tasks' : 'Offline'}
                         </span>

@@ -64,10 +64,10 @@ const LandingFooter = () => {
             <Link to="/" className="inline-flex items-center">
               <BrandLogo src={logos.customer} appName={appName} size="lg" />
             </Link>
-            <p className="mt-5 text-[22px] leading-snug text-[#1A1523]" style={{ fontFamily: SANS }}>
+            <p className="mt-5 text-[24px] leading-snug text-[#1A1523]" style={{ fontFamily: SANS }}>
               Stitching dreams, <span className="text-[#843D9B]">one perfect fit</span> at a time.
             </p>
-            <p className="mt-3 text-[13.5px] leading-relaxed text-[#6B6575]">
+            <p className="mt-3 text-[15px] leading-relaxed text-[#6B6575]">
               Verified tailors, doorstep pickup and live progress updates, all in one app.
             </p>
             <StoreButtons className="mt-6" />
@@ -93,13 +93,13 @@ const LandingFooter = () => {
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-[1fr_1fr_1fr_1.5fr]">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <h4 className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#1A1523]">{col.title}</h4>
+                <h4 className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#1A1523]">{col.title}</h4>
                 <ul className="mt-5 space-y-3">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         to={link.path}
-                        className="group inline-flex items-center gap-1 text-[13.5px] text-[#6B6575] transition-colors hover:text-[#843D9B]"
+                        className="group inline-flex items-center gap-1 text-[15px] text-[#6B6575] transition-colors hover:text-[#843D9B]"
                       >
                         {link.label}
                         <ArrowUpRight size={12} className="opacity-0 transition-opacity group-hover:opacity-100" />
@@ -111,8 +111,8 @@ const LandingFooter = () => {
             ))}
 
             <div className="col-span-2 sm:col-span-1">
-              <h4 className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#1A1523]">Contact</h4>
-              <ul className="mt-5 space-y-4 text-[13.5px] text-[#6B6575]">
+              <h4 className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#1A1523]">Contact</h4>
+              <ul className="mt-5 space-y-4 text-[15px] text-[#6B6575]">
                 <li className="flex items-start gap-2.5">
                   <Phone size={15} className="mt-0.5 shrink-0 text-[#843D9B]" />
                   <a href={`tel:${cleanPhone}`} className="[overflow-wrap:anywhere] transition-colors hover:text-[#843D9B]">{phoneDisplay}</a>
@@ -132,14 +132,14 @@ const LandingFooter = () => {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#EDE5F3] pt-7 md:flex-row">
           <div className="text-center md:text-left">
-            <p className="text-[12.5px] text-[#9A94A3]">
+            <p className="text-[14px] text-[#9A94A3]">
               &copy; {new Date().getFullYear()} {appName}. All rights reserved.
             </p>
-            <p className="mt-1 text-[12px] text-[#9A94A3]">
+            <p className="mt-1 text-[13.5px] text-[#9A94A3]">
               A Venture by <span className="font-semibold text-[#6A2385]">ELVRIX Technologies Private Limited</span>
             </p>
           </div>
-          <div className="flex flex-wrap justify-center gap-6 text-[12.5px] text-[#9A94A3]">
+          <div className="flex flex-wrap justify-center gap-6 text-[14px] text-[#9A94A3]">
             <Link to="/page/privacy-policy" className="transition-colors hover:text-[#843D9B]">Privacy Policy</Link>
             <Link to="/page/terms-of-service" className="transition-colors hover:text-[#843D9B]">Terms of Service</Link>
             <Link to="/page/accessibility" className="transition-colors hover:text-[#843D9B]">Accessibility</Link>

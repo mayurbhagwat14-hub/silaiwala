@@ -72,7 +72,7 @@ const UploadSlip = ({ onUpload, onCancel }) => {
                         <div className="w-10 h-10 rounded-full bg-indigo-50 text-[#843D9B] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                             <ImageIcon size={18} />
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Gallery</span>
+                        <span className="text-[11.5px] font-black uppercase tracking-widest text-gray-500">Gallery</span>
                     </div>
 
                     <div 
@@ -93,7 +93,7 @@ const UploadSlip = ({ onUpload, onCancel }) => {
                         <div className="w-10 h-10 rounded-full bg-indigo-50 text-[#843D9B] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                             <Camera size={18} />
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">Camera</span>
+                        <span className="text-[11.5px] font-black uppercase tracking-widest text-gray-500">Camera</span>
                     </div>
                 </div>
             ) : (
@@ -111,7 +111,7 @@ const UploadSlip = ({ onUpload, onCancel }) => {
                 </div>
             )}
 
-            {error && <p className="text-[11px] font-bold text-rose-500 text-center mb-4 uppercase tracking-wider">{error}</p>}
+            {error && <p className="text-[12.5px] font-bold text-rose-500 text-center mb-4 uppercase tracking-wider">{error}</p>}
 
             {/* Notes Section */}
             <div className="mb-6">

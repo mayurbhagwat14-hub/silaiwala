@@ -10,8 +10,8 @@ const TrustSection = () => {
                         <ShieldCheck size={16} />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-gray-900 leading-tight">500+</p>
-                        <p className="text-[8px] text-gray-500 font-bold leading-tight">Verified Tailors</p>
+                        <p className="text-[11.5px] font-black text-gray-900 leading-tight">500+</p>
+                        <p className="text-[9.5px] text-gray-500 font-bold leading-tight">Verified Tailors</p>
                     </div>
                 </div>
                 
@@ -20,8 +20,8 @@ const TrustSection = () => {
                         <Star size={16} />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-gray-900 leading-tight">10,000+</p>
-                        <p className="text-[8px] text-gray-500 font-bold leading-tight">Orders Completed</p>
+                        <p className="text-[11.5px] font-black text-gray-900 leading-tight">10,000+</p>
+                        <p className="text-[9.5px] text-gray-500 font-bold leading-tight">Orders Completed</p>
                     </div>
                 </div>
 
@@ -30,8 +30,8 @@ const TrustSection = () => {
                         <Truck size={16} />
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-gray-900 leading-tight">Doorstep</p>
-                        <p className="text-[8px] text-gray-500 font-bold leading-tight">Pickup & Delivery</p>
+                        <p className="text-[11.5px] font-black text-gray-900 leading-tight">Doorstep</p>
+                        <p className="text-[9.5px] text-gray-500 font-bold leading-tight">Pickup & Delivery</p>
                     </div>
                 </div>
             </div>

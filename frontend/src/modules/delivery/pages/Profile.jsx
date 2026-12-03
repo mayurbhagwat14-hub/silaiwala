@@ -240,12 +240,12 @@ const DeliveryProfile = () => {
           <div className="relative z-10 flex items-center justify-between mb-6">
             <div>
               <h1 className="text-xl font-bold text-white tracking-tight">Partner Account</h1>
-              <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">Status & Credentials</p>
+              <p className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest mt-1">Status & Credentials</p>
             </div>
             <div className="flex gap-2">
               <button 
                 onClick={() => setTestOrderRequest({ _id: "test1234", customer: { name: "Test Customer", phone: "9999999999" }, deliveryAddress: { street: "123 Test Street", city: "Indore" }, totalAmount: 500, type: "delivery" })}
-                className="px-3 py-1.5 bg-rose-500 text-white rounded-lg text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-rose-500/20 flex items-center"
+                className="px-3 py-1.5 bg-rose-500 text-white rounded-lg text-[11.5px] font-bold uppercase tracking-widest shadow-lg shadow-rose-500/20 flex items-center"
               >
                 Test Popup
               </button>
@@ -254,7 +254,7 @@ const DeliveryProfile = () => {
                   <FiEdit2 size={16} />
                 </button>
               ) : (
-                <div className="px-3 py-1.5 bg-indigo-500/20 text-indigo-300 rounded-lg text-[10px] font-bold uppercase tracking-widest border border-indigo-500/30 flex items-center">
+                <div className="px-3 py-1.5 bg-indigo-500/20 text-indigo-300 rounded-lg text-[11.5px] font-bold uppercase tracking-widest border border-indigo-500/30 flex items-center">
                   Editing Mode
                 </div>
               )}
@@ -271,8 +271,8 @@ const DeliveryProfile = () => {
                  )}
                </div>
                <div className="flex items-center gap-1">
-                  <button onClick={() => { if (fileInputRef.current) fileInputRef.current.click(); }} className="text-[8px] font-bold text-slate-300 bg-white/10 px-1.5 py-1 rounded hover:bg-white/20 transition-all flex items-center gap-1" title="Camera"><FiCamera /> Cam</button>
-                  <button onClick={() => { if (avatarGalleryRef.current) avatarGalleryRef.current.click(); }} className="text-[8px] font-bold text-slate-300 bg-white/10 px-1.5 py-1 rounded hover:bg-white/20 transition-all flex items-center gap-1" title="Gallery"><FiImage /> Gal</button>
+                  <button onClick={() => { if (fileInputRef.current) fileInputRef.current.click(); }} className="text-[9.5px] font-bold text-slate-300 bg-white/10 px-1.5 py-1 rounded hover:bg-white/20 transition-all flex items-center gap-1" title="Camera"><FiCamera /> Cam</button>
+                  <button onClick={() => { if (avatarGalleryRef.current) avatarGalleryRef.current.click(); }} className="text-[9.5px] font-bold text-slate-300 bg-white/10 px-1.5 py-1 rounded hover:bg-white/20 transition-all flex items-center gap-1" title="Gallery"><FiImage /> Gal</button>
                </div>
                <input type="file" ref={fileInputRef} className="hidden" accept="image/*" capture="user" onChange={handleImageChange} />
                <input type="file" ref={avatarGalleryRef} className="hidden" accept="image/*" onChange={handleImageChange} />
@@ -286,11 +286,11 @@ const DeliveryProfile = () => {
               <div className="flex flex-wrap gap-x-4 gap-y-1">
                 <div className="flex items-center gap-1.5 text-slate-400">
                   <FiMail size={11} className="shrink-0" />
-                  <span className="text-[10px] font-medium truncate max-w-[120px]">{deliveryBoy?.email}</span>
+                  <span className="text-[11.5px] font-medium truncate max-w-[120px]">{deliveryBoy?.email}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-slate-400">
                   <FiPhone size={11} className="shrink-0" />
-                  <span className="text-[10px] font-medium">{deliveryBoy?.phone}</span>
+                  <span className="text-[11.5px] font-medium">{deliveryBoy?.phone}</span>
                 </div>
               </div>
             </div>
@@ -308,8 +308,8 @@ const DeliveryProfile = () => {
                        <stat.icon size={14} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">{stat.label}</p>
-                      <p className="text-[13px] font-bold text-slate-800 truncate">{stat.value}</p>
+                      <p className="text-[9.5px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">{stat.label}</p>
+                      <p className="text-[14.5px] font-bold text-slate-800 truncate">{stat.value}</p>
                     </div>
                   </div>
                 </div>
@@ -321,7 +321,7 @@ const DeliveryProfile = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-indigo-900">Push Notifications</h3>
-                <p className="text-[10px] text-indigo-600 mt-0.5">Verify your device is receiving alerts</p>
+                <p className="text-[11.5px] text-indigo-600 mt-0.5">Verify your device is receiving alerts</p>
               </div>
               <button 
                 onClick={async () => {
@@ -333,7 +333,7 @@ const DeliveryProfile = () => {
                         toast.error('Failed to send test push: ' + (err.response?.data?.message || err.message));
                     }
                 }} 
-                className="flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold uppercase text-[10px] tracking-widest shadow-md active:scale-95 transition-all"
+                className="flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold uppercase text-[11.5px] tracking-widest shadow-md active:scale-95 transition-all"
               >
                 <FiAlertCircle size={14} /> Send Test
               </button>
@@ -346,7 +346,7 @@ const DeliveryProfile = () => {
                <button
                  key={tab}
                  onClick={() => { setActiveTab(tab); setIsEditing(false); }}
-                 className={`flex-1 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === tab ? 'bg-[#1E293B] text-white shadow-lg' : 'text-slate-400'}`}
+                 className={`flex-1 py-2.5 rounded-xl text-[11.5px] font-bold uppercase tracking-widest transition-all ${activeTab === tab ? 'bg-[#1E293B] text-white shadow-lg' : 'text-slate-400'}`}
                >
                  {tab === 'personal' ? 'Identity' : 'Settlement'}
                </button>
@@ -359,13 +359,13 @@ const DeliveryProfile = () => {
                 <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-4">
                   <div className="flex items-center gap-2 mb-1">
                     <div className="w-0.5 h-3 bg-indigo-600 rounded-full" />
-                    <h2 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Personal Ledger</h2>
+                    <h2 className="text-[11.5px] font-bold text-slate-400 uppercase tracking-widest">Personal Ledger</h2>
                   </div>
                   
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 gap-4">
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
+                        <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
                         {isEditing ? (
                           <input name="name" value={formData.name} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800" />
                         ) : (
@@ -375,7 +375,7 @@ const DeliveryProfile = () => {
                       
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">Vehicle Type</label>
+                          <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">Vehicle Type</label>
                           {isEditing ? (
                              <select name="vehicleType" value={formData.vehicleType} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800">
                                <option value="">Select Type</option>
@@ -388,7 +388,7 @@ const DeliveryProfile = () => {
                           )}
                         </div>
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">Plate Number</label>
+                          <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">Plate Number</label>
                           {isEditing ? (
                              <input name="vehicleNumber" value={formData.vehicleNumber} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800 uppercase" />
                           ) : (
@@ -399,7 +399,7 @@ const DeliveryProfile = () => {
                       </div>
                       
                       <div className="flex flex-col gap-1.5 mt-2">
-                        <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">Aadhar Number (KYC)</label>
+                        <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">Aadhar Number (KYC)</label>
                         {isEditing ? (
                           <input name="aadharNumber" value={formData.aadharNumber} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800" placeholder="XXXX XXXX XXXX XXXX" />
                         ) : (
@@ -409,17 +409,17 @@ const DeliveryProfile = () => {
 
                       <div className="flex flex-col gap-1.5 mt-2">
                         <div className="flex items-center justify-between">
-                          <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">KYC Document (Aadhar/PAN)</label>
+                          <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">KYC Document (Aadhar/PAN)</label>
                           <div className="flex items-center gap-3">
                             <button 
                               onClick={() => { if (kycInputRef.current) kycInputRef.current.click(); }}
-                              className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest flex items-center gap-1 hover:text-indigo-700"
+                              className="text-[11.5px] font-bold text-indigo-600 uppercase tracking-widest flex items-center gap-1 hover:text-indigo-700"
                             >
                               <FiCamera size={12} /> Camera
                             </button>
                             <button 
                               onClick={() => { if (kycGalleryRef.current) kycGalleryRef.current.click(); }}
-                              className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest flex items-center gap-1 hover:text-emerald-700"
+                              className="text-[11.5px] font-bold text-emerald-600 uppercase tracking-widest flex items-center gap-1 hover:text-emerald-700"
                             >
                               <FiImage size={12} /> Gallery
                             </button>
@@ -465,8 +465,8 @@ const DeliveryProfile = () => {
                     <FiCheckCircle size={20} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Verification Status</p>
-                    <h3 className="text-[15px] font-bold text-slate-800 tracking-tight leading-none">
+                    <p className="text-[11.5px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Verification Status</p>
+                    <h3 className="text-[16.5px] font-bold text-slate-800 tracking-tight leading-none">
                       {deliveryBoy?.kycStatus === 'verified' ? 'System Verified' : 'Under Review'}
                     </h3>
                   </div>
@@ -475,12 +475,12 @@ const DeliveryProfile = () => {
                 <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-4">
                    <div className="flex items-center gap-2 mb-1">
                     <div className="w-0.5 h-3 bg-indigo-600 rounded-full" />
-                    <h2 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Settlement Vault</h2>
+                    <h2 className="text-[11.5px] font-bold text-slate-400 uppercase tracking-widest">Settlement Vault</h2>
                   </div>
 
                   <div className="space-y-4">
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">Account Holder</label>
+                        <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">Account Holder</label>
                         {isEditing ? (
                           <input name="bankDetails.accountHolderName" value={formData.bankDetails.accountHolderName} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800 uppercase" />
                         ) : (
@@ -489,7 +489,7 @@ const DeliveryProfile = () => {
                       </div>
 
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">Bank Name</label>
+                        <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">Bank Name</label>
                         {isEditing ? (
                           <input name="bankDetails.bankName" value={formData.bankDetails.bankName} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800" />
                         ) : (
@@ -499,7 +499,7 @@ const DeliveryProfile = () => {
 
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">Account No.</label>
+                          <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">Account No.</label>
                           {isEditing ? (
                             <input name="bankDetails.accountNumber" value={formData.bankDetails.accountNumber} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800" />
                           ) : (
@@ -507,7 +507,7 @@ const DeliveryProfile = () => {
                           )}
                         </div>
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-[9px] font-bold text-slate-400 uppercase tracking-widest ml-1">IFSC Code</label>
+                          <label className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest ml-1">IFSC Code</label>
                           {isEditing ? (
                             <input name="bankDetails.ifscCode" value={formData.bankDetails.ifscCode} onChange={handleChange} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-indigo-500 outline-none font-bold text-sm text-slate-800 uppercase" />
                           ) : (
@@ -524,11 +524,11 @@ const DeliveryProfile = () => {
           {/* Logout Section */}
           {!isEditing && (
             <div className="flex flex-col gap-4 mt-6">
-              <button onClick={handleLogout} className="flex items-center justify-center gap-3 w-full py-4 bg-white border border-rose-100 text-rose-600 rounded-2xl font-bold uppercase text-[11px] tracking-widest shadow-sm active:scale-95 transition-all">
+              <button onClick={handleLogout} className="flex items-center justify-center gap-3 w-full py-4 bg-white border border-rose-100 text-rose-600 rounded-2xl font-bold uppercase text-[12.5px] tracking-widest shadow-sm active:scale-95 transition-all">
                 <FiLogOut size={16} /> Sign Out Partner
               </button>
               <div className="text-center opacity-30">
-                <p className="text-[8px] font-bold text-slate-900 uppercase tracking-widest">Infrastructure Secure • v2.0.4</p>
+                <p className="text-[9.5px] font-bold text-slate-900 uppercase tracking-widest">Infrastructure Secure • v2.0.4</p>
               </div>
             </div>
           )}
@@ -543,10 +543,10 @@ const DeliveryProfile = () => {
               exit={{ y: '100%' }}
               className="fixed bottom-[80px] left-0 right-0 p-4 bg-white border-t border-slate-200 z-[60] shadow-[0_-4px_20px_-10px_rgba(0,0,0,0.1)] flex gap-3 max-w-lg mx-auto rounded-t-2xl"
             >
-              <button onClick={handleCancel} disabled={isLoading} className="flex-1 py-4 bg-slate-100 text-slate-600 rounded-xl font-black uppercase tracking-widest text-[11px] active:scale-95 transition-all">
+              <button onClick={handleCancel} disabled={isLoading} className="flex-1 py-4 bg-slate-100 text-slate-600 rounded-xl font-black uppercase tracking-widest text-[12.5px] active:scale-95 transition-all">
                 Cancel
               </button>
-              <button onClick={handleSave} disabled={isLoading} className="flex-[2] py-4 bg-indigo-600 text-white rounded-xl font-black uppercase tracking-widest text-[11px] flex items-center justify-center gap-2 active:scale-95 transition-all shadow-lg shadow-indigo-600/20">
+              <button onClick={handleSave} disabled={isLoading} className="flex-[2] py-4 bg-indigo-600 text-white rounded-xl font-black uppercase tracking-widest text-[12.5px] flex items-center justify-center gap-2 active:scale-95 transition-all shadow-lg shadow-indigo-600/20">
                 {isLoading ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <><FiSave size={16} /> Save Changes</>}
               </button>
             </motion.div>

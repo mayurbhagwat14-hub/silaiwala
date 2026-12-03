@@ -295,8 +295,8 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
             <div className="rounded-[20px] bg-white p-3.5 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
                 <div className="mb-1 flex items-baseline justify-between gap-3">
                     <div className="min-w-0">
-                        <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Detailed Customizations</h3>
-                        <p className="mt-0.5 text-[11.5px] text-gray-500">
+                        <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Detailed Customizations</h3>
+                        <p className="mt-0.5 text-[13px] text-gray-500">
                             {totalActiveCount > 0
                                 ? <span className="font-semibold text-[#6A2385]">{totalActiveCount} selected{totalCustomizationPrice > 0 ? ` · +₹${totalCustomizationPrice}` : ''}</span>
                                 : 'Tap a style to add it to your outfit'}
@@ -305,7 +305,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                     <button
                         type="button"
                         onClick={() => openStudioAtSlot(availableSlots[0].key)}
-                        className="shrink-0 text-[12px] font-semibold text-[#6A2385] hover:underline cursor-pointer"
+                        className="shrink-0 text-[13.5px] font-semibold text-[#6A2385] hover:underline cursor-pointer"
                     >
                         Edit all
                     </button>
@@ -331,8 +331,8 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                     onClick={() => openStudioAtSlot(slot.key)}
                                     className="w-[86px] shrink-0 pt-1 text-left cursor-pointer"
                                 >
-                                    <p className="text-[13px] font-bold leading-tight text-[#1A1523]">{slot.label}</p>
-                                    <p className={`mt-1 line-clamp-2 text-[10.5px] leading-snug ${isSelected ? 'font-semibold text-[#6A2385]' : 'text-gray-400'}`}>
+                                    <p className="text-[14.5px] font-bold leading-tight text-[#1A1523]">{slot.label}</p>
+                                    <p className={`mt-1 line-clamp-2 text-[12px] leading-snug ${isSelected ? 'font-semibold text-[#6A2385]' : 'text-gray-400'}`}>
                                         {isSelected
                                             ? `${slotData.name || 'Custom'}${slotData.price > 0 ? ` · +₹${slotData.price}` : ''}`
                                             : optional ? 'Optional' : 'Not selected'}
@@ -356,7 +356,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                         {opt.image ? (
                                                             <img src={opt.image} alt={opt.name} className="h-full w-full object-cover" />
                                                         ) : (
-                                                            <span className="flex h-full w-full items-center justify-center text-[18px] font-bold text-[#C9A8D8]">
+                                                            <span className="flex h-full w-full items-center justify-center text-[19.5px] font-bold text-[#C9A8D8]">
                                                                 {(opt.name || '?').charAt(0).toUpperCase()}
                                                             </span>
                                                         )}
@@ -378,10 +378,10 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                     onClick={() => handleSelectCatalogOption(slot.key, opt)}
                                                     className="w-full cursor-pointer"
                                                 >
-                                                    <p className={`mt-1 truncate text-[10px] font-semibold capitalize leading-tight ${chosen ? 'text-[#5A1A78]' : 'text-[#2A1F33]'}`}>
+                                                    <p className={`mt-1 truncate text-[11.5px] font-semibold capitalize leading-tight ${chosen ? 'text-[#5A1A78]' : 'text-[#2A1F33]'}`}>
                                                         {(opt.name || '').toLowerCase()}
                                                     </p>
-                                                    <p className="text-[9.5px] font-medium leading-tight text-gray-500">
+                                                    <p className="text-[11px] font-medium leading-tight text-gray-500">
                                                         {Number(opt.price) > 0 ? `+₹${opt.price}` : 'Free'}
                                                     </p>
                                                 </button>
@@ -395,10 +395,10 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                         onClick={() => openStudioAtSlot(slot.key)}
                                         className="w-[62px] shrink-0 text-center cursor-pointer"
                                     >
-                                        <div className={`flex h-[62px] w-[62px] items-center justify-center rounded-xl border border-dashed text-[22px] font-light ${customChosen ? 'border-[#6A2385] bg-[#F3E9F8] text-[#6A2385]' : 'border-[#D9C2E6] text-[#A77BBE] hover:bg-[#FBF7FD]'}`}>
+                                        <div className={`flex h-[62px] w-[62px] items-center justify-center rounded-xl border border-dashed text-[24px] font-light ${customChosen ? 'border-[#6A2385] bg-[#F3E9F8] text-[#6A2385]' : 'border-[#D9C2E6] text-[#A77BBE] hover:bg-[#FBF7FD]'}`}>
                                             {customChosen ? <Check size={18} strokeWidth={2.5} /> : '+'}
                                         </div>
-                                        <p className="mt-1 text-[10px] font-semibold leading-tight text-[#6A2385]">Custom</p>
+                                        <p className="mt-1 text-[11.5px] font-semibold leading-tight text-[#6A2385]">Custom</p>
                                     </button>
                                 </div>
                             </div>
@@ -453,14 +453,14 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                 className="mt-4 flex w-full max-w-sm items-center justify-between gap-3 rounded-2xl bg-white p-3"
                             >
                                 <div className="min-w-0">
-                                    {slotLabel && <p className="text-[10.5px] font-medium text-gray-500">{slotLabel}</p>}
-                                    <p className="truncate text-[14px] font-bold capitalize text-[#1A1523]">{(opt.name || '').toLowerCase()}</p>
-                                    <p className="text-[12px] font-semibold text-[#6A2385]">{Number(opt.price) > 0 ? `+₹${opt.price}` : 'Free'}</p>
+                                    {slotLabel && <p className="text-[12px] font-medium text-gray-500">{slotLabel}</p>}
+                                    <p className="truncate text-[15.5px] font-bold capitalize text-[#1A1523]">{(opt.name || '').toLowerCase()}</p>
+                                    <p className="text-[13.5px] font-semibold text-[#6A2385]">{Number(opt.price) > 0 ? `+₹${opt.price}` : 'Free'}</p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => { handleSelectCatalogOption(slotKey, opt); setPreview(null); }}
-                                    className={`shrink-0 rounded-full px-5 py-2.5 text-[13px] font-bold cursor-pointer ${chosen ? 'bg-[#F3E9F8] text-[#6A2385]' : 'bg-[#6A2385] text-white'}`}
+                                    className={`shrink-0 rounded-full px-5 py-2.5 text-[14.5px] font-bold cursor-pointer ${chosen ? 'bg-[#F3E9F8] text-[#6A2385]' : 'bg-[#6A2385] text-white'}`}
                                 >
                                     {chosen ? 'Remove' : 'Select'}
                                 </button>
@@ -508,12 +508,12 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                 <h2 className="text-sm sm:text-base font-black text-gray-900 tracking-tight leading-tight">
                                                     Customization Studio
                                                 </h2>
-                                                <span className="hidden sm:inline-flex items-center gap-1 bg-[#843D9B]/10 text-[#843D9B] text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
+                                                <span className="hidden sm:inline-flex items-center gap-1 bg-[#843D9B]/10 text-[#843D9B] text-[11.5px] font-black px-2 py-0.5 rounded-full uppercase">
                                                     <Sparkles size={11} />
                                                     Bespoke Tailoring
                                                 </span>
                                             </div>
-                                            <p className="text-[11px] text-gray-500 font-medium">
+                                            <p className="text-[12.5px] text-gray-500 font-medium">
                                                 {categoryName ? `${categoryName} styling & design details` : 'Tailor specific design selections'}
                                             </p>
                                         </div>
@@ -522,7 +522,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                     <div className="flex items-center gap-2.5">
                                         {totalCustomizationPrice > 0 && (
                                             <div className="text-right hidden xs:block">
-                                                <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest leading-none">Addons Total</p>
+                                                <p className="text-[10.5px] font-bold text-gray-400 uppercase tracking-widest leading-none">Addons Total</p>
                                                 <p className="text-xs font-black text-[#843D9B] leading-tight mt-0.5">+₹{totalCustomizationPrice}</p>
                                             </div>
                                         )}
@@ -558,7 +558,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                 <TabIcon className="w-4 h-4" strokeWidth={isCurrent ? 2.3 : 1.8} />
                                                 <span>{slot.label}</span>
                                                 {isSlotFilled && (
-                                                    <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${
+                                                    <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10.5px] font-black ${
                                                         isCurrent ? 'bg-white text-[#843D9B]' : 'bg-emerald-500 text-white'
                                                     }`}>
                                                         ✓
@@ -584,7 +584,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                     {activeSlotObj.label}
                                                 </h3>
                                                 {currentSlotData.enabled && (currentSlotData.name || currentSlotData.refImage) && (
-                                                    <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                                                    <span className="text-[11.5px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                                                         <CheckCircle2 size={12} />
                                                         Selected
                                                     </span>
@@ -623,9 +623,9 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                 </div>
                                             )}
                                             <div className="min-w-0">
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-purple-200">Current Selection</p>
+                                                <p className="text-[11.5px] font-black uppercase tracking-widest text-purple-200">Current Selection</p>
                                                 <h4 className="text-sm font-black truncate">{currentSlotData.name}</h4>
-                                                <p className="text-[11px] font-medium text-purple-100">
+                                                <p className="text-[12.5px] font-medium text-purple-100">
                                                     {currentSlotData.price > 0 ? `+₹${currentSlotData.price} Addon fee` : 'Included in base price'}
                                                 </p>
                                             </div>
@@ -645,11 +645,11 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                 {currentSlotOptions.length > 0 ? (
                                     <div className="space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <label className="text-[11px] font-black uppercase text-gray-500 tracking-wider flex items-center gap-2">
+                                            <label className="text-[12.5px] font-black uppercase text-gray-500 tracking-wider flex items-center gap-2">
                                                 <Sparkles size={13} className="text-[#843D9B]" />
                                                 Catalog Designs & Styles ({currentSlotOptions.length})
                                             </label>
-                                            <span className="text-[10px] text-gray-400 font-bold">Tap card to select</span>
+                                            <span className="text-[11.5px] text-gray-400 font-bold">Tap card to select</span>
                                         </div>
 
                                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
@@ -678,7 +678,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                                 
                                                                 {/* Price Badge over Image */}
                                                                 <div className="absolute bottom-2 left-2">
-                                                                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-lg shadow-sm ${
+                                                                    <span className={`text-[11.5px] font-black px-2 py-0.5 rounded-lg shadow-sm ${
                                                                         opt.price > 0
                                                                             ? 'bg-[#843D9B] text-white'
                                                                             : 'bg-emerald-600 text-white'
@@ -707,17 +707,17 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                                     {opt.name}
                                                                 </h4>
                                                                 {opt.description && (
-                                                                    <p className="text-[10px] text-gray-500 font-medium line-clamp-2 mt-0.5">
+                                                                    <p className="text-[11.5px] text-gray-500 font-medium line-clamp-2 mt-0.5">
                                                                         {opt.description}
                                                                     </p>
                                                                 )}
                                                             </div>
 
                                                             <div className="pt-2 flex items-center justify-between border-t border-gray-100 mt-1">
-                                                                <span className="text-[10px] font-black text-[#843D9B]">
+                                                                <span className="text-[11.5px] font-black text-[#843D9B]">
                                                                     {opt.price > 0 ? `+₹${opt.price}` : 'Included'}
                                                                 </span>
-                                                                <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
+                                                                <span className={`text-[10.5px] font-black uppercase px-2 py-0.5 rounded-full ${
                                                                     isSelected ? 'bg-[#843D9B] text-white' : 'bg-gray-100 text-gray-600 group-hover:bg-[#843D9B]/10 group-hover:text-[#843D9B]'
                                                                 }`}>
                                                                     {isSelected ? 'Selected ✓' : 'Choose'}
@@ -747,7 +747,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                         <label className="block text-xs font-black uppercase text-gray-900 tracking-wider mb-1">
                                             Custom Style or Specific Request
                                         </label>
-                                        <p className="text-[11px] text-gray-500 font-medium mb-3">
+                                        <p className="text-[12.5px] text-gray-500 font-medium mb-3">
                                             Type custom design details, measurements, collar depth, or choose from popular suggestions:
                                         </p>
 
@@ -792,7 +792,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
 
                                     {/* Tailor Extra Notes Section */}
                                     <div className="pt-2 border-t border-gray-100">
-                                        <label className="block text-[11px] font-black uppercase text-gray-500 tracking-wider mb-1.5">
+                                        <label className="block text-[12.5px] font-black uppercase text-gray-500 tracking-wider mb-1.5">
                                             Special Tailor Instruction / Lining Note (Optional)
                                         </label>
                                         <input
@@ -821,7 +821,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                     ) : null}
 
                                     <div>
-                                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider leading-none">
+                                        <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider leading-none">
                                             Step {activeSlotIndex + 1} of {availableSlots.length}
                                         </p>
                                         <p className="text-xs font-black text-gray-900 leading-tight mt-0.5">

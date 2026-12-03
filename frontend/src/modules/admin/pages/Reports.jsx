@@ -93,7 +93,7 @@ const AdminReports = () => {
 
                     <div className="space-y-4">
                         <div>
-                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-2">Select Report Type</label>
+                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-2">Select Report Type</label>
                             <div className="space-y-2">
                                 {reportTypes.map((type) => (
                                     <button
@@ -110,7 +110,7 @@ const AdminReports = () => {
                                         </div>
                                         <div>
                                             <p className={`text-xs font-bold ${selectedReportType === type.id ? 'text-primary' : 'text-gray-900'}`}>{type.id}</p>
-                                            <p className="text-[9px] font-medium opacity-80 mt-0.5 leading-snug">{type.desc}</p>
+                                            <p className="text-[10.5px] font-medium opacity-80 mt-0.5 leading-snug">{type.desc}</p>
                                         </div>
                                     </button>
                                 ))}
@@ -118,7 +118,7 @@ const AdminReports = () => {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-2 flex items-center gap-1.5">
+                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-2 flex items-center gap-1.5">
                                 <Calendar size={12} /> Date Range
                             </label>
                             <select
@@ -136,7 +136,7 @@ const AdminReports = () => {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-2 flex items-center gap-1.5">
+                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-2 flex items-center gap-1.5">
                                 <Filter size={12} /> Format
                             </label>
                             <div className="grid grid-cols-2 gap-2">
@@ -184,7 +184,7 @@ const AdminReports = () => {
                             <div className="grid grid-cols-2 gap-4">
                                 {Object.entries(previewData).map(([key, value]) => (
                                     <div key={key} className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
-                                        <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">{key.replace(/([A-Z])/g, ' $1').trim()}</p>
+                                        <p className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest">{key.replace(/([A-Z])/g, ' $1').trim()}</p>
                                         <p className="text-2xl font-black text-primary mt-1">{value}</p>
                                     </div>
                                 ))}
@@ -196,11 +196,11 @@ const AdminReports = () => {
                                     </div>
                                     <div className="text-left flex-1">
                                         <p className="text-sm font-bold text-gray-900">{selectedReportType} Report</p>
-                                        <p className="text-[10px] text-gray-500 flex items-center gap-1 mt-0.5">
+                                        <p className="text-[11.5px] text-gray-500 flex items-center gap-1 mt-0.5">
                                             <Calendar size={10} /> {dateRange}
                                         </p>
                                     </div>
-                                    <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-[9px] font-bold uppercase tracking-widest">Downloaded</span>
+                                    <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-[10.5px] font-bold uppercase tracking-widest">Downloaded</span>
                                 </div>
                             </div>
                         </div>
@@ -218,11 +218,11 @@ const AdminReports = () => {
                                     </div>
                                     <div className="text-left flex-1">
                                         <p className="text-sm font-bold text-gray-900">{selectedReportType} Report</p>
-                                        <p className="text-[10px] text-gray-500 flex items-center gap-1 mt-0.5">
+                                        <p className="text-[11.5px] text-gray-500 flex items-center gap-1 mt-0.5">
                                             <Calendar size={10} /> {dateRange}
                                         </p>
                                     </div>
-                                    <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-[9px] font-bold uppercase tracking-widest">.{format.toUpperCase()}</span>
+                                    <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-[10.5px] font-bold uppercase tracking-widest">.{format.toUpperCase()}</span>
                                 </div>
                             </div>
                         </>

@@ -180,8 +180,8 @@ const OrdersPage = () => {
                 <div className="mx-auto max-w-5xl">
                     <div>
                         <div className="min-w-0">
-                            <h1 className="text-[22px] font-bold leading-tight tracking-tight text-[#1A1523]" style={{ fontFamily: SANS }}>My Orders</h1>
-                            <p className="mt-0.5 text-[12px] leading-snug text-gray-500">Track and manage your stitching, alteration and custom requests</p>
+                            <h1 className="text-[24px] font-bold leading-tight tracking-tight text-[#1A1523]" style={{ fontFamily: SANS }}>My Orders</h1>
+                            <p className="mt-0.5 text-[13.5px] leading-snug text-gray-500">Track and manage your stitching, alteration and custom requests</p>
                         </div>
                     </div>
 
@@ -190,9 +190,9 @@ const OrdersPage = () => {
                             <div key={label} className={`flex min-w-0 flex-col items-center justify-center px-1 text-center ${i > 0 ? 'border-l border-[#EFE8F4]' : ''}`}>
                                 <div className="flex items-center gap-1.5">
                                     <Icon size={17} className={`shrink-0 ${cls}`} strokeWidth={1.9} />
-                                    <p className="text-[16px] font-bold leading-none text-[#1A1523]">{value}</p>
+                                    <p className="text-[17.5px] font-bold leading-none text-[#1A1523]">{value}</p>
                                 </div>
-                                <p className="mt-1.5 w-full whitespace-nowrap text-[10px] leading-none text-gray-500">{label}</p>
+                                <p className="mt-1.5 w-full whitespace-nowrap text-[11.5px] leading-none text-gray-500">{label}</p>
                             </div>
                         ))}
                     </div>
@@ -210,7 +210,7 @@ const OrdersPage = () => {
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search by order ID, design, or category..."
-                                className="h-full w-full min-w-0 bg-transparent px-2.5 text-[13px] text-[#1A1523] placeholder:text-gray-400 focus:outline-none"
+                                className="h-full w-full min-w-0 bg-transparent px-2.5 text-[14.5px] text-[#1A1523] placeholder:text-gray-400 focus:outline-none"
                             />
                             <VoiceSearchButton className="mr-1 h-9 w-9 text-[#6A2385]" onTranscript={(text) => setSearchQuery(text)} />
                         </div>
@@ -224,7 +224,7 @@ const OrdersPage = () => {
                                 {STATUS_FILTERS.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
                             </select>
                             <Filter size={15} />
-                            <span className="text-[12.5px] font-semibold">
+                            <span className="text-[14px] font-semibold">
                                 {filterStatus === 'All' ? 'Filter' : STATUS_FILTERS.find((f) => f.value === filterStatus)?.label}
                             </span>
                             {filterStatus !== 'All' && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
@@ -241,7 +241,7 @@ const OrdersPage = () => {
                                     data-tab={id}
                                     type="button"
                                     onClick={() => setActiveTab(id)}
-                                    className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-colors ${
+                                    className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors ${
                                         active
                                             ? 'border-transparent bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] text-white'
                                             : 'border-[#E4D6EC] bg-white text-[#2A1F33] hover:border-[#B98FCF]'
@@ -270,8 +270,8 @@ const OrdersPage = () => {
                             <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3E9F8] text-[#6A2385]">
                                 <Package size={26} />
                             </span>
-                            <h3 className="text-[14px] font-semibold text-[#1A1523]">No {tabLabel.toLowerCase()} found</h3>
-                            <p className="mt-1 max-w-[230px] text-[12px] text-gray-500">
+                            <h3 className="text-[15.5px] font-semibold text-[#1A1523]">No {tabLabel.toLowerCase()} found</h3>
+                            <p className="mt-1 max-w-[230px] text-[13.5px] text-gray-500">
                                 {searchQuery || filterStatus !== 'All' ? 'Nothing matches your search or filter.' : "You haven't placed any yet."}
                             </p>
                         </div>
@@ -295,13 +295,13 @@ const OrdersPage = () => {
                             <Truck size={22} />
                         </span>
                         <div className="min-w-0 flex-1">
-                            <h4 className="text-[14px] font-bold leading-tight text-[#1A1523]">Need Help with Your Order?</h4>
-                            <p className="mt-0.5 text-[11.5px] leading-snug text-gray-500">Track, update or get support from our team.</p>
+                            <h4 className="text-[15.5px] font-bold leading-tight text-[#1A1523]">Need Help with Your Order?</h4>
+                            <p className="mt-0.5 text-[13px] leading-snug text-gray-500">Track, update or get support from our team.</p>
                         </div>
                         <button
                             type="button"
                             onClick={() => navigate('/user/support')}
-                            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[11.5px] font-semibold text-[#6A2385] ring-1 ring-[#6A2385]/40 transition-all hover:bg-[#F3E9F8] active:scale-95"
+                            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-semibold text-[#6A2385] ring-1 ring-[#6A2385]/40 transition-all hover:bg-[#F3E9F8] active:scale-95"
                         >
                             <Headphones size={13} /> Contact Support
                         </button>

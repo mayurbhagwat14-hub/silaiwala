@@ -144,7 +144,7 @@ const FAQAccordion = ({ item, isExpanded, onToggle, searchQuery }) => {
                 onClick={onToggle}
                 aria-expanded={isExpanded}
             >
-                <span className={`text-[13.5px] font-semibold leading-snug ${isExpanded ? 'text-[#843D9B]' : 'text-gray-900'}`}>
+                <span className={`text-[15px] font-semibold leading-snug ${isExpanded ? 'text-[#843D9B]' : 'text-gray-900'}`}>
                     {highlightText(item.title, searchQuery)}
                 </span>
                 <ChevronDown
@@ -154,7 +154,7 @@ const FAQAccordion = ({ item, isExpanded, onToggle, searchQuery }) => {
             </button>
 
             {isExpanded && (
-                <div className="px-4 pb-4 text-[13px] leading-relaxed text-gray-600">
+                <div className="px-4 pb-4 text-[14.5px] leading-relaxed text-gray-600">
                     <div
                         className="space-y-2 break-words [overflow-wrap:anywhere] [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_strong]:font-semibold [&_strong]:text-gray-800 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5"
                         dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(item.content) }}
@@ -329,8 +329,8 @@ const Support = () => {
                         >
                             <ArrowLeft size={18} />
                         </button>
-                        <span className="text-[14px] font-semibold tracking-wide text-white/90">Help Center</span>
-                        <span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10.5px] font-semibold ring-1 ring-white/20">
+                        <span className="text-[15.5px] font-semibold tracking-wide text-white/90">Help Center</span>
+                        <span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[12px] font-semibold ring-1 ring-white/20">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Online
                         </span>
                     </div>
@@ -341,8 +341,8 @@ const Support = () => {
                             <Headphones size={22} />
                         </div>
                         <div className="min-w-0">
-                            <h1 className="text-[21px] font-semibold leading-tight tracking-tight">How can we help you?</h1>
-                            <p className="mt-0.5 text-[12.5px] text-white/70">The {appName || 'Sewzella'} team is here for you</p>
+                            <h1 className="text-[23px] font-semibold leading-tight tracking-tight">How can we help you?</h1>
+                            <p className="mt-0.5 text-[14px] text-white/70">The {appName || 'Sewzella'} team is here for you</p>
                         </div>
                     </div>
 
@@ -383,8 +383,8 @@ const Support = () => {
                                 <span className={`flex h-11 w-11 items-center justify-center rounded-full ${tone}`}>
                                     <Icon size={20} />
                                 </span>
-                                <span className="mt-2 text-[13px] font-semibold text-gray-900">{label}</span>
-                                <span className="mt-0.5 text-[10.5px] text-gray-500">{sub}</span>
+                                <span className="mt-2 text-[14.5px] font-semibold text-gray-900">{label}</span>
+                                <span className="mt-0.5 text-[12px] text-gray-500">{sub}</span>
                             </button>
                         ))}
                     </div>
@@ -394,8 +394,8 @@ const Support = () => {
                             <div key={id} className="flex items-center gap-3 px-3.5 py-3">
                                 <Icon size={16} className="shrink-0 text-gray-400" />
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-[10.5px] font-medium uppercase tracking-wider text-gray-400">{label}</p>
-                                    <p className="truncate text-[13.5px] font-semibold text-gray-800">{value}</p>
+                                    <p className="text-[12px] font-medium uppercase tracking-wider text-gray-400">{label}</p>
+                                    <p className="truncate text-[15px] font-semibold text-gray-800">{value}</p>
                                 </div>
                                 <button
                                     type="button"
@@ -408,7 +408,7 @@ const Support = () => {
                         ))}
                     </div>
 
-                    <p className="mt-3 flex items-center gap-1.5 px-1 text-[11.5px] text-gray-500">
+                    <p className="mt-3 flex items-center gap-1.5 px-1 text-[13px] text-gray-500">
                         <Clock size={13} className="shrink-0 text-gray-400" />
                         Helpline open 9:00 AM – 9:00 PM IST, all days.
                     </p>
@@ -479,7 +479,7 @@ const Support = () => {
                     )}
                 </section>
 
-                <div className="flex items-center justify-center gap-2 pt-1 text-[11.5px] text-gray-500">
+                <div className="flex items-center justify-center gap-2 pt-1 text-[13px] text-gray-500">
                     <ShieldCheck size={14} className="shrink-0 text-[#843D9B]" />
                     <span>Perfect Fit Guarantee · Safe doorstep service</span>
                 </div>

@@ -78,7 +78,7 @@ const CustomerDropoffTracker = ({ order }) => {
                             <Clock size={14} />
                             <span className="text-sm font-black">{eta}</span>
                         </div>
-                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">{distance || 'Approaching'}</p>
+                        <p className="text-[11.5px] font-bold text-gray-500 uppercase tracking-widest">{distance || 'Approaching'}</p>
                     </div>
                 )}
             </div>

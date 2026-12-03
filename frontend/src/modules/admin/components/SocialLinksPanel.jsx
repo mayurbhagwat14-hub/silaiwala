@@ -73,7 +73,7 @@ const SocialLinksPanel = () => {
 
             {PLATFORMS.map(({ key, label, icon: Icon, placeholder }) => (
                 <label key={key} className="block">
-                    <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">{label}</span>
+                    <span className="text-[12.5px] font-bold text-gray-500 uppercase tracking-wider">{label}</span>
                     <div className="mt-1.5 flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-xl px-3 focus-within:border-primary focus-within:bg-white transition-all">
                         <Icon size={16} className="text-primary shrink-0" />
                         <input

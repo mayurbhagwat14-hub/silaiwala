@@ -59,13 +59,13 @@ const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
                 >
                     <Heart size={14} />
                 </button>
-                <div className="absolute bottom-2 left-2 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] font-bold shadow-sm flex items-center gap-1 z-10">
+                <div className="absolute bottom-2 left-2 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded text-[11.5px] font-bold shadow-sm flex items-center gap-1 z-10">
                     <Star size={10} className="fill-yellow-400 text-yellow-400" />
                     {service.rating ? Number(service.rating).toFixed(1) : '4.8'}
                 </div>
 
                 {isGrouped && tailorsCount > 0 && (
-                    <div className="absolute top-2 left-2 bg-black/65 backdrop-blur-md text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 shadow-sm">
+                    <div className="absolute top-2 left-2 bg-black/65 backdrop-blur-md text-white text-[10.5px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 z-10 shadow-sm">
                         <Users size={10} />
                         <span>{tailorsCount} {tailorsCount === 1 ? 'Tailor' : 'Tailors'}</span>
                     </div>
@@ -75,7 +75,7 @@ const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
             {/* Content Section */}
             <div className="p-3 sm:p-4 flex flex-col flex-1 min-w-0" onClick={(e) => e.stopPropagation()}>
                 {isPopular && (
-                    <span className="self-start px-2 py-0.5 bg-primary text-white text-[8px] sm:text-[10px] uppercase font-bold tracking-wider rounded mb-1.5">
+                    <span className="self-start px-2 py-0.5 bg-primary text-white text-[9.5px] sm:text-[11.5px] uppercase font-bold tracking-wider rounded mb-1.5">
                         POPULAR
                     </span>
                 )}
@@ -88,15 +88,15 @@ const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
                     </h3>
                     <div className="text-right shrink-0">
                         {isGrouped && service.minPrice !== service.maxPrice && (
-                            <span className="text-[8px] text-gray-400 font-bold block uppercase leading-none">Starts from</span>
+                            <span className="text-[9.5px] text-gray-400 font-bold block uppercase leading-none">Starts from</span>
                         )}
                         <span className="font-black text-primary text-sm sm:text-base">{priceDisplay}</span>
                     </div>
                 </div>
 
-                <p className="text-[10px] sm:text-xs text-gray-500 line-clamp-2 mb-2 flex-1">{service.description}</p>
+                <p className="text-[11.5px] sm:text-xs text-gray-500 line-clamp-2 mb-2 flex-1">{service.description}</p>
 
-                <div className="flex items-center gap-2 text-[9px] sm:text-[10px] text-gray-500 mb-2 flex-wrap">
+                <div className="flex items-center gap-2 text-[10.5px] sm:text-[11.5px] text-gray-500 mb-2 flex-wrap">
                     <div className="flex items-center gap-1">
                         <Clock size={10} />
                         <span>Est. {service.deliveryTime || '2-4 Days'}</span>
@@ -115,7 +115,7 @@ const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
                 {service.tags && service.tags.length > 0 && (
                     <div className="flex gap-1 flex-wrap mb-3">
                         {service.tags.slice(0, 3).map(tag => (
-                            <span key={tag} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[9px] font-medium rounded-full">
+                            <span key={tag} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10.5px] font-medium rounded-full">
                                 {tag}
                             </span>
                         ))}
@@ -126,14 +126,14 @@ const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
                     <button
                         type="button"
                         onClick={() => setShowDetails(true)}
-                        className="flex-1 py-1.5 sm:py-2 px-3 rounded-xl border border-gray-200 text-[10px] sm:text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+                        className="flex-1 py-1.5 sm:py-2 px-3 rounded-xl border border-gray-200 text-[11.5px] sm:text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
                     >
                         Details
                     </button>
                     <button
                         type="button"
                         onClick={handleAction}
-                        className="flex-[1.5] py-1.5 sm:py-2 px-3 rounded-xl bg-primary text-white text-[10px] sm:text-xs font-bold hover:bg-primary-dark shadow-sm transition-colors flex items-center justify-center gap-1 cursor-pointer active:scale-95"
+                        className="flex-[1.5] py-1.5 sm:py-2 px-3 rounded-xl bg-primary text-white text-[11.5px] sm:text-xs font-bold hover:bg-primary-dark shadow-sm transition-colors flex items-center justify-center gap-1 cursor-pointer active:scale-95"
                     >
                         {isGrouped ? (
                             <>Select Tailor <ArrowRight size={12} /></>
@@ -172,13 +172,13 @@ const CategoryCompareSection = ({ categories }) => {
                 {comparableCategories.length > 4 && (
                     <button 
                         onClick={() => setIsExpanded(!isExpanded)}
-                        className="text-[10px] font-bold text-primary flex items-center gap-0.5"
+                        className="text-[11.5px] font-bold text-primary flex items-center gap-0.5"
                     >
                         {isExpanded ? 'View Less' : 'View All'} <ArrowRight size={10} className={`transition-transform ${isExpanded ? '-rotate-90' : ''}`} />
                     </button>
                 )}
             </div>
-            <p className="text-[10px] text-gray-500 font-medium mb-3">See all tailors & their prices for each service type</p>
+            <p className="text-[11.5px] text-gray-500 font-medium mb-3">See all tailors & their prices for each service type</p>
             
             <div className={`transition-all duration-300 ${isExpanded ? 'grid grid-cols-3 sm:grid-cols-4 gap-3' : 'flex overflow-x-auto no-scrollbar gap-3 pb-2 -mx-4 px-4 md:mx-0 md:px-0 snap-x'}`}>
                 {comparableCategories.map(cat => (
@@ -195,10 +195,10 @@ const CategoryCompareSection = ({ categories }) => {
                                 onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/150x150/e6e8f0/843d9b?text=Cat'; }}
                             />
                         </div>
-                        <span className="text-[10px] sm:text-[11px] font-black text-gray-900 mb-1 line-clamp-1 w-full">
+                        <span className="text-[11.5px] sm:text-[12.5px] font-black text-gray-900 mb-1 line-clamp-1 w-full">
                             {cat.name}
                         </span>
-                        <div className="text-[9px] sm:text-[10px] font-bold text-primary bg-primary/10 px-1 py-0.5 rounded w-full line-clamp-1 text-center">
+                        <div className="text-[10.5px] sm:text-[11.5px] font-bold text-primary bg-primary/10 px-1 py-0.5 rounded w-full line-clamp-1 text-center">
                             {cat.minPrice != null && cat.maxPrice != null 
                                 ? `₹${cat.minPrice} - ₹${cat.maxPrice}` 
                                 : 'View Prices'}
@@ -586,7 +586,7 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
         return (
             <div className="p-12 flex flex-col items-center justify-center gap-3">
                 <Loader2 className="animate-spin text-primary" />
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Cataloging Services...</p>
+                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Cataloging Services...</p>
             </div>
         );
     }
@@ -601,7 +601,7 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
                             <Users size={16} />
                         </div>
                         <div className="min-w-0 flex-1">
-                            <span className="text-[8px] font-black text-primary uppercase tracking-wider block leading-none mb-0.5">
+                            <span className="text-[9.5px] font-black text-primary uppercase tracking-wider block leading-none mb-0.5">
                                 {isMultiItemLock ? 'Same tailor only' : 'Tailor Catalog'}
                             </span>
                             <h3 className="text-xs sm:text-sm font-black text-gray-900 truncate">
@@ -609,21 +609,21 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
                             </h3>
                             {isMultiItemLock ? (
                                 <div className="mt-2">
-                                    <p className="text-[9px] text-gray-500 font-medium">
+                                    <p className="text-[10.5px] text-gray-500 font-medium">
                                         Showing only this tailor — matching your basket
                                     </p>
                                     <div className="flex items-center gap-1.5 mt-2">
                                         <button
                                             type="button"
                                             onClick={handleResetBasketAndBrowseAll}
-                                            className="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                                            className="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-[11.5px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
                                         >
                                             Clear Basket & Browse All
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => navigate('/user/checkout/summary')}
-                                            className="px-3 py-1.5 bg-primary hover:bg-primary-dark text-white rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                                            className="px-3 py-1.5 bg-primary hover:bg-primary-dark text-white rounded-xl text-[11.5px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 flex items-center gap-1 cursor-pointer whitespace-nowrap"
                                         >
                                             View Basket <ArrowRight size={11} />
                                         </button>
@@ -633,13 +633,13 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
                                 <div className="flex items-center gap-1.5 mt-2">
                                     <button
                                         onClick={handleClearTailorFilter}
-                                        className="px-3 py-1.5 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                                        className="px-3 py-1.5 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 rounded-xl text-[11.5px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
                                     >
                                         Browse all
                                     </button>
                                     <button
                                         onClick={() => navigate('/user/tailors')}
-                                        className="px-3 py-1.5 bg-primary hover:bg-primary-dark text-white rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                                        className="px-3 py-1.5 bg-primary hover:bg-primary-dark text-white rounded-xl text-[11.5px] font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 flex items-center gap-1 cursor-pointer whitespace-nowrap"
                                     >
                                         Tailors <ArrowRight size={11} />
                                     </button>
@@ -662,7 +662,7 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
                         : (activeFilter === 'All' && !searchQuery ? 'All Services' : `Results for ${searchQuery ? '"' + searchQuery + '"' : activeFilter}`)}
                 </h2>
                 {!activeTailorId && activeFilter === 'All' && !searchQuery && (
-                    <div className="flex items-center gap-2 text-[10px] font-medium text-gray-500 relative">
+                    <div className="flex items-center gap-2 text-[11.5px] font-medium text-gray-500 relative">
                         <span>Sort by</span>
                         <button 
                             onClick={() => setIsSortOpen(!isSortOpen)}

@@ -42,7 +42,7 @@ const ProfileRow = ({ icon, label, subLabel, extra, to, onClick, danger }) => {
             </span>
             <span className="flex-1 min-w-0">
                 <span className={`block text-sm font-semibold leading-tight truncate ${danger ? 'text-rose-600' : 'text-gray-900'}`}>{label}</span>
-                {subLabel && <span className="block text-[11px] text-gray-500 mt-0.5 truncate">{subLabel}</span>}
+                {subLabel && <span className="block text-[12.5px] text-gray-500 mt-0.5 truncate">{subLabel}</span>}
             </span>
             {extra}
             <ChevronRight size={18} className={`shrink-0 ${danger ? 'text-rose-300' : 'text-gray-300'}`} />
@@ -301,7 +301,7 @@ const ProfileSettings = ({ page = null }) => {
                                     <Star size={22} className="text-amber-400 fill-amber-400" />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-semibold text-white/60 uppercase tracking-widest">Your Rating</p>
+                                    <p className="text-[11.5px] font-semibold text-white/60 uppercase tracking-widest">Your Rating</p>
                                     <p className="leading-none mt-1">
                                         <span className="text-2xl font-bold">{rating.toFixed(1)}</span>
                                         <span className="text-xs font-semibold text-amber-400 ml-1">/ 5.0</span>
@@ -310,7 +310,7 @@ const ProfileSettings = ({ page = null }) => {
                             </div>
                             <div className="text-right">
                                 <p className="text-xl font-bold leading-none">{total}</p>
-                                <p className="text-[10px] font-semibold text-white/60 uppercase tracking-widest mt-1">Total Reviews</p>
+                                <p className="text-[11.5px] font-semibold text-white/60 uppercase tracking-widest mt-1">Total Reviews</p>
                             </div>
                         </div>
 
@@ -339,7 +339,7 @@ const ProfileSettings = ({ page = null }) => {
                                                     )}
                                                     <div className="min-w-0">
                                                         <p className="text-sm font-semibold text-gray-900 truncate">{name}</p>
-                                                        <p className="text-[11px] text-gray-400">
+                                                        <p className="text-[12.5px] text-gray-400">
                                                             {new Date(review.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                                                         </p>
                                                     </div>
@@ -413,12 +413,12 @@ const ProfileSettings = ({ page = null }) => {
                                                     <Marker position={{ lat: Number(formData.latitude), lng: Number(formData.longitude) }} />
                                                 )}
                                             </GoogleMap>
-                                            <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-gray-600 shadow-sm pointer-events-none">Tap map to set location</div>
+                                            <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded text-[11.5px] font-bold text-gray-600 shadow-sm pointer-events-none">Tap map to set location</div>
                                         </div>
                                     </div>
                                 ) : (
                                     <div className="space-y-1">
-                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2 block mb-2">Shop Address</label>
+                                        <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-2 block mb-2">Shop Address</label>
                                         <input 
                                             className="w-full px-5 py-3.5 bg-gray-50 border border-gray-200 focus:border-primary rounded-2xl focus:outline-none focus:bg-white transition-all text-sm font-semibold text-gray-900"
                                             value={formData.address} 
@@ -429,7 +429,7 @@ const ProfileSettings = ({ page = null }) => {
                                 
                                 {formData.latitude && formData.longitude && (
                                     <div className="flex items-center gap-2 mt-2">
-                                        <span className="text-[9px] font-mono text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100 flex items-center gap-1.5">
+                                        <span className="text-[10.5px] font-mono text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100 flex items-center gap-1.5">
                                             <MapPin size={10} className="text-emerald-500" />
                                             GPS: {Number(formData.latitude).toFixed(5)}, {Number(formData.longitude).toFixed(5)}
                                         </span>
@@ -458,7 +458,7 @@ const ProfileSettings = ({ page = null }) => {
                                 <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">Current Address</p>
                                 <p className="text-sm font-medium text-gray-800">{formData.address}</p>
                                 {formData.latitude && formData.longitude && (
-                                    <p className="text-[10px] font-mono text-emerald-600 font-bold mt-2 flex items-center gap-1">
+                                    <p className="text-[11.5px] font-mono text-emerald-600 font-bold mt-2 flex items-center gap-1">
                                         <MapPin size={10} />
                                         GPS Logged
                                     </p>
@@ -488,7 +488,7 @@ const ProfileSettings = ({ page = null }) => {
                             <Button onClick={() => alert("Manage Devices dialog opened")} variant="secondary" className="text-xs py-3 border-gray-200">Manage Devices</Button>
                             <div className="p-3 bg-red-50 rounded-xl border border-red-100 flex items-start gap-2">
                                 <Shield size={16} className="text-red-500 shrink-0 mt-0.5" />
-                                <p className="text-[10px] text-red-700 leading-tight">Your data is fully encrypted. We never share your shop financials with third parties.</p>
+                                <p className="text-[11.5px] text-red-700 leading-tight">Your data is fully encrypted. We never share your shop financials with third parties.</p>
                             </div>
                         </div>
                     </div>
@@ -502,7 +502,7 @@ const ProfileSettings = ({ page = null }) => {
     const renderEditForm = () => (
                                 <form onSubmit={handleSave} className={`${page === 'edit' ? '' : 'mt-6 md:mt-8'} space-y-4 animate-in fade-in duration-300`}>
                                     <div className="space-y-1 mb-6">
-                                        <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2 block mb-2">Profile Image</label>
+                                        <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-2 block mb-2">Profile Image</label>
                                         <div className="w-fit">
                                             <ImageUploader
                                                 value={formData.profileImage === 'default_profile.png' ? null : formData.profileImage}
@@ -512,7 +512,7 @@ const ProfileSettings = ({ page = null }) => {
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="space-y-1">
-                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Shop Name</label>
+                                            <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-2">Shop Name</label>
                                             <input 
                                                 className="w-full px-5 py-3.5 bg-gray-50 border border-transparent focus:border-[#843D9B]/20 rounded-2xl focus:outline-none focus:bg-white transition-all text-sm font-black text-gray-900"
                                                 value={formData.shopName} 
@@ -520,7 +520,7 @@ const ProfileSettings = ({ page = null }) => {
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Owner Name</label>
+                                            <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-2">Owner Name</label>
                                             <input 
                                                 className="w-full px-5 py-3.5 bg-gray-50 border border-transparent focus:border-[#843D9B]/20 rounded-2xl focus:outline-none focus:bg-white transition-all text-sm font-black text-gray-900"
                                                 placeholder="Enter owner name (Letters only)"
@@ -532,7 +532,7 @@ const ProfileSettings = ({ page = null }) => {
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Email Address</label>
+                                            <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-2">Email Address</label>
                                             <input 
                                                 className="w-full px-5 py-3.5 bg-gray-50 border border-transparent focus:border-[#843D9B]/20 rounded-2xl focus:outline-none focus:bg-white transition-all text-sm font-black text-gray-900"
                                                 type="email" 
@@ -542,8 +542,8 @@ const ProfileSettings = ({ page = null }) => {
                                         </div>
                                         <div className="space-y-1">
                                             <div className="flex justify-between items-center ml-2">
-                                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Contact Number</label>
-                                                <span className="text-[9px] font-bold text-gray-400">{formData.phoneNumber?.length || 0}/10 digits</span>
+                                                <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Contact Number</label>
+                                                <span className="text-[10.5px] font-bold text-gray-400">{formData.phoneNumber?.length || 0}/10 digits</span>
                                             </div>
                                             <input 
                                                 className={`w-full px-5 py-3.5 bg-gray-50 border ${formData.phoneNumber && formData.phoneNumber.length > 0 && formData.phoneNumber.length < 10 ? 'border-rose-400 focus:border-rose-500' : 'border-transparent focus:border-[#843D9B]/20'} rounded-2xl focus:outline-none focus:bg-white transition-all text-sm font-black text-gray-900`}
@@ -557,18 +557,18 @@ const ProfileSettings = ({ page = null }) => {
                                                 }}
                                             />
                                             {formData.phoneNumber && formData.phoneNumber.length > 0 && formData.phoneNumber.length < 10 && (
-                                                <p className="text-[10px] text-rose-500 font-bold ml-2">Must be exactly 10 digits</p>
+                                                <p className="text-[11.5px] text-rose-500 font-bold ml-2">Must be exactly 10 digits</p>
                                             )}
                                         </div>
                                     </div>
                                     <div className="space-y-1">
                                         <div className="flex justify-between items-center ml-2">
-                                            <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Shop Address</label>
+                                            <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Shop Address</label>
                                             <button 
                                                 type="button"
                                                 onClick={handleAutoLocation}
                                                 disabled={isLocating}
-                                                className="flex items-center gap-1.5 px-3 py-1 bg-indigo-50 border border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest rounded-lg hover:bg-indigo-100 transition-all active:scale-[0.98] disabled:opacity-50"
+                                                className="flex items-center gap-1.5 px-3 py-1 bg-indigo-50 border border-primary/20 text-primary text-[10.5px] font-black uppercase tracking-widest rounded-lg hover:bg-indigo-100 transition-all active:scale-[0.98] disabled:opacity-50"
                                             >
                                                 {isLocating ? (
                                                     <div className="w-3 h-3 border-2 border-primary border-t-transparent animate-spin rounded-full" />
@@ -608,7 +608,7 @@ const ProfileSettings = ({ page = null }) => {
                                                             <Marker position={{ lat: Number(formData.latitude), lng: Number(formData.longitude) }} />
                                                         )}
                                                     </GoogleMap>
-                                                    <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-gray-600 shadow-sm pointer-events-none">Tap map to set location</div>
+                                                    <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded text-[11.5px] font-bold text-gray-600 shadow-sm pointer-events-none">Tap map to set location</div>
                                                 </div>
                                             </div>
                                         ) : (
@@ -624,14 +624,14 @@ const ProfileSettings = ({ page = null }) => {
                                         <button 
                                             type="button"
                                             onClick={closeEdit}
-                                            className="flex-1 py-4 bg-gray-100 text-gray-500 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-gray-200 transition-all"
+                                            className="flex-1 py-4 bg-gray-100 text-gray-500 rounded-2xl text-[11.5px] font-black uppercase tracking-widest hover:bg-gray-200 transition-all"
                                         >
                                             Cancel
                                         </button>
                                         <button 
                                             type="submit" 
                                             disabled={isSaving}
-                                            className="flex-[2] py-4 bg-[#843D9B] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-xl shadow-[#843D9B]/20 hover:bg-[#4E2460] transition-all"
+                                            className="flex-[2] py-4 bg-[#843D9B] text-white rounded-2xl text-[11.5px] font-black uppercase tracking-widest shadow-xl shadow-[#843D9B]/20 hover:bg-[#4E2460] transition-all"
                                         >
                                             {isSaving ? 'Saving Changes...' : 'Update Profile'}
                                         </button>
@@ -671,7 +671,7 @@ const ProfileSettings = ({ page = null }) => {
                 <button onClick={() => isEditing ? setIsEditing(false) : navigate(-1)} aria-label={isEditing ? 'Close' : 'Go back'} className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors">
                     {isEditing ? <X size={20} /> : <ArrowLeft size={21} />}
                 </button>
-                <h1 className="text-[17px] font-bold tracking-tight">
+                <h1 className="text-[18.5px] font-bold tracking-tight">
                     {isEditing ? 'Edit Profile' : 'Profile Settings'}
                 </h1>
             </div>
@@ -710,10 +710,10 @@ const ProfileSettings = ({ page = null }) => {
                                 <div className="text-center md:text-left">
                                     <h2 className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight leading-tight">{profile?.shopName || 'Luxury Stitches'}</h2>
                                     <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-2">
-                                        <span className="inline-flex items-center gap-1 bg-[#F5EDFA] text-[#843D9B] px-2.5 py-1 rounded-full text-[11px] font-semibold">
+                                        <span className="inline-flex items-center gap-1 bg-[#F5EDFA] text-[#843D9B] px-2.5 py-1 rounded-full text-[12.5px] font-semibold">
                                             <Shield size={12} /> Verified Partner
                                         </span>
-                                        <span className="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-[11px] font-semibold">
+                                        <span className="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full text-[12.5px] font-semibold">
                                             Premium Tier
                                         </span>
                                     </div>
@@ -725,14 +725,14 @@ const ProfileSettings = ({ page = null }) => {
                                     <div className="flex items-center gap-3 px-3.5 py-3 min-w-0">
                                         <span className="w-8 h-8 rounded-lg bg-[#F5EDFA] md:bg-white flex items-center justify-center text-[#843D9B] shrink-0"><Phone size={15} /></span>
                                         <div className="min-w-0">
-                                            <p className="text-[11px] text-gray-500 font-medium">Mobile Number</p>
+                                            <p className="text-[12.5px] text-gray-500 font-medium">Mobile Number</p>
                                             <p className="text-sm font-semibold text-gray-900 truncate">{formData.phoneNumber || 'Not provided'}</p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-3 px-3.5 py-3 min-w-0">
                                         <span className="w-8 h-8 rounded-lg bg-[#F5EDFA] md:bg-white flex items-center justify-center text-[#843D9B] shrink-0"><Mail size={15} /></span>
                                         <div className="min-w-0">
-                                            <p className="text-[11px] text-gray-500 font-medium">Email Access</p>
+                                            <p className="text-[12.5px] text-gray-500 font-medium">Email Access</p>
                                             <p className="text-sm font-semibold text-gray-900 truncate">{formData.email || 'Not provided'}</p>
                                         </div>
                                     </div>
@@ -746,13 +746,13 @@ const ProfileSettings = ({ page = null }) => {
                         
                         {/* Account Actions */}
                         <div>
-                            <h3 className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider px-1 mb-2">Quick Navigation</h3>
+                            <h3 className="text-[12.5px] font-semibold text-gray-400 uppercase tracking-wider px-1 mb-2">Quick Navigation</h3>
                             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden divide-y divide-gray-100">
                                 <ProfileRow
                                     icon={Wallet}
                                     label="Wallet & Payouts"
                                     subLabel="Check your balance"
-                                    extra={<span className="bg-green-50 text-[10px] font-semibold px-2.5 py-1 rounded-full text-green-600 border border-green-100 shrink-0">₹ 0</span>}
+                                    extra={<span className="bg-green-50 text-[11.5px] font-semibold px-2.5 py-1 rounded-full text-green-600 border border-green-100 shrink-0">₹ 0</span>}
                                     to="/partner/wallet"
                                 />
                                 {isSubEnabled && (
@@ -842,7 +842,7 @@ const ProfileSettings = ({ page = null }) => {
                         <div className="p-8 border-t border-gray-50">
                             <button 
                                 onClick={() => setActiveModal(null)} 
-                                className="w-full bg-[#843D9B] text-white rounded-2xl py-4 font-black uppercase tracking-widest text-[10px] shadow-xl shadow-[#843D9B]/20 active:scale-95 transition-all"
+                                className="w-full bg-[#843D9B] text-white rounded-2xl py-4 font-black uppercase tracking-widest text-[11.5px] shadow-xl shadow-[#843D9B]/20 active:scale-95 transition-all"
                             >
                                 {activeModal === 'reviews' ? 'Close' : 'Close Information'}
                             </button>
@@ -863,7 +863,7 @@ const ProfileSettings = ({ page = null }) => {
                             <p className="text-xs text-gray-500 leading-relaxed">This action is <span className="font-bold text-red-600">permanent</span> and cannot be undone. All your shop data, orders, and earnings history will be lost forever.</p>
                         </div>
                         <div>
-                            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5 block">Type DELETE to confirm</label>
+                            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-widest mb-1.5 block">Type DELETE to confirm</label>
                             <input
                                 type="text"
                                 value={deleteConfirmText}

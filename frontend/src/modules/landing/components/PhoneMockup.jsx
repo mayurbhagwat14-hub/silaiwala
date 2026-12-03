@@ -6,7 +6,7 @@ import { SANS } from './landingTokens';
 /* Illustrative Sewzella app screens rendered in HTML/CSS (sharp at any size, no image weight). */
 
 const StatusBar = ({ dark }) => (
-  <div className={`flex items-center justify-between px-6 pt-3 text-[10px] font-semibold ${dark ? 'text-white' : 'text-[#1A1523]'}`}>
+  <div className={`flex items-center justify-between px-6 pt-3 text-[11.5px] font-semibold ${dark ? 'text-white' : 'text-[#1A1523]'}`}>
     <span>9:41</span>
     <span className="flex items-center gap-1">
       <span className="flex items-end gap-[2px]">
@@ -26,8 +26,8 @@ const HomeScreen = () => (
     <StatusBar />
     <div className="flex items-center justify-between px-5 pt-4">
       <div>
-        <p className="text-[10px] font-medium text-[#6B6575]">Good evening</p>
-        <p className="text-[16px] font-semibold text-[#1A1523]" style={{ fontFamily: SANS }}>
+        <p className="text-[11.5px] font-medium text-[#6B6575]">Good evening</p>
+        <p className="text-[17.5px] font-semibold text-[#1A1523]" style={{ fontFamily: SANS }}>
           Hello, <span className="text-[#843D9B]">Aanya</span>
         </p>
       </div>
@@ -35,19 +35,19 @@ const HomeScreen = () => (
         <Bell size={14} className="text-[#843D9B]" />
       </span>
     </div>
-    <div className="mx-5 mt-3 flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-[10px] text-[#9A94A3] ring-1 ring-[#EDE5F3]">
+    <div className="mx-5 mt-3 flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-[11.5px] text-[#9A94A3] ring-1 ring-[#EDE5F3]">
       <Search size={12} /> Search styles, tailors, fabrics
     </div>
     <div className="relative mx-5 mt-3 h-[118px] overflow-hidden rounded-2xl bg-[#4A1560]">
       <img src="/landing/opt/womens-wear.jpg" alt="" loading="lazy" className="absolute right-0 top-0 h-full w-[55%] object-cover object-top" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#4A1560] via-[#4A1560]/85 to-transparent" />
       <div className="relative p-3.5">
-        <p className="text-[13px] font-semibold leading-tight text-white" style={{ fontFamily: SANS }}>
+        <p className="text-[14.5px] font-semibold leading-tight text-white" style={{ fontFamily: SANS }}>
           Design your
           <br />
           <span>dream outfit</span>
         </p>
-        <span className="mt-2.5 inline-block rounded-full bg-white px-2.5 py-1 text-[8.5px] font-bold text-[#843D9B]">Start stitching</span>
+        <span className="mt-2.5 inline-block rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#843D9B]">Start stitching</span>
       </div>
     </div>
     <div className="mt-3 grid grid-cols-4 gap-2 px-5">
@@ -59,16 +59,16 @@ const HomeScreen = () => (
       ].map(([label, src]) => (
         <div key={label} className="flex flex-col items-center gap-1">
           <img src={src} alt="" loading="lazy" className="h-11 w-11 rounded-full object-cover object-top ring-2 ring-white shadow" />
-          <span className="text-[8.5px] font-semibold text-[#3A3343]">{label}</span>
+          <span className="text-[10px] font-semibold text-[#3A3343]">{label}</span>
         </div>
       ))}
     </div>
     <div className="mx-5 mt-3 rounded-2xl bg-white p-3 ring-1 ring-[#EDE5F3]">
       <div className="flex items-center justify-between">
-        <p className="text-[10px] font-bold text-[#1A1523]">Active order</p>
-        <span className="rounded-full bg-[#F3E9F8] px-2 py-0.5 text-[8px] font-bold text-[#843D9B]">Stitching</span>
+        <p className="text-[11.5px] font-bold text-[#1A1523]">Active order</p>
+        <span className="rounded-full bg-[#F3E9F8] px-2 py-0.5 text-[9.5px] font-bold text-[#843D9B]">Stitching</span>
       </div>
-      <p className="mt-1 text-[9px] text-[#6B6575]">Bridal lehenga · Est. delivery 14 Dec</p>
+      <p className="mt-1 text-[10.5px] text-[#6B6575]">Bridal lehenga · Est. delivery 14 Dec</p>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#F3E9F8]">
         <div className="h-full w-[64%] rounded-full bg-gradient-to-r from-[#843D9B] to-[#B46CCB]" />
       </div>
@@ -80,7 +80,7 @@ const HomeScreen = () => (
         ['Orders', Package],
         ['Profile', User],
       ].map(([label, icon, active]) => (
-        <span key={label} className={`flex flex-col items-center gap-0.5 text-[8.5px] font-semibold ${active ? 'text-[#843D9B]' : 'text-[#9A94A3]'}`}>
+        <span key={label} className={`flex flex-col items-center gap-0.5 text-[10px] font-semibold ${active ? 'text-[#843D9B]' : 'text-[#9A94A3]'}`}>
           <Glyph icon={icon} size={14} strokeWidth={active ? 2.4 : 1.8} />
           {label}
         </span>
@@ -102,22 +102,22 @@ const TrackingScreen = () => (
     <div className="bg-gradient-to-b from-[#4A1560] to-[#843D9B] pb-5">
       <StatusBar dark />
       <div className="px-5 pt-4 text-white">
-        <p className="text-[9px] uppercase tracking-[0.16em] text-white/60">Order SZ-2481</p>
-        <p className="mt-0.5 text-[15px] font-semibold" style={{ fontFamily: SANS }}>Bridal Lehenga</p>
+        <p className="text-[10.5px] uppercase tracking-[0.16em] text-white/60">Order SZ-2481</p>
+        <p className="mt-0.5 text-[16.5px] font-semibold" style={{ fontFamily: SANS }}>Bridal Lehenga</p>
         <div className="mt-3 flex items-center gap-2 rounded-xl bg-white/10 p-2 ring-1 ring-white/15">
           <img src="/landing/opt/tailor-partner.jpg" alt="" loading="lazy" className="h-7 w-7 rounded-full object-cover" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[10px] font-semibold">Your tailor</p>
-            <p className="flex items-center gap-1 whitespace-nowrap text-[8.5px] text-white/70">
+            <p className="truncate text-[11.5px] font-semibold">Your tailor</p>
+            <p className="flex items-center gap-1 whitespace-nowrap text-[10px] text-white/70">
               <ShieldCheck size={9} /> Verified professional
             </p>
           </div>
-          <span className="rounded-full bg-white px-2 py-0.5 text-[8px] font-bold text-[#843D9B]">64%</span>
+          <span className="rounded-full bg-white px-2 py-0.5 text-[9.5px] font-bold text-[#843D9B]">64%</span>
         </div>
       </div>
     </div>
     <div className="-mt-3 flex-1 rounded-t-3xl bg-white px-5 pt-5">
-      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9A94A3]">Live progress</p>
+      <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#9A94A3]">Live progress</p>
       <ol className="relative mt-3 space-y-3.5">
         <span className="absolute left-[11px] top-2 bottom-2 w-px bg-[#EDE5F3]" />
         {TRACK_STEPS.map(({ label, icon, done, active }) => (
@@ -130,13 +130,13 @@ const TrackingScreen = () => (
               <Glyph icon={icon} size={11} strokeWidth={2.4} />
               {active && <span className="absolute inset-0 animate-ping rounded-full ring-2 ring-[#843D9B]/40" />}
             </span>
-            <span className={`text-[10.5px] ${done || active ? 'font-semibold text-[#1A1523]' : 'text-[#9A94A3]'}`}>{label}</span>
+            <span className={`text-[12px] ${done || active ? 'font-semibold text-[#1A1523]' : 'text-[#9A94A3]'}`}>{label}</span>
           </li>
         ))}
       </ol>
       <div className="mt-4 overflow-hidden rounded-2xl ring-1 ring-[#EDE5F3]">
         <img src="/landing/opt/artisan.jpg" alt="" loading="lazy" className="h-[70px] w-full object-cover" />
-        <p className="px-3 py-2 text-[9px] text-[#6B6575]">New photo from your tailor · 2h ago</p>
+        <p className="px-3 py-2 text-[10.5px] text-[#6B6575]">New photo from your tailor · 2h ago</p>
       </div>
     </div>
   </div>

@@ -43,7 +43,7 @@ const PaymentMethods = () => {
                 >
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[17px] font-bold tracking-tight">Payment Methods</h1>
+                <h1 className="text-[18.5px] font-bold tracking-tight">Payment Methods</h1>
             </div>
 
             <div className="max-w-lg mx-auto px-4 py-6 space-y-6">
@@ -60,7 +60,7 @@ const PaymentMethods = () => {
                 </div>
 
                 <div>
-                    <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">
+                    <h3 className="text-[12.5px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">
                         Available at checkout
                     </h3>
                     <div className="space-y-3">
@@ -76,7 +76,7 @@ const PaymentMethods = () => {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <p className="text-sm font-bold text-gray-900">{m.label}</p>
-                                        <p className="text-[11px] text-gray-500 mt-0.5">{m.detail}</p>
+                                        <p className="text-[12.5px] text-gray-500 mt-0.5">{m.detail}</p>
                                     </div>
                                 </div>
                             );
@@ -91,7 +91,7 @@ const PaymentMethods = () => {
                     <button
                         type="button"
                         onClick={() => toast.success('You can add payment details at checkout')}
-                        className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#843D9B] cursor-pointer"
+                        className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-black uppercase tracking-wider text-[#843D9B] cursor-pointer"
                     >
                         <Plus size={14} /> Add method at checkout
                     </button>

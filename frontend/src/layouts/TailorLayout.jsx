@@ -228,7 +228,7 @@ const TailorLayout = () => {
                             <h1 className="text-xl font-black text-white leading-none tracking-tight">
                                 {appName}
                             </h1>
-                            <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1">Partner Portal</p>
+                            <p className="text-[10.5px] text-gray-500 font-bold uppercase tracking-widest mt-1">Partner Portal</p>
                         </div>
                     </Link>
                 </div>
@@ -240,7 +240,7 @@ const TailorLayout = () => {
                             <Link
                                 key={item.path}
                                 to={item.path}
-                                className={`flex items-center gap-4 px-5 py-3.5 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all ${
+                                className={`flex items-center gap-4 px-5 py-3.5 rounded-2xl text-[12.5px] font-black uppercase tracking-widest transition-all ${
                                     isActive 
                                         ? 'bg-[#843D9B] text-white shadow-xl shadow-[#843D9B]/20' 
                                         : 'text-gray-500 hover:text-white hover:bg-white/5'
@@ -249,7 +249,7 @@ const TailorLayout = () => {
                                 {React.cloneElement(item.icon, { size: 18, strokeWidth: isActive ? 2.5 : 2 })}
                                 <span className="flex-1">{item.label}</span>
                                 {item.badge > 0 && (
-                                    <span className="h-5 min-w-[20px] px-1.5 bg-rose-500 rounded-full flex items-center justify-center text-[10px] font-black text-white shadow-lg shadow-rose-500/20">
+                                    <span className="h-5 min-w-[20px] px-1.5 bg-rose-500 rounded-full flex items-center justify-center text-[11.5px] font-black text-white shadow-lg shadow-rose-500/20">
                                         {item.badge > 99 ? '99+' : item.badge}
                                     </span>
                                 )}
@@ -275,11 +275,11 @@ const TailorLayout = () => {
                                 <p className="text-xs font-black text-white truncate">{user?.name || 'Partner'}</p>
                                 <div className="flex items-center gap-1.5 mt-0.5">
                                     <span className={`h-1.5 w-1.5 rounded-full ${status === 'APPROVED' ? 'bg-[#843D9B]' : 'bg-orange-400'} animate-pulse`}></span>
-                                    <span className="text-[8px] font-black uppercase text-gray-500 tracking-widest leading-none">{status}</span>
+                                    <span className="text-[9.5px] font-black uppercase text-gray-500 tracking-widest leading-none">{status}</span>
                                 </div>
                             </div>
                         </div>
-                        <Link to="/partner/settings" className="block w-full py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-[9px] font-black text-center text-gray-400 uppercase tracking-widest border border-white/5 transition-all">
+                        <Link to="/partner/settings" className="block w-full py-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-[10.5px] font-black text-center text-gray-400 uppercase tracking-widest border border-white/5 transition-all">
                             Manage Shop
                         </Link>
                     </div>
@@ -298,7 +298,7 @@ const TailorLayout = () => {
                             <h1 className="text-base font-bold text-white leading-none tracking-tight">
                                 {appName}
                             </h1>
-                            <p className="text-[11px] text-white/80 font-medium mt-1 leading-none">Tailor Partner</p>
+                            <p className="text-[12.5px] text-white/80 font-medium mt-1 leading-none">Tailor Partner</p>
                         </div>
                     </Link>
 
@@ -309,7 +309,7 @@ const TailorLayout = () => {
                         >
                             <Bell size={20} />
                             {unreadCount > 0 && (
-                                <span className="absolute top-0.5 right-0.5 h-4 min-w-[16px] px-1 bg-rose-500 rounded-full border-2 border-[#843D9B] flex items-center justify-center text-[8px] font-semibold text-white z-10">
+                                <span className="absolute top-0.5 right-0.5 h-4 min-w-[16px] px-1 bg-rose-500 rounded-full border-2 border-[#843D9B] flex items-center justify-center text-[9.5px] font-semibold text-white z-10">
                                     {unreadCount > 99 ? '99+' : unreadCount}
                                 </span>
                             )}
@@ -325,7 +325,7 @@ const TailorLayout = () => {
                     >
                         <div className="bg-[#843D9B] text-white px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 border border-white/20 backdrop-blur-md animate-fadeIn">
                             <RefreshCw size={15} className={`${isRefreshing || pullDistance >= 60 ? 'animate-spin' : ''}`} />
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider">
+                            <span className="text-[11.5px] font-extrabold uppercase tracking-wider">
                                 {isRefreshing ? 'Refreshing Page...' : pullDistance >= 60 ? 'Release to Refresh' : 'Pull Down to Refresh'}
                             </span>
                         </div>
@@ -397,7 +397,7 @@ const TailorLayout = () => {
                                 >
                                     <div className="relative flex items-center justify-center">
                                         {item.badge > 0 && (
-                                            <span className="absolute -top-1.5 -right-2 h-[14px] min-w-[14px] px-1 bg-rose-500 rounded-full border-[1.5px] border-white flex items-center justify-center text-[8px] font-semibold text-white z-10">
+                                            <span className="absolute -top-1.5 -right-2 h-[14px] min-w-[14px] px-1 bg-rose-500 rounded-full border-[1.5px] border-white flex items-center justify-center text-[9.5px] font-semibold text-white z-10">
                                                 {item.badge > 99 ? '99+' : item.badge}
                                             </span>
                                         )}
@@ -406,7 +406,7 @@ const TailorLayout = () => {
                                             strokeWidth: isActive ? 2 : 1.75
                                         })}
                                     </div>
-                                    <span className="text-[11px] font-semibold leading-none whitespace-nowrap">
+                                    <span className="text-[12.5px] font-semibold leading-none whitespace-nowrap">
                                         {item.mobileLabel || item.label}
                                     </span>
                                 </Link>

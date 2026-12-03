@@ -124,10 +124,10 @@ const DeliveryLogin = () => {
 
             {/* Title & Subtitle */}
             <div className="text-center mb-6 w-full">
-                <h1 className="text-2xl sm:text-[26px] font-bold text-white tracking-tight mb-1">
+                <h1 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight mb-1">
                     Delivery Partner Sign In
                 </h1>
-                <p className="text-xs sm:text-[13px] font-medium text-white/80 max-w-[280px] mx-auto leading-relaxed">
+                <p className="text-xs sm:text-[14.5px] font-medium text-white/80 max-w-[280px] mx-auto leading-relaxed">
                     {loginMethod === 'otp' && otpSent ? 'Enter the OTP sent to your number' : 'Welcome back! Login to your delivery partner account'}
                 </p>
             </div>

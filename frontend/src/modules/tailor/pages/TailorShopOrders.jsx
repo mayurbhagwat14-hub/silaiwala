@@ -207,16 +207,16 @@ const TailorShopOrders = () => {
                                 <div className="flex justify-between items-start gap-3">
                                     <div className="space-y-1">
                                         <div className="flex items-center gap-2">
-                                            <span className="text-[11px] font-black text-primary uppercase tracking-wider">
+                                            <span className="text-[12.5px] font-black text-primary uppercase tracking-wider">
                                                 #{order.orderId}
                                             </span>
                                             {isUrgent && (
-                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-100 text-red-700 border border-red-200 rounded-full text-[9px] font-black uppercase">
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-100 text-red-700 border border-red-200 rounded-full text-[10.5px] font-black uppercase">
                                                     <AlertTriangle size={10} /> Urgent
                                                 </span>
                                             )}
                                             {order.stitchingPackage && (
-                                                <span className="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-100 rounded-full text-[9px] font-bold uppercase tracking-wider">
+                                                <span className="px-2 py-0.5 bg-purple-50 text-purple-700 border border-purple-100 rounded-full text-[10.5px] font-bold uppercase tracking-wider">
                                                     {order.stitchingPackage}
                                                 </span>
                                             )}
@@ -229,7 +229,7 @@ const TailorShopOrders = () => {
                                         </p>
 
                                         {order.expectedCompletionDate && (
-                                            <p className="text-[11px] text-gray-500 flex items-center gap-1.5 pt-0.5">
+                                            <p className="text-[12.5px] text-gray-500 flex items-center gap-1.5 pt-0.5">
                                                 <Calendar size={12} className="text-primary" />
                                                 Due: <span className="font-bold text-gray-700">{new Date(order.expectedCompletionDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                                             </p>
@@ -238,7 +238,7 @@ const TailorShopOrders = () => {
 
                                     <div className="flex flex-col items-end gap-2">
                                         <span
-                                            className={`px-2.5 py-1 rounded-lg text-[10px] font-black border uppercase tracking-wider ${offlineStatusStyle(order.status)}`}
+                                            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-black border uppercase tracking-wider ${offlineStatusStyle(order.status)}`}
                                         >
                                             {getOfflineStatusLabel(order.status)}
                                         </span>
@@ -264,11 +264,11 @@ const TailorShopOrders = () => {
                                     <span className="text-xs font-black text-primary uppercase tracking-wider">
                                         #{selected.orderId}
                                     </span>
-                                    <span className={`px-2 py-0.5 rounded-lg text-[9px] font-black border uppercase ${offlineStatusStyle(selected.status)}`}>
+                                    <span className={`px-2 py-0.5 rounded-lg text-[10.5px] font-black border uppercase ${offlineStatusStyle(selected.status)}`}>
                                         {getOfflineStatusLabel(selected.status)}
                                     </span>
                                     {selected.priority === 'urgent' && (
-                                        <span className="px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-[9px] font-black uppercase">
+                                        <span className="px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-[10.5px] font-black uppercase">
                                             Urgent
                                         </span>
                                     )}
@@ -289,11 +289,11 @@ const TailorShopOrders = () => {
                             {/* Customer Contact Card */}
                             <div className="bg-purple-50/50 border border-purple-100 rounded-2xl p-4 flex items-center justify-between gap-3">
                                 <div>
-                                    <p className="text-[10px] font-bold uppercase tracking-wider text-purple-600">Customer Details</p>
+                                    <p className="text-[11.5px] font-bold uppercase tracking-wider text-purple-600">Customer Details</p>
                                     <p className="text-sm font-black text-gray-900 mt-0.5">{selected.offlineCustomer?.name || 'Walk-in Customer'}</p>
                                     <p className="text-xs text-gray-600 font-medium">{selected.offlineCustomer?.phone || 'No phone provided'}</p>
                                     {selected.offlineCustomer?.address && (
-                                        <p className="text-[11px] text-gray-500 mt-1">{selected.offlineCustomer.address}</p>
+                                        <p className="text-[12.5px] text-gray-500 mt-1">{selected.offlineCustomer.address}</p>
                                     )}
                                 </div>
                                 {selected.offlineCustomer?.phone && (
@@ -357,7 +357,7 @@ const TailorShopOrders = () => {
                                     <h3 className="text-xs font-black uppercase tracking-wider text-gray-900 flex items-center gap-1.5">
                                         <Ruler size={15} className="text-primary" /> Body Measurements
                                     </h3>
-                                    <span className="text-[10px] font-bold text-gray-500 uppercase">
+                                    <span className="text-[11.5px] font-bold text-gray-500 uppercase">
                                         Unit: <strong className="text-primary">{selected.measurementUnit || 'inches'}</strong>
                                     </span>
                                 </div>
@@ -374,7 +374,7 @@ const TailorShopOrders = () => {
                                 {/* Measurement Reference Photos */}
                                 {selected.measurementPhotos && selected.measurementPhotos.length > 0 && (
                                     <div className="space-y-2 pt-2">
-                                        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500">Reference Photos</p>
+                                        <p className="text-[11.5px] font-bold uppercase tracking-wider text-gray-500">Reference Photos</p>
                                         <div className="grid grid-cols-3 gap-2">
                                             {selected.measurementPhotos.map((photo, i) => (
                                                 <a key={i} href={photo} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden border border-gray-200 aspect-square">
@@ -449,14 +449,14 @@ const TailorShopOrders = () => {
                                             <span className="flex items-center gap-1.5">
                                                 <Sparkles size={15} className="text-primary" /> Style Add-ons & Customizations
                                             </span>
-                                            <span className="text-[9px] font-black uppercase bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md">
+                                            <span className="text-[10.5px] font-black uppercase bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md">
                                                 {addons.length + custEntries.length} Specs
                                             </span>
                                         </h3>
 
                                         {addons.length > 0 && (
                                             <div className="space-y-1.5">
-                                                <p className="text-[10px] font-black text-indigo-700 uppercase tracking-wider">Style Add-ons</p>
+                                                <p className="text-[11.5px] font-black text-indigo-700 uppercase tracking-wider">Style Add-ons</p>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                                     {addons.map((addon, i) => {
                                                         const img = addon.image || addon.refImage;
@@ -482,7 +482,7 @@ const TailorShopOrders = () => {
                                                                         )}
                                                                     </div>
                                                                     {addon.category && (
-                                                                        <span className="text-[9px] text-gray-500 capitalize">{addon.category}</span>
+                                                                        <span className="text-[10.5px] text-gray-500 capitalize">{addon.category}</span>
                                                                     )}
                                                                 </div>
                                                             </div>
@@ -494,21 +494,21 @@ const TailorShopOrders = () => {
 
                                         {custEntries.length > 0 && (
                                             <div className="space-y-1.5">
-                                                <p className="text-[10px] font-black text-purple-700 uppercase tracking-wider">Garment Customizations</p>
+                                                <p className="text-[11.5px] font-black text-purple-700 uppercase tracking-wider">Garment Customizations</p>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                                     {custEntries.map((cust) => (
                                                         <div key={cust.key} className="p-3 bg-purple-50/60 rounded-xl border border-purple-100 flex flex-col justify-between gap-1.5">
                                                             <div>
                                                                 <div className="flex justify-between items-center text-xs font-bold">
-                                                                    <span className="text-gray-500 uppercase text-[9px] font-black">{cust.label}:</span>
+                                                                    <span className="text-gray-500 uppercase text-[10.5px] font-black">{cust.label}:</span>
                                                                     <span className="text-gray-900 font-black">{cust.name}</span>
                                                                     {cust.price > 0 && <span className="text-primary font-black text-xs">+₹{cust.price}</span>}
                                                                 </div>
                                                                 {cust.description && (
-                                                                    <p className="text-[10px] text-gray-500 italic mt-0.5">{cust.description}</p>
+                                                                    <p className="text-[11.5px] text-gray-500 italic mt-0.5">{cust.description}</p>
                                                                 )}
                                                                 {cust.notes && (
-                                                                    <div className="mt-1.5 px-2 py-1 bg-amber-50 border border-amber-200/70 rounded-lg text-amber-900 text-[10px] font-medium flex items-start gap-1">
+                                                                    <div className="mt-1.5 px-2 py-1 bg-amber-50 border border-amber-200/70 rounded-lg text-amber-900 text-[11.5px] font-medium flex items-start gap-1">
                                                                         <span className="font-bold text-amber-700 shrink-0">📌 Note:</span>
                                                                         <span className="break-words">{cust.notes}</span>
                                                                     </div>

@@ -92,7 +92,7 @@ const TrackingTimeline = ({ states = [], currentIndex = 0 }) => {
                                                 {state.label}
                                             </h4>
                                             <p className={cn(
-                                                "text-[10px] sm:text-[11px] font-medium leading-tight mt-0.5 truncate",
+                                                "text-[11.5px] sm:text-[12.5px] font-medium leading-tight mt-0.5 truncate",
                                                 isCompleted && "text-emerald-600 font-semibold",
                                                 isCurrent && "text-gray-500",
                                                 isFuture && "text-gray-300"
@@ -105,7 +105,7 @@ const TrackingTimeline = ({ states = [], currentIndex = 0 }) => {
                                     {/* Right Timestamp & Expand Toggle */}
                                     <div className="flex items-center gap-2 shrink-0">
                                         <span className={cn(
-                                            "text-[10px] sm:text-xs font-bold",
+                                            "text-[11.5px] sm:text-xs font-bold",
                                             isCompleted && "text-emerald-600 font-extrabold",
                                             isCurrent && "text-[#843D9B]",
                                             isFuture && "text-gray-300"
@@ -147,7 +147,7 @@ const TrackingTimeline = ({ states = [], currentIndex = 0 }) => {
                                         isCompleted ? "bg-emerald-50/50 border-emerald-100" : "bg-gray-50/80 border-gray-100"
                                     )}>
                                         {state.subEvents.map((event, idx) => (
-                                            <div key={idx} className="flex items-start justify-between gap-3 text-[10px] sm:text-[11px]">
+                                            <div key={idx} className="flex items-start justify-between gap-3 text-[11.5px] sm:text-[12.5px]">
                                                 <div className="flex items-start gap-2 flex-1 min-w-0">
                                                     <span className={cn(
                                                         "w-1.5 h-1.5 rounded-full mt-1.5 shrink-0",
@@ -158,7 +158,7 @@ const TrackingTimeline = ({ states = [], currentIndex = 0 }) => {
                                                     </span>
                                                 </div>
                                                 <span className={cn(
-                                                    "font-bold shrink-0 text-[10px]",
+                                                    "font-bold shrink-0 text-[11.5px]",
                                                     isCompleted ? "text-emerald-700" : "text-[#843D9B]"
                                                 )}>
                                                     {event.time}

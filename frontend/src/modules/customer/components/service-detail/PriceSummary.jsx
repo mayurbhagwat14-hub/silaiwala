@@ -44,12 +44,12 @@ const PriceSummary = ({ basePrice, deliveryPrice, fabricPrice = 0, deliveryDays,
 
             <div className="flex items-center justify-between md:flex-col md:items-stretch md:gap-4">
                 <div>
-                    <p className="text-[10px] text-gray-500 md:hidden">Total Amount</p>
+                    <p className="text-[11.5px] text-gray-500 md:hidden">Total Amount</p>
                     <div className="flex items-baseline gap-1">
                         <span className="text-xl font-bold text-gray-900">₹{grandTotal}</span>
                         <span className="text-xs text-gray-400 font-medium line-through md:hidden">₹{grandTotal + 200}</span>
                     </div>
-                    <p className="text-[10px] text-green-600 font-medium flex items-center gap-1 mt-0.5 md:justify-center">
+                    <p className="text-[11.5px] text-green-600 font-medium flex items-center gap-1 mt-0.5 md:justify-center">
                         <Info size={10} />
                         Get it by {dateString}
                     </p>

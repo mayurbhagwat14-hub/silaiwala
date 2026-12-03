@@ -109,7 +109,7 @@ const MyRoutes = () => {
                     </div>
 
                     <div>
-                        <h2 className="mb-2 text-[15px] font-bold">Today's Route <span className="font-medium text-gray-500">({stops.length} {stops.length === 1 ? 'Stop' : 'Stops'})</span></h2>
+                        <h2 className="mb-2 text-[16.5px] font-bold">Today's Route <span className="font-medium text-gray-500">({stops.length} {stops.length === 1 ? 'Stop' : 'Stops'})</span></h2>
                         {stops.length === 0 ? (
                             <EmptyState icon={RouteIcon} title="No stops right now" subtitle="Accepted tasks will appear here in order." />
                         ) : (
@@ -121,12 +121,12 @@ const MyRoutes = () => {
                                         onClick={() => navigate(`/delivery/orders/${s.task.orderId || s.task._id}`)}
                                         className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[#FBF7FD]"
                                     >
-                                        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold text-white ${s.type === 'pickup' ? 'bg-[#6A2A8C]' : 'bg-emerald-600'}`}>{i + 1}</span>
+                                        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13.5px] font-bold text-white ${s.type === 'pickup' ? 'bg-[#6A2A8C]' : 'bg-emerald-600'}`}>{i + 1}</span>
                                         <span className="min-w-0 flex-1">
-                                            <span className="block truncate text-[14px] font-semibold">{s.name}</span>
-                                            <span className="block truncate text-[12px] text-gray-500">#{shortOrderId(s.task)} · {area(s.address)}</span>
+                                            <span className="block truncate text-[15.5px] font-semibold">{s.name}</span>
+                                            <span className="block truncate text-[13.5px] text-gray-500">#{shortOrderId(s.task)} · {area(s.address)}</span>
                                         </span>
-                                        <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${s.type === 'pickup' ? 'bg-[#EEE2F6] text-[#6A2A8C]' : 'bg-emerald-50 text-emerald-600'}`}>
+                                        <span className={`rounded-full px-2.5 py-1 text-[12.5px] font-semibold ${s.type === 'pickup' ? 'bg-[#EEE2F6] text-[#6A2A8C]' : 'bg-emerald-50 text-emerald-600'}`}>
                                             {s.type === 'pickup' ? 'Pickup' : 'Deliver'}
                                         </span>
                                         <ChevronRight size={16} className="shrink-0 text-gray-400" />
@@ -139,7 +139,7 @@ const MyRoutes = () => {
                                 href={googleNavUrl(stops[0]) || undefined}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] py-3.5 text-[14px] font-semibold text-white"
+                                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] py-3.5 text-[15.5px] font-semibold text-white"
                             >
                                 Navigate to next stop
                             </a>

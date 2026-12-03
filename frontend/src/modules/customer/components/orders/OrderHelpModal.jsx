@@ -93,7 +93,7 @@ const OrderHelpModal = ({ isOpen, onClose, order, settings }) => {
                         <div>
                             <div className="flex items-center gap-2">
                                 <h2 className="text-lg sm:text-xl font-black tracking-tight text-white">Need Help?</h2>
-                                <span className="text-[10px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full text-purple-100 border border-white/10">
+                                <span className="text-[11.5px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full text-purple-100 border border-white/10">
                                     Support
                                 </span>
                             </div>
@@ -126,7 +126,7 @@ const OrderHelpModal = ({ isOpen, onClose, order, settings }) => {
                                             <h3 className="text-xs font-black uppercase tracking-wider text-gray-900">
                                                 Support Helpline
                                             </h3>
-                                            <span className="flex items-center gap-1 text-[9px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">
+                                            <span className="flex items-center gap-1 text-[10.5px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">
                                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                                 Active
                                             </span>
@@ -237,7 +237,7 @@ const OrderHelpModal = ({ isOpen, onClose, order, settings }) => {
                                         <p className="text-xs font-bold text-gray-900 leading-tight">
                                             Chat about this Order
                                         </p>
-                                        <p className="text-[11px] text-gray-500 font-medium mt-0.5">
+                                        <p className="text-[12.5px] text-gray-500 font-medium mt-0.5">
                                             Direct message with tailor & delivery team
                                         </p>
                                     </div>
@@ -264,7 +264,7 @@ const OrderHelpModal = ({ isOpen, onClose, order, settings }) => {
                     </div>
 
                     {/* Common Assistance Info Footer */}
-                    <div className="bg-gray-50 rounded-2xl p-3.5 border border-gray-100 flex items-start gap-2.5 text-[11px] text-gray-500">
+                    <div className="bg-gray-50 rounded-2xl p-3.5 border border-gray-100 flex items-start gap-2.5 text-[12.5px] text-gray-500">
                         <Clock size={15} className="text-gray-400 shrink-0 mt-0.5" />
                         <div>
                             <span className="font-bold text-gray-700">Response Hours: </span>

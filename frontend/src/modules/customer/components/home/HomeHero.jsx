@@ -95,17 +95,17 @@ const HomeHero = () => {
                         <div className="relative flex h-full w-[60%] flex-col justify-center pl-4 pr-1 sm:w-[55%] sm:pl-7">
                             {slide.badge && (
                                 <p
-                                    className="line-clamp-1 text-[21px] font-medium italic leading-tight text-[#1A1523] sm:text-[28px]"
+                                    className="line-clamp-1 text-[23px] font-medium italic leading-tight text-[#1A1523] sm:text-[30px]"
                                     style={{ fontFamily: SERIF }}
                                 >
                                     {slide.badge}
                                 </p>
                             )}
-                            <h2 className="line-clamp-2 text-[22px] font-extrabold italic leading-[1.1] text-[#1A1523] sm:text-[30px]">
+                            <h2 className="line-clamp-2 text-[24px] font-extrabold italic leading-[1.1] text-[#1A1523] sm:text-[32px]">
                                 {slide.title}
                             </h2>
                             {slide.subtitle && (
-                                <p className="mt-1.5 line-clamp-2 text-[10px] font-semibold leading-snug text-[#2A1F33] sm:text-[12px]">
+                                <p className="mt-1.5 line-clamp-2 text-[11.5px] font-semibold leading-snug text-[#2A1F33] sm:text-[13.5px]">
                                     {slide.subtitle}
                                 </p>
                             )}
@@ -113,7 +113,7 @@ const HomeHero = () => {
                             <button
                                 type="button"
                                 onClick={() => navigate('/user/services')}
-                                className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-4 py-2 text-[12.5px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(90,26,120,0.9)] transition-transform active:scale-95 sm:px-5 sm:py-2.5 sm:text-[13.5px]"
+                                className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-4 py-2 text-[14px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(90,26,120,0.9)] transition-transform active:scale-95 sm:px-5 sm:py-2.5 sm:text-[15px]"
                             >
                                 Book a Service <ArrowRight size={15} />
                             </button>
@@ -125,7 +125,7 @@ const HomeHero = () => {
                                         className={`flex flex-col items-center px-2 text-center first:pl-0 ${i > 0 ? 'border-l border-[#D3BDE0]' : ''}`}
                                     >
                                         <FeatureIcon size={16} strokeWidth={1.8} className="text-[#5A1A78]" />
-                                        <span className="mt-1 whitespace-pre-line text-[7.5px] font-semibold leading-tight text-[#2A1F33] sm:text-[9.5px]">
+                                        <span className="mt-1 whitespace-pre-line text-[9px] font-semibold leading-tight text-[#2A1F33] sm:text-[11px]">
                                             {label}
                                         </span>
                                     </div>

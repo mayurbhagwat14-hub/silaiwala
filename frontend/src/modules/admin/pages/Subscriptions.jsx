@@ -291,7 +291,7 @@ const AdminSubscriptions = () => {
                             <div>
                                 <div className="flex items-center gap-2 flex-wrap">
                                     <h3 className="text-sm font-black text-gray-900">Customer VIP Membership</h3>
-                                    <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
+                                    <span className={`text-[10.5px] font-black uppercase px-2 py-0.5 rounded-full ${
                                         subConfig.customerMembershipEnabled
                                             ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
                                             : 'bg-gray-200 text-gray-600 border border-gray-300'
@@ -344,7 +344,7 @@ const AdminSubscriptions = () => {
                             <div>
                                 <div className="flex items-center gap-2 flex-wrap">
                                     <h3 className="text-sm font-black text-gray-900">Tailor Partner Subscriptions</h3>
-                                    <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${
+                                    <span className={`text-[10.5px] font-black uppercase px-2 py-0.5 rounded-full ${
                                         subConfig.tailorSubscriptionEnabled
                                             ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
                                             : 'bg-gray-200 text-gray-600 border border-gray-300'
@@ -491,7 +491,7 @@ const AdminSubscriptions = () => {
                                         </>
                                     )}
                                 </div>
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mt-2">
+                                <p className="text-[11.5px] font-bold uppercase tracking-wider text-gray-400 mt-2">
                                     {plan.audience === 'customer' ? 'Customer VIP Club' : 'Tailor · Razorpay'}
                                 </p>
                                 {plan.description && (
@@ -503,22 +503,22 @@ const AdminSubscriptions = () => {
                                 {plan.audience === 'customer' ? (
                                     <div className="grid grid-cols-2 gap-3 mb-6">
                                         <div className="bg-emerald-50/60 p-3 rounded-xl border border-emerald-100">
-                                            <p className="text-[10px] uppercase tracking-wider font-bold text-emerald-800 mb-0.5">Delivery Perk</p>
+                                            <p className="text-[11.5px] uppercase tracking-wider font-bold text-emerald-800 mb-0.5">Delivery Perk</p>
                                             <p className="font-bold text-emerald-900 text-xs">{plan.freeDelivery ? '✨ Free Delivery' : 'Standard'}</p>
                                         </div>
                                         <div className="bg-purple-50/60 p-3 rounded-xl border border-purple-100">
-                                            <p className="text-[10px] uppercase tracking-wider font-bold text-purple-800 mb-0.5">Stitching Discount</p>
+                                            <p className="text-[11.5px] uppercase tracking-wider font-bold text-purple-800 mb-0.5">Stitching Discount</p>
                                             <p className="font-bold text-purple-900 text-xs">{plan.discountPercentage ? `${plan.discountPercentage}% Off` : 'None'}</p>
                                         </div>
                                     </div>
                                 ) : (
                                     <div className="grid grid-cols-2 gap-4 mb-6">
                                         <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                                            <p className="text-[10px] uppercase tracking-wider font-bold text-gray-500 mb-1">Commission</p>
+                                            <p className="text-[11.5px] uppercase tracking-wider font-bold text-gray-500 mb-1">Commission</p>
                                             <p className="font-semibold text-gray-900 text-sm">{plan.commissionRange}</p>
                                         </div>
                                         <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                                            <p className="text-[10px] uppercase tracking-wider font-bold text-gray-500 mb-1">Order Limit</p>
+                                            <p className="text-[11.5px] uppercase tracking-wider font-bold text-gray-500 mb-1">Order Limit</p>
                                             <p className="font-semibold text-gray-900 text-sm">{plan.maxOrdersPerMonth === -1 ? 'Unlimited' : `${plan.maxOrdersPerMonth}/mo`}</p>
                                         </div>
                                     </div>
@@ -586,7 +586,7 @@ const AdminSubscriptions = () => {
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
-                                <thead className="bg-gray-50 text-[10px] uppercase tracking-wider text-gray-400 border-b border-gray-100 font-bold">
+                                <thead className="bg-gray-50 text-[11.5px] uppercase tracking-wider text-gray-400 border-b border-gray-100 font-bold">
                                     <tr>
                                         <th className="px-6 py-4">Tailor / Shop</th>
                                         <th className="px-6 py-4">Active Plan</th>
@@ -625,7 +625,7 @@ const AdminSubscriptions = () => {
                                                 </td>
                                                 <td className="px-6 py-4">
                                                     <p className="font-black text-gray-900">{plan.price === 0 ? 'Free' : `₹${plan.price}`}</p>
-                                                    <p className="text-[10px] text-gray-400 font-bold uppercase">{plan.billingCycle || 'Monthly'}</p>
+                                                    <p className="text-[11.5px] text-gray-400 font-bold uppercase">{plan.billingCycle || 'Monthly'}</p>
                                                 </td>
                                                 <td className="px-6 py-4">
                                                     <span className="text-xs font-bold text-gray-700">
@@ -639,7 +639,7 @@ const AdminSubscriptions = () => {
                                                                 <Calendar size={12} className="text-gray-400" />
                                                                 {expiry.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                                                             </p>
-                                                            <p className={`text-[10px] font-black mt-0.5 ${isExpired ? 'text-rose-600' : daysLeft <= 5 ? 'text-amber-600' : 'text-emerald-600'}`}>
+                                                            <p className={`text-[11.5px] font-black mt-0.5 ${isExpired ? 'text-rose-600' : daysLeft <= 5 ? 'text-amber-600' : 'text-emerald-600'}`}>
                                                                 {isExpired ? 'Expired' : `${daysLeft} days remaining`}
                                                             </p>
                                                         </div>
@@ -649,11 +649,11 @@ const AdminSubscriptions = () => {
                                                 </td>
                                                 <td className="px-6 py-4">
                                                     {isExpired ? (
-                                                        <span className="px-2.5 py-1 bg-rose-50 text-rose-700 border border-rose-100 text-[10px] font-black rounded-lg uppercase tracking-wider">
+                                                        <span className="px-2.5 py-1 bg-rose-50 text-rose-700 border border-rose-100 text-[11.5px] font-black rounded-lg uppercase tracking-wider">
                                                             Expired
                                                         </span>
                                                     ) : (
-                                                        <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 text-[10px] font-black rounded-lg uppercase tracking-wider">
+                                                        <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 text-[11.5px] font-black rounded-lg uppercase tracking-wider">
                                                             Active
                                                         </span>
                                                     )}

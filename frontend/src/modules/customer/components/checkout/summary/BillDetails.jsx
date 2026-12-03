@@ -5,7 +5,7 @@ import { splitAdvanceRemaining } from '../../../../../utils/checkoutBilling';
 const inr = (n) => `₹${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
 
 const Row = ({ label, sub, value, valueClassName = 'text-[#1A1523]', labelClassName = 'text-[#2A1F33]' }) => (
-    <div className="flex items-start justify-between gap-3 border-b border-dashed border-[#EFE4F5] py-2 text-[13px] last:border-b-0">
+    <div className="flex items-start justify-between gap-3 border-b border-dashed border-[#EFE4F5] py-2 text-[14.5px] last:border-b-0">
         <div className={`min-w-0 flex-1 break-words ${labelClassName}`}>
             {label}
             {sub}
@@ -72,7 +72,7 @@ const BillDetails = ({ pricing, advancePercentage = 30, baseLabel = 'Stitching C
         <section id="price-breakdown" className="scroll-mt-28 rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
             <div className="mb-2 flex items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]"><CreditCard size={18} strokeWidth={1.9} /></span>
-                <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Price Breakdown</h3>
+                <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Price Breakdown</h3>
             </div>
 
             <div>
@@ -96,11 +96,11 @@ const BillDetails = ({ pricing, advancePercentage = 30, baseLabel = 'Stitching C
                 <Row
                     label="Delivery"
                     sub={freeDeliveryApplied && minOrder > 0
-                        ? <p className="mt-0.5 text-[11px] text-emerald-600">Free on orders {inr(minOrder)} &amp; above</p>
+                        ? <p className="mt-0.5 text-[12.5px] text-emerald-600">Free on orders {inr(minOrder)} &amp; above</p>
                         : freeDeliveryApplied && isMembershipPerkApplied
-                            ? <p className="mt-0.5 text-[11px] text-emerald-600">Free with your membership</p>
+                            ? <p className="mt-0.5 text-[12.5px] text-emerald-600">Free with your membership</p>
                             : (!freeDeliveryApplied && minOrder > 0)
-                                ? <p className="mt-0.5 text-[11px] text-gray-400">Free on orders {inr(minOrder)} &amp; above</p>
+                                ? <p className="mt-0.5 text-[12.5px] text-gray-400">Free on orders {inr(minOrder)} &amp; above</p>
                                 : null}
                     value={delivery > 0 ? inr(delivery) : 'FREE'}
                     valueClassName={delivery > 0 ? 'text-[#1A1523]' : 'font-bold text-emerald-600'}
@@ -111,12 +111,12 @@ const BillDetails = ({ pricing, advancePercentage = 30, baseLabel = 'Stitching C
             </div>
 
             <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#F8F1FB] to-[#F1E4F7] px-3.5 py-3 ring-1 ring-[#EADBF2]">
-                <span className="text-[15px] font-bold text-[#5A1A78]">Total Payable</span>
-                <span className="text-[19px] font-extrabold text-[#5A1A78]">{inr(finalTotal)}</span>
+                <span className="text-[16.5px] font-bold text-[#5A1A78]">Total Payable</span>
+                <span className="text-[21px] font-extrabold text-[#5A1A78]">{inr(finalTotal)}</span>
             </div>
 
             {!fullAdvance && (
-                <div className="mt-2.5 space-y-1.5 rounded-2xl bg-[#FBF7FD] px-3 py-2.5 text-[12px] text-[#4B4453] ring-1 ring-[#F1E8F6]">
+                <div className="mt-2.5 space-y-1.5 rounded-2xl bg-[#FBF7FD] px-3 py-2.5 text-[13.5px] text-[#4B4453] ring-1 ring-[#F1E8F6]">
                     <div className="flex justify-between"><span className="font-semibold text-[#6A2385]">Pay now (advance {advancePercentage}%)</span><span className="font-bold text-[#6A2385]">{inr(advanceAmount)}</span></div>
                     <div className="flex justify-between"><span>Pay on delivery</span><span className="font-semibold">{inr(remainingAmount)}</span></div>
                 </div>

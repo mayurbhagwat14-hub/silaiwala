@@ -84,7 +84,7 @@ const VehicleDetails = () => {
                 </Card>
 
                 <div>
-                    <h3 className="mb-2 flex items-center gap-2 text-[14px] font-bold"><Bike size={16} className="text-[#6A2A8C]" /> Upload Documents</h3>
+                    <h3 className="mb-2 flex items-center gap-2 text-[15.5px] font-bold"><Bike size={16} className="text-[#6A2A8C]" /> Upload Documents</h3>
                     <Card className="divide-y divide-[#F3ECF7] overflow-hidden">
                         {['rc', 'insurance', 'pollution'].map((t) => (
                             <DocumentRow key={t} type={t} documents={profile.documents || []} onUploaded={(docs) => setProfile((p) => ({ ...p, documents: docs }))} />

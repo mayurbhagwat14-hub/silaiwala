@@ -128,11 +128,11 @@ const MeasurementSchedulePicker = ({
                             <h3 className="text-sm sm:text-base font-black text-gray-900 tracking-tight">
                                 Schedule Measurement Visit
                             </h3>
-                            <span className="px-2 py-0.5 rounded-full bg-[#843D9B]/10 text-[#843D9B] text-[9px] font-black uppercase tracking-wider">
+                            <span className="px-2 py-0.5 rounded-full bg-[#843D9B]/10 text-[#843D9B] text-[10.5px] font-black uppercase tracking-wider">
                                 At Home
                             </span>
                         </div>
-                        <p className="text-[11px] text-gray-500 font-medium">
+                        <p className="text-[12.5px] text-gray-500 font-medium">
                             Expert executive will visit your address at the selected date & time slot.
                         </p>
                     </div>
@@ -168,7 +168,7 @@ const MeasurementSchedulePicker = ({
                         <p className="text-xs font-bold text-gray-900">
                             Fastest Visit Mode Selected (ASAP)
                         </p>
-                        <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">
+                        <p className="text-[12.5px] text-gray-500 mt-0.5 leading-relaxed">
                             The nearest available measurement executive will be assigned immediately after advance payment verification.
                         </p>
                     </div>
@@ -179,7 +179,7 @@ const MeasurementSchedulePicker = ({
                     {/* 1. Date Selection Pills */}
                     <div>
                         <div className="flex items-center justify-between mb-2">
-                            <label className="text-[11px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <label className="text-[12.5px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                                 <CalendarIcon size={12} className="text-[#843D9B]" /> Select Date
                             </label>
                             <input
@@ -191,7 +191,7 @@ const MeasurementSchedulePicker = ({
                                         setSelectedDate(e.target.value);
                                     }
                                 }}
-                                className="text-[11px] font-bold text-[#843D9B] bg-purple-50/60 border border-purple-200 rounded-lg px-2 py-0.5 outline-none cursor-pointer"
+                                className="text-[12.5px] font-bold text-[#843D9B] bg-purple-50/60 border border-purple-200 rounded-lg px-2 py-0.5 outline-none cursor-pointer"
                             />
                         </div>
 
@@ -214,7 +214,7 @@ const MeasurementSchedulePicker = ({
                                                 : 'bg-gray-50/70 border-gray-200/80 text-gray-700 hover:border-purple-300 hover:bg-purple-50/40 cursor-pointer'
                                         }`}
                                     >
-                                        <span className={`text-[10px] font-black tracking-wider uppercase ${
+                                        <span className={`text-[11.5px] font-black tracking-wider uppercase ${
                                             opt.disabled ? 'text-gray-400' : isSelected ? 'text-purple-100' : 'text-gray-400'
                                         }`}>
                                             {opt.label}
@@ -233,10 +233,10 @@ const MeasurementSchedulePicker = ({
                     {/* 2. Time Slot Chips */}
                     <div>
                         <div className="flex items-center justify-between mb-2">
-                            <label className="text-[11px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <label className="text-[12.5px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                                 <Clock size={12} className="text-[#843D9B]" /> Select Time Slot
                             </label>
-                            <span className="text-[10px] font-bold text-gray-400">
+                            <span className="text-[11.5px] font-bold text-gray-400">
                                 {selectedDate === todayStr ? 'Past slots disabled for today' : 'All slots available'}
                             </span>
                         </div>
@@ -263,7 +263,7 @@ const MeasurementSchedulePicker = ({
                                         }`}
                                     >
                                         <div className="min-w-0 pr-2">
-                                            <span className={`text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md ${
+                                            <span className={`text-[10.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md ${
                                                 passed
                                                     ? 'bg-gray-200 text-gray-400'
                                                     : isSelected
@@ -280,7 +280,7 @@ const MeasurementSchedulePicker = ({
                                         </div>
 
                                         {passed ? (
-                                            <span className="text-[9px] font-bold text-rose-500 bg-rose-50 px-1.5 py-0.5 rounded-md border border-rose-100 shrink-0">
+                                            <span className="text-[10.5px] font-bold text-rose-500 bg-rose-50 px-1.5 py-0.5 rounded-md border border-rose-100 shrink-0">
                                                 Passed
                                             </span>
                                         ) : isSelected ? (

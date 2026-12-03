@@ -176,7 +176,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
             {/* Category Dropdown Selector (Only shown if custom admin fields are NOT provided) */}
             {(!measurementFields || measurementFields.length === 0) && (
                 <div className="mb-4">
-                    <label className="text-[10px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1 block">
+                    <label className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1 block">
                         Clothing Category
                     </label>
                     <select 
@@ -200,7 +200,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                     <Info size={18} className="text-primary shrink-0 mt-0.5" />
                     <div>
                         <h4 className="text-xs font-bold text-gray-800">Standard Size Guide {(!measurementFields || measurementFields.length === 0) && `(${selectedCategory})`}</h4>
-                        <p className="text-[10px] text-primary mt-0.5 leading-relaxed">
+                        <p className="text-[11.5px] text-primary mt-0.5 leading-relaxed">
                             Measure comfortably. Don't pull the tape too tight. All units are in inches.
                         </p>
                     </div>
@@ -209,7 +209,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                     <button
                         type="button"
                         onClick={onOpenGuide}
-                        className="shrink-0 text-[10px] font-black text-primary bg-purple-100 hover:bg-purple-200 border border-purple-200 px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1 shadow-2xs"
+                        className="shrink-0 text-[11.5px] font-black text-primary bg-purple-100 hover:bg-purple-200 border border-purple-200 px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1 shadow-2xs"
                     >
                         📐 Guide
                     </button>
@@ -222,7 +222,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                     if (isHeadingField(field)) {
                         return (
                             <div key={`heading-${idx}-${field.label}`} className="col-span-2 pt-2 first:pt-0">
-                                <p className="text-[10px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
+                                <p className="text-[11.5px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
                                     {field.label}
                                 </p>
                             </div>
@@ -244,7 +244,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
 
             {/* Notes Section */}
             <div className="mb-6">
-                <label className="text-[10px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1 block">
+                <label className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1 block">
                     Specific Instructions (Optional)
                 </label>
                 <textarea
@@ -281,7 +281,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                             }}
                             placeholder="Profile Name (e.g. My Summer Fit)"
                             className={cn(
-                                "mt-2 w-full text-[11px] font-bold border-b-2 border-gray-100 py-1.5 outline-none focus:border-primary bg-transparent transition-colors",
+                                "mt-2 w-full text-[12.5px] font-bold border-b-2 border-gray-100 py-1.5 outline-none focus:border-primary bg-transparent transition-colors",
                                 errors.profileName ? "border-red-300 placeholder:text-red-300" : ""
                             )}
                             autoFocus
@@ -294,13 +294,13 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
             <div className="flex gap-3">
                 <button
                     onClick={onCancel}
-                    className="flex-1 py-3.5 rounded-xl border-2 border-gray-100 text-gray-500 text-[10px] font-black uppercase tracking-widest hover:bg-gray-50 transition-all active:scale-95"
+                    className="flex-1 py-3.5 rounded-xl border-2 border-gray-100 text-gray-500 text-[11.5px] font-black uppercase tracking-widest hover:bg-gray-50 transition-all active:scale-95"
                 >
                     Cancel
                 </button>
                 <button
                     onClick={handleSave}
-                    className="flex-[2] py-3.5 rounded-xl bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-indigo-100 hover:bg-primary-dark active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                    className="flex-[2] py-3.5 rounded-xl bg-primary text-white text-[11.5px] font-black uppercase tracking-widest shadow-lg shadow-indigo-100 hover:bg-primary-dark active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                 >
                     Confirm Measurements
                 </button>

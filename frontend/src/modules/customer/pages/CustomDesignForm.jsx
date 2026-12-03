@@ -79,7 +79,7 @@ const buildDescription = (choices, notes) => {
 
 const SectionTitle = ({ children, right }) => (
     <div className="mb-2.5 flex items-center justify-between">
-        <h2 className="text-[15px] font-bold text-[#1E1529]">{children}</h2>
+        <h2 className="text-[16.5px] font-bold text-[#1E1529]">{children}</h2>
         {right}
     </div>
 );
@@ -286,7 +286,7 @@ const CustomDesignForm = () => {
 
     const uploadButtons = (
         <div className="flex gap-2">
-            <label className="relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] px-3 py-2.5 text-[13px] font-semibold text-white">
+            <label className="relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] px-3 py-2.5 text-[14.5px] font-semibold text-white">
                 {isUploading ? <Loader2 size={16} className="animate-spin" /> : <Camera size={16} />} Camera
                 <input
                     ref={cameraInputRef}
@@ -299,7 +299,7 @@ const CustomDesignForm = () => {
                     disabled={isUploading || isSubmitting || images.length >= MAX_IMAGES}
                 />
             </label>
-            <label className="relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[13px] font-semibold text-[#6A2A8C] ring-1 ring-[#D9C4E6]">
+            <label className="relative flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[14.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#D9C4E6]">
                 {isUploading ? <Loader2 size={16} className="animate-spin" /> : <UploadCloud size={16} />} Gallery
                 <input
                     ref={galleryInputRef}
@@ -323,8 +323,8 @@ const CustomDesignForm = () => {
                     <ArrowLeft size={21} />
                 </button>
                 <div className="min-w-0 flex-1">
-                    <h1 className="truncate text-[17px] font-bold leading-tight">Customize Your Outfit</h1>
-                    <p className="truncate text-[11.5px] text-gray-500">
+                    <h1 className="truncate text-[18.5px] font-bold leading-tight">Customize Your Outfit</h1>
+                    <p className="truncate text-[13px] text-gray-500">
                         Share your design, get a quote from the tailor{images.length > 0 || description ? ' · Draft saved' : ''}
                     </p>
                 </div>
@@ -355,16 +355,16 @@ const CustomDesignForm = () => {
                             ) : (
                                 <div className="flex h-full flex-col items-center justify-center gap-1.5 px-2 text-center text-[#A77BBE]">
                                     <ImagePlus size={30} strokeWidth={1.6} />
-                                    <span className="text-[11px] font-medium">Add your design photo</span>
+                                    <span className="text-[12.5px] font-medium">Add your design photo</span>
                                 </div>
                             )}
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col">
-                            <p className="text-[16px] font-bold leading-tight">Custom Outfit</p>
-                            <p className="mt-0.5 flex items-center gap-1 text-[12.5px] font-semibold text-[#6A2A8C]">
+                            <p className="text-[17.5px] font-bold leading-tight">Custom Outfit</p>
+                            <p className="mt-0.5 flex items-center gap-1 text-[14px] font-semibold text-[#6A2A8C]">
                                 <Sparkles size={13} /> Price: quote from tailor
                             </p>
-                            <p className="mt-1.5 text-[11.5px] leading-snug text-gray-500">
+                            <p className="mt-1.5 text-[13px] leading-snug text-gray-500">
                                 Upload clear photos (front, back, details). Up to {MAX_IMAGES} images, {MAX_FILE_MB}MB each.
                             </p>
                             <div className="mt-auto pt-2">{uploadButtons}</div>
@@ -386,7 +386,7 @@ const CustomDesignForm = () => {
                         </div>
                     )}
                     {isUploading && (
-                        <p className="mt-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-[#6A2A8C]">
+                        <p className="mt-2 flex items-center gap-1.5 text-[13px] font-semibold text-[#6A2A8C]">
                             <Loader2 size={12} className="animate-spin" /> Uploading photo…
                         </p>
                     )}
@@ -396,7 +396,7 @@ const CustomDesignForm = () => {
                 <section>
                     <SectionTitle
                         right={
-                            <button type="button" onClick={() => navigate('/user/tailors')} className="flex items-center gap-0.5 text-[12.5px] font-semibold text-[#6A2A8C]">
+                            <button type="button" onClick={() => navigate('/user/tailors')} className="flex items-center gap-0.5 text-[14px] font-semibold text-[#6A2A8C]">
                                 {currentSelectedTailor ? 'Change' : 'All Tailors'} <ChevronRight size={14} />
                             </button>
                         }
@@ -411,15 +411,15 @@ const CustomDesignForm = () => {
                                 <SafeImage src={currentSelectedTailor.user?.profileImage} className="h-full w-full object-cover" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <p className="truncate text-[14px] font-bold">{currentSelectedTailor.shopName || 'Tailor Partner'}</p>
-                                <p className="flex items-center gap-1 text-[12px] text-gray-500">
+                                <p className="truncate text-[15.5px] font-bold">{currentSelectedTailor.shopName || 'Tailor Partner'}</p>
+                                <p className="flex items-center gap-1 text-[13.5px] text-gray-500">
                                     <Star size={12} className="fill-amber-400 text-amber-400" /> {currentSelectedTailor.rating || 'New'}
                                 </p>
                             </div>
                             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A2A8C] text-white"><Check size={14} strokeWidth={3} /></span>
                         </div>
                     ) : (
-                        <button type="button" onClick={() => navigate('/user/tailors')} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[13px] font-semibold text-[#6A2A8C]">
+                        <button type="button" onClick={() => navigate('/user/tailors')} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[14.5px] font-semibold text-[#6A2A8C]">
                             Choose a tailor
                         </button>
                     )}
@@ -437,22 +437,22 @@ const CustomDesignForm = () => {
                                 className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-[#FBF7FD]"
                             >
                                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F9] text-[#6A2A8C]"><opt.icon size={18} /></span>
-                                <span className="flex-1 text-[14px] font-semibold">{opt.label}</span>
-                                <span className={`text-[13px] ${choices[key] ? 'font-semibold text-[#6A2A8C]' : 'text-gray-400'}`}>{choices[key] || 'Select'}</span>
+                                <span className="flex-1 text-[15.5px] font-semibold">{opt.label}</span>
+                                <span className={`text-[14.5px] ${choices[key] ? 'font-semibold text-[#6A2A8C]' : 'text-gray-400'}`}>{choices[key] || 'Select'}</span>
                                 <ChevronRight size={17} className="text-gray-400" />
                             </button>
                         ))}
                         <div className="px-4 py-3.5">
                             <div className="mb-2 flex items-center gap-3">
                                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F9] text-[#6A2A8C]"><NotebookPen size={18} /></span>
-                                <span className="text-[14px] font-semibold">Add Notes</span>
+                                <span className="text-[15.5px] font-semibold">Add Notes</span>
                             </div>
                             <textarea
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 rows={3}
                                 placeholder="e.g. Add lining, keep loose fit, fabric should be silk…"
-                                className="w-full resize-none rounded-2xl border border-transparent bg-[#F6F2F9] px-4 py-3 text-[14px] outline-none placeholder:text-[#A79BB2] focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10"
+                                className="w-full resize-none rounded-2xl border border-transparent bg-[#F6F2F9] px-4 py-3 text-[15.5px] outline-none placeholder:text-[#A79BB2] focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10"
                             />
                         </div>
                     </div>
@@ -462,7 +462,7 @@ const CustomDesignForm = () => {
                 <section>
                     <SectionTitle
                         right={!isAddingAddress && (
-                            <button type="button" onClick={() => setIsAddingAddress(true)} className="flex items-center gap-1 text-[12.5px] font-semibold text-[#6A2A8C]">
+                            <button type="button" onClick={() => setIsAddingAddress(true)} className="flex items-center gap-1 text-[14px] font-semibold text-[#6A2A8C]">
                                 <Plus size={14} /> Add New
                             </button>
                         )}
@@ -489,11 +489,11 @@ const CustomDesignForm = () => {
                                     >
                                         <MapPin size={18} className={`mt-0.5 shrink-0 ${on ? 'text-[#6A2A8C]' : 'text-gray-400'}`} />
                                         <div className="min-w-0 flex-1 pr-7">
-                                            <p className="text-[13.5px] font-semibold">
+                                            <p className="text-[15px] font-semibold">
                                                 {addr.receiverName}
-                                                <span className="ml-2 rounded bg-[#F3E9F9] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[#6A2A8C]">{addr.type}</span>
+                                                <span className="ml-2 rounded bg-[#F3E9F9] px-1.5 py-0.5 text-[11.5px] font-semibold uppercase text-[#6A2A8C]">{addr.type}</span>
                                             </p>
-                                            <p className="mt-0.5 text-[12px] leading-snug text-gray-500">{addr.street}, {addr.city}, {addr.state} - {addr.zipCode}</p>
+                                            <p className="mt-0.5 text-[13.5px] leading-snug text-gray-500">{addr.street}, {addr.city}, {addr.state} - {addr.zipCode}</p>
                                         </div>
                                         <button
                                             type="button"
@@ -517,7 +517,7 @@ const CustomDesignForm = () => {
                                 );
                             })}
                             {(!addresses || addresses.length === 0) && (
-                                <button type="button" onClick={() => setIsAddingAddress(true)} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[13px] font-semibold text-[#6A2A8C]">
+                                <button type="button" onClick={() => setIsAddingAddress(true)} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[14.5px] font-semibold text-[#6A2A8C]">
                                     Add a delivery address
                                 </button>
                             )}
@@ -533,12 +533,12 @@ const CustomDesignForm = () => {
                         type="button"
                         onClick={handleSendRequest}
                         disabled={!canSend}
-                        className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[15px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(106,42,140,0.7)] transition-all active:scale-[0.99] disabled:opacity-45 disabled:shadow-none"
+                        className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[16.5px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(106,42,140,0.7)] transition-all active:scale-[0.99] disabled:opacity-45 disabled:shadow-none"
                     >
                         {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : 'Send Request'}
                     </button>
                     {!canSend && !isSubmitting && (
-                        <p className="mt-1.5 text-center text-[11px] text-gray-400">
+                        <p className="mt-1.5 text-center text-[12.5px] text-gray-400">
                             {images.length === 0 ? 'Add a design photo' : !finalDescription.trim() ? 'Pick an option or add a note' : !selectedTailorId ? 'Choose a tailor' : ''}
                         </p>
                     )}
@@ -562,7 +562,7 @@ const CustomDesignForm = () => {
                                     key={c}
                                     type="button"
                                     onClick={() => { setChoices((s) => ({ ...s, [optionSheet]: on ? '' : c })); setOptionSheet(null); }}
-                                    className={`flex items-center justify-between rounded-2xl px-3.5 py-3 text-left text-[13.5px] font-semibold ${on ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#2E2238]'}`}
+                                    className={`flex items-center justify-between rounded-2xl px-3.5 py-3 text-left text-[15px] font-semibold ${on ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#2E2238]'}`}
                                 >
                                     {c}
                                     {on && <Check size={16} />}

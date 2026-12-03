@@ -25,11 +25,11 @@ const timeAgo = (date) => {
 
 const Head = ({ title, icon, to, linkLabel }) => (
     <div className="mb-2.5 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-1.5 text-[17px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>
+        <h2 className="flex items-center gap-1.5 text-[18.5px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>
             {title} {icon}
         </h2>
         {to && (
-            <Link to={to} className="flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-[#6A2385]">
+            <Link to={to} className="flex shrink-0 items-center gap-1 text-[14px] font-semibold text-[#6A2385]">
                 {linkLabel} <ArrowRight size={14} />
             </Link>
         )}
@@ -50,8 +50,8 @@ const TrustStrip = () => {
                 {items.map(({ icon: Icon, title, sub }, i) => (
                     <div key={title} className={`flex min-w-0 flex-col items-center px-1 text-center ${i > 0 ? 'border-l border-[#E2D0EC]' : ''}`}>
                         <Icon size={26} strokeWidth={1.6} className="text-[#6A2385]" />
-                        <p className="mt-1.5 text-[11px] font-bold leading-tight text-[#1A1523] sm:text-[13px]">{title}</p>
-                        <p className="mt-0.5 text-[9.5px] leading-tight text-[#4B4453] sm:text-[11.5px]">{sub}</p>
+                        <p className="mt-1.5 text-[12.5px] font-bold leading-tight text-[#1A1523] sm:text-[14.5px]">{title}</p>
+                        <p className="mt-0.5 text-[11px] leading-tight text-[#4B4453] sm:text-[13px]">{sub}</p>
                     </div>
                 ))}
             </div>
@@ -71,11 +71,11 @@ const DoorstepPromo = () => (
                 style={{ WebkitMaskImage: 'linear-gradient(90deg,#000 60%,transparent)', maskImage: 'linear-gradient(90deg,#000 60%,transparent)' }}
             />
             <div className="relative ml-[38%] min-w-0 flex-1 pr-3">
-                <p className="flex items-center gap-1.5 text-[16px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>
+                <p className="flex items-center gap-1.5 text-[17.5px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>
                     <HomeIcon size={17} /> Doorstep Tailoring
                 </p>
-                <p className="mt-0.5 text-[11px] leading-snug text-[#4B4453]">Home Measurement • Fabric Pickup • Stitching • Doorstep Delivery</p>
-                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-3.5 py-1.5 text-[11.5px] font-semibold text-white">
+                <p className="mt-0.5 text-[12.5px] leading-snug text-[#4B4453]">Home Measurement • Fabric Pickup • Stitching • Doorstep Delivery</p>
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-3.5 py-1.5 text-[13px] font-semibold text-white">
                     Book Home Visit <ArrowRight size={13} />
                 </span>
             </div>
@@ -106,7 +106,7 @@ const TrendingDesigns = () => {
     return (
         <section className="px-4 md:px-6">
             <Head title="Trending Designs" to="/user/tailors" linkLabel="Explore Tailors" />
-            <p className="-mt-2 mb-2.5 text-[11.5px] text-gray-500">Latest work from tailors on Sewzella</p>
+            <p className="-mt-2 mb-2.5 text-[13px] text-gray-500">Latest work from tailors on Sewzella</p>
             <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 md:-mx-6 md:px-6">
                 {items.slice(0, 12).map((d) => (
                     <Link
@@ -146,23 +146,23 @@ const CustomerLove = () => {
                                 {photo ? (
                                     <img src={photo} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
                                 ) : (
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#843D9B] to-[#4A1560] text-[13px] font-semibold text-white">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#843D9B] to-[#4A1560] text-[14.5px] font-semibold text-white">
                                         {String(r.name || 'C').charAt(0).toUpperCase()}
                                     </span>
                                 )}
                                 <div className="min-w-0">
-                                    <p className="truncate text-[13px] font-bold text-[#1A1523]">{r.name}</p>
+                                    <p className="truncate text-[14.5px] font-bold text-[#1A1523]">{r.name}</p>
                                     <p className="flex items-center gap-1.5">
                                         <span className="flex">
                                             {[1, 2, 3, 4, 5].map((i) => (
                                                 <Star key={i} size={11} className={i <= Math.round(r.rating) ? 'fill-[#F5A623] text-[#F5A623]' : 'fill-gray-200 text-gray-200'} />
                                             ))}
                                         </span>
-                                        <span className="text-[10.5px] text-gray-400">{timeAgo(r.createdAt)}</span>
+                                        <span className="text-[12px] text-gray-400">{timeAgo(r.createdAt)}</span>
                                     </p>
                                 </div>
                             </div>
-                            <p className="mt-2 line-clamp-3 text-[12px] leading-snug text-[#4B4453]">“{r.comment}”</p>
+                            <p className="mt-2 line-clamp-3 text-[13.5px] leading-snug text-[#4B4453]">“{r.comment}”</p>
                         </div>
                     );
                 })}
@@ -179,10 +179,10 @@ const PartnerPromo = () => (
                 <Store size={24} strokeWidth={1.7} />
             </span>
             <div className="min-w-0 flex-1">
-                <p className="text-[14.5px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>Become a Sewzella Partner</p>
-                <p className="text-[11.5px] leading-snug text-[#4B4453]">Join our network of verified tailors &amp; boutiques and grow your business online.</p>
+                <p className="text-[16px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>Become a Sewzella Partner</p>
+                <p className="text-[13px] leading-snug text-[#4B4453]">Join our network of verified tailors &amp; boutiques and grow your business online.</p>
             </div>
-            <Link to="/partner/signup" className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-3 py-2 text-[11.5px] font-semibold text-white">
+            <Link to="/partner/signup" className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-3 py-2 text-[13px] font-semibold text-white">
                 Register as Tailor <ArrowRight size={13} />
             </Link>
         </div>
@@ -236,7 +236,7 @@ const SuggestTailor = () => {
         }
     };
 
-    const input = 'w-full rounded-xl bg-white px-3 py-2.5 text-[13px] text-[#1A1523] outline-none ring-1 ring-[#E4D6EC] placeholder:text-gray-400 focus:ring-2 focus:ring-[#B98FCF]';
+    const input = 'w-full rounded-xl bg-white px-3 py-2.5 text-[14.5px] text-[#1A1523] outline-none ring-1 ring-[#E4D6EC] placeholder:text-gray-400 focus:ring-2 focus:ring-[#B98FCF]';
 
     return (
         <section className="px-4 md:px-6">
@@ -245,10 +245,10 @@ const SuggestTailor = () => {
                     <MapPin size={24} strokeWidth={1.7} />
                 </span>
                 <div className="min-w-0 flex-1">
-                    <p className="text-[14.5px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>Suggest a Tailor or Boutique</p>
-                    <p className="text-[11.5px] leading-snug text-[#4B4453]">Know a great tailor or boutique? Help us grow the Sewzella network in your area.</p>
+                    <p className="text-[16px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>Suggest a Tailor or Boutique</p>
+                    <p className="text-[13px] leading-snug text-[#4B4453]">Know a great tailor or boutique? Help us grow the Sewzella network in your area.</p>
                 </div>
-                <button type="button" onClick={openForm} className="flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-2 text-[11.5px] font-semibold text-[#6A2385] ring-1 ring-[#6A2385]">
+                <button type="button" onClick={openForm} className="flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-2 text-[13px] font-semibold text-[#6A2385] ring-1 ring-[#6A2385]">
                     Suggest Now <ArrowRight size={13} />
                 </button>
             </div>
@@ -261,7 +261,7 @@ const SuggestTailor = () => {
                         className="w-full max-w-md rounded-t-[24px] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-[24px]"
                     >
                         <div className="mb-3 flex items-center justify-between">
-                            <p className="flex items-center gap-2 text-[16px] font-bold text-[#1A1523]"><Scissors size={18} className="text-[#6A2385]" /> Suggest a Tailor</p>
+                            <p className="flex items-center gap-2 text-[17.5px] font-bold text-[#1A1523]"><Scissors size={18} className="text-[#6A2385]" /> Suggest a Tailor</p>
                             <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-600">
                                 <X size={16} />
                             </button>
@@ -279,12 +279,12 @@ const SuggestTailor = () => {
                         <button
                             type="submit"
                             disabled={sending}
-                            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] text-[14px] font-bold text-white disabled:opacity-60"
+                            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] text-[15.5px] font-bold text-white disabled:opacity-60"
                         >
                             {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={16} />} Send Suggestion
                         </button>
                         {!user && (
-                            <button type="button" onClick={() => navigate('/user/login')} className="mt-2 w-full text-center text-[11.5px] text-gray-500">
+                            <button type="button" onClick={() => navigate('/user/login')} className="mt-2 w-full text-center text-[13px] text-gray-500">
                                 Have an account? Log in to fill your details automatically
                             </button>
                         )}

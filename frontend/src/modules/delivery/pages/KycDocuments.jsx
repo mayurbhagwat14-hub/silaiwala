@@ -35,11 +35,11 @@ const KycDocuments = () => {
                             <circle cx="18" cy="18" r="15" fill="none" stroke="#EEE2F6" strokeWidth="4" />
                             <circle cx="18" cy="18" r="15" fill="none" stroke="#22A55A" strokeWidth="4" strokeLinecap="round" strokeDasharray={94.2} strokeDashoffset={94.2 * (1 - verified / KYC.length)} />
                         </svg>
-                        <span className="absolute inset-0 flex items-center justify-center text-[12px] font-bold">{verified}/{KYC.length}</span>
+                        <span className="absolute inset-0 flex items-center justify-center text-[13.5px] font-bold">{verified}/{KYC.length}</span>
                     </div>
                     <div>
-                        <p className="text-[14.5px] font-bold">{verified === KYC.length ? 'All documents verified' : 'Complete your KYC'}</p>
-                        <p className="text-[12px] text-gray-500">Verified documents keep your account active.</p>
+                        <p className="text-[16px] font-bold">{verified === KYC.length ? 'All documents verified' : 'Complete your KYC'}</p>
+                        <p className="text-[13.5px] text-gray-500">Verified documents keep your account active.</p>
                     </div>
                 </Card>
 
@@ -49,7 +49,7 @@ const KycDocuments = () => {
                     ))}
                 </Card>
 
-                <p className="flex items-start gap-2 px-1 text-[12px] text-gray-500">
+                <p className="flex items-start gap-2 px-1 text-[13.5px] text-gray-500">
                     <Info size={14} className="mt-0.5 shrink-0" />
                     Upload a clear photo or PDF. A new upload goes back to review; verified documents are locked.
                 </p>

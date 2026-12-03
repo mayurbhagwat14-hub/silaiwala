@@ -57,7 +57,7 @@ const LoyaltyPointsPage = () => {
                 </button>
                 <div>
                     <h1 className="text-sm font-black uppercase tracking-widest text-gray-900">Loyalty Points</h1>
-                    <p className="text-[10px] text-gray-500 font-bold">Your rewards summary</p>
+                    <p className="text-[11.5px] text-gray-500 font-bold">Your rewards summary</p>
                 </div>
             </div>
 

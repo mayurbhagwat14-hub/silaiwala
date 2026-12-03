@@ -21,7 +21,7 @@ const Tile = ({ icon: Icon, label, onClick }) => (
         className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-white px-2 py-4 shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6] transition-transform active:scale-[0.97]"
     >
         <Icon size={26} strokeWidth={1.7} className="text-[#6A2A8C]" />
-        <span className="text-[12px] font-semibold text-[#1E1529]">{label}</span>
+        <span className="text-[13.5px] font-semibold text-[#1E1529]">{label}</span>
     </button>
 );
 
@@ -115,14 +115,14 @@ const Dashboard = () => {
                         </span>
                     )}
                     <div className="min-w-0 flex-1">
-                        <h2 className="truncate text-[17px] font-bold leading-tight">Hello, {name}</h2>
+                        <h2 className="truncate text-[18.5px] font-bold leading-tight">Hello, {name}</h2>
                         <button
                             type="button"
                             onClick={() => navigate('/executive/availability')}
-                            className="mt-0.5 flex items-center gap-1.5 text-[12px] text-gray-500"
+                            className="mt-0.5 flex items-center gap-1.5 text-[13.5px] text-gray-500"
                         >
                             Measurement Executive
-                            <span className={`inline-flex items-center gap-1 rounded-full px-1.5 py-px text-[10px] font-semibold ${isOnline ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-500'}`}>
+                            <span className={`inline-flex items-center gap-1 rounded-full px-1.5 py-px text-[11.5px] font-semibold ${isOnline ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-500'}`}>
                                 <span className={`h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-gray-400'}`} />
                                 {isOnline ? 'Online' : 'Offline'}
                             </span>
@@ -144,16 +144,16 @@ const Dashboard = () => {
                 {/* Stats */}
                 <div className="mt-5 grid grid-cols-3 gap-2.5">
                     <button type="button" onClick={() => navigate('/executive/requests')} className="rounded-2xl bg-white p-3 text-left shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6]">
-                        <p className="text-[12px] text-gray-500">Today</p>
-                        <p className="mt-1 text-[22px] font-bold leading-none">{todays.length} <span className="text-[13px] font-semibold">Visits</span></p>
+                        <p className="text-[13.5px] text-gray-500">Today</p>
+                        <p className="mt-1 text-[24px] font-bold leading-none">{todays.length} <span className="text-[14.5px] font-semibold">Visits</span></p>
                     </button>
                     <button type="button" onClick={() => navigate('/executive/requests')} className="rounded-2xl bg-[#FFF1E8] p-3 text-left ring-1 ring-[#FBE3D3]">
-                        <p className="flex items-center gap-1 text-[12px] font-medium text-[#E0662B]"><Clock3 size={12} strokeWidth={2.4} /> Pending</p>
-                        <p className="mt-1 text-[22px] font-bold leading-none text-[#D8521A]">{stats?.totalPending || 0}</p>
+                        <p className="flex items-center gap-1 text-[13.5px] font-medium text-[#E0662B]"><Clock3 size={12} strokeWidth={2.4} /> Pending</p>
+                        <p className="mt-1 text-[24px] font-bold leading-none text-[#D8521A]">{stats?.totalPending || 0}</p>
                     </button>
                     <button type="button" onClick={() => navigate('/executive/history')} className="rounded-2xl bg-[#EAF8EF] p-3 text-left ring-1 ring-[#D3F0DD]">
-                        <p className="text-[12px] font-medium text-emerald-700">Completed</p>
-                        <p className="mt-1 text-[22px] font-bold leading-none text-emerald-700">{stats?.totalCompleted || 0}</p>
+                        <p className="text-[13.5px] font-medium text-emerald-700">Completed</p>
+                        <p className="mt-1 text-[24px] font-bold leading-none text-emerald-700">{stats?.totalCompleted || 0}</p>
                     </button>
                 </div>
 
@@ -164,11 +164,11 @@ const Dashboard = () => {
                     className="mt-4 flex w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#E9D9F4] to-[#F3EAF9] px-4 py-4 text-left ring-1 ring-[#E3D0F0]"
                 >
                     <div>
-                        <p className="text-[15px] font-bold">Your Assignments</p>
-                        <p className="mt-0.5 text-[12px] text-[#4B3A57]">
+                        <p className="text-[16.5px] font-bold">Your Assignments</p>
+                        <p className="mt-0.5 text-[13.5px] text-[#4B3A57]">
                             {todays.length} appointment{todays.length === 1 ? '' : 's'} today
                         </p>
-                        <p className="mt-2.5 flex items-center gap-1 text-[12.5px] font-semibold text-[#6A2A8C]">
+                        <p className="mt-2.5 flex items-center gap-1 text-[14px] font-semibold text-[#6A2A8C]">
                             View Schedule <ArrowRight size={14} />
                         </p>
                     </div>
@@ -185,9 +185,9 @@ const Dashboard = () => {
                             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                         </span>
                         <div className="min-w-0 flex-1">
-                            <p className="text-[11px] font-semibold text-emerald-600">Ongoing visit · {timeLabel(activeTask)}</p>
-                            <p className="truncate text-[14px] font-bold">{activeTask.customer?.name || 'Customer'} <span className="font-medium text-gray-400">#{orderNo(activeTask)}</span></p>
-                            <p className="flex items-center gap-1 truncate text-[12px] text-gray-500"><MapPin size={12} className="shrink-0" />{formatShortAddress(activeTask.customerAddress)}</p>
+                            <p className="text-[12.5px] font-semibold text-emerald-600">Ongoing visit · {timeLabel(activeTask)}</p>
+                            <p className="truncate text-[15.5px] font-bold">{activeTask.customer?.name || 'Customer'} <span className="font-medium text-gray-400">#{orderNo(activeTask)}</span></p>
+                            <p className="flex items-center gap-1 truncate text-[13.5px] text-gray-500"><MapPin size={12} className="shrink-0" />{formatShortAddress(activeTask.customerAddress)}</p>
                         </div>
                         <ChevronRight size={18} className="shrink-0 text-gray-400" />
                     </Card>

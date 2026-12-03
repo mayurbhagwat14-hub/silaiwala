@@ -51,7 +51,7 @@ const PincodeCheck = () => {
                     <div>
                         <p className="font-bold">Delivery Available</p>
                         <p>Expected by <span className="font-bold">Wed, Feb 20</span></p>
-                        <p className="text-gray-500 text-[10px] mt-0.5">Cash on Delivery Available</p>
+                        <p className="text-gray-500 text-[11.5px] mt-0.5">Cash on Delivery Available</p>
                     </div>
                 </div>
             )}

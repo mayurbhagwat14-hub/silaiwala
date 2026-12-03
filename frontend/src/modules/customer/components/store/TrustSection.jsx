@@ -20,7 +20,7 @@ const TrustSection = () => {
                             </div>
                             <div className="min-w-0">
                                 <h4 className="font-extrabold text-slate-900 text-xs tracking-tight leading-tight truncate">{item.title}</h4>
-                                <p className="text-[10px] text-slate-400 font-semibold tracking-tight leading-tight mt-0.5 truncate">{item.desc}</p>
+                                <p className="text-[11.5px] text-slate-400 font-semibold tracking-tight leading-tight mt-0.5 truncate">{item.desc}</p>
                             </div>
                         </div>
                     ))}

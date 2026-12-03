@@ -26,7 +26,7 @@ export const Step5Subscription = ({ register, watch, setValue }) => {
                             }`}
                     >
                         {plan.popular && (
-                            <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest border-2 border-white shadow-md">
+                            <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-[11.5px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest border-2 border-white shadow-md">
                                 Most Popular
                             </span>
                         )}
@@ -36,7 +36,7 @@ export const Step5Subscription = ({ register, watch, setValue }) => {
                                 <h4 className="text-lg font-black tracking-tight">{plan.name}</h4>
                                 <div className="flex items-baseline gap-1 mt-1">
                                     <span className="text-2xl font-black">{plan.price}</span>
-                                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">/ Month</span>
+                                    <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">/ Month</span>
                                 </div>
                             </div>
                             <div className={`h-6 w-6 rounded-full border-2 flex items-center justify-center transition-all ${selectedPlan === plan.id ? 'border-primary bg-primary text-white' : 'border-gray-200'
@@ -66,7 +66,7 @@ export const Step5Subscription = ({ register, watch, setValue }) => {
                     </div>
                     <div>
                         <p className="text-xs font-black text-primary uppercase tracking-[0.1em]">Refund Policy</p>
-                        <p className="text-[10px] text-green-700 font-bold mt-1 leading-relaxed">Cancel anytime. 7-day money back guarantee if not approved by admin.</p>
+                        <p className="text-[11.5px] text-green-700 font-bold mt-1 leading-relaxed">Cancel anytime. 7-day money back guarantee if not approved by admin.</p>
                     </div>
                 </div>
             </div>

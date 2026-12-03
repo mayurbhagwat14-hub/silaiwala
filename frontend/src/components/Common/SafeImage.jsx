@@ -52,7 +52,7 @@ const SafeImage = ({ src, alt, className, fallback = 'https://images.unsplash.co
             {error && !imgSrc && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-50 text-gray-300">
                     <ImageOff size={24} />
-                    <span className="text-[8px] font-bold uppercase mt-1">Failed to load</span>
+                    <span className="text-[9.5px] font-bold uppercase mt-1">Failed to load</span>
                 </div>
             )}
         </div>

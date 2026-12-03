@@ -327,7 +327,7 @@ const AdminLayout = () => {
                             <X size={22} />
                         </button>
                     </div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Admin Panel</p>
+                    <p className="text-[12.5px] font-semibold uppercase tracking-wider text-white/50">Admin Panel</p>
                     <div className="relative">
                         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
                         <input
@@ -348,7 +348,7 @@ const AdminLayout = () => {
                     {menuSections.map((section, sIdx) => (
                         <div key={section.title || 'top'} className={sIdx > 0 ? 'mt-5' : ''}>
                             {section.title && (
-                                <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-200/70">{section.title}</p>
+                                <p className="px-3 mb-1.5 text-[12.5px] font-semibold uppercase tracking-wider text-violet-200/70">{section.title}</p>
                             )}
                             <div className="space-y-0.5">
                                 {section.items.map((item) => {
@@ -388,7 +388,7 @@ const AdminLayout = () => {
                                         {(count > 0 || hasDot) && (
                                             <div className="flex items-center gap-1.5 shrink-0 ml-2">
                                                 {count > 0 && (
-                                                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black tracking-tight leading-none shadow-sm ${
+                                                    <span className={`px-1.5 py-0.5 rounded-full text-[11.5px] font-black tracking-tight leading-none shadow-sm ${
                                                         active
                                                             ? 'bg-red-500 text-white'
                                                             : 'bg-red-500 text-white'
@@ -437,14 +437,14 @@ const AdminLayout = () => {
                             <h2 className="text-xl lg:text-2xl font-bold text-gray-900 tracking-tight hidden sm:block">
                                 {menuItems.find(i => isActive(i.path))?.label || 'Admin Control'}
                             </h2>
-                            <p className="text-[10px] lg:text-xs text-gray-400 font-medium hidden sm:block">Manage your marketplace operations</p>
+                            <p className="text-[11.5px] lg:text-xs text-gray-400 font-medium hidden sm:block">Manage your marketplace operations</p>
                         </div>
                     </div>
 
                     <div className="flex items-center gap-3 lg:gap-6">
                         <div className="hidden sm:flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
                             <span className="h-2 w-2 bg-green-500 rounded-full animate-pulse"></span>
-                            <span className="text-[10px] font-bold text-gray-600 uppercase tracking-widest">System Live</span>
+                            <span className="text-[11.5px] font-bold text-gray-600 uppercase tracking-widest">System Live</span>
                         </div>
                         <button
                             onClick={() => {
@@ -465,7 +465,7 @@ const AdminLayout = () => {
                                     <p className="text-xs font-black text-gray-900 leading-none uppercase tracking-tighter">
                                         {adminUser?.name || (userRole === 'support_agent' ? 'Support Agent' : userRole === 'finance_manager' ? 'Finance Manager' : userRole === 'content_manager' ? 'Content Manager' : userRole === 'super_admin' ? 'Super Admin' : 'Admin')}
                                     </p>
-                                    <p className="text-[9px] text-[#843D9B] font-black uppercase mt-1 tracking-[0.1em]">
+                                    <p className="text-[10.5px] text-[#843D9B] font-black uppercase mt-1 tracking-[0.1em]">
                                         {userRole.replace('_', ' ')}
                                     </p>
                                 </div>

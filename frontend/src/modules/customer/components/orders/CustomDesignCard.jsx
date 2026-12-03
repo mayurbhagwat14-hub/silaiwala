@@ -122,37 +122,37 @@ const CustomDesignCard = ({ design, onPaymentSuccess }) => {
                 <div className="mt-3 border-t border-[#F3ECF7] pt-3">
                     <div className="bg-gray-50/80 rounded-xl p-3 border border-gray-100 mb-2">
                         <div className="flex justify-between items-center mb-1">
-                            <span className="text-[10px] font-semibold text-gray-500">Service Quote</span>
-                            <span className="text-[10px] font-bold text-gray-900">₹{baseAmount}</span>
+                            <span className="text-[11.5px] font-semibold text-gray-500">Service Quote</span>
+                            <span className="text-[11.5px] font-bold text-gray-900">₹{baseAmount}</span>
                         </div>
                         <div className="flex justify-between items-center mb-1">
-                            <span className="text-[10px] font-semibold text-gray-500">Delivery & Pickup {distanceKm >= 0.1 && `(${distanceKm.toFixed(1)} km)`}</span>
-                            <span className="text-[10px] font-bold text-gray-900">₹{deliveryFee}</span>
+                            <span className="text-[11.5px] font-semibold text-gray-500">Delivery & Pickup {distanceKm >= 0.1 && `(${distanceKm.toFixed(1)} km)`}</span>
+                            <span className="text-[11.5px] font-bold text-gray-900">₹{deliveryFee}</span>
                         </div>
                         <div className="flex justify-between items-center mb-1">
-                            <span className="text-[10px] font-semibold text-gray-500">Platform Fee</span>
-                            <span className="text-[10px] font-bold text-gray-900">₹{platformFee}</span>
+                            <span className="text-[11.5px] font-semibold text-gray-500">Platform Fee</span>
+                            <span className="text-[11.5px] font-bold text-gray-900">₹{platformFee}</span>
                         </div>
                         <div className="flex justify-between items-center mb-1">
-                            <span className="text-[10px] font-semibold text-gray-500">Taxes ({gstPercentage}%)</span>
-                            <span className="text-[10px] font-bold text-gray-900">₹{taxes}</span>
+                            <span className="text-[11.5px] font-semibold text-gray-500">Taxes ({gstPercentage}%)</span>
+                            <span className="text-[11.5px] font-bold text-gray-900">₹{taxes}</span>
                         </div>
                         <div className="flex justify-between items-center mt-2 pt-2 border-t border-gray-200">
-                            <span className="text-[10px] font-black text-gray-900 uppercase">Project Total</span>
-                            <span className="text-[10px] font-black text-gray-900">₹{finalTotal}</span>
+                            <span className="text-[11.5px] font-black text-gray-900 uppercase">Project Total</span>
+                            <span className="text-[11.5px] font-black text-gray-900">₹{finalTotal}</span>
                         </div>
                         <div className="flex justify-between items-center mt-1">
-                            <span className="text-[11px] font-black text-[#843D9B]">Advance to Pay ({advancePercentage}%)</span>
-                            <span className="text-[12px] font-black text-[#843D9B]">₹{advancePaymentAmount}</span>
+                            <span className="text-[12.5px] font-black text-[#843D9B]">Advance to Pay ({advancePercentage}%)</span>
+                            <span className="text-[13.5px] font-black text-[#843D9B]">₹{advancePaymentAmount}</span>
                         </div>
                         <div className="flex justify-between items-center mt-0.5">
-                            <span className="text-[9px] text-gray-500 font-medium">Pay on Delivery</span>
-                            <span className="text-[9px] text-gray-500 font-bold">₹{remainingPaymentAmount}</span>
+                            <span className="text-[10.5px] text-gray-500 font-medium">Pay on Delivery</span>
+                            <span className="text-[10.5px] text-gray-500 font-bold">₹{remainingPaymentAmount}</span>
                         </div>
                     </div>
                     <button 
                         onClick={handleAcceptAndPay}
-                        className="w-full bg-[#843D9B] text-white py-2.5 rounded-[10px] text-[11px] font-black uppercase tracking-wider hover:bg-[#6b2a80] transition-colors shadow-sm"
+                        className="w-full bg-[#843D9B] text-white py-2.5 rounded-[10px] text-[12.5px] font-black uppercase tracking-wider hover:bg-[#6b2a80] transition-colors shadow-sm"
                     >
                         Pay Advance ₹{advancePaymentAmount}
                     </button>

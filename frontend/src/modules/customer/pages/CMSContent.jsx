@@ -63,7 +63,7 @@ const CMSContentPage = ({ slug: slugProp, showBottomNav = true }) => {
                     >
                         <ArrowLeft size={20} />
                     </button>
-                    <h1 className="min-w-0 flex-1 truncate text-[16px] font-bold text-gray-900">
+                    <h1 className="min-w-0 flex-1 truncate text-[17.5px] font-bold text-gray-900">
                         {content?.title || (isLoading ? '' : 'Page')}
                     </h1>
                     {content && (
@@ -104,7 +104,7 @@ const CMSContentPage = ({ slug: slugProp, showBottomNav = true }) => {
                     <>
                         <article className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-8">
                             <div className="mb-5 border-b border-gray-100 pb-5">
-                                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#843D9B]">{appName || 'Sewzella'}</p>
+                                <p className="text-[12.5px] font-semibold uppercase tracking-wider text-[#843D9B]">{appName || 'Sewzella'}</p>
                                 <h2 className="mt-1 text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">{content.title}</h2>
                                 {updated && (
                                     <p className="mt-2 flex items-center gap-1.5 text-xs text-gray-500">
@@ -113,7 +113,7 @@ const CMSContentPage = ({ slug: slugProp, showBottomNav = true }) => {
                                 )}
                             </div>
                             <div
-                                className="cms-content-render break-words text-[14px] leading-[1.75] text-gray-700 [overflow-wrap:anywhere] sm:text-[15px]"
+                                className="cms-content-render break-words text-[15.5px] leading-[1.75] text-gray-700 [overflow-wrap:anywhere] sm:text-[16.5px]"
                                 dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(content.content) }}
                             />
                         </article>

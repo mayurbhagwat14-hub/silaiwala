@@ -25,9 +25,9 @@ const LocationBar = () => {
                             <MapPin size={12} className="group-hover:scale-110 transition-transform" />
                         </div>
                         <div className="min-w-0">
-                            <p className="text-[9px] sm:text-[10px] text-gray-400 font-bold uppercase tracking-tighter leading-none mb-0.5 sm:mb-1 text-left">Delivering To</p>
+                            <p className="text-[10.5px] sm:text-[11.5px] text-gray-400 font-bold uppercase tracking-tighter leading-none mb-0.5 sm:mb-1 text-left">Delivering To</p>
                             <div className="flex items-center gap-1 overflow-hidden">
-                                <span className="text-[11px] sm:text-xs font-black text-gray-900 truncate tracking-tight">{location}</span>
+                                <span className="text-[12.5px] sm:text-xs font-black text-gray-900 truncate tracking-tight">{location}</span>
                                 <ChevronDown size={12} className="text-[#843D9B] opacity-50 group-hover:translate-y-0.5 transition-transform" />
                             </div>
                         </div>
@@ -35,7 +35,7 @@ const LocationBar = () => {
 
                     <div className="flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full bg-[#843D9B] shadow-[0_0_8px_rgba(255,92,138,0.4)] animate-pulse"></div>
-                        <span className="text-[10px] font-black text-[#843D9B] uppercase tracking-widest opacity-80">Riders Online</span>
+                        <span className="text-[11.5px] font-black text-[#843D9B] uppercase tracking-widest opacity-80">Riders Online</span>
                     </div>
                 </motion.div>
             </div>

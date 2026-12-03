@@ -55,16 +55,16 @@ const DocumentRow = ({ type, icon: Icon, documents, onUploaded, compact = false 
         <div className={`flex items-center gap-3 ${compact ? 'py-2.5' : 'px-4 py-3.5'}`}>
             {Icon && <Icon size={20} strokeWidth={1.8} className="shrink-0 text-[#6A2A8C]" />}
             <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-semibold">{name}</p>
+                <p className="text-[15.5px] font-semibold">{name}</p>
                 {doc?.url ? (
-                    <a href={doc.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12px] font-medium text-[#6A2A8C]">
+                    <a href={doc.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[13.5px] font-medium text-[#6A2A8C]">
                         <Eye size={12} /> View
                     </a>
                 ) : (
-                    <p className="text-[12px] text-gray-400">Not uploaded</p>
+                    <p className="text-[13.5px] text-gray-400">Not uploaded</p>
                 )}
             </div>
-            {meta && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${meta.cls}`}>{meta.label}</span>}
+            {meta && <span className={`rounded-full px-2.5 py-1 text-[12.5px] font-semibold ${meta.cls}`}>{meta.label}</span>}
             {doc?.status !== 'verified' && (
                 <button
                     type="button"

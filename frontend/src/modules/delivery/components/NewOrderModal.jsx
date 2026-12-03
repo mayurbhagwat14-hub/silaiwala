@@ -117,13 +117,13 @@ const NewOrderModal = ({ order, isOpen, onClose, onAccept, isAccepting, riderLoc
                                 <div className={`w-14 h-14 ${isReturn ? 'bg-orange-500 shadow-orange-200' : 'bg-indigo-600 shadow-indigo-200'} rounded-2xl flex items-center justify-center text-white shadow-lg relative`}>
                                     <FiPackage size={28} />
                                     {(order.itemsCount > 0 || order.items?.length > 0) && (
-                                        <div className="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-black min-w-[22px] h-[22px] rounded-full flex items-center justify-center px-1 border-2 border-white">
+                                        <div className="absolute -top-2 -right-2 bg-rose-500 text-white text-[11.5px] font-black min-w-[22px] h-[22px] rounded-full flex items-center justify-center px-1 border-2 border-white">
                                             {order.itemsCount || order.items?.length}
                                         </div>
                                     )}
                                 </div>
                                 <div>
-                                    <p className={`${isReturn ? 'text-orange-500' : 'text-indigo-500'} text-[10px] font-black uppercase tracking-[0.2em]`}>Incoming {isReturn ? 'Return' : 'Request'}</p>
+                                    <p className={`${isReturn ? 'text-orange-500' : 'text-indigo-500'} text-[11.5px] font-black uppercase tracking-[0.2em]`}>Incoming {isReturn ? 'Return' : 'Request'}</p>
                                     <h2 className="text-xl font-black text-slate-900 tracking-tight">{isReturn ? `Ref: #${order.orderId || String(order.id || '').slice(-6)}` : `Order #${String(order.id || '').slice(-6)}`}</h2>
                                 </div>
                             </div>
@@ -141,7 +141,7 @@ const NewOrderModal = ({ order, isOpen, onClose, onAccept, isAccepting, riderLoc
                                 ].map((stat) => (
                                     <div key={stat.label} className={`${stat.bg} rounded-3xl p-4 flex flex-col items-center text-center border border-white`}>
                                         <div className="mb-2">{stat.icon}</div>
-                                        <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1">{stat.label}</span>
+                                        <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider mb-1">{stat.label}</span>
                                         <span className="font-black text-slate-800 text-sm whitespace-nowrap">{stat.value}</span>
                                     </div>
                                 ))}
@@ -157,7 +157,7 @@ const NewOrderModal = ({ order, isOpen, onClose, onAccept, isAccepting, riderLoc
                                     <div className="absolute -left-[35px] top-0 w-8 h-8 rounded-xl bg-orange-50 flex items-center justify-center border border-orange-200">
                                         <div className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
                                     </div>
-                                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{pickupTitle}</p>
+                                    <p className="text-[11.5px] font-black text-slate-400 uppercase tracking-widest mb-1">{pickupTitle}</p>
                                     <h3 className="font-black text-slate-900 text-base mb-1">{pickupName}</h3>
                                     <p className="text-slate-500 text-xs font-medium leading-relaxed">{pickupAddress}</p>
                                 </div>
@@ -167,7 +167,7 @@ const NewOrderModal = ({ order, isOpen, onClose, onAccept, isAccepting, riderLoc
                                     <div className="absolute -left-[35px] top-0 w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center border border-indigo-200">
                                         <FiNavigation size={14} className="text-indigo-600" />
                                     </div>
-                                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{deliverTitle}</p>
+                                    <p className="text-[11.5px] font-black text-slate-400 uppercase tracking-widest mb-1">{deliverTitle}</p>
                                     <h3 className="font-black text-slate-900 text-base mb-1">{deliverName}</h3>
                                     <p className="text-slate-500 text-xs font-medium leading-relaxed">{deliverAddress}</p>
                                 </div>
@@ -197,7 +197,7 @@ const NewOrderModal = ({ order, isOpen, onClose, onAccept, isAccepting, riderLoc
                                     Decline Request
                                 </button>
 
-                                <p className="text-center text-slate-400 text-[10px] font-bold uppercase tracking-widest mt-6">
+                                <p className="text-center text-slate-400 text-[11.5px] font-bold uppercase tracking-widest mt-6">
                                     Action required to proceed
                                 </p>
                             </div>

@@ -48,7 +48,7 @@ const LayoutContent = () => {
                             <Link
                                 key={item.name}
                                 to={item.href}
-                                className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-[13.5px] font-semibold transition-colors ${active ? 'bg-[#6A2A8C] text-white' : 'text-[#4B3A57] hover:bg-[#F5EEF9]'}`}
+                                className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-semibold transition-colors ${active ? 'bg-[#6A2A8C] text-white' : 'text-[#4B3A57] hover:bg-[#F5EEF9]'}`}
                             >
                                 <item.icon size={18} strokeWidth={active ? 2.4 : 2} />
                                 {item.name}
@@ -59,7 +59,7 @@ const LayoutContent = () => {
                 <button
                     type="button"
                     onClick={handleLogout}
-                    className="m-3 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[13.5px] font-semibold text-rose-600 hover:bg-rose-50"
+                    className="m-3 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-semibold text-rose-600 hover:bg-rose-50"
                 >
                     <LogOut size={18} /> Logout
                 </button>
@@ -83,7 +83,7 @@ const LayoutContent = () => {
                                     <span className={`flex h-8 w-10 items-center justify-center rounded-xl transition-colors ${active ? 'bg-[#6A2A8C] text-white' : 'text-gray-500'}`}>
                                         <item.icon size={19} strokeWidth={active ? 2.3 : 1.9} />
                                     </span>
-                                    <span className={`text-[10.5px] font-semibold ${active ? 'text-[#6A2A8C]' : 'text-gray-500'}`}>{item.name}</span>
+                                    <span className={`text-[12px] font-semibold ${active ? 'text-[#6A2A8C]' : 'text-gray-500'}`}>{item.name}</span>
                                 </Link>
                             );
                         })}

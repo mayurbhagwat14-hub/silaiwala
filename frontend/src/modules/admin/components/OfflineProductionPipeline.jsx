@@ -40,7 +40,7 @@ const OfflineProductionPipeline = ({
                         : 'bg-white border-gray-200 text-gray-300'
                   }`}
                 >
-                  {isDone ? <Check size={14} strokeWidth={3} /> : <span className="text-[10px] font-black">{idx + 1}</span>}
+                  {isDone ? <Check size={14} strokeWidth={3} /> : <span className="text-[11.5px] font-black">{idx + 1}</span>}
                 </div>
                 {idx < OFFLINE_PIPELINE_STEPS.length - 1 && (
                   <div
@@ -64,14 +64,14 @@ const OfflineProductionPipeline = ({
                   } ${onSelectStatus && !isCancelled ? 'cursor-pointer' : 'cursor-default'}`}
                 >
                   <p
-                    className={`text-[10px] font-black uppercase tracking-wider ${
+                    className={`text-[11.5px] font-black uppercase tracking-wider ${
                       isCurrent ? 'text-primary' : 'text-gray-700'
                     }`}
                   >
                     {step.label}
                   </p>
                   {isCurrent && (
-                    <p className="text-[10px] text-gray-500 mt-0.5">Current stage</p>
+                    <p className="text-[11.5px] text-gray-500 mt-0.5">Current stage</p>
                   )}
                 </button>
               </div>
@@ -90,12 +90,12 @@ const OfflineProductionPipeline = ({
             type="button"
             disabled={disabled}
             onClick={() => onSelectStatus('cancelled')}
-            className="text-[10px] font-black uppercase tracking-wider text-red-600 hover:underline disabled:opacity-50"
+            className="text-[11.5px] font-black uppercase tracking-wider text-red-600 hover:underline disabled:opacity-50"
           >
             Mark cancelled
           </button>
           <span className="text-gray-200">|</span>
-          <span className="text-[10px] text-gray-400">
+          <span className="text-[11.5px] text-gray-400">
             Now: {getOfflineStatusLabel(currentStatus)}
           </span>
         </div>

@@ -104,7 +104,7 @@ const OrderCard = ({ order }) => {
                         onError={(e) => { e.target.onerror = null; e.target.src = DEFAULT_GARMENT_IMAGE; }}
                     />
                     {items.length > 1 && (
-                        <span className="absolute bottom-1 right-1 rounded-md bg-black/70 px-1.5 py-0.5 text-[9px] font-semibold text-white">
+                        <span className="absolute bottom-1 right-1 rounded-md bg-black/70 px-1.5 py-0.5 text-[10.5px] font-semibold text-white">
                             {items.length} items
                         </span>
                     )}
@@ -112,17 +112,17 @@ const OrderCard = ({ order }) => {
 
                 {/* Details */}
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className={`inline-flex w-fit max-w-full items-center gap-1 truncate rounded-md px-2 py-[3px] text-[10.5px] font-semibold ${badge.cls}`}>
+                    <span className={`inline-flex w-fit max-w-full items-center gap-1 truncate rounded-md px-2 py-[3px] text-[12px] font-semibold ${badge.cls}`}>
                         <BadgeIcon size={11} className="shrink-0" /> {badge.label}
                     </span>
-                    <h3 className="mt-1.5 line-clamp-1 text-[15px] font-bold capitalize leading-tight text-[#1A1523]">
+                    <h3 className="mt-1.5 line-clamp-1 text-[16.5px] font-bold capitalize leading-tight text-[#1A1523]">
                         {serviceTitle.toLowerCase()}
                     </h3>
-                    <p className="mt-0.5 truncate text-[11.5px] text-gray-400">
+                    <p className="mt-0.5 truncate text-[13px] text-gray-400">
                         #{displayId}
                         {order.createdByAdmin && <span className="ml-1.5 inline-flex items-center gap-0.5 text-amber-600"><Sparkles size={10} /> Admin assisted</span>}
                     </p>
-                    <div className="mt-auto flex items-center gap-3 pt-1.5 text-[11.5px] text-[#4B4453]">
+                    <div className="mt-auto flex items-center gap-3 pt-1.5 text-[13px] text-[#4B4453]">
                         <span className="flex shrink-0 items-center gap-1"><Calendar size={12} className="text-[#6A2385]" />{formattedDate}</span>
                         <span className="flex min-w-0 items-center gap-1"><DeliveryIcon size={12} className="shrink-0 text-[#6A2385]" /><span className="truncate">{delivery.label}</span></span>
                     </div>
@@ -130,9 +130,9 @@ const OrderCard = ({ order }) => {
 
                 {/* Price + action */}
                 <div className="flex shrink-0 flex-col items-end">
-                    <span className="text-[16px] font-bold text-[#1A1523]">₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}</span>
+                    <span className="text-[17.5px] font-bold text-[#1A1523]">₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}</span>
                     <ChevronRight size={17} className="mt-1 text-gray-300 transition-colors group-hover:text-[#6A2385]" />
-                    <span className="mt-auto flex items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5 text-[11.5px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
+                    <span className="mt-auto flex items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5 text-[13px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
                         View Details <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                 </div>
@@ -140,11 +140,11 @@ const OrderCard = ({ order }) => {
 
             {/* Items + progress */}
             <div className="mt-3 flex items-center gap-2">
-                <span className="w-[84px] shrink-0 truncate text-[11.5px] text-[#2A1F33]">
+                <span className="w-[84px] shrink-0 truncate text-[13px] text-[#2A1F33]">
                     {items.length > 1 ? `${items.length} items · ${itemCount} pcs` : `${getItemLabel(items[0])} × ${items[0]?.quantity || 1}`}
                 </span>
                 {cancelled ? (
-                    <span className="flex flex-1 items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-[11.5px] font-medium text-red-600">
+                    <span className="flex flex-1 items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-[13px] font-medium text-red-600">
                         <XCircle size={13} /> {statusKey === 'cancelled' ? 'This order was cancelled' : 'Delivery attempt failed'}
                     </span>
                 ) : (
@@ -157,7 +157,7 @@ const OrderCard = ({ order }) => {
                 <button
                     type="button"
                     onClick={(e) => { e.preventDefault(); setIsReviewModalOpen(true); }}
-                    className="mt-3 w-full rounded-xl bg-amber-50 py-2 text-[12px] font-semibold text-amber-700 ring-1 ring-amber-200 transition-colors hover:bg-amber-100"
+                    className="mt-3 w-full rounded-xl bg-amber-50 py-2 text-[13.5px] font-semibold text-amber-700 ring-1 ring-amber-200 transition-colors hover:bg-amber-100"
                 >
                     Rate Order &amp; Tailor
                 </button>

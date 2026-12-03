@@ -229,7 +229,7 @@ const LiveDeliveryTracker = ({ order, socket, onRetrySearch }) => {
             {retrying ? 'Searching…' : 'Search again'}
           </button>
         )}
-        {retryError && <p className="text-[11px] font-medium text-red-500">{retryError}</p>}
+        {retryError && <p className="text-[12.5px] font-medium text-red-500">{retryError}</p>}
       </div>
     );
   }
@@ -339,13 +339,13 @@ const LiveDeliveryTracker = ({ order, socket, onRetrySearch }) => {
             </h4>
 
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
+              <span className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
                 {isTailorDelivery
                   ? 'Tailor Delivering'
                   : rider?.vehicleNumber || 'Vehicle'}
               </span>
               {!isTailorDelivery && (
-                <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
+                <span className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
                   ★ {rider?.rating || '4.5'}
                 </span>
               )}
@@ -364,7 +364,7 @@ const LiveDeliveryTracker = ({ order, socket, onRetrySearch }) => {
       </div>
 
       {lastUpdated && (
-        <p className="text-[10px] text-center text-gray-400 font-medium pt-2">
+        <p className="text-[11.5px] text-center text-gray-400 font-medium pt-2">
           Last updated: {new Date(lastUpdated).toLocaleTimeString()}
         </p>
       )}

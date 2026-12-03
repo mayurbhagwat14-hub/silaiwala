@@ -116,8 +116,8 @@ const Dashboard = () => {
                             <img src={logos.tailor} alt={appName} className="w-full h-full object-contain" />
                         </div>
                         <div>
-                            <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none mb-0.5">Partner Panel</p>
-                            <h2 className="text-[18px] font-black text-[#843D9B] leading-none tracking-tight">
+                            <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest leading-none mb-0.5">Partner Panel</p>
+                            <h2 className="text-[19.5px] font-black text-[#843D9B] leading-none tracking-tight">
                                 {dashboardData?.shopName || user?.name || 'Partner Shop'}
                             </h2>
                         </div>
@@ -158,17 +158,17 @@ const Dashboard = () => {
                     <div className="absolute right-8 -bottom-8 w-20 h-20 rounded-full bg-white/5 pointer-events-none" />
                     <div className="absolute -right-2 top-8 w-12 h-12 rounded-full bg-white/8 pointer-events-none" />
 
-                    <p className="text-[10px] text-white/60 font-bold uppercase tracking-widest mb-1">Welcome back 👋</p>
-                    <h3 className="text-[22px] font-black text-white leading-tight mb-3">
+                    <p className="text-[11.5px] text-white/60 font-bold uppercase tracking-widest mb-1">Welcome back 👋</p>
+                    <h3 className="text-[24px] font-black text-white leading-tight mb-3">
                         {dashboardData?.tailorName?.split(' ')[0] || user?.name?.split(' ')[0] || 'Partner'}!
                     </h3>
                     <div className="flex items-center justify-between">
-                        <p className="text-[12px] text-white/70 font-medium">
+                        <p className="text-[13.5px] text-white/70 font-medium">
                             <span className="text-white font-black">{summary.pendingOrders} new orders</span> waiting
                         </p>
                         <button
                             onClick={() => navigate('/partner/orders')}
-                            className="bg-white text-[#843D9B] text-[10px] font-black uppercase px-4 py-2 rounded-xl tracking-wider flex items-center gap-1"
+                            className="bg-white text-[#843D9B] text-[11.5px] font-black uppercase px-4 py-2 rounded-xl tracking-wider flex items-center gap-1"
                         >
                             View All <ChevronRight size={13} />
                         </button>
@@ -199,13 +199,13 @@ const Dashboard = () => {
                             </div>
 
                             {/* Value */}
-                            <p className="text-[24px] font-black text-gray-900 leading-none mb-1 tracking-tight">{stat.value}</p>
-                            <p className="text-[11px] text-gray-500 font-bold mb-3">{stat.label}</p>
+                            <p className="text-[26px] font-black text-gray-900 leading-none mb-1 tracking-tight">{stat.value}</p>
+                            <p className="text-[12.5px] text-gray-500 font-bold mb-3">{stat.label}</p>
 
                             {/* Change */}
                             <div className="flex items-center gap-1 bg-gray-50 w-fit px-2 py-1 rounded-lg border border-gray-100">
                                 <ArrowUpRight size={10} style={{ color: stat.accent }} />
-                                <span className="text-[9px] font-black uppercase tracking-widest" style={{ color: stat.accent }}>
+                                <span className="text-[10.5px] font-black uppercase tracking-widest" style={{ color: stat.accent }}>
                                     {stat.change}
                                 </span>
                             </div>
@@ -221,7 +221,7 @@ const Dashboard = () => {
                     <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest">Active Work Orders</h3>
                     <button
                         onClick={() => navigate('/partner/orders')}
-                        className="flex items-center gap-1 text-[#843D9B] text-[10px] font-black uppercase tracking-widest hover:underline"
+                        className="flex items-center gap-1 text-[#843D9B] text-[11.5px] font-black uppercase tracking-widest hover:underline"
                     >
                         See all <ChevronRight size={13} />
                     </button>
@@ -243,20 +243,20 @@ const Dashboard = () => {
 
                                 {/* Info */}
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-[13px] font-black text-gray-900 truncate leading-tight">
+                                    <p className="text-[14.5px] font-black text-gray-900 truncate leading-tight">
                                         {formatOrderItemsTitle(order.items, { fallback: 'Custom Job' })}
                                     </p>
-                                    <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1 truncate">
+                                    <p className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest mt-1 truncate">
                                         {order.customerName || 'Customer'} · {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                                     </p>
                                 </div>
 
                                 {/* Right Side */}
                                 <div className="flex flex-col items-end gap-1.5 shrink-0">
-                                    <span className={`text-[9px] px-2 py-1 rounded-md font-black uppercase tracking-widest ${st.bg} ${st.text}`}>
+                                    <span className={`text-[10.5px] px-2 py-1 rounded-md font-black uppercase tracking-widest ${st.bg} ${st.text}`}>
                                         {order.status.replace(/-/g, ' ')}
                                     </span>
-                                    <span className={`text-[9px] uppercase font-bold text-gray-400`}>
+                                    <span className={`text-[10.5px] uppercase font-bold text-gray-400`}>
                                         #{order.orderId}
                                     </span>
                                 </div>

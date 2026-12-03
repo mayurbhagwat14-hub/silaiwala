@@ -32,8 +32,8 @@ const PhotoTile = ({ title, accent, caption, image, imagePos = 'center', onClick
       <ArrowUpRight size={15} />
     </span>
     <span className="absolute inset-x-0 bottom-0 p-3.5">
-      {caption && <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">{caption}</span>}
-      <span className="mt-0.5 block text-[19px] font-semibold leading-[1.1] text-white" style={{ fontFamily: SERIF }}>
+      {caption && <span className="block text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white/70">{caption}</span>}
+      <span className="mt-0.5 block text-[21px] font-semibold leading-[1.1] text-white" style={{ fontFamily: SERIF }}>
         {title} {accent && <em className="font-medium italic text-[#F1D6FA]">{accent}</em>}
       </span>
     </span>

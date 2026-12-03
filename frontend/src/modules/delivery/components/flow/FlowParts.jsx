@@ -80,7 +80,7 @@ export const OtpBoxes = ({ value, onChange, length = 6, autoFocus = true }) => {
                     autoComplete={i === 0 ? 'one-time-code' : 'off'}
                     maxLength={length}
                     aria-label={`OTP digit ${i + 1}`}
-                    className="h-12 w-11 rounded-xl border border-[#E0D0EA] bg-white text-center text-[19px] font-bold outline-none transition-all focus:border-[#6A2A8C] focus:ring-2 focus:ring-[#6A2A8C]/20"
+                    className="h-12 w-11 rounded-xl border border-[#E0D0EA] bg-white text-center text-[21px] font-bold outline-none transition-all focus:border-[#6A2A8C] focus:ring-2 focus:ring-[#6A2A8C]/20"
                 />
             ))}
         </div>
@@ -103,16 +103,16 @@ export const PhotoCapture = ({ photo, processing, onCamera, onGallery, onRemove,
         ) : processing ? (
             <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 text-[#6A2A8C]">
                 <Loader2 className="h-7 w-7 animate-spin" />
-                <span className="text-[12px] font-semibold">Processing photo…</span>
+                <span className="text-[13.5px] font-semibold">Processing photo…</span>
             </div>
         ) : (
             <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 px-4 text-center">
-                <p className="text-[12.5px] text-[#6F6279]">Add a clear photo of the {label.toLowerCase()}</p>
+                <p className="text-[14px] text-[#6F6279]">Add a clear photo of the {label.toLowerCase()}</p>
                 <div className="flex gap-2">
-                    <button type="button" onClick={onCamera} className="flex items-center gap-1.5 rounded-xl bg-[#6A2A8C] px-4 py-2.5 text-[13px] font-semibold text-white">
+                    <button type="button" onClick={onCamera} className="flex items-center gap-1.5 rounded-xl bg-[#6A2A8C] px-4 py-2.5 text-[14.5px] font-semibold text-white">
                         <Camera size={16} /> Camera
                     </button>
-                    <button type="button" onClick={onGallery} className="flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-[13px] font-semibold text-[#6A2A8C] ring-1 ring-[#E6DAEE]">
+                    <button type="button" onClick={onGallery} className="flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-[14.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#E6DAEE]">
                         <ImageIcon size={16} /> Gallery
                     </button>
                 </div>
@@ -185,10 +185,10 @@ export const SignaturePad = ({ onChange }) => {
                 onPointerLeave={end}
                 className="block aspect-[4/3] w-full touch-none"
             />
-            {empty && <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-[13px] text-[#A79BB2]">Ask the customer to sign here</p>}
+            {empty && <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-[14.5px] text-[#A79BB2]">Ask the customer to sign here</p>}
             <div className="pointer-events-none absolute inset-x-6 bottom-10 border-b border-dashed border-[#D9C4E6]" />
             {!empty && (
-                <button type="button" onClick={clear} className="absolute right-2 top-2 flex items-center gap-1 rounded-lg bg-[#F5EEF9] px-2.5 py-1.5 text-[12px] font-semibold text-[#6A2A8C]">
+                <button type="button" onClick={clear} className="absolute right-2 top-2 flex items-center gap-1 rounded-lg bg-[#F5EEF9] px-2.5 py-1.5 text-[13.5px] font-semibold text-[#6A2A8C]">
                     <Eraser size={14} /> Clear
                 </button>
             )}
@@ -200,7 +200,7 @@ export const SignaturePad = ({ onChange }) => {
 export const InfoRow = ({ icon: Icon, label, value, valueClass = '' }) => (
     <div className="flex items-center gap-3 py-2.5">
         {Icon && <Icon size={17} className="shrink-0 text-[#6A2A8C]" />}
-        <span className="flex-1 text-[13px] text-[#4B3A57]">{label}</span>
-        <span className={`text-right text-[13.5px] font-bold ${valueClass}`}>{value}</span>
+        <span className="flex-1 text-[14.5px] text-[#4B3A57]">{label}</span>
+        <span className={`text-right text-[15px] font-bold ${valueClass}`}>{value}</span>
     </div>
 );

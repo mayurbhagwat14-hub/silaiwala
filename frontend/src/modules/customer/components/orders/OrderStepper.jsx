@@ -25,7 +25,7 @@ const OrderStepper = ({ steps, current }) => (
                         >
                             {done ? <Check size={12} strokeWidth={3} /> : <Icon size={11} />}
                         </span>
-                        <span className={`mt-1 whitespace-nowrap text-center text-[9.5px] leading-tight ${active ? 'font-semibold text-[#6A2385]' : done ? 'font-medium text-[#2A1F33]' : 'text-gray-400'}`}>
+                        <span className={`mt-1 whitespace-nowrap text-center text-[11px] leading-tight ${active ? 'font-semibold text-[#6A2385]' : done ? 'font-medium text-[#2A1F33]' : 'text-gray-400'}`}>
                             {step.label}
                         </span>
                     </div>

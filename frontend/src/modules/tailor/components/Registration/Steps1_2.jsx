@@ -108,12 +108,12 @@ export const Step1Basic = ({ register, errors, setValue, watch, setError, clearE
                     ) : (
                         <div className="flex flex-col items-center text-center p-2">
                             <Camera className="w-6 h-6 text-[#843D9B] group-hover:text-[#E04D79] mb-0.5" />
-                            <span className="text-[9px] font-bold text-gray-500 uppercase">Upload</span>
+                            <span className="text-[10.5px] font-bold text-gray-500 uppercase">Upload</span>
                         </div>
                     )}
                 </div>
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-2">Profile Picture (Optional)</p>
-                {errors.profileImage && <p className="text-[10px] text-red-500 font-bold mt-1">{errors.profileImage.message}</p>}
+                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest mt-2">Profile Picture (Optional)</p>
+                {errors.profileImage && <p className="text-[11.5px] text-red-500 font-bold mt-1">{errors.profileImage.message}</p>}
             </div>
 
             <Input
@@ -137,7 +137,7 @@ export const Step1Basic = ({ register, errors, setValue, watch, setError, clearE
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-2 items-stretch sm:items-end w-full">
                 <div className="flex-1 space-y-1.5 group">
-                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-2 transition-colors group-focus-within:text-[#843D9B]">Phone Number</label>
+                    <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest pl-2 transition-colors group-focus-within:text-[#843D9B]">Phone Number</label>
                     <div className={`flex items-center px-4 sm:px-5 py-3 sm:py-3.5 bg-[#F8F9FD] border-2 rounded-2xl focus-within:bg-white transition-all duration-300 ${errors.phone ? 'border-red-300 bg-red-50/40' : 'border-transparent focus-within:border-[#843D9B]'}`}>
                         <span className="text-gray-800 font-medium text-sm mr-2 select-none pointer-events-none">+91</span>
                         <input
@@ -162,7 +162,7 @@ export const Step1Basic = ({ register, errors, setValue, watch, setError, clearE
                         />
                         {isPhoneVerified && <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 ml-1" />}
                     </div>
-                    {errors.phone && <p className="text-[10px] text-red-500 font-bold pl-2">{errors.phone.message}</p>}
+                    {errors.phone && <p className="text-[11.5px] text-red-500 font-bold pl-2">{errors.phone.message}</p>}
                 </div>
                 {!isPhoneVerified && (
                     <button
@@ -178,7 +178,7 @@ export const Step1Basic = ({ register, errors, setValue, watch, setError, clearE
 
             {otpSent && !isPhoneVerified && (
                 <div className="animate-in slide-in-from-top-2 duration-300 space-y-2 bg-purple-50/50 p-4 rounded-2xl border border-purple-100">
-                    <label className="text-[10px] font-black text-[#843D9B] uppercase tracking-widest">Enter 6-Digit OTP</label>
+                    <label className="text-[11.5px] font-black text-[#843D9B] uppercase tracking-widest">Enter 6-Digit OTP</label>
                     <div className="flex gap-2">
                         <input
                             type="text"
@@ -204,7 +204,7 @@ export const Step1Basic = ({ register, errors, setValue, watch, setError, clearE
                             {isVerifying ? 'Verifying...' : 'Verify OTP'}
                         </button>
                     </div>
-                    {errors.otp && <p className="text-[10px] text-red-500 font-bold pl-1">{errors.otp.message}</p>}
+                    {errors.otp && <p className="text-[11.5px] text-red-500 font-bold pl-1">{errors.otp.message}</p>}
                 </div>
             )}
 
@@ -227,7 +227,7 @@ export const Step1Basic = ({ register, errors, setValue, watch, setError, clearE
             />
 
             <div className="flex flex-col space-y-1.5 w-full group">
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-2 transition-colors group-focus-within:text-[#843D9B]">Password</label>
+                <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest pl-2 transition-colors group-focus-within:text-[#843D9B]">Password</label>
                 <div className={`flex items-center px-4 sm:px-5 py-3 sm:py-3.5 bg-[#F8F9FD] border-2 rounded-2xl focus-within:bg-white transition-all duration-300 ${errors.password ? 'border-red-300 bg-red-50/40' : 'border-transparent focus-within:border-[#843D9B]'}`}>
                     <Lock className={`w-4 h-4 mr-3 transition-colors ${errors.password ? 'text-red-400' : 'text-gray-400 group-focus-within:text-[#843D9B]'}`} />
                     <input
@@ -259,7 +259,7 @@ export const Step1Basic = ({ register, errors, setValue, watch, setError, clearE
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                 </div>
-                {errors.password && <p className="text-[10px] text-red-500 font-bold pl-2">{errors.password?.message || (typeof errors.password === 'string' ? errors.password : '')}</p>}
+                {errors.password && <p className="text-[11.5px] text-red-500 font-bold pl-2">{errors.password?.message || (typeof errors.password === 'string' ? errors.password : '')}</p>}
             </div>
         </div>
     );
@@ -314,12 +314,12 @@ export const Step2Business = ({ register, errors, setValue, clearErrors, watch }
     return (
         <div className="space-y-4 animate-in slide-in-from-right duration-300">
             <div className="flex justify-between items-center mb-2">
-                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Business Details</h3>
+                <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Business Details</h3>
                 <button 
                     type="button"
                     onClick={handleAutoLocation}
                     disabled={isLocating}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 border border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest rounded-lg hover:bg-indigo-100 transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 border border-primary/20 text-primary text-[10.5px] font-black uppercase tracking-widest rounded-lg hover:bg-indigo-100 transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                 >
                     {isLocating ? (
                         <div className="w-3 h-3 border-2 border-primary border-t-transparent animate-spin rounded-full" />
@@ -360,7 +360,7 @@ export const Step2Business = ({ register, errors, setValue, clearErrors, watch }
                         onPlaceSelect={handlePlaceSelect}
                     />
                     {currentLat && currentLng && (
-                        <p className="text-[10px] text-emerald-600 font-semibold -mt-1 mb-2 flex items-center gap-1">
+                        <p className="text-[11.5px] text-emerald-600 font-semibold -mt-1 mb-2 flex items-center gap-1">
                             ✓ Pinned on Map: {Number(currentLat).toFixed(4)}, {Number(currentLng).toFixed(4)}
                         </p>
                     )}

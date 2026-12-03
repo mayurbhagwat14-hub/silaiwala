@@ -592,7 +592,7 @@ const OrderTracking = () => {
                         </button>
                         <div>
                             <h1 className="text-sm font-bold text-gray-900 leading-tight">Track Order</h1>
-                            <p className="text-[10px] font-bold text-gray-500 font-mono uppercase tracking-widest mt-0.5">
+                            <p className="text-[11.5px] font-bold text-gray-500 font-mono uppercase tracking-widest mt-0.5">
                                 {order.orderId}
                             </p>
                         </div>
@@ -628,7 +628,7 @@ const OrderTracking = () => {
                     <div className="bg-white rounded-3xl p-4 border border-[#843D9B]/20 flex items-center justify-between shadow-sm">
                         <div>
                             <p className="text-xs font-black text-[#843D9B] uppercase tracking-wider">Measurement Verification OTP</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">Share code with measurement executive</p>
+                            <p className="text-[12.5px] text-gray-500 mt-0.5">Share code with measurement executive</p>
                         </div>
                         <div className="bg-[#843D9B]/10 px-4 py-2 rounded-2xl border border-[#843D9B]/20">
                             <span className="text-xl font-black tracking-widest text-[#843D9B]">{measurementOtp}</span>
@@ -640,7 +640,7 @@ const OrderTracking = () => {
                     <div className="bg-white rounded-3xl p-4 border border-[#843D9B]/20 flex items-center justify-between shadow-sm">
                         <div>
                             <p className="text-xs font-black text-[#843D9B] uppercase tracking-wider">Fabric Pickup OTP</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">Share with partner to hand over fabric</p>
+                            <p className="text-[12.5px] text-gray-500 mt-0.5">Share with partner to hand over fabric</p>
                         </div>
                         <div className="bg-[#843D9B]/10 px-4 py-2 rounded-2xl border border-[#843D9B]/20">
                             <span className="text-xl font-black tracking-widest text-[#843D9B]">{order.pickupDeliveryOtp}</span>
@@ -653,7 +653,7 @@ const OrderTracking = () => {
                     <div className="bg-white rounded-3xl p-4 border border-emerald-100 flex items-center justify-between shadow-sm">
                         <div>
                             <p className="text-xs font-black text-emerald-700 uppercase tracking-wider">Order Delivery OTP</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">{order.deliveryMethod === 'tailor' ? 'Share with your tailor when they hand over the order' : 'Share with partner to receive order'}</p>
+                            <p className="text-[12.5px] text-gray-500 mt-0.5">{order.deliveryMethod === 'tailor' ? 'Share with your tailor when they hand over the order' : 'Share with partner to receive order'}</p>
                         </div>
                         <div className="bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200">
                             <span className="text-xl font-black tracking-widest text-emerald-700">{order.dropoffDeliveryOtp}</span>
@@ -670,17 +670,17 @@ const OrderTracking = () => {
                         <div className="min-w-0 flex-1">
                             <h3 className="text-sm font-black text-gray-900 truncate leading-tight">{serviceTitle}</h3>
                             {orderItems.length > 1 && (
-                                <p className="text-[10px] text-gray-400 font-bold mt-0.5">
+                                <p className="text-[11.5px] text-gray-400 font-bold mt-0.5">
                                     {orderItems.length} garments in this order
                                 </p>
                             )}
                             
-                            <div className="flex items-center gap-1.5 text-emerald-600 font-extrabold text-[11px] uppercase tracking-wide mt-1">
+                            <div className="flex items-center gap-1.5 text-emerald-600 font-extrabold text-[12.5px] uppercase tracking-wide mt-1">
                                 <CheckCircle2 size={13} className="shrink-0 fill-emerald-600 text-white" />
                                 <span className="truncate">{order.status === 'delivered' ? 'DELIVERED SUCCESSFULLY' : order.status.replace(/-/g, ' ').toUpperCase()}</span>
                             </div>
 
-                            <div className="flex items-center gap-1.5 text-gray-400 font-semibold text-[10px] mt-1">
+                            <div className="flex items-center gap-1.5 text-gray-400 font-semibold text-[11.5px] mt-1">
                                 <Calendar size={12} className="shrink-0" />
                                 <span>
                                     {order.status === 'delivered' 
@@ -713,7 +713,7 @@ const OrderTracking = () => {
                             </div>
                             <div>
                                 <h4 className="text-xs font-black text-gray-900 leading-tight">Rewards Earned</h4>
-                                <p className="text-[10px] font-medium text-gray-500 mt-0.5">Points added to your wallet</p>
+                                <p className="text-[11.5px] font-medium text-gray-500 mt-0.5">Points added to your wallet</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-1 text-[#843D9B] font-black text-sm shrink-0">
@@ -733,7 +733,7 @@ const OrderTracking = () => {
                             </div>
                             <h3 className="text-sm font-black text-gray-900">Live Tracking</h3>
                         </div>
-                        <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold rounded-full border border-emerald-200 flex items-center gap-1.5">
+                        <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[11.5px] font-extrabold rounded-full border border-emerald-200 flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             Real-time
                         </span>
@@ -742,7 +742,7 @@ const OrderTracking = () => {
                     {/* App Theme Current Status Banner */}
                     <div className="bg-gradient-to-r from-[#843D9B] via-[#74338a] to-[#5e2572] rounded-2xl p-4 sm:p-5 text-white shadow-md relative overflow-hidden">
                         <div className="relative z-10 max-w-[75%]">
-                            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-white/60 mb-1">
+                            <p className="text-[11.5px] font-black uppercase tracking-[0.18em] text-white/60 mb-1">
                                 CURRENT STATUS
                             </p>
                             <div className="flex items-center gap-2 mb-2">
@@ -753,7 +753,7 @@ const OrderTracking = () => {
                                     <CheckCircle2 size={14} strokeWidth={3} />
                                 </div>
                             </div>
-                            <p className="text-[11px] text-white/80 font-medium leading-relaxed">
+                            <p className="text-[12.5px] text-white/80 font-medium leading-relaxed">
                                 {getCurrentStatusMessage()}
                             </p>
                         </div>
@@ -790,11 +790,11 @@ const OrderTracking = () => {
                         </div>
                         
                         <div className="w-full bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                            <h4 className="text-[11px] font-black text-gray-900 uppercase tracking-widest mb-3">Recorded Metrics</h4>
+                            <h4 className="text-[12.5px] font-black text-gray-900 uppercase tracking-widest mb-3">Recorded Metrics</h4>
                             <div className="grid grid-cols-2 gap-2">
                                 {Object.entries(measurementReport.measurements || {}).map(([key, val]) => (
                                     <div key={key} className="bg-white rounded-xl p-2 border border-gray-100 shadow-sm">
-                                        <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                                        <p className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider">
                                             {key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()).trim()}
                                         </p>
                                         <p className="text-sm font-black text-gray-900">{String(val)}"</p>
@@ -873,9 +873,9 @@ const OrderTracking = () => {
 
                         {order.dropoffDeliveryOtp ? (
                             <div className="rounded-2xl bg-[#843D9B]/5 border border-[#843D9B]/15 p-4 text-center">
-                                <p className="text-[10px] font-black uppercase tracking-widest text-[#843D9B]">Your drop-off code</p>
+                                <p className="text-[11.5px] font-black uppercase tracking-widest text-[#843D9B]">Your drop-off code</p>
                                 <p className="mt-1 text-3xl font-black tracking-[0.35em] text-gray-900">{order.dropoffDeliveryOtp}</p>
-                                <p className="mt-1.5 text-[11px] text-gray-500">Show this code to the tailor when you hand over the fabric. They enter it to confirm.</p>
+                                <p className="mt-1.5 text-[12.5px] text-gray-500">Show this code to the tailor when you hand over the fabric. They enter it to confirm.</p>
                             </div>
                         ) : (
                             <p className="text-xs text-gray-500">The tailor will confirm once they receive your fabric.</p>
@@ -922,7 +922,7 @@ const OrderTracking = () => {
                                 Your order has been sent to the tailor. Once the tailor reviews and accepts your request, you can proceed with the advance payment.
                             </p>
                         </div>
-                        <div className="flex items-center gap-2 text-[10px] font-black uppercase text-amber-600 tracking-widest bg-amber-50 px-3 py-1.5 rounded-full border border-amber-100 mt-1">
+                        <div className="flex items-center gap-2 text-[11.5px] font-black uppercase text-amber-600 tracking-widest bg-amber-50 px-3 py-1.5 rounded-full border border-amber-100 mt-1">
                             <Loader2 size={12} className="animate-spin" /> Awaiting Tailor Confirmation
                         </div>
                     </div>
@@ -980,7 +980,7 @@ const OrderTracking = () => {
                                         </span>
                                     </div>
                                 )}
-                                <div className="flex items-center gap-2 text-[10px] font-black uppercase text-[#843D9B] tracking-widest bg-purple-50 px-3 py-1.5 rounded-full border border-purple-100 mt-1">
+                                <div className="flex items-center gap-2 text-[11.5px] font-black uppercase text-[#843D9B] tracking-widest bg-purple-50 px-3 py-1.5 rounded-full border border-purple-100 mt-1">
                                     <Loader2 size={12} className="animate-spin" /> Waiting for Executive Acceptance
                                 </div>
                             </div>
@@ -1078,17 +1078,17 @@ const OrderTracking = () => {
                                                             <h4 className="text-xs sm:text-sm font-black text-gray-900 leading-tight truncate">
                                                                 {orderItems.length > 1 ? `${idx + 1}. ` : ''}{label}
                                                             </h4>
-                                                            <p className="text-[11px] text-gray-500 font-medium mt-0.5">
+                                                            <p className="text-[12.5px] text-gray-500 font-medium mt-0.5">
                                                                 {item.fabricSource === 'platform' ? 'Platform Fabric' : 'Customer Fabric'}
                                                             </p>
                                                             <div className="flex gap-1.5 mt-1.5 flex-wrap">
-                                                                <span className="text-[9px] font-black uppercase bg-white text-gray-600 px-2 py-0.5 rounded-md border border-gray-200/60 shadow-2xs">
+                                                                <span className="text-[10.5px] font-black uppercase bg-white text-gray-600 px-2 py-0.5 rounded-md border border-gray-200/60 shadow-2xs">
                                                                     Size: {item.measurements?.type === 'slip' ? 'Slip' : 'Custom'}
                                                                 </span>
-                                                                <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-md border shadow-2xs ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
+                                                                <span className={`text-[10.5px] font-black uppercase px-2 py-0.5 rounded-md border shadow-2xs ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
                                                                     {item.deliveryType || 'Standard'}
                                                                 </span>
-                                                                <span className="text-[9px] font-bold text-gray-400 bg-white px-2 py-0.5 rounded-md border border-gray-200/60">
+                                                                <span className="text-[10.5px] font-bold text-gray-400 bg-white px-2 py-0.5 rounded-md border border-gray-200/60">
                                                                     Qty: {item.quantity || 1}
                                                                 </span>
                                                             </div>
@@ -1105,10 +1105,10 @@ const OrderTracking = () => {
                                                 {selectedStyle && (
                                                     <div className="p-3 bg-purple-50/70 rounded-xl border border-purple-100 space-y-2">
                                                         <div className="flex items-center justify-between">
-                                                            <p className="text-[10px] font-black uppercase text-[#843D9B] tracking-wider flex items-center gap-1.5">
+                                                            <p className="text-[11.5px] font-black uppercase text-[#843D9B] tracking-wider flex items-center gap-1.5">
                                                                 <Scissors size={12} /> {selectedStyle.isCustom ? '📸 Custom Reference Design Photo' : '✂️ Selected Style Variant'}
                                                             </p>
-                                                            <span className="text-[8px] font-black uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
+                                                            <span className="text-[9.5px] font-black uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
                                                                 {selectedStyle.isCustom ? 'Custom Upload' : 'Variant'}
                                                             </span>
                                                         </div>
@@ -1121,13 +1121,13 @@ const OrderTracking = () => {
                                                                     className="w-full max-h-48 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
                                                                     onClick={() => window.open(selectedStyle.image, '_blank')}
                                                                 />
-                                                                <div className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[9px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
+                                                                <div className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[10.5px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
                                                                     Click to expand 🔍
                                                                 </div>
                                                             </div>
                                                         )}
                                                         {selectedStyle.description && (
-                                                            <p className="text-[10px] text-gray-600 font-medium italic">"{selectedStyle.description}"</p>
+                                                            <p className="text-[11.5px] text-gray-600 font-medium italic">"{selectedStyle.description}"</p>
                                                         )}
                                                     </div>
                                                 )}
@@ -1158,10 +1158,10 @@ const OrderTracking = () => {
                                             </div>
                                             <div>
                                                 <h4 className="text-xs sm:text-sm font-black text-gray-900 leading-tight">Style Add-ons</h4>
-                                                <p className="text-[10px] text-gray-400 font-medium leading-tight">Added styling options for your outfit</p>
+                                                <p className="text-[11.5px] text-gray-400 font-medium leading-tight">Added styling options for your outfit</p>
                                             </div>
                                         </div>
-                                        <span className="text-[9px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
+                                        <span className="text-[10.5px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
                                             Extra Add-ons <ChevronRight size={10} />
                                         </span>
                                     </div>
@@ -1187,7 +1187,7 @@ const OrderTracking = () => {
                                                                 ✨
                                                             </div>
                                                         )}
-                                                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[9px] font-black shadow-xs">
+                                                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[10.5px] font-black shadow-xs">
                                                             +
                                                         </div>
                                                     </div>
@@ -1195,18 +1195,18 @@ const OrderTracking = () => {
                                                     {/* Middle Details */}
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex items-center gap-1.5 mb-0.5">
-                                                            <span className="text-[8px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
+                                                            <span className="text-[9.5px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
                                                                 ★ {addon.category || 'Premium'}
                                                             </span>
                                                             {orderItems.length > 1 && (
-                                                                <span className="text-[8px] font-bold text-gray-400">
+                                                                <span className="text-[9.5px] font-bold text-gray-400">
                                                                     (Item {itemIdx + 1})
                                                                 </span>
                                                             )}
                                                         </div>
                                                         <h5 className="text-xs font-black text-gray-900 leading-tight truncate">{addon.name}</h5>
                                                         {addon.description && (
-                                                            <p className="text-[10px] text-gray-400 font-medium line-clamp-1 mt-0.5">{addon.description}</p>
+                                                            <p className="text-[11.5px] text-gray-400 font-medium line-clamp-1 mt-0.5">{addon.description}</p>
                                                         )}
                                                     </div>
 
@@ -1233,10 +1233,10 @@ const OrderTracking = () => {
                                             </div>
                                             <div>
                                                 <h4 className="text-xs sm:text-sm font-black text-gray-900 leading-tight">Garment Customizations</h4>
-                                                <p className="text-[10px] text-gray-400 font-medium leading-tight">Tailored design selections</p>
+                                                <p className="text-[11.5px] text-gray-400 font-medium leading-tight">Tailored design selections</p>
                                             </div>
                                         </div>
-                                        <span className="text-[9px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
+                                        <span className="text-[10.5px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
                                             Tailor Specs <ChevronRight size={10} />
                                         </span>
                                     </div>
@@ -1262,7 +1262,7 @@ const OrderTracking = () => {
                                                                 ✂️
                                                             </div>
                                                         )}
-                                                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[9px] font-black shadow-xs">
+                                                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[10.5px] font-black shadow-xs">
                                                             +
                                                         </div>
                                                     </div>
@@ -1270,23 +1270,23 @@ const OrderTracking = () => {
                                                     {/* Middle Details */}
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex items-center gap-1.5 mb-0.5">
-                                                            <span className="text-[8px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
+                                                            <span className="text-[9.5px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
                                                                 {cust.label || 'CUSTOM FIT'}
                                                             </span>
                                                             {orderItems.length > 1 && (
-                                                                <span className="text-[8px] font-bold text-gray-400">
+                                                                <span className="text-[9.5px] font-bold text-gray-400">
                                                                     (Item {itemIdx + 1})
                                                                 </span>
                                                             )}
                                                         </div>
                                                         <h5 className="text-xs font-black text-gray-900 leading-tight truncate">{cust.name}</h5>
                                                         {cust.description && (
-                                                            <p className="text-[10px] text-gray-400 font-medium line-clamp-1 mt-0.5">
+                                                            <p className="text-[11.5px] text-gray-400 font-medium line-clamp-1 mt-0.5">
                                                                 {cust.description}
                                                             </p>
                                                         )}
                                                         {cust.notes && (
-                                                            <div className="mt-1 px-2 py-0.5 bg-amber-50 border border-amber-200/60 rounded text-amber-900 text-[10px] font-medium flex items-start gap-1">
+                                                            <div className="mt-1 px-2 py-0.5 bg-amber-50 border border-amber-200/60 rounded text-amber-900 text-[11.5px] font-medium flex items-start gap-1">
                                                                 <span className="font-bold text-amber-700 shrink-0">📌 Note:</span>
                                                                 <span className="break-words">{cust.notes}</span>
                                                             </div>
@@ -1307,7 +1307,7 @@ const OrderTracking = () => {
                             )}
 
                             <div className="flex justify-between items-center pt-2 border-t border-gray-100">
-                                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Order total</span>
+                                <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Order total</span>
                                 <span className="text-sm font-black text-gray-900">₹{order.totalAmount?.toLocaleString('en-IN') || '0'}</span>
                             </div>
                         </div>
@@ -1340,10 +1340,10 @@ const OrderTracking = () => {
                         {order.deliveryAddress && (
                             <div className="pt-3 border-t border-gray-100 space-y-1.5">
                                 <div className="flex items-center justify-between gap-2">
-                                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                                    <span className="text-[11.5px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
                                         <MapPin size={12} className="text-[#843D9B]" /> ADDRESS
                                     </span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider">
+                                    <span className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[11.5px] font-black uppercase tracking-wider">
                                         {orderHasTailorAtHome(orderItems) ? 'Tailor At Home' : 'Standard Delivery'}
                                     </span>
                                 </div>
@@ -1359,7 +1359,7 @@ const OrderTracking = () => {
                         {/* Booking Notes */}
                         {order.specialInstructions && (
                             <div className="pt-3 border-t border-gray-100 space-y-1">
-                                <span className="text-[10px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                                <span className="text-[11.5px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
                                     <FileText size={12} /> Booking Notes
                                 </span>
                                 <p className="text-xs text-gray-600 italic pl-4">"{order.specialInstructions}"</p>
@@ -1406,17 +1406,17 @@ const OrderTracking = () => {
                                                 <h4 className="text-xs sm:text-sm font-black text-gray-900 truncate leading-tight">
                                                     {tailorInfo.shopName || 'Tailor Partner'}
                                                 </h4>
-                                                <div className="flex items-center gap-1 text-emerald-600 text-[10px] font-bold mt-0.5">
+                                                <div className="flex items-center gap-1 text-emerald-600 text-[11.5px] font-bold mt-0.5">
                                                     <CheckCircle2 size={12} className="fill-emerald-600 text-white" />
                                                     <span>Verified Provider</span>
                                                 </div>
-                                                <div className="flex items-center gap-1 text-amber-500 text-[11px] font-black mt-1">
+                                                <div className="flex items-center gap-1 text-amber-500 text-[12.5px] font-black mt-1">
                                                     {[1,2,3,4,5].map(star => (
                                                         <Star key={star} size={12} className="fill-amber-400 text-amber-400" />
                                                     ))}
                                                     <span className="text-gray-900 ml-1 text-xs">{tailorInfo.rating || '4.8'}</span>
                                                     {tailorInfo.totalRatings && (
-                                                        <span className="text-gray-400 font-normal text-[10px]">({tailorInfo.totalRatings})</span>
+                                                        <span className="text-gray-400 font-normal text-[11.5px]">({tailorInfo.totalRatings})</span>
                                                     )}
                                                 </div>
                                             </div>
@@ -1459,17 +1459,17 @@ const OrderTracking = () => {
                                                 <h4 className="text-xs sm:text-sm font-black text-gray-900 truncate leading-tight">
                                                     {partnerInfo.name}
                                                 </h4>
-                                                <div className="flex items-center gap-1 text-emerald-600 text-[10px] font-bold mt-0.5">
+                                                <div className="flex items-center gap-1 text-emerald-600 text-[11.5px] font-bold mt-0.5">
                                                     <CheckCircle2 size={12} className="fill-emerald-600 text-white" />
                                                     <span>Verified Partner</span>
                                                 </div>
-                                                <div className="flex items-center gap-1 text-amber-500 text-[11px] font-black mt-1">
+                                                <div className="flex items-center gap-1 text-amber-500 text-[12.5px] font-black mt-1">
                                                     {[1,2,3,4,5].map(star => (
                                                         <Star key={star} size={12} className="fill-amber-400 text-amber-400" />
                                                     ))}
                                                     <span className="text-gray-900 ml-1 text-xs">{partnerInfo.rating || '4.8'}</span>
                                                     {partnerInfo.totalRatings && (
-                                                        <span className="text-gray-400 font-normal text-[10px]">({partnerInfo.totalRatings})</span>
+                                                        <span className="text-gray-400 font-normal text-[11.5px]">({partnerInfo.totalRatings})</span>
                                                     )}
                                                 </div>
                                             </div>
@@ -1501,7 +1501,7 @@ const OrderTracking = () => {
                             </div>
                             <div className="min-w-0">
                                 <h4 className="text-xs font-black text-gray-900 leading-tight truncate">Having fitting or quality issues?</h4>
-                                <p className="text-[10px] font-medium text-gray-500 mt-0.5 truncate">Report an issue for alteration & free rework</p>
+                                <p className="text-[11.5px] font-medium text-gray-500 mt-0.5 truncate">Report an issue for alteration & free rework</p>
                             </div>
                         </div>
                         <button 

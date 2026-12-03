@@ -39,7 +39,7 @@ const TrustBenefits = () => {
                         </div>
                         <div>
                             <h4 className="text-xs font-bold text-gray-900 leading-tight">{item.title}</h4>
-                            <p className="text-[10px] text-gray-500 font-medium">{item.subtitle}</p>
+                            <p className="text-[11.5px] text-gray-500 font-medium">{item.subtitle}</p>
                         </div>
                     </div>
                 ))}

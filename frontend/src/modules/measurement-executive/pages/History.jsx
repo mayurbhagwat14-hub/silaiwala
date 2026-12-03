@@ -43,7 +43,7 @@ const History = () => {
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder="Search by order, name or date"
-                            className="flex-1 bg-transparent text-[13.5px] outline-none placeholder:text-gray-400"
+                            className="flex-1 bg-transparent text-[15px] outline-none placeholder:text-gray-400"
                         />
                     </label>
 
@@ -61,9 +61,9 @@ const History = () => {
                                 <Card key={r._id} className="flex items-center gap-3 p-3.5" onClick={() => navigate(`/executive/requests/${r._id}`)}>
                                     <Avatar src={imageUrl(r.customer?.profileImage)} name={r.customer?.name} size={42} />
                                     <div className="min-w-0 flex-1">
-                                        <p className="truncate text-[14.5px] font-bold">{r.customer?.name || 'Customer'}</p>
-                                        <p className="text-[12px] text-gray-500">{refLabel(r)}</p>
-                                        <p className="text-[12px] text-gray-500">{formatDate(r.updatedAt)}</p>
+                                        <p className="truncate text-[16px] font-bold">{r.customer?.name || 'Customer'}</p>
+                                        <p className="text-[13.5px] text-gray-500">{refLabel(r)}</p>
+                                        <p className="text-[13.5px] text-gray-500">{formatDate(r.updatedAt)}</p>
                                     </div>
                                     <Pill tone="green">Completed</Pill>
                                 </Card>

@@ -179,7 +179,7 @@ const ShiprocketShipments = () => {
                         {statusFilter && (
                             <button
                                 onClick={() => setStatusFilter('')}
-                                className="flex items-center gap-1 px-3 py-2.5 bg-red-50 text-red-600 border border-red-100 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-red-100 transition-colors"
+                                className="flex items-center gap-1 px-3 py-2.5 bg-red-50 text-red-600 border border-red-100 rounded-xl text-[11.5px] font-black uppercase tracking-widest hover:bg-red-100 transition-colors"
                             >
                                 <X size={10} /> Clear
                             </button>
@@ -197,13 +197,13 @@ const ShiprocketShipments = () => {
                             className="overflow-hidden border-t border-gray-100"
                         >
                             <div className="p-4">
-                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Filter by Shiprocket Status</p>
+                                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-3">Filter by Shiprocket Status</p>
                                 <div className="flex flex-wrap gap-2">
                                     {allStatuses.map(s => (
                                         <button
                                             key={s}
                                             onClick={() => setStatusFilter(statusFilter === s ? '' : s)}
-                                            className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border transition-colors ${statusFilter === s ? 'bg-primary text-white border-primary' : `${getStatusColor(s)}`}`}
+                                            className={`px-3 py-1.5 rounded-full text-[11.5px] font-black uppercase tracking-widest border transition-colors ${statusFilter === s ? 'bg-primary text-white border-primary' : `${getStatusColor(s)}`}`}
                                         >
                                             {s || 'Unknown'} ({summary.byStatus[s]?.count || 0})
                                         </button>
@@ -231,15 +231,15 @@ const ShiprocketShipments = () => {
                         <table className="w-full">
                             <thead>
                                 <tr className="border-t border-gray-100">
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Order</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Tailor</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Customer</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">AWB / Courier</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Status</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Amount</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Pickup Loc.</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Updated</th>
-                                    <th className="text-left px-4 py-3 text-[10px] font-black text-gray-400 uppercase tracking-widest">Track</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Order</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Tailor</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Customer</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">AWB / Courier</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Status</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Amount</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Pickup Loc.</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Updated</th>
+                                    <th className="text-left px-4 py-3 text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Track</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -253,12 +253,12 @@ const ShiprocketShipments = () => {
                                     >
                                         <td className="px-4 py-3">
                                             <p className="text-xs font-black text-gray-900">{s.orderId}</p>
-                                            <p className="text-[10px] text-gray-400 font-medium mt-0.5">{formatDate(s.createdAt)}</p>
+                                            <p className="text-[11.5px] text-gray-400 font-medium mt-0.5">{formatDate(s.createdAt)}</p>
                                         </td>
                                         <td className="px-4 py-3">
                                             <p className="text-xs font-bold text-gray-800 truncate max-w-[120px]">{s.tailor.name}</p>
                                             {s.tailor.shopName && (
-                                                <p className="text-[10px] text-gray-400 font-medium truncate max-w-[120px]">{s.tailor.shopName}</p>
+                                                <p className="text-[11.5px] text-gray-400 font-medium truncate max-w-[120px]">{s.tailor.shopName}</p>
                                             )}
                                         </td>
                                         <td className="px-4 py-3">
@@ -266,29 +266,29 @@ const ShiprocketShipments = () => {
                                         </td>
                                         <td className="px-4 py-3">
                                             <p className="text-xs font-black text-gray-900 font-mono">{s.shiprocket.awbCode || '—'}</p>
-                                            <p className="text-[10px] text-gray-400 font-medium">{s.shiprocket.courierName || 'Not assigned'}</p>
+                                            <p className="text-[11.5px] text-gray-400 font-medium">{s.shiprocket.courierName || 'Not assigned'}</p>
                                         </td>
                                         <td className="px-4 py-3">
-                                            <span className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${getStatusColor(s.shiprocket.currentStatus)}`}>
+                                            <span className={`inline-block px-2.5 py-1 rounded-full text-[11.5px] font-black uppercase tracking-wider border ${getStatusColor(s.shiprocket.currentStatus)}`}>
                                                 {s.shiprocket.currentStatus}
                                             </span>
                                         </td>
                                         <td className="px-4 py-3">
                                             <p className="text-xs font-black text-gray-900">{formatCurrency(s.totalAmount)}</p>
-                                            <p className={`text-[10px] font-bold ${s.paymentStatus === 'paid' ? 'text-green-600' : 'text-amber-600'}`}>
+                                            <p className={`text-[11.5px] font-bold ${s.paymentStatus === 'paid' ? 'text-green-600' : 'text-amber-600'}`}>
                                                 {s.paymentStatus?.toUpperCase()}
                                             </p>
                                         </td>
                                         <td className="px-4 py-3">
                                             <div className="flex items-center gap-1">
                                                 <MapPin size={10} className={s.tailor.isShiprocketConfigured ? 'text-green-500' : 'text-amber-500'} />
-                                                <span className="text-[10px] font-bold text-gray-600 truncate max-w-[80px]" title={s.tailor.pickupLocation}>
+                                                <span className="text-[11.5px] font-bold text-gray-600 truncate max-w-[80px]" title={s.tailor.pickupLocation}>
                                                     {s.tailor.pickupLocation}
                                                 </span>
                                             </div>
                                         </td>
                                         <td className="px-4 py-3">
-                                            <p className="text-[10px] text-gray-500 font-medium">{formatDateTime(s.updatedAt)}</p>
+                                            <p className="text-[11.5px] text-gray-500 font-medium">{formatDateTime(s.updatedAt)}</p>
                                         </td>
                                         <td className="px-4 py-3">
                                             {s.shiprocket.trackingUrl ? (
@@ -302,7 +302,7 @@ const ShiprocketShipments = () => {
                                                     <ExternalLink size={14} />
                                                 </a>
                                             ) : (
-                                                <span className="text-[10px] text-gray-300 font-bold">—</span>
+                                                <span className="text-[11.5px] text-gray-300 font-bold">—</span>
                                             )}
                                         </td>
                                     </motion.tr>
@@ -315,7 +315,7 @@ const ShiprocketShipments = () => {
                 {/* Pagination */}
                 {pagination.pages > 1 && (
                     <div className="p-4 border-t border-gray-100 flex items-center justify-between">
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                        <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">
                             Showing {((pagination.page - 1) * pagination.limit) + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
                         </p>
                         <div className="flex items-center gap-2">

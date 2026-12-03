@@ -199,7 +199,7 @@ const SplashScreen = ({ role = 'customer', onComplete }) => {
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 0.8, y: 0 }}
                                     transition={{ delay: 1.3, duration: 0.8 }}
-                                    className="text-center mt-6 text-[#F9F4E0] text-[12px] font-medium tracking-wider opacity-60 px-8"
+                                    className="text-center mt-6 text-[#F9F4E0] text-[13.5px] font-medium tracking-wider opacity-60 px-8"
                                 >
                                     Delivering perfection, on time, every time.
                                 </motion.p>

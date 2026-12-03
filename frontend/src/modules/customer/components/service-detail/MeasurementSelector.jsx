@@ -118,8 +118,8 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                         <Ruler size={18} />
                     </span>
                     <div className="min-w-0">
-                        <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Measurements</h3>
-                        <p className="truncate text-[11.5px] text-gray-500">
+                        <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Measurements</h3>
+                        <p className="truncate text-[13px] text-gray-500">
                             Choose how you want to provide measurements{categoryName ? ` · ${categoryName}` : ''}
                         </p>
                     </div>
@@ -127,7 +127,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                 <button
                     type="button"
                     onClick={() => setIsGuideOpen(true)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC] transition-all active:scale-95 cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC] transition-all active:scale-95 cursor-pointer"
                 >
                     <BookOpen size={14} />
                     <span>Guide</span>
@@ -149,12 +149,12 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                             <h4 className="text-xs font-bold text-gray-900 group-hover:text-primary transition-colors">
                                 Need Help Taking Measurements?
                             </h4>
-                            <p className="text-[10px] text-gray-500 font-medium">
+                            <p className="text-[11.5px] text-gray-500 font-medium">
                                 View step-by-step diagram, photo & video guide
                             </p>
                         </div>
                     </div>
-                    <span className="px-2.5 py-1 text-[10px] font-black text-primary bg-white rounded-full border border-purple-200 shadow-2xs group-hover:bg-primary group-hover:text-white transition-all shrink-0">
+                    <span className="px-2.5 py-1 text-[11.5px] font-black text-primary bg-white rounded-full border border-purple-200 shadow-2xs group-hover:bg-primary group-hover:text-white transition-all shrink-0">
                         Open Guide
                     </span>
                 </div>
@@ -162,7 +162,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                 {/* 1. Saved Measurement Profiles */}
                 {filteredMeasurements.length > 0 && (
                     <div className="space-y-2">
-                         <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest px-1">Your Saved Profiles for {categoryName}</p>
+                         <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest px-1">Your Saved Profiles for {categoryName}</p>
                          {filteredMeasurements.map(m => {
                              const isSelected = selectedSavedProfile?._id === m._id && selectedType === 'saved';
                              return (
@@ -179,7 +179,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                                     </div>
                                     <div className="flex-1 z-10">
                                         <p className="text-sm font-semibold text-gray-900">{m.profileName}</p>
-                                        <p className="text-[10px] text-gray-500">{m.garmentType}</p>
+                                        <p className="text-[11.5px] text-gray-500">{m.garmentType}</p>
                                     </div>
                                     <div className={cn("w-4 h-4 rounded-full border-2 flex items-center justify-center z-10 transition-all", isSelected ? "border-primary bg-primary" : "border-gray-300")}>
                                         {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -220,12 +220,12 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                                     {completedMeasurements.new ? 'Self Measurements Saved' : 'Enter Measurements'}
                                 </p>
                                 {completedMeasurements.new && (
-                                    <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold">
+                                    <span className="text-[11.5px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold">
                                         Confirmed ✓
                                     </span>
                                 )}
                             </div>
-                            <p className="text-[10px] text-gray-500">
+                            <p className="text-[11.5px] text-gray-500">
                                 {completedMeasurements.new ? 'Tap Edit / Update to modify your saved values' : 'Manually enter Chest, Waist, etc.'}
                             </p>
                         </div>
@@ -236,7 +236,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                                     e.stopPropagation();
                                     onSelectType('new');
                                 }}
-                                className="px-2.5 py-1 text-[10px] font-black uppercase text-primary bg-white border border-primary/20 rounded-lg shadow-2xs hover:bg-primary hover:text-white transition-all shrink-0 cursor-pointer"
+                                className="px-2.5 py-1 text-[11.5px] font-black uppercase text-primary bg-white border border-primary/20 rounded-lg shadow-2xs hover:bg-primary hover:text-white transition-all shrink-0 cursor-pointer"
                             >
                                 Edit / Update
                             </button>
@@ -289,12 +289,12 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                                     {completedMeasurements.upload ? 'Measurement Slip Uploaded' : 'Upload Slip'}
                                 </p>
                                 {completedMeasurements.upload && (
-                                    <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold">
+                                    <span className="text-[11.5px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold">
                                         Uploaded ✓
                                     </span>
                                 )}
                             </div>
-                            <p className="text-[10px] text-gray-500">
+                            <p className="text-[11.5px] text-gray-500">
                                 {completedMeasurements.upload ? 'Tap Edit / Update to re-upload slip photo' : 'Photo of handwritten notes'}
                             </p>
                         </div>
@@ -305,7 +305,7 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                                     e.stopPropagation();
                                     onSelectType('upload');
                                 }}
-                                className="px-2.5 py-1 text-[10px] font-black uppercase text-primary bg-white border border-primary/20 rounded-lg shadow-2xs hover:bg-primary hover:text-white transition-all shrink-0 cursor-pointer"
+                                className="px-2.5 py-1 text-[11.5px] font-black uppercase text-primary bg-white border border-primary/20 rounded-lg shadow-2xs hover:bg-primary hover:text-white transition-all shrink-0 cursor-pointer"
                             >
                                 Edit / Update
                             </button>
@@ -351,11 +351,11 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                     <div className="flex-1">
                         <div className="flex items-center gap-2">
                             <h4 className="text-sm font-bold text-gray-900">Tailor at Home</h4>
-                            <span className="text-[8px] bg-primary-soft text-primary px-1.5 py-0.5 rounded font-black uppercase tracking-widest">
+                            <span className="text-[9.5px] bg-primary-soft text-primary px-1.5 py-0.5 rounded font-black uppercase tracking-widest">
                                 {isVisitCoveredInOrder ? 'Covered' : 'Premium'}
                             </span>
                         </div>
-                        <p className="text-[10px] text-gray-400 font-medium leading-none mt-1">
+                        <p className="text-[11.5px] text-gray-400 font-medium leading-none mt-1">
                             {disableHomeVisit
                                 ? 'Not needed — measurements already provided'
                                 : isVisitCoveredInOrder
@@ -367,13 +367,13 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                     </div>
                     <div className="text-right">
                         <p className="text-xs font-black text-primary flex flex-col items-end">
-                            <span className="text-[8px] text-gray-400 mb-0.5">
+                            <span className="text-[9.5px] text-gray-400 mb-0.5">
                                 {!isDistanceBased && !disableHomeVisit && !isVisitCoveredInOrder && 'starts @'}
                             </span>
                             {disableHomeVisit 
                                 ? '—' 
                                 : isVisitCoveredInOrder 
-                                    ? <span className="text-emerald-600 font-bold uppercase text-[10px]">Free (Shared)</span> 
+                                    ? <span className="text-emerald-600 font-bold uppercase text-[11.5px]">Free (Shared)</span> 
                                     : `₹${visitPrice || 250}`}
                         </p>
                     </div>
@@ -408,11 +408,11 @@ const MeasurementSelector = ({ selectedType, onSelectType, onMeasurementComplete
                         <div className="flex items-center gap-2">
                             <h4 className="text-sm font-bold text-gray-900">Provide Sample Garment</h4>
                         </div>
-                        <p className="text-[10px] text-gray-400 font-medium leading-none mt-1">
+                        <p className="text-[11.5px] text-gray-400 font-medium leading-none mt-1">
                             Partner will collect your best fitting clothes
                         </p>
                         {selectedType === 'sample' && (
-                            <p className="text-[9px] text-amber-600 font-semibold mt-2 bg-amber-50 p-1.5 rounded-lg border border-amber-100 leading-snug">
+                            <p className="text-[10.5px] text-amber-600 font-semibold mt-2 bg-amber-50 p-1.5 rounded-lg border border-amber-100 leading-snug">
                                 * Note: It is your responsibility to provide the sample garment at the time of the fabric pickup.
                             </p>
                         )}

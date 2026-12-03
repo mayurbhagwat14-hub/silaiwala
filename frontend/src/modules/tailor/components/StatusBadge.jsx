@@ -16,7 +16,7 @@ const StatusBadge = ({ status }) => {
     };
 
     return (
-        <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest border border-current ${styles[status]}`}>
+        <span className={`px-2.5 py-1 rounded-lg text-[11.5px] font-black uppercase tracking-widest border border-current ${styles[status]}`}>
             {labels[status]}
         </span>
     );

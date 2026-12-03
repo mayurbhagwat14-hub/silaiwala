@@ -27,14 +27,14 @@ const AppointmentCard = ({ req, showDay, onOpen, onAccept, onDecline, busy }) =>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                            <p className="truncate text-[15px] font-bold leading-tight">{req.customer?.name || 'Customer'}</p>
-                            <p className="mt-0.5 text-[12px] text-gray-500">{refLabel(req)}</p>
+                            <p className="truncate text-[16.5px] font-bold leading-tight">{req.customer?.name || 'Customer'}</p>
+                            <p className="mt-0.5 text-[13.5px] text-gray-500">{refLabel(req)}</p>
                         </div>
-                        <span className="shrink-0 rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[11.5px] font-semibold text-[#6A2A8C]">
+                        <span className="shrink-0 rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[13px] font-semibold text-[#6A2A8C]">
                             {showDay || overdue ? `${dayLabel(req)}, ` : ''}{timeLabel(req)}
                         </span>
                     </div>
-                    <p className="mt-2 flex items-start gap-1.5 text-[12.5px] text-[#4B3A57]">
+                    <p className="mt-2 flex items-start gap-1.5 text-[14px] text-[#4B3A57]">
                         <MapPin size={14} className="mt-0.5 shrink-0 text-[#6A2A8C]" />
                         <span className="line-clamp-1">{formatShortAddress(req.customerAddress)}</span>
                     </p>
@@ -56,7 +56,7 @@ const AppointmentCard = ({ req, showDay, onOpen, onAccept, onDecline, busy }) =>
                             type="button"
                             disabled={busy}
                             onClick={onDecline}
-                            className="flex-1 rounded-xl border border-gray-200 py-2.5 text-[13px] font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                            className="flex-1 rounded-xl border border-gray-200 py-2.5 text-[14.5px] font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
                         >
                             Decline
                         </button>
@@ -65,7 +65,7 @@ const AppointmentCard = ({ req, showDay, onOpen, onAccept, onDecline, busy }) =>
                         type="button"
                         disabled={busy}
                         onClick={onAccept}
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] py-2.5 text-[13px] font-semibold text-white hover:bg-[#55206F] disabled:opacity-50"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] py-2.5 text-[14.5px] font-semibold text-white hover:bg-[#55206F] disabled:opacity-50"
                     >
                         <Check size={15} strokeWidth={2.6} /> Accept Visit
                     </button>
@@ -164,7 +164,7 @@ const Requests = () => {
                                                 key={f.id}
                                                 type="button"
                                                 onClick={() => { setFilter(f.id); setFilterOpen(false); }}
-                                                className="flex w-full items-center justify-between px-4 py-2.5 text-left text-[13px] font-medium hover:bg-[#F5EEF9]"
+                                                className="flex w-full items-center justify-between px-4 py-2.5 text-left text-[14.5px] font-medium hover:bg-[#F5EEF9]"
                                             >
                                                 {f.label}
                                                 {filter === f.id && <Check size={15} className="text-[#6A2A8C]" />}
@@ -184,7 +184,7 @@ const Requests = () => {
                                 key={t.id}
                                 type="button"
                                 onClick={() => setTab(t.id)}
-                                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${tab === t.id ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
+                                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[14px] font-semibold transition-colors ${tab === t.id ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
                             >
                                 {t.label}
                             </button>

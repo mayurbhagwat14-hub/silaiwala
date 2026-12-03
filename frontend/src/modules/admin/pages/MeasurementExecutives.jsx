@@ -123,7 +123,7 @@ const MeasurementExecutives = () => {
                         >
                             {tab}
                             {tab === 'Pending Applications' && (
-                                <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
+                                <span className={`px-1.5 py-0.5 rounded-full text-[10.5px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
                                     {pendingData.length}
                                 </span>
                             )}
@@ -157,7 +157,7 @@ const MeasurementExecutives = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     <th className="px-6 py-4">Executive Details</th>
                                     <th className="px-6 py-4">Contact Info</th>
                                     <th className="px-6 py-4">Service Area & Radius</th>
@@ -185,7 +185,7 @@ const MeasurementExecutives = () => {
                                                     </div>
                                                     <div className="flex flex-col">
                                                         <span className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors">{exec.name}</span>
-                                                        <span className="text-[10px] text-gray-400 font-medium">Joined {exec.joined}</span>
+                                                        <span className="text-[11.5px] text-gray-400 font-medium">Joined {exec.joined}</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -194,7 +194,7 @@ const MeasurementExecutives = () => {
                                                     <div className="flex items-center gap-1.5 text-xs font-bold text-gray-700">
                                                         <Mail size={12} className="text-gray-400" /> {exec.email}
                                                     </div>
-                                                    <div className="flex items-center gap-1.5 text-[10px] text-gray-500 font-medium mt-0.5">
+                                                    <div className="flex items-center gap-1.5 text-[11.5px] text-gray-500 font-medium mt-0.5">
                                                         <Phone size={10} className="text-gray-400" /> {exec.phone}
                                                     </div>
                                                 </div>
@@ -204,21 +204,21 @@ const MeasurementExecutives = () => {
                                                     <div className="flex items-center gap-1.5 text-xs font-bold text-gray-700">
                                                         <MapPin size={12} className="text-gray-400" /> {exec.address}
                                                     </div>
-                                                    <div className="flex items-center gap-1.5 text-[10px] text-gray-500 font-medium mt-0.5">
+                                                    <div className="flex items-center gap-1.5 text-[11.5px] text-gray-500 font-medium mt-0.5">
                                                         <Ruler size={10} className="text-gray-400" /> Radius: {exec.serviceRadius} km
                                                     </div>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4">
                                                 <div className="flex flex-col gap-1">
-                                                    <div className="flex items-center gap-1 text-[11px] font-bold text-orange-500">
+                                                    <div className="flex items-center gap-1 text-[12.5px] font-bold text-orange-500">
                                                         <Star size={12} className="fill-orange-500" /> {exec.rating ? exec.rating.toFixed(1) : 'New'}
                                                     </div>
-                                                    <span className="text-[10px] text-gray-500 font-medium">{exec.totalMeasurements} Measurements</span>
+                                                    <span className="text-[11.5px] text-gray-500 font-medium">{exec.totalMeasurements} Measurements</span>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4">
-                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-bold ${
                                                     exec.availability === 'online' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600 border border-gray-200'
                                                 }`}>
                                                     <span className={`h-1.5 w-1.5 rounded-full ${exec.availability === 'online' ? 'bg-emerald-500 animate-pulse' : 'bg-gray-400'}`}></span>
@@ -226,7 +226,7 @@ const MeasurementExecutives = () => {
                                                 </span>
                                             </td>
                                             <td className="px-6 py-4">
-                                                <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(exec.status)}`}>
+                                                <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(exec.status)}`}>
                                                     {exec.status}
                                                 </span>
                                             </td>
@@ -258,7 +258,7 @@ const MeasurementExecutives = () => {
                                                     app.name.charAt(0).toUpperCase()
                                                 )}
                                             </div>
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(app.status)}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(app.status)}`}>
                                                 {app.status}
                                             </span>
                                         </div>
@@ -269,7 +269,7 @@ const MeasurementExecutives = () => {
                                         <div className="flex items-center gap-1.5 mt-1 text-xs text-gray-500 font-medium">
                                             <Phone size={12} className="text-gray-400" /> {app.phone}
                                         </div>
-                                        <div className="flex gap-4 mt-4 text-[10px] text-gray-400 font-bold">
+                                        <div className="flex gap-4 mt-4 text-[11.5px] text-gray-400 font-bold">
                                             <div className="flex items-center gap-1">
                                                 <MapPin size={12} /> {app.address}
                                             </div>
@@ -329,10 +329,10 @@ const MeasurementExecutives = () => {
                                             <Ruler size={12} /> Service Radius: {selectedExec.serviceRadius} km
                                         </p>
                                         <div className="flex gap-3 mt-2">
-                                            <div className="inline-block px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-bold bg-white/10 text-white border border-white/20">
+                                            <div className="inline-block px-2 py-0.5 rounded text-[10.5px] uppercase tracking-wider font-bold bg-white/10 text-white border border-white/20">
                                                 {selectedExec.status}
                                             </div>
-                                            <div className="flex items-center gap-1 text-[10px] font-bold text-white/80">
+                                            <div className="flex items-center gap-1 text-[11.5px] font-bold text-white/80">
                                                 <Star size={10} /> Rating: {selectedExec.rating ? selectedExec.rating.toFixed(1) : 'New'}
                                             </div>
                                         </div>
@@ -350,7 +350,7 @@ const MeasurementExecutives = () => {
 
                                 {/* Contact Info */}
                                 <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
                                         <User size={12} /> Personal & Contact Info
                                     </h3>
                                     <div className="flex items-center gap-3 text-sm font-medium text-gray-700">
@@ -372,18 +372,18 @@ const MeasurementExecutives = () => {
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm text-center">
                                         <div className="flex justify-center mb-1 text-orange-500"><Star size={20} className="fill-orange-500" /></div>
                                         <p className="text-2xl font-black text-gray-900">{selectedExec.rating ? selectedExec.rating.toFixed(1) : '0.0'}</p>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Rating</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Rating</p>
                                     </div>
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm text-center">
                                         <div className="flex justify-center mb-1 text-primary"><CheckCircle2 size={20} /></div>
                                         <p className="text-2xl font-black text-gray-900">{selectedExec.totalMeasurements}</p>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Measurements</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Measurements</p>
                                     </div>
                                 </div>
 
                                 {/* Financial Details */}
                                 <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
                                         <Wallet size={12} /> Earnings & Financials
                                     </h3>
                                     <div className="flex justify-between items-center py-1">
@@ -399,7 +399,7 @@ const MeasurementExecutives = () => {
                                 {/* Bank Details */}
                                 {selectedExec.bankDetails && (selectedExec.bankDetails.accountNumber || selectedExec.bankDetails.upiId) && (
                                     <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-2">
-                                        <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
+                                        <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
                                             <CreditCard size={12} /> Bank Information
                                         </h3>
                                         {selectedExec.bankDetails.accountName && (
@@ -438,7 +438,7 @@ const MeasurementExecutives = () => {
                                 {/* Emergency Contact */}
                                 {selectedExec.emergencyContact && selectedExec.emergencyContact.name && (
                                     <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-2">
-                                        <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
+                                        <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2 border-b border-gray-50 pb-2">
                                             <AlertCircle size={12} /> Emergency Contact
                                         </h3>
                                         <div className="flex justify-between text-xs">
@@ -546,7 +546,7 @@ const MeasurementExecutives = () => {
 
                                     {/* Application KYC Information */}
                                     <div className="bg-gray-50/70 p-4 rounded-2xl border border-gray-100 space-y-2.5">
-                                        <h4 className="text-[10px] font-black uppercase tracking-wider text-gray-400 mb-2">Applicant KYC Details</h4>
+                                        <h4 className="text-[11.5px] font-black uppercase tracking-wider text-gray-400 mb-2">Applicant KYC Details</h4>
                                         <div className="flex justify-between items-center text-xs">
                                             <span className="text-gray-500 font-medium">Aadhaar Number</span>
                                             <span className="font-black text-gray-900 tracking-wider bg-white px-3 py-1 rounded-lg border border-gray-200">

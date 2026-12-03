@@ -197,7 +197,7 @@ const AdminCustomizations = () => {
             {/* Top Header Card */}
             <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-50 text-primary border border-purple-100 inline-block mb-1">
+                    <span className="px-3 py-1 rounded-full text-[11.5px] font-black uppercase tracking-wider bg-purple-50 text-primary border border-purple-100 inline-block mb-1">
                         Catalog Management
                     </span>
                     <h1 className="text-2xl font-black text-gray-900 tracking-tight">Order Customizations Catalog</h1>
@@ -281,11 +281,11 @@ const AdminCustomizations = () => {
                                     ) : (
                                         <div className="w-full h-full flex flex-col items-center justify-center text-gray-300">
                                             <ImageIcon size={32} />
-                                            <span className="text-[10px] mt-1 font-bold">No Photo</span>
+                                            <span className="text-[11.5px] mt-1 font-bold">No Photo</span>
                                         </div>
                                     )}
 
-                                    <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-wider">
+                                    <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10.5px] font-black uppercase tracking-wider">
                                         {item.customizationType || 'neck'}
                                     </div>
 
@@ -305,13 +305,13 @@ const AdminCustomizations = () => {
                                     </span>
                                 </div>
 
-                                <p className="text-[10px] font-medium text-gray-500 line-clamp-2 mb-3">
+                                <p className="text-[11.5px] font-medium text-gray-500 line-clamp-2 mb-3">
                                     {item.description || `Applicable for: ${item.category || 'All Services'}`}
                                 </p>
                             </div>
 
                             <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
-                                <span className="text-[9px] font-black uppercase text-purple-900 bg-purple-50 px-2 py-0.5 rounded-md">
+                                <span className="text-[10.5px] font-black uppercase text-purple-900 bg-purple-50 px-2 py-0.5 rounded-md">
                                     {item.category || 'All'}
                                 </span>
 
@@ -358,7 +358,7 @@ const AdminCustomizations = () => {
 
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1">
+                                    <label className="block text-[11.5px] font-black uppercase tracking-wider text-gray-500 mb-1">
                                         Customization Category / Slot
                                     </label>
                                     <select
@@ -378,7 +378,7 @@ const AdminCustomizations = () => {
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1">
+                                        <label className="block text-[11.5px] font-black uppercase tracking-wider text-gray-500 mb-1">
                                             Customization Name *
                                         </label>
                                         <input
@@ -392,7 +392,7 @@ const AdminCustomizations = () => {
                                     </div>
 
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1">
+                                        <label className="block text-[11.5px] font-black uppercase tracking-wider text-gray-500 mb-1">
                                             Price (₹)
                                         </label>
                                         <input
@@ -407,7 +407,7 @@ const AdminCustomizations = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1">
+                                    <label className="block text-[11.5px] font-black uppercase tracking-wider text-gray-500 mb-1">
                                         Applicable Service / Garment Category
                                     </label>
                                     <select
@@ -424,7 +424,7 @@ const AdminCustomizations = () => {
 
                                 {/* Photo Upload */}
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1">
+                                    <label className="block text-[11.5px] font-black uppercase tracking-wider text-gray-500 mb-1">
                                         Design Photo / Reference Image
                                     </label>
                                     <div className="flex items-center gap-3">
@@ -457,7 +457,7 @@ const AdminCustomizations = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase tracking-wider text-gray-500 mb-1">
+                                    <label className="block text-[11.5px] font-black uppercase tracking-wider text-gray-500 mb-1">
                                         Description / Duration Notes
                                     </label>
                                     <input

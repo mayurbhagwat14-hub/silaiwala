@@ -74,19 +74,19 @@ const Slide = ({ slide, onOpen }) => (
 
         {/* Copy */}
         <div className="relative flex h-full w-[64%] flex-col justify-center px-4 sm:px-7">
-            <span className="mb-1.5 inline-flex w-fit items-center rounded-full bg-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-white/90 ring-1 ring-white/20 sm:text-[11px]">
+            <span className="mb-1.5 inline-flex w-fit items-center rounded-full bg-white/15 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/90 ring-1 ring-white/20 sm:text-[12.5px]">
                 {slide.kicker}
             </span>
             <h2
-                className="text-[19px] font-semibold leading-[1.12] text-white sm:text-[30px]"
+                className="text-[21px] font-semibold leading-[1.12] text-white sm:text-[32px]"
                 style={{ fontFamily: SERIF }}
             >
                 {slide.title[0]}
                 <br />
                 <span className="italic text-[#F6D9A8]">{slide.title[1]}</span>
             </h2>
-            <p className="mt-1.5 text-[10.5px] font-medium text-white/75 sm:text-[13px]">{slide.sub}</p>
-            <span className="mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11.5px] font-bold text-[#2A1636] shadow-[0_8px_18px_-10px_rgba(0,0,0,0.6)] sm:text-[13px]">
+            <p className="mt-1.5 text-[12px] font-medium text-white/75 sm:text-[14.5px]">{slide.sub}</p>
+            <span className="mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#2A1636] shadow-[0_8px_18px_-10px_rgba(0,0,0,0.6)] sm:text-[14.5px]">
                 {slide.cta} <ArrowRight size={13} />
             </span>
         </div>

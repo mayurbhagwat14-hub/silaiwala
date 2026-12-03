@@ -54,11 +54,11 @@ const WhyChoose = ({ appName }) => (
             loading="lazy"
             className="aspect-[3/2] w-full rounded-[18px] object-cover"
           />
-          <p className="px-2 pb-1 pt-2.5 text-[12px] font-semibold text-[#1A1523]">
+          <p className="px-2 pb-1 pt-2.5 text-[13.5px] font-semibold text-[#1A1523]">
             Precise measurements, every time
           </p>
         </div>
-        <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-[12px] font-semibold text-[#1A1523] shadow-lg backdrop-blur">
+        <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-[13.5px] font-semibold text-[#1A1523] shadow-lg backdrop-blur">
           <Heart size={14} className="fill-[#843D9B] text-[#843D9B]" />
           Handcrafted with care
         </div>
@@ -84,15 +84,15 @@ const WhyChoose = ({ appName }) => (
               <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#843D9B] text-white shadow-[0_10px_20px_-10px_rgba(132,61,155,0.9)] transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 sm:h-11 sm:w-11">
                 <Glyph icon={icon} size={20} strokeWidth={1.8} />
               </span>
-              <h3 className="mt-3 text-[15px] font-semibold leading-snug text-[#1A1523] sm:mt-4 sm:text-[17px]" style={{ fontFamily: SANS }}>{title}</h3>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-[#6B6575] sm:text-[13.5px]">{desc}</p>
+              <h3 className="mt-3 text-[16.5px] font-semibold leading-snug text-[#1A1523] sm:mt-4 sm:text-[18.5px]" style={{ fontFamily: SANS }}>{title}</h3>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6B6575] sm:text-[15px]">{desc}</p>
             </motion.li>
           ))}
         </ul>
         <motion.div variants={fadeUp} custom={5} className="mt-9">
           <Link
             to="/user/services"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#1A1523] px-6 py-3.5 text-[14px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#843D9B]"
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#1A1523] px-6 py-3.5 text-[15.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#843D9B]"
           >
             <Shine />
             Start your order

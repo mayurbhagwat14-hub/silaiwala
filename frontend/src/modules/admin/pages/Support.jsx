@@ -124,7 +124,7 @@ const AdminSupport = () => {
                                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                                     <div className="flex-1">
                                         <div className="flex items-center gap-3 mb-2">
-                                            <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black border uppercase tracking-widest ${getStatusStyle(ticket.status)}`}>
+                                            <span className={`px-2.5 py-1 rounded-lg text-[11.5px] font-black border uppercase tracking-widest ${getStatusStyle(ticket.status)}`}>
                                                 {ticket.status}
                                             </span>
                                             <span className="text-xs font-bold text-gray-400 flex items-center gap-1">
@@ -140,7 +140,7 @@ const AdminSupport = () => {
                                         </div>
                                         {ticket.status !== 'Resolved' ? (
                                             <div className="mt-2">
-                                                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Admin Response</label>
+                                                <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2 block">Admin Response</label>
                                                 <textarea
                                                     rows="2"
                                                     value={adminResponses[ticket._id] || ''}
@@ -151,7 +151,7 @@ const AdminSupport = () => {
                                             </div>
                                         ) : ticket.adminResponse ? (
                                             <div className="mt-2 bg-green-50/50 border border-green-100 p-4 rounded-xl">
-                                                <label className="text-[10px] font-black text-green-600 uppercase tracking-widest mb-1 block">Your Response</label>
+                                                <label className="text-[11.5px] font-black text-green-600 uppercase tracking-widest mb-1 block">Your Response</label>
                                                 <p className="text-sm text-gray-700 whitespace-pre-wrap">{ticket.adminResponse}</p>
                                             </div>
                                         ) : null}

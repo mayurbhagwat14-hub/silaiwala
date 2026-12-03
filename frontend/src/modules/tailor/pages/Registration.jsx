@@ -373,10 +373,10 @@ const TailorRegistration = () => {
 
             {/* Title & Subtitle */}
             <div className="text-center mb-5 w-full">
-                <h1 className="text-2xl sm:text-[26px] font-bold text-[#0F172A] tracking-tight mb-1">
+                <h1 className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tracking-tight mb-1">
                     Create Partner Account
                 </h1>
-                <p className="text-xs sm:text-[13px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
+                <p className="text-xs sm:text-[14.5px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
                     Register as a certified tailor partner with Sewzella
                 </p>
             </div>
@@ -397,7 +397,7 @@ const TailorRegistration = () => {
                         {stepTitles[step - 1]}
                     </span>
                 </div>
-                <span className="text-[10px] font-bold text-[#843D9B] bg-[#F4EFFF] border border-[#E9DFFE] px-2.5 py-1 rounded-full shrink-0">
+                <span className="text-[11.5px] font-bold text-[#843D9B] bg-[#F4EFFF] border border-[#E9DFFE] px-2.5 py-1 rounded-full shrink-0">
                     Step {step} of 4
                 </span>
             </div>

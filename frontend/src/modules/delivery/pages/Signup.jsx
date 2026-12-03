@@ -448,7 +448,7 @@ const DeliverySignup = () => {
             ) : (
                 <>
                     <FiCamera size={24} className={errors[name] ? 'text-red-400' : ''} />
-                    <span className={`text-[10px] font-bold uppercase tracking-wider text-center ${errors[name] ? 'text-red-500' : ''}`}>{label}</span>
+                    <span className={`text-[11.5px] font-bold uppercase tracking-wider text-center ${errors[name] ? 'text-red-500' : ''}`}>{label}</span>
                 </>
             )}
         </div>
@@ -458,7 +458,7 @@ const DeliverySignup = () => {
         errors[name] ? (
             <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-1 mt-1 ml-1 text-red-500">
                 <FiAlertCircle size={10} />
-                <span className="text-[10px] font-bold">{errors[name]}</span>
+                <span className="text-[11.5px] font-bold">{errors[name]}</span>
             </motion.div>
         ) : null
     );
@@ -470,7 +470,7 @@ const DeliverySignup = () => {
         >
             <div className="text-left mb-4">
                 <h2 className="text-lg md:text-xl font-black text-[#1A1A1A] tracking-tight whitespace-nowrap">Join {appName}</h2>
-                <p className="text-gray-500 text-[11px] md:text-xs font-bold mt-0.5 whitespace-nowrap">Become a delivery partner today</p>
+                <p className="text-gray-500 text-[12.5px] md:text-xs font-bold mt-0.5 whitespace-nowrap">Become a delivery partner today</p>
                 
                 {/* Progress Indicator */}
                 <div className="flex items-center gap-2 mt-2">
@@ -581,7 +581,7 @@ const DeliverySignup = () => {
                             className="space-y-4"
                         >
                             <div className="space-y-2">
-                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
+                                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
                                     Driving License { (errors.drivingLicense || errors.drivingLicenseBack) && <span className="text-red-500 bg-red-50 px-2 py-0.5 rounded-full lowercase">required</span> }
                                 </p>
                                 <div className="flex gap-3">
@@ -590,7 +590,7 @@ const DeliverySignup = () => {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
+                                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-1 flex items-center gap-2">
                                     Aadhaar Card { (errors.aadharCard || errors.aadharCardBack) && <span className="text-red-500 bg-red-50 px-2 py-0.5 rounded-full lowercase">required</span> }
                                 </p>
                                 <div className="flex gap-3">
@@ -694,7 +694,7 @@ const DeliverySignup = () => {
                                     onChange={(e) => setAgreedToTerms(e.target.checked)}
                                     className="w-4 h-4 rounded border-gray-300 text-[#843D9B] focus:ring-[#843D9B]"
                                 />
-                                <span className="text-[10px] text-gray-500 font-medium">
+                                <span className="text-[11.5px] text-gray-500 font-medium">
                                     I agree to the <button type="button" onClick={() => setLegalModal({ isOpen: true, type: 'terms' })} className="text-[#843D9B] hover:underline mx-1 cursor-pointer">Terms & Conditions</button> & <button type="button" onClick={() => setLegalModal({ isOpen: true, type: 'privacy' })} className="text-[#843D9B] hover:underline mx-1 cursor-pointer">Privacy Policy</button>
                                 </span>
                             </label>

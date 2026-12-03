@@ -23,18 +23,18 @@ const BulkOrderPromo = () => (
             />
             <span className="relative ml-[30%] min-w-0 flex-1 text-center">
                 <span
-                    className="block text-[15.5px] font-medium italic leading-[1.15] text-white sm:text-[20px]"
+                    className="block text-[17px] font-medium italic leading-[1.15] text-white sm:text-[22px]"
                     style={{ fontFamily: SERIF }}
                 >
                     Wedding or Event?
                     <br />
                     Stitch for the Whole Group
                 </span>
-                <span className="mt-1 block text-[9.5px] font-medium text-white/85 sm:text-[11px]">
+                <span className="mt-1 block text-[11px] font-medium text-white/85 sm:text-[12.5px]">
                     Bulk Orders • Matching Outfits • Best Price
                 </span>
             </span>
-            <span className="relative mr-3 flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1A1523] shadow-md sm:mr-5 sm:text-[12.5px]">
+            <span className="relative mr-3 flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#1A1523] shadow-md sm:mr-5 sm:text-[14px]">
                 Learn More <ArrowRight size={13} />
             </span>
         </Link>

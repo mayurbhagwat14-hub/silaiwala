@@ -69,7 +69,7 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
               <h3 className="text-sm font-black text-slate-800 tracking-tight">Live Operations Map</h3>
               <div className="flex items-center gap-1.5">
                 <div className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-emerald-500 animate-pulse' : 'bg-slate-300'}`} />
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+                <p className="text-[11.5px] text-slate-400 font-bold uppercase tracking-wider">
                   {isOnline ? 'Location Tracking Active' : 'Tracking Paused'}
                 </p>
               </div>
@@ -78,8 +78,8 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
           
           {activeOrder && (
             <div className="flex flex-col items-end mr-auto ml-10">
-               <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Active Task</span>
-               <span className="text-[10px] font-black text-indigo-600 uppercase">#{String(activeOrder.id).slice(-6)}</span>
+               <span className="text-[10.5px] font-black text-slate-400 uppercase tracking-widest">Active Task</span>
+               <span className="text-[11.5px] font-black text-indigo-600 uppercase">#{String(activeOrder.id).slice(-6)}</span>
             </div>
           )}
 
@@ -95,7 +95,7 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
             <button 
               onClick={handleShareLocation}
               disabled={!isOnline || isSharing}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[12.5px] font-black uppercase tracking-wider transition-all
                 ${isOnline 
                   ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-200 active:scale-95' 
                   : 'bg-slate-100 text-slate-400 cursor-not-allowed'}
@@ -133,7 +133,7 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
             <div className="w-12 h-12 rounded-full border-4 border-indigo-100 border-t-indigo-600 animate-spin" />
             <div className="text-center">
               <p className="text-slate-900 font-bold text-sm">Initializing GPS...</p>
-              <p className="text-slate-400 text-[11px]">Please ensure location permissions are granted</p>
+              <p className="text-slate-400 text-[12.5px]">Please ensure location permissions are granted</p>
             </div>
           </div>
         )}
@@ -152,8 +152,8 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
                     <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sagar" className="w-full h-full object-cover" alt="avatar" />
                   </div>
                   <div>
-                    <h4 className="text-[12px] font-black text-slate-900 leading-none mb-0.5">Hi, Partner</h4>
-                    <p className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest">System Online</p>
+                    <h4 className="text-[13.5px] font-black text-slate-900 leading-none mb-0.5">Hi, Partner</h4>
+                    <p className="text-[10.5px] font-bold text-emerald-600 uppercase tracking-widest">System Online</p>
                   </div>
                 </div>
               </motion.div>
@@ -165,7 +165,7 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
               >
                 <div className="bg-[#0F172A]/90 backdrop-blur-md px-6 py-3 rounded-full border border-white/10 shadow-2xl flex items-center justify-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[10px] font-black text-white uppercase tracking-[0.2em] whitespace-nowrap">Scanning for deliveries...</span>
+                  <span className="text-[11.5px] font-black text-white uppercase tracking-[0.2em] whitespace-nowrap">Scanning for deliveries...</span>
                 </div>
               </motion.div>
 
@@ -176,24 +176,24 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
               >
                 {showDebug && (
                   <div className="bg-slate-900 shadow-2xl rounded-2xl p-4 border border-white/10 min-w-[200px]">
-                    <h4 className="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-3 border-b border-white/5 pb-2">Mission Telemetry</h4>
+                    <h4 className="text-[11.5px] font-black text-indigo-400 uppercase tracking-widest mb-3 border-b border-white/5 pb-2">Mission Telemetry</h4>
                     
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-4">
-                        <span className="text-[9px] font-bold text-slate-500 uppercase">Rider</span>
-                        <span className="text-[10px] font-mono text-emerald-400">{currentLocation?.lat?.toFixed(4) ?? '--'}, {currentLocation?.lng?.toFixed(4) ?? '--'}</span>
+                        <span className="text-[10.5px] font-bold text-slate-500 uppercase">Rider</span>
+                        <span className="text-[11.5px] font-mono text-emerald-400">{currentLocation?.lat?.toFixed(4) ?? '--'}, {currentLocation?.lng?.toFixed(4) ?? '--'}</span>
                       </div>
 
                       <div className="flex items-center justify-between gap-4">
-                        <span className="text-[9px] font-bold text-slate-500 uppercase">Vendor</span>
-                        <span className={`text-[10px] font-mono ${vendorCoords ? 'text-indigo-400' : 'text-rose-500'}`}>
+                        <span className="text-[10.5px] font-bold text-slate-500 uppercase">Vendor</span>
+                        <span className={`text-[11.5px] font-mono ${vendorCoords ? 'text-indigo-400' : 'text-rose-500'}`}>
                           {vendorCoords ? `${vendorCoords.lat.toFixed(4)}, ${vendorCoords.lng.toFixed(4)}` : 'MISSING DATA'}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between gap-4">
-                        <span className="text-[9px] font-bold text-slate-500 uppercase">Customer</span>
-                        <span className={`text-[10px] font-mono ${customerCoords ? 'text-indigo-400' : 'text-rose-500'}`}>
+                        <span className="text-[10.5px] font-bold text-slate-500 uppercase">Customer</span>
+                        <span className={`text-[11.5px] font-mono ${customerCoords ? 'text-indigo-400' : 'text-rose-500'}`}>
                           {customerCoords ? `${customerCoords.lat.toFixed(4)}, ${customerCoords.lng.toFixed(4)}` : 'MISSING DATA'}
                         </span>
                       </div>
@@ -202,7 +202,7 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
                     {(!vendorCoords || !customerCoords) && (
                       <div className="mt-4 pt-3 border-t border-white/5 flex items-start gap-2 text-rose-400">
                         <AlertCircle size={12} className="shrink-0 mt-0.5" />
-                        <p className="text-[8px] font-bold leading-tight">Markers cannot be placed if mission coordinates are missing from the order object.</p>
+                        <p className="text-[9.5px] font-bold leading-tight">Markers cannot be placed if mission coordinates are missing from the order object.</p>
                       </div>
                     )}
                   </div>
@@ -213,8 +213,8 @@ const DashboardMap = ({ currentLocation, activeOrder, isOnline, isLoaded, height
                     <Zap size={14} />
                   </div>
                   <div>
-                    <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tighter leading-none">Your Coords</p>
-                    <p className="text-[11px] text-white font-mono mt-0.5">
+                    <p className="text-[10.5px] text-slate-400 font-bold uppercase tracking-tighter leading-none">Your Coords</p>
+                    <p className="text-[12.5px] text-white font-mono mt-0.5">
                       {currentLocation?.lat?.toFixed(4) ?? '--'}, {currentLocation?.lng?.toFixed(4) ?? '--'}
                     </p>
                   </div>

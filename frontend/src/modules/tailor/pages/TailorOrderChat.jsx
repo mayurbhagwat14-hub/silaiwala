@@ -127,7 +127,7 @@ const TailorOrderChat = () => {
                     <h1 className="text-base font-black text-gray-900 leading-tight">Chat with Customer</h1>
                     <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
-                        <p className="text-[10px] text-gray-500 font-bold font-mono uppercase tracking-widest">
+                        <p className="text-[11.5px] text-gray-500 font-bold font-mono uppercase tracking-widest">
                             {order?.orderId}
                         </p>
                     </div>
@@ -146,7 +146,7 @@ const TailorOrderChat = () => {
             {/* Chat Area */}
             <div className="flex-1 overflow-y-auto p-4 space-y-5 z-10">
                 <div className="text-center py-4">
-                    <span className="text-[10px] bg-white/60 backdrop-blur-sm text-gray-500 border border-gray-100 px-4 py-1.5 rounded-full font-bold tracking-widest uppercase shadow-sm">Chat Started</span>
+                    <span className="text-[11.5px] bg-white/60 backdrop-blur-sm text-gray-500 border border-gray-100 px-4 py-1.5 rounded-full font-bold tracking-widest uppercase shadow-sm">Chat Started</span>
                 </div>
                 
                 {messages.length === 0 ? (
@@ -166,8 +166,8 @@ const TailorOrderChat = () => {
                                         ? 'bg-gradient-to-br from-[#843D9B] to-[#6a317c] text-white rounded-br-sm shadow-primary/20' 
                                         : 'bg-white text-gray-800 border border-gray-100 rounded-bl-sm shadow-gray-200/50'
                                 }`}>
-                                    <p className="text-[15px] leading-relaxed break-words">{msg.message}</p>
-                                    <div className={`text-[10px] mt-1.5 flex items-center gap-1 ${isMe ? 'justify-end text-white/70' : 'justify-start text-gray-400'}`}>
+                                    <p className="text-[16.5px] leading-relaxed break-words">{msg.message}</p>
+                                    <div className={`text-[11.5px] mt-1.5 flex items-center gap-1 ${isMe ? 'justify-end text-white/70' : 'justify-start text-gray-400'}`}>
                                         <span className="font-semibold">{new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                     </div>
                                 </div>
@@ -186,7 +186,7 @@ const TailorOrderChat = () => {
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         placeholder="Message..."
-                        className="flex-1 bg-gray-50/80 border border-gray-200 rounded-full py-3.5 pl-5 pr-14 text-[15px] outline-none focus:border-primary/40 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all"
+                        className="flex-1 bg-gray-50/80 border border-gray-200 rounded-full py-3.5 pl-5 pr-14 text-[16.5px] outline-none focus:border-primary/40 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all"
                     />
                     <button
                         type="submit"

@@ -56,7 +56,7 @@ const Lightbox = ({ images, alt, index, onIndexChange, onClose }) => {
     return createPortal(
         <div className="fixed inset-0 z-[400] flex flex-col bg-black" role="dialog" aria-modal="true" aria-label="Photo viewer">
             <div className="flex items-center justify-between px-3 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] text-white">
-                <span className="rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold">{index + 1} / {images.length}</span>
+                <span className="rounded-full bg-white/10 px-3 py-1 text-[13.5px] font-semibold">{index + 1} / {images.length}</span>
                 <button type="button" onClick={onClose} aria-label="Close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 active:scale-95">
                     <X size={20} />
                 </button>
@@ -128,7 +128,7 @@ const ProductGallery = ({ images = [], alt = 'Product', overlay, badge }) => {
                 {overlay && <div className="pointer-events-none absolute inset-x-0 top-0 z-20 [&>*]:pointer-events-auto">{overlay}</div>}
 
                 <div className="pointer-events-none absolute inset-x-3.5 bottom-3 z-20 flex items-center justify-between">
-                    <span className="pointer-events-auto flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white">
+                    <span className="pointer-events-auto flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[12.5px] font-semibold text-white">
                         <Expand size={11} /> {urls.length > 1 ? `${index + 1}/${urls.length}` : 'Tap to zoom'}
                     </span>
                     {urls.length > 1 && (

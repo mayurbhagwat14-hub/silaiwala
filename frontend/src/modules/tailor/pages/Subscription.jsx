@@ -183,20 +183,20 @@ const Subscription = () => {
                     <div className="relative z-10">
                         <div className="flex justify-between items-start mb-5">
                             <div>
-                                <span className="bg-white/15 border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider">Active Plan</span>
+                                <span className="bg-white/15 border border-white/20 px-2.5 py-1 rounded-full text-[11.5px] font-semibold uppercase tracking-wider">Active Plan</span>
                                 <h3 className="text-2xl font-bold mt-2.5 tracking-tight">{activePlan.name}</h3>
                             </div>
                             <ArrowUpCircle size={32} className="text-white/60" />
                         </div>
                         <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/15">
                             <div>
-                                <p className="text-white/70 text-[11px] font-medium mb-0.5 flex items-center gap-1">
+                                <p className="text-white/70 text-[12.5px] font-medium mb-0.5 flex items-center gap-1">
                                     <Calendar size={12} /> Expiry Date
                                 </p>
                                 <p className="text-sm font-semibold">{planExpiryDate}</p>
                             </div>
                             <div>
-                                <p className="text-white/70 text-[11px] font-medium mb-0.5 flex items-center gap-1">
+                                <p className="text-white/70 text-[12.5px] font-medium mb-0.5 flex items-center gap-1">
                                     <CreditCard size={12} /> Billing Cycle
                                 </p>
                                 <p className="text-sm font-semibold capitalize">{activePlan.billingCycle}</p>
@@ -221,7 +221,7 @@ const Subscription = () => {
             {/* Pricing Plans */}
             <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between px-1">
-                    <h4 className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Available Plans</h4>
+                    <h4 className="text-[12.5px] font-semibold text-gray-500 uppercase tracking-wider">Available Plans</h4>
                 </div>
 
                 {plans.map((plan) => {
@@ -242,19 +242,19 @@ const Subscription = () => {
                             <div className="flex justify-between items-start gap-3 relative z-10">
                                 <div className="min-w-0">
                                     {plan.isPopular && st.badgeText && (
-                                        <span className={`${st.badge} text-[10px] font-semibold px-2 py-0.5 rounded-full mb-1.5 inline-block`}>{st.badgeText}</span>
+                                        <span className={`${st.badge} text-[11.5px] font-semibold px-2 py-0.5 rounded-full mb-1.5 inline-block`}>{st.badgeText}</span>
                                     )}
                                     <p className="text-base font-bold text-gray-900">{plan.name}</p>
-                                    <p className={`text-[11px] font-semibold mt-0.5 ${st.accent}`}>{plan.commissionRange}</p>
+                                    <p className={`text-[12.5px] font-semibold mt-0.5 ${st.accent}`}>{plan.commissionRange}</p>
                                 </div>
                                 <div className="text-right shrink-0">
                                     <p className="text-lg font-bold text-gray-900 leading-tight">{plan.price === 0 ? 'Free' : `₹${plan.price}`}</p>
-                                    <p className="text-[10px] text-gray-400 font-medium uppercase tracking-wide mt-0.5">{plan.billingCycle}</p>
+                                    <p className="text-[11.5px] text-gray-400 font-medium uppercase tracking-wide mt-0.5">{plan.billingCycle}</p>
                                 </div>
                             </div>
                             <div className={`${st.box} border rounded-xl p-3 mt-3 relative z-10`}>
                                 <p className="text-xs text-gray-700 leading-relaxed">
-                                    <span className={`${st.boxLabel} font-semibold uppercase tracking-wide text-[10px] block mb-1`}>Key Benefits</span>
+                                    <span className={`${st.boxLabel} font-semibold uppercase tracking-wide text-[11.5px] block mb-1`}>Key Benefits</span>
                                     {plan.features.join(', ')}
                                 </p>
                             </div>

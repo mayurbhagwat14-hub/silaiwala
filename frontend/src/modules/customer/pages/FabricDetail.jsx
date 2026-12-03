@@ -65,7 +65,7 @@ const FabricDetail = () => {
                 </button>
                 <div className="flex-1 min-w-0">
                     <h1 className="text-lg font-black text-gray-900 truncate leading-none">Fabric Details</h1>
-                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Stitching Exclusive</p>
+                    <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Stitching Exclusive</p>
                 </div>
             </div>
 
@@ -79,7 +79,7 @@ const FabricDetail = () => {
                 <div className="absolute top-4 left-4">
                     <div className="bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-gray-100 shadow-xl flex items-center gap-1.5">
                         <Tag size={12} className="text-[#843D9B]" />
-                        <span className="text-[10px] font-black text-[#843D9B] uppercase tracking-wider">{fabric.category?.name || 'Fabric'}</span>
+                        <span className="text-[11.5px] font-black text-[#843D9B] uppercase tracking-wider">{fabric.category?.name || 'Fabric'}</span>
                     </div>
                 </div>
             </div>
@@ -106,11 +106,11 @@ const FabricDetail = () => {
                     {/* Fabric Specifications */}
                     <div className="grid grid-cols-2 gap-4 mb-8">
                         <div className="bg-gray-50/50 p-4 rounded-2xl border border-gray-50">
-                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Stock Status</span>
+                            <span className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Stock Status</span>
                             <span className="text-sm font-black text-gray-900">{fabric.stock || 0} units</span>
                         </div>
                         <div className="bg-gray-50/50 p-4 rounded-2xl border border-gray-50">
-                            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Quality Guaranteed</span>
+                            <span className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Quality Guaranteed</span>
                             <span className="text-sm font-black text-gray-900">{fabric.isActive ? 'Verified' : 'Reviewing'}</span>
                         </div>
                     </div>
@@ -122,7 +122,7 @@ const FabricDetail = () => {
                         </div>
                         <div>
                             <h4 className="text-xs font-black text-gray-900 uppercase tracking-widest mb-1">Artisan Availability</h4>
-                            <p className="text-[11px] text-amber-700 font-medium leading-relaxed">
+                            <p className="text-[12.5px] text-amber-700 font-medium leading-relaxed">
                                 {fabric.inStock
                                     ? "This fabric is currently available in the tailor's store. Ready for immediate stitching selection."
                                     : "This fabric is currently out of stock. Contact the tailor for restocking details."}
@@ -154,10 +154,10 @@ const FabricDetail = () => {
                                     <ShieldCheck size={14} className="text-[#843D9B]" />
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <div className="flex items-center gap-1 text-[10px] font-black text-[#843D9B] bg-indigo-50 px-2 py-0.5 rounded-lg border border-[#843D9B]/5">
+                                    <div className="flex items-center gap-1 text-[11.5px] font-black text-[#843D9B] bg-indigo-50 px-2 py-0.5 rounded-lg border border-[#843D9B]/5">
                                         {tailor.rating} <Star size={10} className="fill-current" />
                                     </div>
-                                    <div className="inline-flex items-center gap-1 text-[9.5px] font-black text-[#843D9B] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200/60 uppercase tracking-wider whitespace-nowrap">
+                                    <div className="inline-flex items-center gap-1 text-[11px] font-black text-[#843D9B] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200/60 uppercase tracking-wider whitespace-nowrap">
                                         <Sparkles size={10} className="fill-[#843D9B]/40" />
                                         <span>Expert Artisan</span>
                                     </div>
@@ -184,7 +184,7 @@ const FabricDetail = () => {
                         <Scissors size={18} />
                         Book Stitching With This Fabric
                     </button>
-                    <p className="text-[10px] text-gray-400 text-center mt-3 font-bold uppercase tracking-widest">Pricing excludes base stitching charges</p>
+                    <p className="text-[11.5px] text-gray-400 text-center mt-3 font-bold uppercase tracking-widest">Pricing excludes base stitching charges</p>
                 </div>
             </div>
         </div>

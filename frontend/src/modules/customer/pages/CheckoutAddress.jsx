@@ -42,7 +42,7 @@ const CheckoutAddress = () => {
                 </button>
                 <div className="flex-1">
                     <h1 className="text-sm font-bold text-gray-900">Select Address</h1>
-                    <p className="text-[10px] text-gray-500">Step 2 of 3</p>
+                    <p className="text-[11.5px] text-gray-500">Step 2 of 3</p>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@ const CheckoutAddress = () => {
                             </div>
                             <div className="text-left">
                                 <h3 className="text-sm font-bold text-gray-900">Add New Address</h3>
-                                <p className="text-[10px] text-gray-500 group-hover:text-[#843D9B]">For Pickup & Delivery</p>
+                                <p className="text-[11.5px] text-gray-500 group-hover:text-[#843D9B]">For Pickup & Delivery</p>
                             </div>
                         </div>
                         <ChevronRight size={16} className="text-gray-400 group-hover:text-[#843D9B]" />

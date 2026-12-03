@@ -92,10 +92,10 @@ const Services = () => {
                                     <ShoppingBag size={16} />
                                 </div>
                                 <div className="text-left min-w-0">
-                                    <p className="text-[11px] font-black uppercase tracking-wider truncate">
+                                    <p className="text-[12.5px] font-black uppercase tracking-wider truncate">
                                         Basket · {basketCount} garment{basketCount > 1 ? 's' : ''}
                                     </p>
-                                    <p className="text-[10px] font-semibold text-white/80">
+                                    <p className="text-[11.5px] font-semibold text-white/80">
                                         Neeche se next service choose karo · ₹{basketTotal.toLocaleString()}
                                     </p>
                                 </div>
@@ -110,7 +110,7 @@ const Services = () => {
                                             toast.success('Basket cleared');
                                         });
                                     }}
-                                    className="text-[10px] font-black uppercase tracking-wider bg-white/20 hover:bg-white/30 text-white px-2.5 py-2 rounded-xl active:scale-95 cursor-pointer"
+                                    className="text-[11.5px] font-black uppercase tracking-wider bg-white/20 hover:bg-white/30 text-white px-2.5 py-2 rounded-xl active:scale-95 cursor-pointer"
                                 >
                                     Clear
                                 </button>
@@ -120,7 +120,7 @@ const Services = () => {
                                         setBuyNowMode(false, null);
                                         navigate('/user/checkout/summary');
                                     }}
-                                    className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-white text-primary px-3 py-2 rounded-xl shrink-0 active:scale-95 cursor-pointer"
+                                    className="flex items-center gap-1 text-[11.5px] font-black uppercase tracking-wider bg-white text-primary px-3 py-2 rounded-xl shrink-0 active:scale-95 cursor-pointer"
                                 >
                                     Checkout <ChevronRight size={14} />
                                 </button>
@@ -161,10 +161,10 @@ const Services = () => {
                                                 ) : null}
                                             </div>
                                             <div className="min-w-0">
-                                                <p className="text-[11px] font-bold truncate">
+                                                <p className="text-[12.5px] font-bold truncate">
                                                     {item.serviceDetails?.title || `Item ${idx + 1}`}
                                                 </p>
-                                                <p className="text-[9px] text-white/70 font-semibold">
+                                                <p className="text-[10.5px] text-white/70 font-semibold">
                                                     {item.configuration?.pending ? 'Pending · tap to fill' : 'Tap to edit'}
                                                 </p>
                                             </div>

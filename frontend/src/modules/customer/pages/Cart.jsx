@@ -160,7 +160,7 @@ const CartPage = () => {
                     </button>
                     <div>
                         <h1 className="text-sm font-bold text-gray-900">Your Cart</h1>
-                        <p className="text-[10px] text-gray-500">{items.length} Items</p>
+                        <p className="text-[11.5px] text-gray-500">{items.length} Items</p>
                     </div>
                 </div>
             </div>
@@ -232,7 +232,7 @@ const CartPage = () => {
                                 </div>
 
                                 {(pricing.freeDeliveryApplied || pricing.freeDeliveryMinOrder > 0) && (
-                                    <div className="bg-green-50 text-green-700 p-2 rounded-lg text-[10px] font-medium border border-green-100">
+                                    <div className="bg-green-50 text-green-700 p-2 rounded-lg text-[11.5px] font-medium border border-green-100">
                                         {pricing.freeDeliveryApplied
                                             ? `Free delivery unlocked (₹${Math.round(Number(pricing.freeDeliveryMinOrder) || 0).toLocaleString('en-IN')} & above)`
                                             : `Add ₹${Math.max(0, Math.ceil((pricing.freeDeliveryMinOrder || 0) - merchandiseSubtotal)).toLocaleString('en-IN')} more for free delivery`}
@@ -274,7 +274,7 @@ const CartPage = () => {
                             </div>
                         )}
 
-                        <div className="grid grid-cols-2 gap-2 mt-6 text-[10px] text-gray-400 font-medium text-center">
+                        <div className="grid grid-cols-2 gap-2 mt-6 text-[11.5px] text-gray-400 font-medium text-center">
                             <div className="bg-gray-50 rounded-lg p-2">100% Secure</div>
                             <div className="bg-gray-50 rounded-lg p-2">Trusted Delivery</div>
                         </div>
@@ -289,7 +289,7 @@ const CartPage = () => {
                     className="w-full py-3.5 rounded-xl bg-[#843D9B] text-white text-sm font-bold shadow-lg hover:bg-[#6B2F7E] active:scale-95 transition-all flex items-center justify-between px-6 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                     <div className="text-left">
-                        <p className="text-[10px] text-white/70 uppercase font-bold tracking-wider mb-0.5">
+                        <p className="text-[11.5px] text-white/70 uppercase font-bold tracking-wider mb-0.5">
                             Estimated Total
                         </p>
                         <p className="text-sm font-black text-white">

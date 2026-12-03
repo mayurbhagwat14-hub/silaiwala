@@ -53,7 +53,7 @@ const ExchangeRequestModal = ({ isOpen, onClose, orderId, onSuccess }) => {
 
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
                     <div>
-                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
+                        <label className="block text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2">
                             Reason for Exchange *
                         </label>
                         <select 
@@ -72,7 +72,7 @@ const ExchangeRequestModal = ({ isOpen, onClose, orderId, onSuccess }) => {
                     </div>
 
                     <div>
-                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
+                        <label className="block text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2">
                             Requested Size (Optional)
                         </label>
                         <select 
@@ -91,7 +91,7 @@ const ExchangeRequestModal = ({ isOpen, onClose, orderId, onSuccess }) => {
                     </div>
 
                     <div>
-                        <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
+                        <label className="block text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2">
                             Additional Notes
                         </label>
                         <textarea

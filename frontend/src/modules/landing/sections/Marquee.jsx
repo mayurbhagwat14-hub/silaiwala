@@ -17,10 +17,10 @@ const Row = () => (
   <div className="flex shrink-0 items-center">
     {WORDS.map((w) => (
       <span key={w} className="flex items-center">
-        <span className="whitespace-nowrap px-6 text-[22px] text-white/90 sm:px-8 sm:text-[28px]" style={{ fontFamily: SANS }}>
+        <span className="whitespace-nowrap px-6 text-[24px] text-white/90 sm:px-8 sm:text-[30px]" style={{ fontFamily: SANS }}>
           {w}
         </span>
-        <span aria-hidden="true" className="text-[16px] text-[#E2C4EE]">✦</span>
+        <span aria-hidden="true" className="text-[17.5px] text-[#E2C4EE]">✦</span>
       </span>
     ))}
   </div>

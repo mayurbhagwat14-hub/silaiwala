@@ -229,7 +229,7 @@ const AdminStyleAddons = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-gray-100 shadow-xs">
                 <div>
                     <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-50 text-primary border border-purple-100">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11.5px] font-black uppercase tracking-wider bg-purple-50 text-primary border border-purple-100">
                             Service-Wise Add-ons
                         </span>
                     </div>
@@ -296,11 +296,11 @@ const AdminStyleAddons = () => {
                                         <div>
                                             <h3 className="text-base font-black text-gray-900 tracking-tight flex items-center gap-2">
                                                 {categoryName === 'All' ? 'Universal Add-ons (All Services)' : categoryName}
-                                                <span className="px-2.5 py-0.5 bg-purple-100 text-purple-800 rounded-full text-[10px] font-black tracking-wide">
+                                                <span className="px-2.5 py-0.5 bg-purple-100 text-purple-800 rounded-full text-[11.5px] font-black tracking-wide">
                                                     {serviceAddons.length} {serviceAddons.length === 1 ? 'Add-on' : 'Add-ons'}
                                                 </span>
                                             </h3>
-                                            <p className="text-[11px] text-gray-500 font-medium">
+                                            <p className="text-[12.5px] text-gray-500 font-medium">
                                                 {categoryName === 'All' 
                                                     ? 'Add-ons available across all clothing services' 
                                                     : `Style options & upgrades specifically for ${categoryName}`}
@@ -322,7 +322,7 @@ const AdminStyleAddons = () => {
                                         <div className="py-8 text-center bg-gray-50/60 rounded-2xl border border-dashed border-gray-200">
                                             <Sparkles size={24} className="mx-auto text-purple-300 mb-2" />
                                             <p className="text-xs font-bold text-gray-700">No add-ons created for {categoryName} yet</p>
-                                            <p className="text-[11px] text-gray-400 mt-0.5">Click the button above to add custom add-ons like Pockets, Piping, or Lining for this service.</p>
+                                            <p className="text-[12.5px] text-gray-400 mt-0.5">Click the button above to add custom add-ons like Pockets, Piping, or Lining for this service.</p>
                                             <button
                                                 onClick={() => openAddModalForCategory(categoryName)}
                                                 className="mt-3 px-3.5 py-1.5 bg-white border border-purple-200 text-primary hover:bg-purple-50 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
@@ -365,11 +365,11 @@ const AdminStyleAddons = () => {
                                                             <div className="flex-1 min-w-0">
                                                                 <div className="flex justify-between items-start gap-1">
                                                                     <h4 className="text-xs font-black text-gray-900 truncate">{addon.name}</h4>
-                                                                    <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md text-[11px] font-black shrink-0">
+                                                                    <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md text-[12.5px] font-black shrink-0">
                                                                         ₹{addon.price}
                                                                     </span>
                                                                 </div>
-                                                                <p className="text-[11px] text-gray-500 font-medium line-clamp-2 mt-1">
+                                                                <p className="text-[12.5px] text-gray-500 font-medium line-clamp-2 mt-1">
                                                                     {addon.description || 'No description provided.'}
                                                                 </p>
                                                             </div>
@@ -381,7 +381,7 @@ const AdminStyleAddons = () => {
                                                         <button
                                                             type="button"
                                                             onClick={() => handleToggleActive(addon)}
-                                                            className={`flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                                                            className={`flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
                                                                 addon.isActive !== false 
                                                                     ? 'bg-green-50 text-green-700 hover:bg-green-100' 
                                                                     : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
@@ -441,7 +441,7 @@ const AdminStyleAddons = () => {
                                     <h2 className="text-lg font-black tracking-tight text-gray-900">
                                         {editingAddon ? 'Edit Style Add-on' : 'Add New Style Add-on'}
                                     </h2>
-                                    <p className="text-[11px] text-primary font-bold mt-0.5">
+                                    <p className="text-[12.5px] text-primary font-bold mt-0.5">
                                         Target Service: <span className="bg-purple-100 px-2 py-0.5 rounded-md">{formData.category || 'All Services'}</span>
                                     </p>
                                 </div>
@@ -530,7 +530,7 @@ const AdminStyleAddons = () => {
                                             >
                                                 {isImageUploading ? 'Uploading...' : 'Choose Image File'}
                                             </label>
-                                            <p className="text-[10px] text-gray-400 mt-1">Upload reference photo of this design option</p>
+                                            <p className="text-[11.5px] text-gray-400 mt-1">Upload reference photo of this design option</p>
                                         </div>
                                     </div>
                                 </div>

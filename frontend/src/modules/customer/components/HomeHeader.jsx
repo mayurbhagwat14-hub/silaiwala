@@ -69,11 +69,11 @@ const HomeHeader = () => {
                             <MapPin size={19} className="fill-[#5A1A78] [&>circle]:fill-white" />
                         </span>
                         <span className="min-w-0">
-                            <span className="flex items-center gap-0.5 text-[15px] font-bold leading-tight text-[#1A1523]">
+                            <span className="flex items-center gap-0.5 text-[16.5px] font-bold leading-tight text-[#1A1523]">
                                 <span className="truncate">{area}</span>
                                 <ChevronDown size={16} className="shrink-0 text-[#5A1A78]" />
                             </span>
-                            {rest && <span className="block truncate text-[11.5px] text-gray-500">{rest}</span>}
+                            {rest && <span className="block truncate text-[13px] text-gray-500">{rest}</span>}
                         </span>
                     </button>
 
@@ -87,7 +87,7 @@ const HomeHeader = () => {
                         >
                             <Bell size={18} />
                             {unreadCount > 0 && (
-                                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-[#E5243B] px-1 text-[9.5px] font-bold leading-none text-white">
+                                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-[#E5243B] px-1 text-[11px] font-bold leading-none text-white">
                                     {unreadCount > 9 ? '9+' : unreadCount}
                                 </span>
                             )}
@@ -157,11 +157,11 @@ const HomeHeader = () => {
                                     >
                                         <div className="mb-1 flex items-start justify-between">
                                             <span className="text-xs font-bold leading-tight text-gray-900">{n.title}</span>
-                                            <span className="text-[9px] font-bold text-gray-400">
+                                            <span className="text-[10.5px] font-bold text-gray-400">
                                                 {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                             </span>
                                         </div>
-                                        <p className="text-[11px] font-medium leading-snug text-gray-500">{n.message}</p>
+                                        <p className="text-[12.5px] font-medium leading-snug text-gray-500">{n.message}</p>
                                     </div>
                                 )) : (
                                     <div className="py-8 text-center">

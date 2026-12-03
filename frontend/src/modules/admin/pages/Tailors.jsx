@@ -298,7 +298,7 @@ const AdminTailors = () => {
                         >
                             {tab}
                             {tab === 'Pending Applications' && (
-                                <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
+                                <span className={`px-1.5 py-0.5 rounded-full text-[10.5px] ${selectedTab === tab ? 'bg-orange-100 text-orange-600' : 'bg-gray-200 text-gray-500'}`}>
                                     {pendingData.length}
                                 </span>
                             )}
@@ -331,7 +331,7 @@ const AdminTailors = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     <th className="px-6 py-4">Tailor Details</th>
                                     <th className="px-6 py-4">Contact Info</th>
                                     <th className="px-6 py-4">Shop Info</th>
@@ -355,7 +355,7 @@ const AdminTailors = () => {
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <span className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors">{tailor.name}</span>
-                                                    <span className="text-[10px] text-gray-400 font-medium">Joined {tailor.joined}</span>
+                                                    <span className="text-[11.5px] text-gray-400 font-medium">Joined {tailor.joined}</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -364,7 +364,7 @@ const AdminTailors = () => {
                                                 <div className="flex items-center gap-1.5 text-xs font-bold text-gray-700">
                                                     <Mail size={12} className="text-gray-400" /> {tailor.email}
                                                 </div>
-                                                <div className="flex items-center gap-1.5 text-[10px] text-gray-500 font-medium mt-0.5">
+                                                <div className="flex items-center gap-1.5 text-[11.5px] text-gray-500 font-medium mt-0.5">
                                                     <Phone size={10} className="text-gray-400" /> {tailor.phone}
                                                 </div>
                                             </div>
@@ -374,7 +374,7 @@ const AdminTailors = () => {
                                                 <div className="flex items-center gap-1.5 text-xs font-bold text-gray-700">
                                                     <Building size={12} className="text-gray-400" /> {tailor.shopName || 'Independent'}
                                                 </div>
-                                                <div className="flex items-center gap-1.5 text-[10px] text-gray-500 font-medium mt-0.5">
+                                                <div className="flex items-center gap-1.5 text-[11.5px] text-gray-500 font-medium mt-0.5">
                                                     <Star size={10} className="text-gray-400" /> {tailor.experience ? `${tailor.experience} Years Exp.` : 'New'}
                                                 </div>
                                             </div>
@@ -382,20 +382,20 @@ const AdminTailors = () => {
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col">
                                                 <span className="text-xs font-bold text-gray-700">{tailor.specialty}</span>
-                                                <span className="text-[10px] text-gray-500 font-medium">{tailor.location}</span>
+                                                <span className="text-[11.5px] text-gray-500 font-medium">{tailor.location}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col gap-1">
-                                                <div className="flex items-center gap-1 text-[11px] font-bold text-orange-500">
+                                                <div className="flex items-center gap-1 text-[12.5px] font-bold text-orange-500">
                                                     {tailor.rating ? <><Star size={12} className="fill-orange-500" /> {tailor.rating}</> : <span className="text-gray-400 font-semibold">No ratings yet</span>}
                                                 </div>
-                                                <span className="text-[10px] text-gray-500 font-medium">{tailor.reviewCount} {tailor.reviewCount === 1 ? 'Review' : 'Reviews'}</span>
+                                                <span className="text-[11.5px] text-gray-500 font-medium">{tailor.reviewCount} {tailor.reviewCount === 1 ? 'Review' : 'Reviews'}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4 text-xs font-black text-gray-900">{tailor.commission}</td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(tailor.status)}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(tailor.status)}`}>
                                                 {tailor.status}
                                             </span>
                                         </td>
@@ -414,7 +414,7 @@ const AdminTailors = () => {
                                             <div className="h-12 w-12 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center text-primary font-black text-lg">
                                                 {app.name.charAt(0)}
                                             </div>
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(app.status)}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(app.status)}`}>
                                                 {app.status}
                                             </span>
                                         </div>
@@ -422,7 +422,7 @@ const AdminTailors = () => {
                                         <div className="flex items-center gap-1.5 mt-1 text-xs text-gray-500 font-medium">
                                             <Scissors size={12} className="text-gray-400" /> {app.specialty}
                                         </div>
-                                        <div className="flex gap-4 mt-4 text-[10px] text-gray-400 font-bold">
+                                        <div className="flex gap-4 mt-4 text-[11.5px] text-gray-400 font-bold">
                                             <div className="flex items-center gap-1">
                                                 <MapPin size={12} /> {app.location}
                                             </div>
@@ -478,10 +478,10 @@ const AdminTailors = () => {
                                             <Scissors size={12} /> {selectedTailor.specialty}
                                         </p>
                                         <div className="flex gap-3 mt-2">
-                                            <div className="inline-block px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-bold bg-white/10 text-white border border-white/20">
+                                            <div className="inline-block px-2 py-0.5 rounded text-[10.5px] uppercase tracking-wider font-bold bg-white/10 text-white border border-white/20">
                                                 {selectedTailor.status}
                                             </div>
-                                            <div className="flex items-center gap-1 text-[10px] font-bold text-white/80">
+                                            <div className="flex items-center gap-1 text-[11.5px] font-bold text-white/80">
                                                 <Star size={10} /> {selectedTailor.experience || 0} Yrs Exp.
                                             </div>
                                         </div>
@@ -523,25 +523,25 @@ const AdminTailors = () => {
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm text-center">
                                         <div className="flex justify-center mb-1 text-orange-500"><Star size={20} className="fill-orange-500" /></div>
                                         <p className="text-2xl font-black text-gray-900">{selectedTailor.rating || '—'}</p>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Rating</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Rating</p>
                                     </div>
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm text-center">
                                         <div className="flex justify-center mb-1 text-primary"><CheckCircle2 size={20} /></div>
                                         <p className="text-2xl font-black text-gray-900">{selectedTailor.reviewCount}</p>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Reviews</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Reviews</p>
                                     </div>
                                 </div>
 
                                 {/* Manage Settings */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                         <Building size={12} /> Management Details
                                     </h3>
                                     <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
                                         <div className="flex justify-between items-center pb-4 border-b border-gray-50">
                                             <div>
                                                 <p className="text-xs font-bold text-gray-600">Platform Commission</p>
-                                                <p className="text-[10px] text-gray-400 font-medium">Percentage taken per order</p>
+                                                <p className="text-[11.5px] text-gray-400 font-medium">Percentage taken per order</p>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <span className="text-lg font-black text-gray-900">{selectedTailor.commission}</span>
@@ -550,7 +550,7 @@ const AdminTailors = () => {
                                                         setNewCommission(selectedTailor.commissionRaw);
                                                         setIsEditCommissionModalOpen(true);
                                                     }}
-                                                    className="text-[10px] text-primary hover:underline font-bold"
+                                                    className="text-[11.5px] text-primary hover:underline font-bold"
                                                 >
                                                     Edit
                                                 </button>
@@ -559,22 +559,22 @@ const AdminTailors = () => {
                                         <div className="flex justify-between items-center py-4 border-b border-gray-50">
                                             <div>
                                                 <p className="text-xs font-bold text-gray-600">Shiprocket Pickup Location</p>
-                                                <p className="text-[10px] text-gray-400 font-medium">Auto-created when tailor is approved</p>
+                                                <p className="text-[11.5px] text-gray-400 font-medium">Auto-created when tailor is approved</p>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 {selectedTailor.isShiprocketConfigured ? (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-[10px] font-black rounded-full border border-green-100">
+                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-50 text-green-700 text-[11.5px] font-black rounded-full border border-green-100">
                                                         <CheckCircle2 size={10} /> {selectedTailor.shiprocketPickupLocation}
                                                     </span>
                                                 ) : (
                                                     <div className="flex items-center gap-2">
-                                                        <span className="inline-flex items-center gap-1 px-2 py-1 bg-amber-50 text-amber-700 text-[10px] font-black rounded-full border border-amber-100">
+                                                        <span className="inline-flex items-center gap-1 px-2 py-1 bg-amber-50 text-amber-700 text-[11.5px] font-black rounded-full border border-amber-100">
                                                             Not Configured
                                                         </span>
                                                         <button 
                                                             onClick={openShiprocketSetupModal}
                                                             disabled={isRetryingShiprocket}
-                                                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-full hover:bg-primary/20 transition-colors disabled:opacity-50"
+                                                            className="inline-flex items-center gap-1 px-2.5 py-1 bg-primary/10 text-primary text-[11.5px] font-black rounded-full hover:bg-primary/20 transition-colors disabled:opacity-50"
                                                         >
                                                             <RefreshCw size={10} className={isRetryingShiprocket ? 'animate-spin' : ''} />
                                                             {isRetryingShiprocket ? 'Setting up...' : 'Setup Now'}
@@ -587,14 +587,14 @@ const AdminTailors = () => {
                                         <div className="pt-3 border-b border-gray-50 pb-3">
                                             <button 
                                                 onClick={() => setShowAdvancedOverride(!showAdvancedOverride)}
-                                                className="flex items-center gap-1 text-[10px] font-bold text-gray-400 hover:text-gray-600 transition-colors"
+                                                className="flex items-center gap-1 text-[11.5px] font-bold text-gray-400 hover:text-gray-600 transition-colors"
                                             >
                                                 <ChevronDown size={10} className={`transition-transform ${showAdvancedOverride ? 'rotate-180' : ''}`} />
                                                 Manual Override
                                             </button>
                                             {showAdvancedOverride && (
                                                 <div className="mt-2 flex items-center gap-2">
-                                                    <span className="text-[10px] text-gray-400 font-medium">Current:</span>
+                                                    <span className="text-[11.5px] text-gray-400 font-medium">Current:</span>
                                                     <span className="text-xs font-bold text-gray-700 truncate max-w-[120px]" title={selectedTailor.shiprocketPickupLocation || 'Primary'}>
                                                         {selectedTailor.shiprocketPickupLocation || 'Primary'}
                                                     </span>
@@ -603,7 +603,7 @@ const AdminTailors = () => {
                                                             setNewShiprocketLocation(selectedTailor.shiprocketPickupLocation || '');
                                                             setIsEditLocationModalOpen(true);
                                                         }}
-                                                        className="text-[10px] text-primary hover:underline font-bold"
+                                                        className="text-[11.5px] text-primary hover:underline font-bold"
                                                     >
                                                         Edit
                                                     </button>
@@ -696,10 +696,10 @@ const AdminTailors = () => {
                                                 </div>
                                             </div>
                                             <div className="flex gap-4 mt-3">
-                                                <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                                                <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-gray-500 uppercase tracking-widest">
                                                     <Building size={14} /> {selectedApp.shopName || 'Independent'}
                                                 </div>
-                                                <div className="flex items-center gap-1.5 text-[10px] font-bold text-gray-500 uppercase tracking-widest">
+                                                <div className="flex items-center gap-1.5 text-[11.5px] font-bold text-gray-500 uppercase tracking-widest">
                                                     <Star size={14} /> {selectedApp.experience || 0} Years Exp.
                                                 </div>
                                             </div>
@@ -716,7 +716,7 @@ const AdminTailors = () => {
 
                                     {selectedApp.bio && (
                                         <div className="space-y-2">
-                                            <h4 className="text-[10px] font-black uppercase tracking-widest text-gray-400">Professional Bio</h4>
+                                            <h4 className="text-[11.5px] font-black uppercase tracking-widest text-gray-400">Professional Bio</h4>
                                             <p className="text-sm font-medium text-gray-600 italic bg-gray-50 p-4 rounded-xl border border-gray-100">
                                                 "{selectedApp.bio}"
                                             </p>
@@ -867,7 +867,7 @@ const AdminTailors = () => {
                             
                             <div className="space-y-4 mb-6">
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">Street Address *</label>
+                                    <label className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">Street Address *</label>
                                     <input 
                                         type="text"
                                         value={shiprocketSetupForm.address}
@@ -876,14 +876,14 @@ const AdminTailors = () => {
                                         placeholder="e.g. 123 Main Road, Sector 5"
                                     />
                                     {shiprocketSetupForm.address && (shiprocketSetupForm.address.length < 10 || !/\d/.test(shiprocketSetupForm.address)) && (
-                                        <p className="text-[10px] text-red-500 font-bold mt-1.5">
+                                        <p className="text-[11.5px] text-red-500 font-bold mt-1.5">
                                             Must be at least 10 chars and include a house/flat/road number.
                                         </p>
                                     )}
                                 </div>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">City *</label>
+                                        <label className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">City *</label>
                                         <input 
                                             type="text"
                                             value={shiprocketSetupForm.city}
@@ -891,10 +891,10 @@ const AdminTailors = () => {
                                             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl font-bold text-sm text-gray-900 focus:outline-none focus:border-primary"
                                             placeholder="e.g. Delhi"
                                         />
-                                        {placeError('City', shiprocketSetupForm.city) && <p className="text-[10px] text-red-500 font-bold mt-1.5">{placeError('City', shiprocketSetupForm.city)}</p>}
+                                        {placeError('City', shiprocketSetupForm.city) && <p className="text-[11.5px] text-red-500 font-bold mt-1.5">{placeError('City', shiprocketSetupForm.city)}</p>}
                                     </div>
                                     <div>
-                                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">State *</label>
+                                        <label className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">State *</label>
                                         <input 
                                             type="text"
                                             value={shiprocketSetupForm.state}
@@ -902,11 +902,11 @@ const AdminTailors = () => {
                                             className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl font-bold text-sm text-gray-900 focus:outline-none focus:border-primary"
                                             placeholder="e.g. Delhi"
                                         />
-                                        {placeError('State', shiprocketSetupForm.state) && <p className="text-[10px] text-red-500 font-bold mt-1.5">{placeError('State', shiprocketSetupForm.state)}</p>}
+                                        {placeError('State', shiprocketSetupForm.state) && <p className="text-[11.5px] text-red-500 font-bold mt-1.5">{placeError('State', shiprocketSetupForm.state)}</p>}
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">Pincode *</label>
+                                    <label className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-1.5 block">Pincode *</label>
                                     <input 
                                         type="text"
                                         maxLength={6}
@@ -915,7 +915,7 @@ const AdminTailors = () => {
                                         className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl font-bold text-sm text-gray-900 focus:outline-none focus:border-primary"
                                         placeholder="e.g. 110001"
                                     />
-                                    {pincodeError(shiprocketSetupForm.pincode) && <p className="text-[10px] text-red-500 font-bold mt-1.5">{pincodeError(shiprocketSetupForm.pincode)}</p>}
+                                    {pincodeError(shiprocketSetupForm.pincode) && <p className="text-[11.5px] text-red-500 font-bold mt-1.5">{pincodeError(shiprocketSetupForm.pincode)}</p>}
                                 </div>
                             </div>
                             

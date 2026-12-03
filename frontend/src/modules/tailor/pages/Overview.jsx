@@ -81,7 +81,7 @@ const Overview = () => {
                 {/* ── WELCOME SECTION (DESKTOP & MOBILE) ── */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 mb-2">
                     <div>
-                        <p className="text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest md:tracking-[0.2em] mb-0.5 md:mb-1">Dashboard Overview</p>
+                        <p className="text-[10.5px] md:text-[11.5px] font-black text-gray-400 uppercase tracking-widest md:tracking-[0.2em] mb-0.5 md:mb-1">Dashboard Overview</p>
                         <h2 className="text-xl md:text-3xl font-black text-gray-900 leading-tight truncate">
                             Welcome back, {dashboardData?.tailorName?.split(' ')[0] || user?.name?.split(' ')[0] || 'Partner'}
                         </h2>
@@ -92,7 +92,7 @@ const Overview = () => {
                     >
                         <Bell size={20} />
                         {unreadCount > 0 && (
-                            <span className="absolute -top-2 -right-2 h-5 w-5 bg-rose-500 rounded-full border-[2px] border-white flex items-center justify-center text-[10px] font-black text-white shadow-lg">
+                            <span className="absolute -top-2 -right-2 h-5 w-5 bg-rose-500 rounded-full border-[2px] border-white flex items-center justify-center text-[11.5px] font-black text-white shadow-lg">
                                 {unreadCount > 99 ? '99+' : unreadCount}
                             </span>
                         )}
@@ -117,7 +117,7 @@ const Overview = () => {
                             }`}>
                                 {dashboardData.registrationStatus === 'rejected' ? 'Profile Rejected' : 'Profile Under Review'}
                             </h3>
-                            <p className={`text-[10px] md:text-xs font-medium mt-0.5 md:mt-1 ${
+                            <p className={`text-[11.5px] md:text-xs font-medium mt-0.5 md:mt-1 ${
                                 dashboardData.registrationStatus === 'rejected' ? 'text-red-600' : 'text-amber-600'
                             }`}>
                                 {dashboardData.registrationStatus === 'rejected' 
@@ -129,7 +129,7 @@ const Overview = () => {
                         {dashboardData.registrationStatus === 'rejected' && (
                             <button
                                 onClick={() => navigate('/partner/under-review')}
-                                className="px-3 md:px-4 py-1.5 md:py-2 bg-red-600 hover:bg-red-700 text-white text-[10px] md:text-xs font-bold rounded-lg md:rounded-xl transition-colors shrink-0"
+                                className="px-3 md:px-4 py-1.5 md:py-2 bg-red-600 hover:bg-red-700 text-white text-[11.5px] md:text-xs font-bold rounded-lg md:rounded-xl transition-colors shrink-0"
                             >
                                 Update Documents
                             </button>
@@ -148,7 +148,7 @@ const Overview = () => {
                             <Wallet size={20} />
                         </div>
                         <div className="min-w-0 relative">
-                            <p className="text-[11px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">Total Earnings</p>
+                            <p className="text-[12.5px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">Total Earnings</p>
                             <p className="text-xl md:text-3xl font-bold text-gray-900 leading-tight truncate">
                                 ₹{(summary.totalEarnings || 0).toLocaleString('en-IN')}
                             </p>
@@ -164,7 +164,7 @@ const Overview = () => {
                             <ShoppingBag size={20} />
                         </div>
                         <div className="min-w-0 relative">
-                            <p className="text-[11px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">New Orders</p>
+                            <p className="text-[12.5px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">New Orders</p>
                             <p className="text-xl md:text-3xl font-bold text-gray-900 leading-tight truncate">
                                 {String(summary.pendingOrders || 0).padStart(2, '0')}
                             </p>
@@ -180,7 +180,7 @@ const Overview = () => {
                             <Clock size={20} />
                         </div>
                         <div className="min-w-0 relative">
-                            <p className="text-[11px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">In Progress</p>
+                            <p className="text-[12.5px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">In Progress</p>
                             <p className="text-xl md:text-3xl font-bold text-gray-900 leading-tight truncate">
                                 {String(Math.max(summary.totalOrders - summary.completedThisWeek, 0)).padStart(2, '0')}
                             </p>
@@ -196,7 +196,7 @@ const Overview = () => {
                             <CheckCircle size={20} />
                         </div>
                         <div className="min-w-0 relative">
-                            <p className="text-[11px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">Completed</p>
+                            <p className="text-[12.5px] md:text-xs text-gray-600 font-medium leading-tight line-clamp-2 mb-1">Completed</p>
                             <p className="text-xl md:text-3xl font-bold text-gray-900 leading-tight truncate">
                                 {summary.completedThisWeek || 0}
                             </p>
@@ -218,7 +218,7 @@ const Overview = () => {
                                 <h3 className="text-lg font-black text-gray-900 tracking-tight">Upcoming Pickups</h3>
                                 <button
                                     onClick={() => navigate('/partner/orders')}
-                                    className="text-[10px] font-black text-[#843D9B] uppercase tracking-widest bg-indigo-50 px-4 py-1.5 rounded-full hover:bg-[#843D9B] hover:text-white transition-all"
+                                    className="text-[11.5px] font-black text-[#843D9B] uppercase tracking-widest bg-indigo-50 px-4 py-1.5 rounded-full hover:bg-[#843D9B] hover:text-white transition-all"
                                 >
                                     View All
                                 </button>
@@ -249,11 +249,11 @@ const Overview = () => {
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm font-black text-gray-900">{order.customer?.name || 'Customer'}</p>
-                                                <p className="text-[10px] text-gray-400 font-bold uppercase mt-0.5">Order #{order.orderId}</p>
+                                                <p className="text-[11.5px] text-gray-400 font-bold uppercase mt-0.5">Order #{order.orderId}</p>
                                             </div>
                                             <div className="text-right">
-                                                <p className="text-[10px] text-[#843D9B] font-black mb-1">₹{Math.round(Number(order.tailorEarning) || (order.items || []).reduce((s, it) => s + ((Number(it.price) || 0) + (it.styleAddons || []).reduce((t, a) => t + (Number(a?.price) || 0), 0)) * (Number(it.quantity) || 1), 0))}</p>
-                                                <span className={`text-[8px] font-black px-2 py-1 rounded-lg border uppercase tracking-widest ${
+                                                <p className="text-[11.5px] text-[#843D9B] font-black mb-1">₹{Math.round(Number(order.tailorEarning) || (order.items || []).reduce((s, it) => s + ((Number(it.price) || 0) + (it.styleAddons || []).reduce((t, a) => t + (Number(a?.price) || 0), 0)) * (Number(it.quantity) || 1), 0))}</p>
+                                                <span className={`text-[9.5px] font-black px-2 py-1 rounded-lg border uppercase tracking-widest ${
                                                     order.status === 'pending'
                                                         ? 'text-rose-600 bg-rose-50 border-rose-100'
                                                         : 'text-blue-600 bg-blue-50 border-blue-100'
@@ -288,7 +288,7 @@ const Overview = () => {
 
                                     <div className="flex items-center gap-2 mb-4">
                                         <div className="w-2 h-2 bg-[#843D9B] rounded-full animate-ping" />
-                                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Active Workflow</p>
+                                        <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Active Workflow</p>
                                     </div>
                                     
                                     <h4 className="text-base font-black text-gray-900 mb-6 leading-tight">
@@ -298,7 +298,7 @@ const Overview = () => {
 
                                     <div className="mb-6">
                                         <div className="flex justify-between items-center mb-2">
-                                            <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest">{activeOrder.status.replace(/-/g, ' ')}</span>
+                                            <span className="text-[11.5px] text-gray-400 font-black uppercase tracking-widest">{activeOrder.status.replace(/-/g, ' ')}</span>
                                             <span className="text-xs font-black text-[#843D9B]">{progress}%</span>
                                         </div>
                                         <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
@@ -309,7 +309,7 @@ const Overview = () => {
                                     <div className="flex gap-3">
                                         <button
                                             onClick={() => navigate('/partner/orders', { state: { highlightOrderTitle: activeOrder.orderId } })}
-                                            className="w-full py-3 bg-gray-50 rounded-xl text-[10px] font-black text-gray-700 uppercase tracking-widest hover:bg-gray-100 transition-all"
+                                            className="w-full py-3 bg-gray-50 rounded-xl text-[11.5px] font-black text-gray-700 uppercase tracking-widest hover:bg-gray-100 transition-all"
                                         >
                                             View Details
                                         </button>
@@ -319,7 +319,7 @@ const Overview = () => {
                         })() : (
                             <div className="bg-white rounded-2xl p-6 border border-gray-100 border-dashed shadow-sm flex flex-col items-center justify-center text-center h-48">
                                 <Clock size={24} className="text-gray-300 mb-3" />
-                                <p className="text-[12px] font-black text-gray-400 uppercase tracking-widest">No Active<br/>Workflows</p>
+                                <p className="text-[13.5px] font-black text-gray-400 uppercase tracking-widest">No Active<br/>Workflows</p>
                             </div>
                         )}
                     </div>

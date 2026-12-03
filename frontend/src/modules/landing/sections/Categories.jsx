@@ -48,11 +48,11 @@ const CategoryCard = ({ cat, index, onOpen }) => (
 
     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
       <div className="min-w-0">
-        <h3 className="truncate text-[15px] font-semibold leading-tight text-white sm:text-[18px]" style={{ fontFamily: SANS }}>
+        <h3 className="truncate text-[16.5px] font-semibold leading-tight text-white sm:text-[19.5px]" style={{ fontFamily: SANS }}>
           {cat.title}
         </h3>
         {cat.desc && (
-          <p className="mt-0.5 line-clamp-1 text-[10.5px] text-white/75 sm:text-[12px]">{cat.desc}</p>
+          <p className="mt-0.5 line-clamp-1 text-[12px] text-white/75 sm:text-[13.5px]">{cat.desc}</p>
         )}
       </div>
       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#843D9B] transition-transform duration-300 group-hover:rotate-45 sm:h-9 sm:w-9">
@@ -152,7 +152,7 @@ const Categories = () => {
           <motion.div variants={fadeUp} custom={1} className="shrink-0">
             <Link
               to="/user/services"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#843D9B] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(132,61,155,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#74338a]"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#843D9B] px-6 py-3 text-[15.5px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(132,61,155,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#74338a]"
             >
               <Shine />
               Explore all

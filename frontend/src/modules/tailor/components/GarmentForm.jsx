@@ -185,7 +185,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                         <h4 className="text-xl md:text-2xl font-black text-[#843D9B] tracking-tight leading-none">
                             {initialData ? 'Update Garment' : 'Add New Garment'}
                         </h4>
-                        <p className="text-[10px] md:text-[11px] font-bold text-gray-400 mt-1.5 md:mt-2 uppercase tracking-widest">
+                        <p className="text-[11.5px] md:text-[12.5px] font-bold text-gray-400 mt-1.5 md:mt-2 uppercase tracking-widest">
                             Fill in comprehensive details for your ready-made garment
                         </p>
                     </div>
@@ -205,7 +205,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                         <h5 className="text-xs font-black uppercase tracking-wider text-[#843D9B] border-b border-gray-100 pb-2">1. Basic Information</h5>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Garment Name</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Garment Name</label>
                                 <input
                                     required
                                     className="w-full px-5 py-3.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-2xl focus:outline-none focus:bg-white transition-all text-xs font-semibold text-gray-900 shadow-sm"
@@ -215,7 +215,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 />
                             </div>
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Category</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Category</label>
                                 <select
                                     required
                                     className="w-full px-5 py-3.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-2xl focus:outline-none focus:bg-white transition-all text-xs font-semibold text-gray-900 appearance-none cursor-pointer shadow-sm"
@@ -229,7 +229,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 </select>
                             </div>
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Brand</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Brand</label>
                                 <input
                                     className="w-full px-5 py-3.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-2xl focus:outline-none focus:bg-white transition-all text-xs font-semibold text-gray-900 shadow-sm"
                                     placeholder="Brand Name"
@@ -239,7 +239,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Selling Price</label>
+                                    <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Selling Price</label>
                                     <input
                                         required
                                         type="number"
@@ -250,7 +250,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                     />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">MRP (Discount Price)</label>
+                                    <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">MRP (Discount Price)</label>
                                     <input
                                         type="number"
                                         className="w-full px-5 py-3.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-2xl focus:outline-none focus:bg-white transition-all text-xs font-semibold text-gray-900 shadow-sm"
@@ -262,7 +262,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                             </div>
                         </div>
                         <div className="space-y-1.5 mt-4">
-                            <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Description</label>
+                            <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Description</label>
                             <textarea
                                 required
                                 rows="3"
@@ -279,7 +279,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                         <h5 className="text-xs font-black uppercase tracking-wider text-[#843D9B] border-b border-gray-100 pb-2">2. Specifications</h5>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Gender</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Gender</label>
                                 <select
                                     className="w-full px-4 py-2.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl focus:outline-none text-xs font-semibold text-gray-900 shadow-sm appearance-none cursor-pointer"
                                     value={formData.gender}
@@ -292,7 +292,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 </select>
                             </div>
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Fabric</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Fabric</label>
                                 <input
                                     className="w-full px-4 py-2.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl focus:outline-none text-xs font-semibold text-gray-900 shadow-sm"
                                     placeholder="e.g. Cotton Blend"
@@ -301,7 +301,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 />
                             </div>
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Fit Type</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Fit Type</label>
                                 <input
                                     className="w-full px-4 py-2.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl focus:outline-none text-xs font-semibold text-gray-900 shadow-sm"
                                     placeholder="e.g. Regular Fit"
@@ -310,7 +310,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 />
                             </div>
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Pattern</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Pattern</label>
                                 <input
                                     className="w-full px-4 py-2.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl focus:outline-none text-xs font-semibold text-gray-900 shadow-sm"
                                     placeholder="e.g. Solid"
@@ -319,7 +319,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 />
                             </div>
                             <div className="space-y-1.5">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Occasion</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Occasion</label>
                                 <input
                                     className="w-full px-4 py-2.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl focus:outline-none text-xs font-semibold text-gray-900 shadow-sm"
                                     placeholder="e.g. Casual"
@@ -328,7 +328,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 />
                             </div>
                             <div className="space-y-1.5 md:col-span-3">
-                                <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Wash Care</label>
+                                <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Wash Care</label>
                                 <input
                                     className="w-full px-4 py-2.5 bg-gray-50/60 border border-gray-100/80 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl focus:outline-none text-xs font-semibold text-gray-900 shadow-sm"
                                     placeholder="e.g. Dry Clean Only"
@@ -346,7 +346,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                         <div className="bg-gray-50/50 rounded-[2rem] p-6 border border-gray-100/80 shadow-[0_2px_12px_rgba(0,0,0,0.01)]">
                             <div className="flex gap-4 items-end mb-6">
                                 <div className="flex-1 space-y-1.5">
-                                    <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Size</label>
+                                    <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Size</label>
                                     <input
                                         className="w-full px-4 py-2.5 bg-white border border-gray-100 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl text-xs font-semibold text-gray-900 shadow-sm"
                                         placeholder="S, M, L"
@@ -355,7 +355,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                     />
                                 </div>
                                 <div className="flex-1 space-y-1.5">
-                                    <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Color</label>
+                                    <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Color</label>
                                     <input
                                         className="w-full px-4 py-2.5 bg-white border border-gray-100 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl text-xs font-semibold text-gray-900 shadow-sm"
                                         placeholder="Red, Blue"
@@ -364,7 +364,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                     />
                                 </div>
                                 <div className="flex-1 space-y-1.5">
-                                    <label className="text-[10px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Stock</label>
+                                    <label className="text-[11.5px] font-black text-[#843D9B]/80 uppercase tracking-widest ml-1">Stock</label>
                                     <input
                                         type="number"
                                         className="w-full px-4 py-2.5 bg-white border border-gray-100 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/10 rounded-xl text-xs font-semibold text-gray-900 shadow-sm"
@@ -432,7 +432,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 ) : (
                                     <>
                                         <ImageIcon size={24} className="text-gray-400 mb-2" />
-                                        <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest text-center px-2">Upload Image</span>
+                                        <span className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest text-center px-2">Upload Image</span>
                                     </>
                                 )}
                             </div>
@@ -450,7 +450,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
                                 ) : (
                                     <>
                                         <Camera size={24} className="text-gray-400 mb-2" />
-                                        <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest text-center px-2">Take Photo</span>
+                                        <span className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest text-center px-2">Take Photo</span>
                                     </>
                                 )}
                             </div>

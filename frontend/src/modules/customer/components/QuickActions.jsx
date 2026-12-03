@@ -43,8 +43,8 @@ const QuickActions = () => {
                             <Icon size={17} strokeWidth={2} />
                         </span>
                         <span className="flex min-w-0 max-w-full flex-col items-center">
-                            <span className="truncate text-[12px] font-semibold leading-tight text-[#1A1523]">{title}</span>
-                            <span className="truncate text-[10px] font-medium leading-tight text-[#8C8794]">{subtitle}</span>
+                            <span className="truncate text-[13.5px] font-semibold leading-tight text-[#1A1523]">{title}</span>
+                            <span className="truncate text-[11.5px] font-medium leading-tight text-[#8C8794]">{subtitle}</span>
                         </span>
                     </motion.button>
                 ))}

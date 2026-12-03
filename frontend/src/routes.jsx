@@ -127,6 +127,7 @@ const MEHistory = React.lazy(() => import('./modules/measurement-executive/pages
 const MEAvailability = React.lazy(() => import('./modules/measurement-executive/pages/Availability'));
 const METraining = React.lazy(() => import('./modules/measurement-executive/pages/Training'));
 const MENotifications = React.lazy(() => import('./modules/measurement-executive/pages/Notifications'));
+const MEHelpSupport = React.lazy(() => import('./modules/measurement-executive/pages/HelpSupport'));
 import MELayout from './modules/measurement-executive/layouts/MeasurementExecutiveLayout';
 import MEAuthLayout from './modules/measurement-executive/layouts/MeasurementExecutiveAuthLayout';
 import MEProtectedRoute from './modules/measurement-executive/components/ProtectedRoute';
@@ -386,6 +387,7 @@ const AppRoutes = () => {
                         <Route path="/executive/availability" element={<MEAvailability />} />
                         <Route path="/executive/training" element={<METraining />} />
                         <Route path="/executive/notifications" element={<MENotifications />} />
+                        <Route path="/executive/support" element={<MEHelpSupport />} />
                     </Route>
                 </Route>
             </Route>

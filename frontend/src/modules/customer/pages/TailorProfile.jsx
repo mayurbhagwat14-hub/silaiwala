@@ -74,9 +74,9 @@ const Stars = ({ value, size = 12 }) => (
 const SectionHead = ({ icon: Icon, title, action, onAction }) => (
     <div className="mb-3 flex items-center gap-2.5">
         <Icon size={22} strokeWidth={1.7} className="shrink-0 text-[#6A2385]" />
-        <h3 className="min-w-0 flex-1 truncate text-[17px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>{title}</h3>
+        <h3 className="min-w-0 flex-1 truncate text-[18.5px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>{title}</h3>
         {action && (
-            <button type="button" onClick={onAction} className="flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-[#6A2385]">
+            <button type="button" onClick={onAction} className="flex shrink-0 items-center gap-1 text-[14px] font-semibold text-[#6A2385]">
                 {action} <ArrowRight size={14} />
             </button>
         )}
@@ -167,7 +167,7 @@ const TailorProfile = () => {
         return (
             <div className="flex min-h-screen flex-col items-center justify-center bg-white p-6 text-center">
                 <h2 className="text-lg font-semibold text-[#1A1523]">Tailor not found</h2>
-                <button onClick={() => navigate(-1)} className="mt-4 rounded-full bg-[#5A1A78] px-5 py-2 text-[13px] font-semibold text-white">Go back</button>
+                <button onClick={() => navigate(-1)} className="mt-4 rounded-full bg-[#5A1A78] px-5 py-2 text-[14.5px] font-semibold text-white">Go back</button>
             </div>
         );
     }
@@ -297,7 +297,7 @@ const TailorProfile = () => {
                 <div className="absolute inset-0 bg-gradient-to-b from-[#2A0A3A]/75 via-[#4A1265]/70 to-[#4A1265]/80" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center px-16 pb-8 text-center text-white">
                     <img src="/brand/sewzella-mark.png" alt="" aria-hidden="true" className="h-8 w-auto brightness-0 invert" />
-                    <p className="mt-1.5 line-clamp-1 text-[22px] font-semibold leading-tight" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>{name}</p>
+                    <p className="mt-1.5 line-clamp-1 text-[24px] font-semibold leading-tight" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>{name}</p>
                 </div>
 
                 <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
@@ -326,16 +326,16 @@ const TailorProfile = () => {
                     <div className="flex items-center gap-3.5">
                         <Photo src={photo} name={name} className="h-[76px] w-[76px] shrink-0 rounded-full ring-4 ring-[#F3E9F8]" initialClass="text-2xl" />
                         <div className="min-w-0 flex-1">
-                            <h1 className="flex min-w-0 items-center gap-1.5 text-[19px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>
+                            <h1 className="flex min-w-0 items-center gap-1.5 text-[21px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>
                                 <span className="truncate">{name}</span>
                                 {isVerified && <BadgeCheck size={19} className="shrink-0 fill-[#6A2385] text-white" />}
                             </h1>
-                            <span className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tailor.isAvailable ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-500'}`}>
+                            <span className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold ${tailor.isAvailable ? 'bg-emerald-50 text-emerald-600' : 'bg-gray-100 text-gray-500'}`}>
                                 <span className={`h-1.5 w-1.5 rounded-full ${tailor.isAvailable ? 'bg-emerald-500' : 'bg-gray-400'}`} />
                                 {tailor.isAvailable ? 'Accepting Orders' : 'Currently Busy'}
                             </span>
                             {specialities.length > 0 && (
-                                <p className="mt-1.5 line-clamp-1 text-[12.5px] text-[#4B4453]">{specialities.slice(0, 3).join(' · ')}</p>
+                                <p className="mt-1.5 line-clamp-1 text-[14px] text-[#4B4453]">{specialities.slice(0, 3).join(' · ')}</p>
                             )}
                         </div>
                     </div>
@@ -343,52 +343,52 @@ const TailorProfile = () => {
                     {(city || address) && (
                         <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#FBF7FD] px-3 py-2">
                             <MapPin size={15} className="shrink-0 text-[#6A2385]" />
-                            <p className="min-w-0 flex-1 truncate text-[12.5px] text-[#4B4453]">
+                            <p className="min-w-0 flex-1 truncate text-[14px] text-[#4B4453]">
                                 {address || city}
                                 {distanceText && <span className="text-gray-400"> · {distanceText}</span>}
                             </p>
-                            <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[12px] font-semibold text-[#6A2385]">View on Map</a>
+                            <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[13.5px] font-semibold text-[#6A2385]">View on Map</a>
                         </div>
                     )}
 
                     {/* Stats: value on top, label below — nothing gets cut off */}
                     <div className="mt-3 grid grid-cols-3 divide-x divide-[#EFE8F4]">
                         <div className="flex flex-col items-center px-1 text-center">
-                            <span className="flex items-center gap-1 text-[15px] font-bold text-[#1A1523]">
+                            <span className="flex items-center gap-1 text-[16.5px] font-bold text-[#1A1523]">
                                 <Star size={15} className={hasReviews ? 'fill-[#F5A623] text-[#F5A623]' : 'text-gray-300'} />
                                 {hasReviews ? rating.toFixed(1) : 'New'}
                             </span>
-                            <span className="mt-0.5 text-[11px] text-gray-500">{reviewCount} review{reviewCount === 1 ? '' : 's'}</span>
+                            <span className="mt-0.5 text-[12.5px] text-gray-500">{reviewCount} review{reviewCount === 1 ? '' : 's'}</span>
                         </div>
                         <div className="flex flex-col items-center px-1 text-center">
-                            <span className="flex items-center gap-1 text-[15px] font-bold text-[#1A1523]">
+                            <span className="flex items-center gap-1 text-[16.5px] font-bold text-[#1A1523]">
                                 <Briefcase size={15} className="text-[#6A2385]" />
                                 {experience > 0 ? `${experience}+` : 'New'}
                             </span>
-                            <span className="mt-0.5 text-[11px] text-gray-500">{experience > 0 ? 'Years exp.' : 'Partner'}</span>
+                            <span className="mt-0.5 text-[12.5px] text-gray-500">{experience > 0 ? 'Years exp.' : 'Partner'}</span>
                         </div>
                         <div className="flex flex-col items-center px-1 text-center">
-                            <span className="flex items-center gap-1 text-[15px] font-bold text-[#1A1523]">
+                            <span className="flex items-center gap-1 text-[16.5px] font-bold text-[#1A1523]">
                                 <Users size={15} className="text-[#6A2385]" />
                                 {ordersDone.toLocaleString('en-IN')}
                             </span>
-                            <span className="mt-0.5 text-[11px] text-gray-500">Orders</span>
+                            <span className="mt-0.5 text-[12.5px] text-gray-500">Orders</span>
                         </div>
                     </div>
                 </section>
 
                 {/* 3. Actions: one main button, three quick actions */}
-                <button onClick={goServices} className="mt-3.5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] text-[14.5px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(90,26,120,0.9)] active:scale-[0.98]">
+                <button onClick={goServices} className="mt-3.5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] text-[16px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(90,26,120,0.9)] active:scale-[0.98]">
                     <CalendarDays size={18} /> Book Service
                 </button>
                 <div className="mt-2.5 grid grid-cols-3 gap-2.5">
-                    <button onClick={openWhatsApp} className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-white text-[13px] font-semibold text-[#1A1523] ring-1 ring-[#E4D6EC] active:scale-95">
+                    <button onClick={openWhatsApp} className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-white text-[14.5px] font-semibold text-[#1A1523] ring-1 ring-[#E4D6EC] active:scale-95">
                         <MessageCircle size={16} className="text-[#6A2385]" /> Chat
                     </button>
-                    <button onClick={callShop} className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-white text-[13px] font-semibold text-[#1A1523] ring-1 ring-[#E4D6EC] active:scale-95">
+                    <button onClick={callShop} className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-white text-[14.5px] font-semibold text-[#1A1523] ring-1 ring-[#E4D6EC] active:scale-95">
                         <Phone size={16} className="text-[#6A2385]" /> Call
                     </button>
-                    <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-white text-[13px] font-semibold text-[#1A1523] ring-1 ring-[#E4D6EC] active:scale-95">
+                    <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-white text-[14.5px] font-semibold text-[#1A1523] ring-1 ring-[#E4D6EC] active:scale-95">
                         <Navigation size={16} className="text-[#6A2385]" /> Directions
                     </a>
                 </div>
@@ -402,7 +402,7 @@ const TailorProfile = () => {
                                 key={tab}
                                 type="button"
                                 onClick={() => scrollTo(tab)}
-                                className={`flex flex-col items-center gap-1 border-b-2 pb-2 pt-2.5 text-[12px] font-semibold transition-colors ${active ? 'border-[#6A2385] text-[#6A2385]' : 'border-transparent text-[#4B4453]'}`}
+                                className={`flex flex-col items-center gap-1 border-b-2 pb-2 pt-2.5 text-[13.5px] font-semibold transition-colors ${active ? 'border-[#6A2385] text-[#6A2385]' : 'border-transparent text-[#4B4453]'}`}
                             >
                                 <Icon size={19} strokeWidth={1.7} /> {label}
                             </button>
@@ -416,15 +416,15 @@ const TailorProfile = () => {
                         <img src="/brand/sewzella-mark.png" alt="" aria-hidden="true" className="pointer-events-none absolute -right-2 top-3 h-20 w-auto opacity-25" />
                         <div className="relative">
                             <SectionHead icon={Store} title={`About ${tailor.shopName ? 'the Boutique' : 'the Tailor'}`} />
-                            <p className={`pr-16 text-[12.5px] leading-relaxed text-[#4B4453] ${bioOpen ? '' : 'line-clamp-3'}`}>{aboutText}</p>
+                            <p className={`pr-16 text-[14px] leading-relaxed text-[#4B4453] ${bioOpen ? '' : 'line-clamp-3'}`}>{aboutText}</p>
                             {aboutText.length > 170 && (
-                                <button onClick={() => setBioOpen((v) => !v)} className="mt-1 text-[12px] font-semibold text-[#6A2385]">
+                                <button onClick={() => setBioOpen((v) => !v)} className="mt-1 text-[13.5px] font-semibold text-[#6A2385]">
                                     {bioOpen ? 'Show less' : 'Read more'}
                                 </button>
                             )}
                             <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4">
                                 {badges.map(({ icon: Icon, label }) => (
-                                    <span key={label} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#2A1F33] ring-1 ring-[#E4D6EC]">
+                                    <span key={label} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-[#2A1F33] ring-1 ring-[#E4D6EC]">
                                         <Icon size={14} className="text-[#6A2385]" /> {label}
                                     </span>
                                 ))}
@@ -449,17 +449,17 @@ const TailorProfile = () => {
                                     <div key={service._id} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_6px_18px_-14px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
                                         <Photo src={realImage(service.image)} name={service.title} className="h-[68px] w-[68px] shrink-0 rounded-xl" initialClass="text-lg" />
                                         <div className="min-w-0 flex-1">
-                                            <p className="line-clamp-2 text-[14px] font-bold leading-snug text-[#1A1523]">{titleCase(service.title)}</p>
-                                            <p className="mt-0.5 line-clamp-1 text-[12px] text-[#4B4453]">{sub}</p>
+                                            <p className="line-clamp-2 text-[15.5px] font-bold leading-snug text-[#1A1523]">{titleCase(service.title)}</p>
+                                            <p className="mt-0.5 line-clamp-1 text-[13.5px] text-[#4B4453]">{sub}</p>
                                         </div>
                                         <div className="flex shrink-0 flex-col items-end gap-1.5">
                                             {price > 0 && (
                                                 <p className="text-right leading-tight">
-                                                    <span className="block text-[10px] text-gray-500">Starts from</span>
-                                                    <span className="text-[16px] font-bold text-[#5A1A78]">₹{price.toLocaleString('en-IN')}</span>
+                                                    <span className="block text-[11.5px] text-gray-500">Starts from</span>
+                                                    <span className="text-[17.5px] font-bold text-[#5A1A78]">₹{price.toLocaleString('en-IN')}</span>
                                                 </p>
                                             )}
-                                            <button onClick={() => bookService(service)} className="rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-4 py-1.5 text-[12px] font-semibold text-white active:scale-95">
+                                            <button onClick={() => bookService(service)} className="rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-4 py-1.5 text-[13.5px] font-semibold text-white active:scale-95">
                                                 Book Now
                                             </button>
                                         </div>
@@ -472,10 +472,10 @@ const TailorProfile = () => {
                                     <Wand2 size={22} />
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <p className="truncate text-[14px] font-bold text-[#1A1523]">Custom Design</p>
-                                    <p className="truncate text-[11.5px] text-[#4B4453]">Upload your design, get a quote</p>
+                                    <p className="truncate text-[15.5px] font-bold text-[#1A1523]">Custom Design</p>
+                                    <p className="truncate text-[13px] text-[#4B4453]">Upload your design, get a quote</p>
                                 </div>
-                                <button onClick={goCustom} className="shrink-0 rounded-full bg-white px-3.5 py-2 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#6A2385] active:scale-95">
+                                <button onClick={goCustom} className="shrink-0 rounded-full bg-white px-3.5 py-2 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#6A2385] active:scale-95">
                                     Get Quote
                                 </button>
                             </div>
@@ -494,7 +494,7 @@ const TailorProfile = () => {
                                 ))}
                             </div>
                         ) : (
-                            <p className="rounded-2xl bg-[#FBF7FD] p-4 text-center text-[12.5px] text-gray-500">No portfolio photos yet.</p>
+                            <p className="rounded-2xl bg-[#FBF7FD] p-4 text-center text-[14px] text-gray-500">No portfolio photos yet.</p>
                         )}
                     </section>
 
@@ -512,8 +512,8 @@ const TailorProfile = () => {
                                     >
                                         <Photo src={realImage(fabric.images?.[0] || fabric.image)} name={fabric.name} className="aspect-square w-full" initialClass="text-xl" />
                                         <div className="p-2">
-                                            <p className="truncate text-[12px] font-semibold text-[#1A1523]">{fabric.name}</p>
-                                            <p className="text-[12px] font-bold text-[#5A1A78]">₹{Number(fabric.price || 0).toLocaleString('en-IN')}</p>
+                                            <p className="truncate text-[13.5px] font-semibold text-[#1A1523]">{fabric.name}</p>
+                                            <p className="text-[13.5px] font-bold text-[#5A1A78]">₹{Number(fabric.price || 0).toLocaleString('en-IN')}</p>
                                         </div>
                                     </button>
                                 ))}
@@ -533,13 +533,13 @@ const TailorProfile = () => {
                             <>
                                 <div className="flex items-center gap-4 rounded-2xl bg-white p-3 ring-1 ring-[#EFE8F4]">
                                     <div className="w-[118px] shrink-0 rounded-xl bg-[#F6EEFA] py-3 text-center">
-                                        <p className="text-[26px] font-bold leading-none text-[#1A1523]">{rating.toFixed(1)}<span className="text-[14px] font-semibold text-gray-500"> / 5</span></p>
+                                        <p className="text-[28px] font-bold leading-none text-[#1A1523]">{rating.toFixed(1)}<span className="text-[15.5px] font-semibold text-gray-500"> / 5</span></p>
                                         <div className="mt-1.5 flex justify-center"><Stars value={rating} size={13} /></div>
-                                        <p className="mt-1 text-[10.5px] text-gray-500">{reviewCount} Verified Reviews</p>
+                                        <p className="mt-1 text-[12px] text-gray-500">{reviewCount} Verified Reviews</p>
                                     </div>
                                     <div className="min-w-0 flex-1 space-y-1">
                                         {distribution.map(({ star, pct }) => (
-                                            <div key={star} className="flex items-center gap-1.5 text-[11px] text-[#4B4453]">
+                                            <div key={star} className="flex items-center gap-1.5 text-[12.5px] text-[#4B4453]">
                                                 <span className="w-2.5 text-right">{star}</span>
                                                 <Star size={10} className="fill-[#F5A623] text-[#F5A623]" />
                                                 <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#EFE8F4]">
@@ -557,18 +557,18 @@ const TailorProfile = () => {
                                                 <div className="flex items-center gap-2.5">
                                                     <Photo src={realImage(r.user?.profileImage)} name={r.name || r.user?.name} className="h-9 w-9 shrink-0 rounded-full" initialClass="text-sm" />
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="truncate text-[13px] font-bold text-[#1A1523]">{r.name || r.user?.name || 'Customer'}</p>
-                                                        <div className="flex items-center gap-2"><Stars value={r.rating} size={11} /><span className="text-[10.5px] text-gray-400">{timeAgo(r.createdAt)}</span></div>
+                                                        <p className="truncate text-[14.5px] font-bold text-[#1A1523]">{r.name || r.user?.name || 'Customer'}</p>
+                                                        <div className="flex items-center gap-2"><Stars value={r.rating} size={11} /><span className="text-[12px] text-gray-400">{timeAgo(r.createdAt)}</span></div>
                                                     </div>
                                                 </div>
-                                                <p className="mt-2 line-clamp-3 text-[12px] leading-snug text-[#4B4453]">“{r.comment}”</p>
+                                                <p className="mt-2 line-clamp-3 text-[13.5px] leading-snug text-[#4B4453]">“{r.comment}”</p>
                                             </div>
                                         ))}
                                     </div>
                                 )}
                             </>
                         ) : (
-                            <p className="rounded-2xl bg-[#FBF7FD] p-4 text-center text-[12.5px] text-gray-500">No reviews yet — be the first to order and review.</p>
+                            <p className="rounded-2xl bg-[#FBF7FD] p-4 text-center text-[14px] text-gray-500">No reviews yet — be the first to order and review.</p>
                         )}
                     </section>
 
@@ -588,13 +588,13 @@ const TailorProfile = () => {
                                     />
                                 </a>
                                 <div className="flex min-w-0 flex-1 flex-col">
-                                    <p className="flex items-start gap-1.5 text-[12.5px] font-semibold text-[#1A1523]">
+                                    <p className="flex items-start gap-1.5 text-[14px] font-semibold text-[#1A1523]">
                                         <MapPin size={14} className="mt-0.5 shrink-0 text-[#6A2385]" />
                                         <span className="line-clamp-2">{[address || city, pincode].filter(Boolean).join(' – ')}</span>
                                     </p>
-                                    {distanceText && <p className="mt-0.5 pl-5 text-[11.5px] text-gray-500">{distanceText} from your location</p>}
+                                    {distanceText && <p className="mt-0.5 pl-5 text-[13px] text-gray-500">{distanceText} from your location</p>}
                                     <div className="mt-auto flex items-center gap-2 pt-2">
-                                        <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#F6EEFA] py-2 text-[12px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC]">
+                                        <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-1 rounded-full bg-[#F6EEFA] py-2 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC]">
                                             Get Directions <ArrowRight size={13} />
                                         </a>
                                         <button onClick={callShop} aria-label="Call" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#6A2385] ring-1 ring-[#E4D6EC]">
@@ -616,11 +616,11 @@ const TailorProfile = () => {
                             {policies.map(({ icon: Icon, label }) => (
                                 <div key={label} className="flex flex-col items-center px-1 text-center">
                                     <Icon size={20} strokeWidth={1.7} className="text-[#6A2385]" />
-                                    <p className="mt-1.5 text-[10px] font-semibold leading-tight text-[#2A1F33]">{label}</p>
+                                    <p className="mt-1.5 text-[11.5px] font-semibold leading-tight text-[#2A1F33]">{label}</p>
                                 </div>
                             ))}
                         </div>
-                        <p className="mt-1.5 px-1 text-[10.5px] text-gray-400">*Before the fabric is picked up.</p>
+                        <p className="mt-1.5 px-1 text-[12px] text-gray-400">*Before the fabric is picked up.</p>
                     </section>
                 </div>
             </div>
@@ -630,18 +630,18 @@ const TailorProfile = () => {
                 <div className="mx-auto flex max-w-3xl items-center gap-3 px-1">
                     {startsFrom > 0 && (
                         <div className="shrink-0 pr-1 sm:border-r sm:border-[#EFE8F4] sm:pr-3">
-                            <p className="text-[11px] text-gray-500">Starts from</p>
-                            <p className="text-[20px] font-bold leading-tight text-[#5A1A78]">₹{startsFrom.toLocaleString('en-IN')}</p>
+                            <p className="text-[12.5px] text-gray-500">Starts from</p>
+                            <p className="text-[22px] font-bold leading-tight text-[#5A1A78]">₹{startsFrom.toLocaleString('en-IN')}</p>
                         </div>
                     )}
                     <div className="hidden min-w-0 flex-1 items-center gap-2 sm:flex">
                         <CalendarDays size={22} strokeWidth={1.7} className="shrink-0 text-[#6A2385]" />
                         <div className="min-w-0">
-                            <p className="truncate text-[13px] font-bold text-[#1A1523]">Book Your Service Now</p>
-                            <p className="truncate text-[11px] text-gray-500">Get custom stitching from {isVerified ? 'a verified' : 'this'} tailor</p>
+                            <p className="truncate text-[14.5px] font-bold text-[#1A1523]">Book Your Service Now</p>
+                            <p className="truncate text-[12.5px] text-gray-500">Get custom stitching from {isVerified ? 'a verified' : 'this'} tailor</p>
                         </div>
                     </div>
-                    <button onClick={goServices} className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-5 py-3 text-[14px] font-bold text-white shadow-[0_10px_20px_-10px_rgba(90,26,120,0.9)] active:scale-95 sm:flex-none">
+                    <button onClick={goServices} className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-5 py-3 text-[15.5px] font-bold text-white shadow-[0_10px_20px_-10px_rgba(90,26,120,0.9)] active:scale-95 sm:flex-none">
                         Book Your Service <ArrowRight size={16} />
                     </button>
                 </div>

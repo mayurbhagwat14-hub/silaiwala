@@ -82,7 +82,7 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                                 <X size={18} />
                             </button>
                             {(data.rating || 0) >= 4.5 && (
-                                <span className="absolute top-3 left-3 px-2 py-0.5 bg-primary text-white text-[9px] uppercase font-bold tracking-wider rounded">
+                                <span className="absolute top-3 left-3 px-2 py-0.5 bg-primary text-white text-[10.5px] uppercase font-bold tracking-wider rounded">
                                     Popular
                                 </span>
                             )}
@@ -90,7 +90,7 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
 
                         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
                             {loading && (
-                                <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400">
+                                <div className="flex items-center gap-2 text-[12.5px] font-bold text-gray-400">
                                     <Loader2 size={14} className="animate-spin" /> Loading details…
                                 </div>
                             )}
@@ -99,18 +99,18 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                                 <div className="min-w-0">
                                     <h2 className="text-lg font-black text-gray-900 leading-tight">{data.title}</h2>
                                     {categoryName && (
-                                        <p className="text-[11px] font-bold text-gray-500 mt-1">{categoryName}</p>
+                                        <p className="text-[12.5px] font-bold text-gray-500 mt-1">{categoryName}</p>
                                     )}
                                     {data.tailors && data.tailors.length > 1 ? (
-                                        <p className="text-[11px] text-[#843D9B] font-bold mt-1">
+                                        <p className="text-[12.5px] text-[#843D9B] font-bold mt-1">
                                             {data.tailors.length} Verified Tailors offering this service
                                         </p>
                                     ) : (
-                                        <p className="text-[11px] text-[#843D9B] font-bold mt-1">by {tailorName}</p>
+                                        <p className="text-[12.5px] text-[#843D9B] font-bold mt-1">by {tailorName}</p>
                                     )}
                                 </div>
                                 <div className="text-right shrink-0">
-                                    <p className="text-[10px] text-gray-400 font-bold uppercase">
+                                    <p className="text-[11.5px] text-gray-400 font-bold uppercase">
                                         {data.minPrice && data.maxPrice && data.minPrice !== data.maxPrice ? 'Starting from' : 'Price'}
                                     </p>
                                     <p className="text-xl font-black text-primary">
@@ -121,17 +121,17 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                             </div>
 
                             <div className="flex flex-wrap gap-2">
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-yellow-50 text-yellow-700 text-[10px] font-bold">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-yellow-50 text-yellow-700 text-[11.5px] font-bold">
                                     <Star size={12} className="fill-yellow-400 text-yellow-400" />
                                     {data.rating || '4.5'}
                                     {data.reviewsCount ? ` (${data.reviewsCount})` : ''}
                                 </span>
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-bold">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11.5px] font-bold">
                                     <Clock size={12} />
                                     Est. {data.deliveryTime || '2-4 Days'}
                                 </span>
                                 {(data.isPickupAvailable !== false) && (
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-50 text-green-700 text-[10px] font-bold">
+                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-50 text-green-700 text-[11.5px] font-bold">
                                         <CheckCircle2 size={12} />
                                         Pickup Available
                                     </span>
@@ -140,7 +140,7 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
 
                             {data.tailors && data.tailors.length > 0 && (
                                 <div>
-                                    <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center justify-between">
+                                    <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center justify-between">
                                         <span>Tailors Offering This Service ({data.tailors.length})</span>
                                     </h3>
                                     <div className="space-y-2">
@@ -157,7 +157,7 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                                                         <p className="text-xs font-bold text-gray-900 truncate">
                                                             {tailor.tailorName}
                                                         </p>
-                                                        <div className="flex items-center gap-2 text-[10px] text-gray-500">
+                                                        <div className="flex items-center gap-2 text-[11.5px] text-gray-500">
                                                             <span className="flex items-center gap-0.5 text-amber-600 font-bold">
                                                                 <Star size={10} className="fill-amber-400 text-amber-400" />
                                                                 {tailor.rating ? Number(tailor.rating).toFixed(1) : '4.8'}
@@ -180,7 +180,7 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                                                                 },
                                                             });
                                                         }}
-                                                        className="px-2.5 py-1 bg-primary text-white rounded-lg text-[10px] font-bold hover:bg-primary-dark transition-all cursor-pointer"
+                                                        className="px-2.5 py-1 bg-primary text-white rounded-lg text-[11.5px] font-bold hover:bg-primary-dark transition-all cursor-pointer"
                                                     >
                                                         Select
                                                     </button>
@@ -193,19 +193,19 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
 
                             {data.description && (
                                 <div>
-                                    <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">About this service</h3>
+                                    <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2">About this service</h3>
                                     <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{data.description}</p>
                                 </div>
                             )}
 
                             {data.tags?.length > 0 && (
                                 <div>
-                                    <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-1">
+                                    <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-1">
                                         <Tag size={12} /> Tags
                                     </h3>
                                     <div className="flex flex-wrap gap-1.5">
                                         {data.tags.map((tag) => (
-                                            <span key={tag} className="px-2.5 py-1 bg-gray-100 text-gray-600 text-[10px] font-bold rounded-full">
+                                            <span key={tag} className="px-2.5 py-1 bg-gray-100 text-gray-600 text-[11.5px] font-bold rounded-full">
                                                 {tag}
                                             </span>
                                         ))}
@@ -215,7 +215,7 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
 
                             {styles.length > 0 && (
                                 <div>
-                                    <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-1">
+                                    <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-1">
                                         <Scissors size={12} /> Available styles
                                     </h3>
                                     <div className="grid grid-cols-2 gap-2">
@@ -230,9 +230,9 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                                                     />
                                                 ) : null}
                                                 <div className="p-2">
-                                                    <p className="text-[11px] font-bold text-gray-900">{style.name}</p>
+                                                    <p className="text-[12.5px] font-bold text-gray-900">{style.name}</p>
                                                     {style.description && (
-                                                        <p className="text-[10px] text-gray-500 mt-0.5 line-clamp-2">{style.description}</p>
+                                                        <p className="text-[11.5px] text-gray-500 mt-0.5 line-clamp-2">{style.description}</p>
                                                     )}
                                                 </div>
                                             </div>

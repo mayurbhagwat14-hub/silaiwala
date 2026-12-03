@@ -67,7 +67,7 @@ const ReviewModal = ({ isOpen, onClose, orderId, tailorId, deliveryPartnerId, on
                             <div className="flex bg-gray-50 p-1.5 rounded-2xl border border-gray-100">
                                 <button
                                     onClick={() => setTarget('Tailor')}
-                                    className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${
+                                    className={`flex-1 py-3 text-[11.5px] font-black uppercase tracking-widest rounded-xl transition-all ${
                                         target === 'Tailor' ? 'bg-primary text-white shadow-md' : 'text-gray-400'
                                     }`}
                                 >
@@ -75,7 +75,7 @@ const ReviewModal = ({ isOpen, onClose, orderId, tailorId, deliveryPartnerId, on
                                 </button>
                                 <button
                                     onClick={() => setTarget('DeliveryPartner')}
-                                    className={`flex-1 py-3 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all ${
+                                    className={`flex-1 py-3 text-[11.5px] font-black uppercase tracking-widest rounded-xl transition-all ${
                                         target === 'DeliveryPartner' ? 'bg-amber-600 text-white shadow-md' : 'text-gray-400'
                                     }`}
                                 >
@@ -118,7 +118,7 @@ const ReviewModal = ({ isOpen, onClose, orderId, tailorId, deliveryPartnerId, on
                             />
                         </div>
 
-                        {error && <p className="text-[10px] font-bold text-error text-center uppercase tracking-tight">{error}</p>}
+                        {error && <p className="text-[11.5px] font-bold text-error text-center uppercase tracking-tight">{error}</p>}
 
                         {/* Submit Button */}
                         <button

@@ -54,7 +54,7 @@ const RescheduleSheet = ({ open, onClose, request, onSubmit, saving }) => {
                 </PrimaryButton>
             }
         >
-            <p className="mb-2 text-[13px] font-semibold text-[#2E2238]">Date</p>
+            <p className="mb-2 text-[14.5px] font-semibold text-[#2E2238]">Date</p>
             <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
                 {days.map((d) => (
                     <button
@@ -63,13 +63,13 @@ const RescheduleSheet = ({ open, onClose, request, onSubmit, saving }) => {
                         onClick={() => setDate(d.value)}
                         className={`flex w-14 shrink-0 flex-col items-center rounded-2xl py-2.5 ${date === d.value ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#1E1529]'}`}
                     >
-                        <span className="text-[11px] font-medium opacity-80">{d.top}</span>
-                        <span className="text-[17px] font-bold">{d.bottom}</span>
+                        <span className="text-[12.5px] font-medium opacity-80">{d.top}</span>
+                        <span className="text-[18.5px] font-bold">{d.bottom}</span>
                     </button>
                 ))}
             </div>
 
-            <p className="mb-2 mt-4 text-[13px] font-semibold text-[#2E2238]">Time slot</p>
+            <p className="mb-2 mt-4 text-[14.5px] font-semibold text-[#2E2238]">Time slot</p>
             <div className="grid grid-cols-2 gap-2">
                 {TIME_SLOTS.map((s) => {
                     const disabled = isPast(s);
@@ -79,7 +79,7 @@ const RescheduleSheet = ({ open, onClose, request, onSubmit, saving }) => {
                             type="button"
                             disabled={disabled}
                             onClick={() => setSlot(s)}
-                            className={`rounded-2xl px-2 py-3 text-[12.5px] font-semibold disabled:opacity-35 ${slot === s ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#1E1529]'}`}
+                            className={`rounded-2xl px-2 py-3 text-[14px] font-semibold disabled:opacity-35 ${slot === s ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#1E1529]'}`}
                         >
                             {s}
                         </button>
@@ -87,7 +87,7 @@ const RescheduleSheet = ({ open, onClose, request, onSubmit, saving }) => {
                 })}
             </div>
 
-            <p className="mb-2 mt-4 text-[13px] font-semibold text-[#2E2238]">Reason <span className="font-normal text-gray-400">(shared with customer)</span></p>
+            <p className="mb-2 mt-4 text-[14.5px] font-semibold text-[#2E2238]">Reason <span className="font-normal text-gray-400">(shared with customer)</span></p>
             <input
                 value={reason}
                 maxLength={200}

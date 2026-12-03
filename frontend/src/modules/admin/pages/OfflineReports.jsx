@@ -59,9 +59,9 @@ const StatCard = ({ label, value, hint, icon: Icon, accent }) => (
     <div className="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
         <div className="flex items-start justify-between gap-2">
             <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{label}</p>
+                <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">{label}</p>
                 <p className={`text-xl font-black mt-1 ${accent || 'text-gray-900'}`}>{value}</p>
-                {hint && <p className="text-[10px] text-gray-400 mt-1">{hint}</p>}
+                {hint && <p className="text-[11.5px] text-gray-400 mt-1">{hint}</p>}
             </div>
             {Icon && (
                 <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
@@ -161,28 +161,28 @@ const AdminOfflineReports = () => {
                     <Section title="Offline vs Online (side-by-side)">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 space-y-3">
-                                <p className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-1.5">
+                                <p className="text-[11.5px] font-black uppercase tracking-widest text-primary flex items-center gap-1.5">
                                     <Store size={12} /> Offline shop
                                 </p>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase">Orders</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase">Orders</p>
                                         <p className="text-lg font-black">{offline?.orders || 0}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase">Revenue</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase">Revenue</p>
                                         <p className="text-lg font-black text-primary">
                                             ₹{(offline?.revenue || 0).toLocaleString()}
                                         </p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase">Collected</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase">Collected</p>
                                         <p className="text-lg font-black">
                                             ₹{(offline?.collected || 0).toLocaleString()}
                                         </p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase">Balance due</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase">Balance due</p>
                                         <p className="text-lg font-black text-amber-600">
                                             ₹{(offline?.pendingBalance || 0).toLocaleString()}
                                         </p>
@@ -190,22 +190,22 @@ const AdminOfflineReports = () => {
                                 </div>
                             </div>
                             <div className="rounded-2xl border border-gray-100 bg-gray-50 p-4 space-y-3">
-                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 flex items-center gap-1.5">
+                                <p className="text-[11.5px] font-black uppercase tracking-widest text-gray-500 flex items-center gap-1.5">
                                     <ShoppingBag size={12} /> Online marketplace
                                 </p>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase">Orders</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase">Orders</p>
                                         <p className="text-lg font-black">{online?.orders || 0}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase">Revenue</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase">Revenue</p>
                                         <p className="text-lg font-black">
                                             ₹{(online?.revenue || 0).toLocaleString()}
                                         </p>
                                     </div>
                                 </div>
-                                <p className="text-[10px] text-gray-400">
+                                <p className="text-[11.5px] text-gray-400">
                                     Not mixed into offline totals. Online GST stays in Finance reports.
                                 </p>
                             </div>
@@ -262,7 +262,7 @@ const AdminOfflineReports = () => {
                                         }))
                                     )
                                 }
-                                className="text-[10px] font-black uppercase tracking-wider text-primary flex items-center gap-1"
+                                className="text-[11.5px] font-black uppercase tracking-wider text-primary flex items-center gap-1"
                             >
                                 <Download size={12} /> CSV
                             </button>
@@ -274,7 +274,7 @@ const AdminOfflineReports = () => {
                             <div className="space-y-2">
                                 {data.trends.offlineByDay.map((d) => (
                                     <div key={d._id} className="flex items-center gap-3">
-                                        <span className="w-24 text-[10px] font-bold text-gray-500 shrink-0">
+                                        <span className="w-24 text-[11.5px] font-bold text-gray-500 shrink-0">
                                             {d._id}
                                         </span>
                                         <div className="flex-1 h-7 bg-gray-50 rounded-lg overflow-hidden relative">
@@ -285,10 +285,10 @@ const AdminOfflineReports = () => {
                                                 }}
                                             />
                                         </div>
-                                        <span className="w-16 text-right text-[10px] font-black text-gray-700">
+                                        <span className="w-16 text-right text-[11.5px] font-black text-gray-700">
                                             {d.orders} ord
                                         </span>
-                                        <span className="w-24 text-right text-[10px] font-black text-primary">
+                                        <span className="w-24 text-right text-[11.5px] font-black text-primary">
                                             ₹{(d.revenue || 0).toLocaleString()}
                                         </span>
                                     </div>
@@ -315,20 +315,20 @@ const AdminOfflineReports = () => {
                                         }))
                                     )
                                 }
-                                className="text-[10px] font-black uppercase tracking-wider text-primary flex items-center gap-1"
+                                className="text-[11.5px] font-black uppercase tracking-wider text-primary flex items-center gap-1"
                             >
                                 <Download size={12} /> CSV
                             </button>
                         }
                     >
-                        <p className="text-[10px] text-gray-400 mb-3">{data.cashCollection?.note}</p>
+                        <p className="text-[11.5px] text-gray-400 mb-3">{data.cashCollection?.note}</p>
                         {(data.cashCollection?.byDay || []).length === 0 ? (
                             <p className="text-xs text-gray-400 text-center py-4">No collections in range</p>
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs">
                                     <thead>
-                                        <tr className="text-[10px] uppercase tracking-wider text-gray-400 border-b border-gray-50">
+                                        <tr className="text-[11.5px] uppercase tracking-wider text-gray-400 border-b border-gray-50">
                                             <th className="py-2 pr-3">Date</th>
                                             <th className="py-2 pr-3">Orders</th>
                                             <th className="py-2 pr-3">Collected</th>
@@ -376,7 +376,7 @@ const AdminOfflineReports = () => {
                                             }))
                                         )
                                     }
-                                    className="text-[10px] font-black uppercase tracking-wider text-primary flex items-center gap-1"
+                                    className="text-[11.5px] font-black uppercase tracking-wider text-primary flex items-center gap-1"
                                 >
                                     <Download size={12} /> CSV
                                 </button>
@@ -397,7 +397,7 @@ const AdminOfflineReports = () => {
                                                 </div>
                                                 <div className="min-w-0">
                                                     <p className="text-xs font-black text-gray-900 truncate">{t.name}</p>
-                                                    <p className="text-[10px] text-gray-400">
+                                                    <p className="text-[11.5px] text-gray-400">
                                                         {t.delivered}/{t.orders} delivered
                                                         {t.avgTurnaroundHours != null
                                                             ? ` · ${t.avgTurnaroundHours}h avg`
@@ -418,7 +418,7 @@ const AdminOfflineReports = () => {
                         <Section title="Popular garments & packages">
                             <div className="space-y-4">
                                 <div>
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                                    <p className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-2">
                                         By garment
                                     </p>
                                     {(data.analytics?.byGarmentType || []).length === 0 ? (
@@ -437,14 +437,14 @@ const AdminOfflineReports = () => {
                                     )}
                                 </div>
                                 <div className="border-t border-gray-50 pt-4">
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">
+                                    <p className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-2">
                                         By package
                                     </p>
                                     <div className="flex flex-wrap gap-2">
                                         {(data.analytics?.byPackage || []).map((p) => (
                                             <span
                                                 key={p.package}
-                                                className="px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-100 text-[10px] font-black uppercase tracking-wider"
+                                                className="px-3 py-1.5 rounded-xl bg-gray-50 border border-gray-100 text-[11.5px] font-black uppercase tracking-wider"
                                             >
                                                 {p.package || 'basic'} · {p.orders}
                                             </span>
@@ -461,7 +461,7 @@ const AdminOfflineReports = () => {
                         action={
                             <Link
                                 to="/admin/offline-orders"
-                                className="text-[10px] font-black uppercase tracking-wider text-primary"
+                                className="text-[11.5px] font-black uppercase tracking-wider text-primary"
                             >
                                 Open orders
                             </Link>
@@ -473,7 +473,7 @@ const AdminOfflineReports = () => {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs whitespace-nowrap">
                                     <thead>
-                                        <tr className="text-[10px] uppercase tracking-wider text-gray-400 border-b border-gray-50">
+                                        <tr className="text-[11.5px] uppercase tracking-wider text-gray-400 border-b border-gray-50">
                                             <th className="py-2 pr-3">Order</th>
                                             <th className="py-2 pr-3">Customer</th>
                                             <th className="py-2 pr-3">Handoff</th>
@@ -486,18 +486,18 @@ const AdminOfflineReports = () => {
                                             <tr key={o._id}>
                                                 <td className="py-2.5 pr-3">
                                                     <p className="font-black text-primary">{o.orderId}</p>
-                                                    <p className="text-[10px] text-gray-400">{o.garmentType}</p>
+                                                    <p className="text-[11.5px] text-gray-400">{o.garmentType}</p>
                                                 </td>
                                                 <td className="py-2.5 pr-3">
                                                     <p className="font-bold">{o.customerName}</p>
-                                                    <p className="text-[10px] text-gray-400">{o.customerPhone}</p>
+                                                    <p className="text-[11.5px] text-gray-400">{o.customerPhone}</p>
                                                 </td>
                                                 <td className="py-2.5 pr-3 capitalize">
                                                     {o.fulfillmentMethod === 'home_delivery'
                                                         ? 'Home delivery'
                                                         : 'Pickup'}
                                                     {o.fulfillmentStatus === 'out_for_delivery' && (
-                                                        <span className="block text-[9px] text-indigo-600 font-bold">
+                                                        <span className="block text-[10.5px] text-indigo-600 font-bold">
                                                             Out for delivery
                                                         </span>
                                                     )}
@@ -520,7 +520,7 @@ const AdminOfflineReports = () => {
                         action={
                             <Link
                                 to="/admin/offline-customers"
-                                className="text-[10px] font-black uppercase tracking-wider text-primary"
+                                className="text-[11.5px] font-black uppercase tracking-wider text-primary"
                             >
                                 All customers
                             </Link>
@@ -538,8 +538,8 @@ const AdminOfflineReports = () => {
                                         className="border border-gray-100 rounded-xl p-3 hover:border-primary/40 transition-colors"
                                     >
                                         <p className="text-xs font-black text-gray-900">{c.name || 'Customer'}</p>
-                                        <p className="text-[10px] text-gray-400">{c.phone}</p>
-                                        <p className="text-[10px] font-bold text-primary mt-2">
+                                        <p className="text-[11.5px] text-gray-400">{c.phone}</p>
+                                        <p className="text-[11.5px] font-bold text-primary mt-2">
                                             {c.orders} orders · ₹{(c.spent || 0).toLocaleString()}
                                         </p>
                                     </Link>
@@ -553,7 +553,7 @@ const AdminOfflineReports = () => {
                         <BarChart3 className="text-amber-600 shrink-0" size={18} />
                         <div>
                             <p className="text-xs font-black text-amber-900">GST / Invoice report</p>
-                            <p className="text-[11px] text-amber-800/80 mt-1 leading-relaxed">
+                            <p className="text-[12.5px] text-amber-800/80 mt-1 leading-relaxed">
                                 {data.gst?.message ||
                                     'Offline orders do not store GST. Confirm if walk-in GST is required before building an invoice report.'}
                             </p>

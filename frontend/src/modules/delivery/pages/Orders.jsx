@@ -145,7 +145,7 @@ const DeliveryOrders = () => {
               </div>
               Mission History
             </h1>
-            <div className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[9px] font-bold text-slate-400 uppercase tracking-widest">
+            <div className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10.5px] font-bold text-slate-400 uppercase tracking-widest">
                Platform Secure
             </div>
           </div>
@@ -155,7 +155,7 @@ const DeliveryOrders = () => {
                <button
                  key={tab}
                  onClick={() => { setFilter(tab); setCurrentPage(1); }}
-                 className={`px-5 py-2 rounded-xl text-[12px] font-bold tracking-tight transition-all duration-300 border ${
+                 className={`px-5 py-2 rounded-xl text-[13.5px] font-bold tracking-tight transition-all duration-300 border ${
                    filter === tab 
                    ? 'bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-600/30' 
                    : 'bg-slate-800/50 border-slate-700/50 text-slate-400 hover:bg-slate-800'
@@ -179,7 +179,7 @@ const DeliveryOrders = () => {
                    <FiPackage size={40} className="text-slate-200 hidden sm:block" />
                 </div>
                 <p className="text-slate-500 font-black text-base sm:text-lg">Empty Queue</p>
-                <p className="text-slate-400 text-[11px] sm:text-sm mt-1">No orders matched your filter.</p>
+                <p className="text-slate-400 text-[12.5px] sm:text-sm mt-1">No orders matched your filter.</p>
               </div>
             ) : (
               orders.map((order, index) => (
@@ -194,10 +194,10 @@ const DeliveryOrders = () => {
                   {/* Human-Centered Line 1: ID, Customer & Earnings */}
                   <div className="flex justify-between items-center mb-1.5">
                     <div className="flex items-center gap-2 min-w-0 flex-1">
-                      <span className="text-[7.5px] font-bold text-slate-500 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 uppercase tracking-tighter shrink-0">#{String(order.id || order.orderId || '').slice(-6)}</span>
-                      <h3 className="font-bold text-slate-800 text-[13px] tracking-tight truncate">{order.customer || 'Guest User'}</h3>
+                      <span className="text-[9px] font-bold text-slate-500 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 uppercase tracking-tighter shrink-0">#{String(order.id || order.orderId || '').slice(-6)}</span>
+                      <h3 className="font-bold text-slate-800 text-[14.5px] tracking-tight truncate">{order.customer || 'Guest User'}</h3>
                     </div>
-                    <p className={`font-bold text-[13px] shrink-0 ml-2 ${order.status === 'delivered' ? 'text-emerald-600' : 'text-slate-900'}`}>
+                    <p className={`font-bold text-[14.5px] shrink-0 ml-2 ${order.status === 'delivered' ? 'text-emerald-600' : 'text-slate-900'}`}>
                       {`+ ${formatPrice(order.deliveryEarnings || 0)}`}
                     </p>
                   </div>
@@ -205,14 +205,14 @@ const DeliveryOrders = () => {
                   {/* Proper Status & Metrics */}
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-1.5 overflow-hidden">
-                       <span className={`text-[6px] font-bold uppercase px-1.5 py-0.5 rounded border ${order.paymentMethod === 'cod' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-sky-50 text-sky-700 border-sky-200'}`}>
+                       <span className={`text-[7.5px] font-bold uppercase px-1.5 py-0.5 rounded border ${order.paymentMethod === 'cod' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-sky-50 text-sky-700 border-sky-200'}`}>
                           {order.paymentMethod?.toUpperCase()}
                        </span>
-                       <span className={`text-[6px] font-bold uppercase px-1.5 py-0.5 rounded border ${getStatusStyle(order.status)}`}>
+                       <span className={`text-[7.5px] font-bold uppercase px-1.5 py-0.5 rounded border ${getStatusStyle(order.status)}`}>
                          {order.status.replace(/_/g, ' ')}
                        </span>
                        <div className="h-3 w-[1px] bg-slate-200 mx-1" />
-                       <div className="flex items-center gap-2.5 text-slate-500 text-[9px] font-bold shrink-0">
+                       <div className="flex items-center gap-2.5 text-slate-500 text-[10.5px] font-bold shrink-0">
                           <span className="flex items-center gap-1"><FiPackage size={11} className="text-slate-400" /> {order.items?.length || 0}</span>
                           <span className="flex items-center gap-1"><FiNavigation size={11} className="text-sky-600" /> {order.distance || '2.4 km'}</span>
                        </div>
@@ -220,7 +220,7 @@ const DeliveryOrders = () => {
                     <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-lg shadow-indigo-500/10 relative">
                       <FiTruck size={16} />
                       {order.items?.length > 0 && (
-                        <div className="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[7px] font-black min-w-[14px] h-[14px] rounded-full flex items-center justify-center px-0.5 border border-white">
+                        <div className="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[8.5px] font-black min-w-[14px] h-[14px] rounded-full flex items-center justify-center px-0.5 border border-white">
                           {order.items.length}
                         </div>
                       )}

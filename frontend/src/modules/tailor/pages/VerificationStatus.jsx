@@ -119,7 +119,7 @@ const VerificationStatus = () => {
         return (
             <div className="min-h-[400px] flex flex-col items-center justify-center gap-3 bg-white">
                 <Loader2 className="animate-spin text-[#843D9B]" size={32} />
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Checking Documents...</p>
+                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Checking Documents...</p>
             </div>
         );
     }
@@ -147,10 +147,10 @@ const VerificationStatus = () => {
             <div className="bg-[#843D9B] p-7 rounded-3xl text-white relative overflow-hidden">
                 <div className="absolute -top-10 -right-10 h-40 w-40 bg-white/10 rounded-full blur-3xl pointer-events-none" />
                 <div className="absolute right-5 bottom-5 w-20 h-20 bg-white/5 rounded-full pointer-events-none" />
-                <h4 className="text-[11px] font-black tracking-widest uppercase opacity-60">Verification Status</h4>
+                <h4 className="text-[12.5px] font-black tracking-widest uppercase opacity-60">Verification Status</h4>
                 <div className="mt-4 flex items-end gap-3">
-                    <span className="text-[52px] leading-none font-black tracking-tighter">{progress}%</span>
-                    <span className="text-[10px] font-black text-white/60 uppercase tracking-[0.2em] pb-2">Complete</span>
+                    <span className="text-[54px] leading-none font-black tracking-tighter">{progress}%</span>
+                    <span className="text-[11.5px] font-black text-white/60 uppercase tracking-[0.2em] pb-2">Complete</span>
                 </div>
                 <div className="h-2 w-full bg-white/10 rounded-full mt-5 overflow-hidden border border-white/10">
                     <div
@@ -163,9 +163,9 @@ const VerificationStatus = () => {
             {/* Documents List */}
             <div className="space-y-3">
                 <div className="flex items-center justify-between px-1">
-                    <h4 className="text-[11px] font-black text-white/25 uppercase tracking-[0.2em]">Digital Registry</h4>
+                    <h4 className="text-[12.5px] font-black text-white/25 uppercase tracking-[0.2em]">Digital Registry</h4>
                     {isEditing && (
-                        <button onClick={() => setIsEditing(false)} className="text-[10px] text-white/40 hover:text-white uppercase font-bold tracking-widest flex items-center gap-1">
+                        <button onClick={() => setIsEditing(false)} className="text-[11.5px] text-white/40 hover:text-white uppercase font-bold tracking-widest flex items-center gap-1">
                             <X size={12} /> Cancel
                         </button>
                     )}
@@ -185,7 +185,7 @@ const VerificationStatus = () => {
                                     </div>
                                     <div>
                                         <p className="text-sm font-black text-white">{doc.name}</p>
-                                        <p className={`text-[9px] font-black uppercase tracking-widest mt-0.5 ${
+                                        <p className={`text-[10.5px] font-black uppercase tracking-widest mt-0.5 ${
                                             doc.status === 'verified' ? 'text-emerald-400' : 'text-amber-400'
                                         }`}>
                                             {doc.status === 'verified' ? 'verified' : 'pending'}

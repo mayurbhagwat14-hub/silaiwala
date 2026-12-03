@@ -126,10 +126,10 @@ const TailorLogin = () => {
 
             {/* Title & Subtitle */}
             <div className="text-center mb-6 w-full">
-                <h1 className="text-2xl sm:text-[26px] font-bold text-white tracking-tight mb-1">
+                <h1 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight mb-1">
                     Partner Sign In
                 </h1>
-                <p className="text-xs sm:text-[13px] font-medium text-white/80 max-w-[260px] mx-auto leading-relaxed">
+                <p className="text-xs sm:text-[14.5px] font-medium text-white/80 max-w-[260px] mx-auto leading-relaxed">
                     {loginMethod === 'otp' && otpSent ? 'Enter the OTP sent to your number' : 'Welcome back! Login to your partner account'}
                 </p>
             </div>
@@ -175,7 +175,7 @@ const TailorLogin = () => {
                             className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8] disabled:opacity-60"
                         />
                     </div>
-                    {errors.mobileNumber && <p className="text-[11px] text-red-500 font-semibold mt-1 pl-1">{errors.mobileNumber.message}</p>}
+                    {errors.mobileNumber && <p className="text-[12.5px] text-red-500 font-semibold mt-1 pl-1">{errors.mobileNumber.message}</p>}
                 </div>
 
                 {!otpSent && (
@@ -214,7 +214,7 @@ const TailorLogin = () => {
                                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                     </button>
                                 </div>
-                                {errors.password && <p className="text-[11px] text-red-500 font-semibold mt-1 pl-1">{errors.password.message}</p>}
+                                {errors.password && <p className="text-[12.5px] text-red-500 font-semibold mt-1 pl-1">{errors.password.message}</p>}
                             </div>
                         )}
 

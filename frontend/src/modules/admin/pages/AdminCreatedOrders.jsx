@@ -395,7 +395,7 @@ const AdminCreatedOrders = () => {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-gray-100 bg-gray-50/50 text-[10px] font-black uppercase tracking-wider text-gray-400">
+                            <tr className="border-b border-gray-100 bg-gray-50/50 text-[11.5px] font-black uppercase tracking-wider text-gray-400">
                                 <th className="py-3 px-4">Order ID & Date</th>
                                 <th className="py-3 px-4">Customer Details</th>
                                 <th className="py-3 px-4">Service & Outfit</th>
@@ -440,8 +440,8 @@ const AdminCreatedOrders = () => {
                                             <div className="flex items-center gap-1.5">
                                                 <span className="font-black text-[#843D9B] group-hover:underline">{order.id}</span>
                                             </div>
-                                            <span className="text-[10px] text-gray-400 font-medium block mt-0.5">{order.date}</span>
-                                            <span className="text-[9px] bg-purple-50 text-[#843D9B] font-bold px-1.5 py-0.5 rounded border border-purple-100 inline-block mt-1">
+                                            <span className="text-[11.5px] text-gray-400 font-medium block mt-0.5">{order.date}</span>
+                                            <span className="text-[10.5px] bg-purple-50 text-[#843D9B] font-bold px-1.5 py-0.5 rounded border border-purple-100 inline-block mt-1">
                                                 ⚡ by {order.adminCreator}
                                             </span>
                                         </td>
@@ -449,13 +449,13 @@ const AdminCreatedOrders = () => {
                                         {/* Customer Details */}
                                         <td className="py-3.5 px-4">
                                             <p className="font-bold text-gray-900">{order.customer}</p>
-                                            <p className="text-[11px] text-gray-500 font-medium">{order.phone}</p>
+                                            <p className="text-[12.5px] text-gray-500 font-medium">{order.phone}</p>
                                         </td>
 
                                         {/* Service & Outfit */}
                                         <td className="py-3.5 px-4">
                                             <p className="font-bold text-gray-900 line-clamp-1">{order.service}</p>
-                                            <span className="text-[10px] text-gray-400 font-medium block">
+                                            <span className="text-[11.5px] text-gray-400 font-medium block">
                                                 {order.type} • {order.measurements}
                                             </span>
                                         </td>
@@ -479,14 +479,14 @@ const AdminCreatedOrders = () => {
                                         {/* Amount */}
                                         <td className="py-3.5 px-4 font-black text-gray-900">
                                             {order.amount}
-                                            <span className={`text-[9px] font-bold block uppercase mt-0.5 ${order.paymentStatus === 'paid' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                                            <span className={`text-[10.5px] font-bold block uppercase mt-0.5 ${order.paymentStatus === 'paid' ? 'text-emerald-600' : 'text-amber-600'}`}>
                                                 {order.paymentStatus}
                                             </span>
                                         </td>
 
                                         {/* Status */}
                                         <td className="py-3.5 px-4">
-                                            <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full border ${getStatusBadge(order.status)}`}>
+                                            <span className={`text-[11.5px] font-black uppercase px-2.5 py-1 rounded-full border ${getStatusBadge(order.status)}`}>
                                                 {order.status?.replace(/_/g, ' ')}
                                             </span>
                                         </td>
@@ -557,7 +557,7 @@ const AdminCreatedOrders = () => {
                                 <div>
                                     <div className="flex items-center gap-2">
                                         <h3 className="font-black text-lg text-gray-900">{selectedOrder.id}</h3>
-                                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-purple-100 text-[#843D9B]">
+                                        <span className="text-[11.5px] font-black uppercase px-2 py-0.5 rounded-full bg-purple-100 text-[#843D9B]">
                                             Admin Created
                                         </span>
                                     </div>
@@ -575,7 +575,7 @@ const AdminCreatedOrders = () => {
                             <div className="flex-1 overflow-y-auto p-6 space-y-6">
                                 {/* Customer Info Card */}
                                 <div className="p-4 bg-gray-50/80 rounded-2xl border border-gray-100 space-y-2">
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Customer Details</p>
+                                    <p className="text-[11.5px] font-black uppercase tracking-wider text-gray-400">Customer Details</p>
                                     <div className="flex items-center justify-between">
                                         <div>
                                             <h4 className="font-black text-sm text-gray-900">{selectedOrder.customer}</h4>
@@ -597,7 +597,7 @@ const AdminCreatedOrders = () => {
 
                                 {/* Status & Quick Changer */}
                                 <div className="space-y-2">
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Update Order Status</p>
+                                    <p className="text-[11.5px] font-black uppercase tracking-wider text-gray-400">Update Order Status</p>
                                     <div className="grid grid-cols-2 gap-2">
                                         {[
                                             { key: 'pending', label: 'Pending' },
@@ -626,12 +626,12 @@ const AdminCreatedOrders = () => {
 
                                 {/* Assignments Section */}
                                 <div className="p-4 bg-purple-50/40 rounded-2xl border border-purple-100 space-y-3">
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-purple-900">Partner Assignments</p>
+                                    <p className="text-[11.5px] font-black uppercase tracking-wider text-purple-900">Partner Assignments</p>
                                     
                                     {/* Tailor */}
                                     <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-100">
                                         <div>
-                                            <span className="text-[10px] text-gray-400 font-bold uppercase block">Tailor Partner</span>
+                                            <span className="text-[11.5px] text-gray-400 font-bold uppercase block">Tailor Partner</span>
                                             <span className="font-bold text-xs text-gray-900">{selectedOrder.tailor}</span>
                                         </div>
                                         <button
@@ -648,7 +648,7 @@ const AdminCreatedOrders = () => {
                                     {/* Measurement Executive */}
                                     <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-100">
                                         <div>
-                                            <span className="text-[10px] text-gray-400 font-bold uppercase block">Measurement Executive</span>
+                                            <span className="text-[11.5px] text-gray-400 font-bold uppercase block">Measurement Executive</span>
                                             <span className="font-bold text-xs text-gray-900">{selectedOrder.measurementExecutive}</span>
                                         </div>
                                         <button
@@ -665,7 +665,7 @@ const AdminCreatedOrders = () => {
                                     {/* Delivery Partner */}
                                     <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-100">
                                         <div>
-                                            <span className="text-[10px] text-gray-400 font-bold uppercase block">Delivery Partner</span>
+                                            <span className="text-[11.5px] text-gray-400 font-bold uppercase block">Delivery Partner</span>
                                             <span className="font-bold text-xs text-gray-900">{selectedOrder.deliveryPartner}</span>
                                         </div>
                                         <button
@@ -683,7 +683,7 @@ const AdminCreatedOrders = () => {
                                 {/* Measurements Data Display */}
                                 {selectedOrder.itemMeasurements && (
                                     <div className="space-y-2">
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                                        <p className="text-[11.5px] font-black uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                                             <Ruler size={13} className="text-[#843D9B]" /> Configured Measurements
                                         </p>
                                         <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100">
@@ -694,14 +694,14 @@ const AdminCreatedOrders = () => {
 
                                 {/* Bill Summary */}
                                 <div className="p-4 bg-gray-50/80 rounded-2xl border border-gray-100 space-y-2">
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">Bill Summary</p>
+                                    <p className="text-[11.5px] font-black uppercase tracking-wider text-gray-400">Bill Summary</p>
                                     <div className="flex items-center justify-between text-xs font-bold">
                                         <span className="text-gray-600">Total Order Amount</span>
                                         <span className="text-gray-900 text-sm font-black">{selectedOrder.amount}</span>
                                     </div>
                                     <div className="flex items-center justify-between text-xs">
                                         <span className="text-gray-500">Payment Status</span>
-                                        <span className={`font-black uppercase text-[10px] px-2 py-0.5 rounded-full ${selectedOrder.paymentStatus === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                                        <span className={`font-black uppercase text-[11.5px] px-2 py-0.5 rounded-full ${selectedOrder.paymentStatus === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
                                             {selectedOrder.paymentStatus}
                                         </span>
                                     </div>
@@ -747,9 +747,9 @@ const AdminCreatedOrders = () => {
                                     >
                                         <div>
                                             <p className="font-bold text-xs text-gray-900">{u.name}</p>
-                                            <p className="text-[10px] text-gray-500">{u.phone || 'No phone'}</p>
+                                            <p className="text-[11.5px] text-gray-500">{u.phone || 'No phone'}</p>
                                         </div>
-                                        <span className="text-[10px] font-bold text-[#843D9B]">Select</span>
+                                        <span className="text-[11.5px] font-bold text-[#843D9B]">Select</span>
                                     </div>
                                 ))}
                             </div>

@@ -63,7 +63,7 @@ const Notifications = () => {
                     </button>
                     <h1 className="text-base font-bold text-gray-900 tracking-tight">Alerts</h1>
                     {unreadCount > 0 && (
-                        <span className="ml-1 text-[11px] font-semibold text-white bg-[#843D9B] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">
+                        <span className="ml-1 text-[12.5px] font-semibold text-white bg-[#843D9B] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">
                             {unreadCount > 99 ? '99+' : unreadCount}
                         </span>
                     )}
@@ -142,7 +142,7 @@ const Notifications = () => {
                                                     {notif.title}
                                                 </h3>
                                                 <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
-                                                    <span className="text-[11px] text-gray-400">{getRelativeTime(notif.createdAt)}</span>
+                                                    <span className="text-[12.5px] text-gray-400">{getRelativeTime(notif.createdAt)}</span>
                                                     {isNew && <span className="h-2 w-2 bg-[#843D9B] rounded-full" aria-label="Unread" />}
                                                 </div>
                                             </div>
@@ -150,7 +150,7 @@ const Notifications = () => {
                                                 {notif.message}
                                             </p>
                                             {notif.type && (
-                                                <span className={`inline-block mt-1.5 text-[9px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full ${bg} ${color}`}>
+                                                <span className={`inline-block mt-1.5 text-[10.5px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full ${bg} ${color}`}>
                                                     {notif.type.replace(/_/g, ' ')}
                                                 </span>
                                             )}

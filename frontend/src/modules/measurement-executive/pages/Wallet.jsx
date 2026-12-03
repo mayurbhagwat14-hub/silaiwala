@@ -25,19 +25,19 @@ const TxnRow = ({ txn }) => {
                 {credit ? <ArrowDownLeft size={17} /> : <ArrowUpRight size={17} />}
             </span>
             <div className="min-w-0 flex-1">
-                <p className="truncate text-[13.5px] font-semibold">
+                <p className="truncate text-[15px] font-semibold">
                     {txn.order?.orderId ? `Order #${txn.order.orderId}` : txn.category === 'withdrawal' ? 'Payout' : txn.description || 'Transaction'}
                 </p>
-                <p className="text-[11.5px] text-gray-500">{formatDate(txn.createdAt)}</p>
+                <p className="text-[13px] text-gray-500">{formatDate(txn.createdAt)}</p>
                 {txn.withdrawalRequest?.proofOfPayment && (
-                    <a href={txn.withdrawalRequest.proofOfPayment} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#6A2A8C]">
+                    <a href={txn.withdrawalRequest.proofOfPayment} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#6A2A8C]">
                         <ReceiptText size={12} /> Receipt
                     </a>
                 )}
             </div>
             <div className="text-right">
-                <p className={`text-[14px] font-bold ${credit ? 'text-emerald-600' : 'text-[#1E1529]'}`}>{credit ? '+' : '−'}{money(txn.amount)}</p>
-                {!credit && <Pill tone={meta.tone} className="mt-1 !px-2 !py-0.5 !text-[10.5px]">{meta.label}</Pill>}
+                <p className={`text-[15.5px] font-bold ${credit ? 'text-emerald-600' : 'text-[#1E1529]'}`}>{credit ? '+' : '−'}{money(txn.amount)}</p>
+                {!credit && <Pill tone={meta.tone} className="mt-1 !px-2 !py-0.5 !text-[12px]">{meta.label}</Pill>}
             </div>
         </div>
     );
@@ -158,21 +158,21 @@ const MEWallet = () => {
                     {/* Balance */}
                     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#7B35A0] to-[#5A1F78] p-5 text-white shadow-[0_14px_30px_-14px_rgba(90,31,120,0.8)]">
                         <div className="flex items-start justify-between">
-                            <p className="text-[13px] text-white/85">Available Balance</p>
+                            <p className="text-[14.5px] text-white/85">Available Balance</p>
                             <Wallet size={26} strokeWidth={1.7} className="text-white/90" />
                         </div>
                         <div className="mt-2 flex items-end justify-between gap-3">
-                            <p className="text-[32px] font-bold leading-none tracking-tight">{money(balance)}</p>
+                            <p className="text-[34px] font-bold leading-none tracking-tight">{money(balance)}</p>
                             <button
                                 type="button"
                                 onClick={openWithdraw}
-                                className="rounded-lg bg-white px-4 py-2 text-[13px] font-semibold text-[#6A2A8C] shadow-sm active:scale-95"
+                                className="rounded-lg bg-white px-4 py-2 text-[14.5px] font-semibold text-[#6A2A8C] shadow-sm active:scale-95"
                             >
                                 Withdraw
                             </button>
                         </div>
                         {wallet.pendingWithdrawals > 0 && (
-                            <p className="mt-3 text-[11.5px] text-white/75">{money(wallet.pendingWithdrawals)} withdrawal in process</p>
+                            <p className="mt-3 text-[13px] text-white/75">{money(wallet.pendingWithdrawals)} withdrawal in process</p>
                         )}
                     </div>
 
@@ -181,8 +181,8 @@ const MEWallet = () => {
                         {summary.map((s) => (
                             <button key={s.label} type="button" onClick={openAll} className="flex w-full items-center gap-2 py-3.5 text-left">
                                 <ChevronRight size={16} className="text-[#6A2A8C]" />
-                                <span className="flex-1 text-[13.5px]">{s.label}</span>
-                                <span className="text-[15px] font-bold">{money(s.value)}</span>
+                                <span className="flex-1 text-[15px]">{s.label}</span>
+                                <span className="text-[16.5px] font-bold">{money(s.value)}</span>
                             </button>
                         ))}
                     </Card>
@@ -190,8 +190,8 @@ const MEWallet = () => {
                     {/* Payouts */}
                     <div>
                         <div className="mb-1 flex items-center justify-between">
-                            <h3 className="text-[15px] font-bold">Recent Payouts</h3>
-                            <button type="button" onClick={openAll} className="text-[12.5px] font-semibold text-[#6A2A8C]">View all</button>
+                            <h3 className="text-[16.5px] font-bold">Recent Payouts</h3>
+                            <button type="button" onClick={openAll} className="text-[14px] font-semibold text-[#6A2A8C]">View all</button>
                         </div>
                         {payouts.length === 0 ? (
                             <EmptyState icon={ReceiptText} title="No payouts yet" subtitle="Withdraw your balance to see payouts here." />
@@ -201,8 +201,8 @@ const MEWallet = () => {
                                     const meta = payoutTone(t.withdrawalRequest?.status);
                                     return (
                                         <div key={t._id} className="flex items-center gap-4 py-3">
-                                            <span className="w-16 text-[14px] font-bold">{money(t.amount)}</span>
-                                            <span className="flex-1 text-[12.5px] text-gray-500">{formatDate(t.createdAt)}</span>
+                                            <span className="w-16 text-[15.5px] font-bold">{money(t.amount)}</span>
+                                            <span className="flex-1 text-[14px] text-gray-500">{formatDate(t.createdAt)}</span>
                                             <Pill tone={meta.tone}>{meta.label}</Pill>
                                         </div>
                                     );
@@ -242,9 +242,9 @@ const MEWallet = () => {
                 <div className="space-y-5">
                     {/* Amount */}
                     <div className="rounded-3xl bg-[#F6F2F9] px-4 pb-4 pt-5 text-center">
-                        <p className="text-[12px] font-semibold text-[#8A7B97]">Enter amount</p>
+                        <p className="text-[13.5px] font-semibold text-[#8A7B97]">Enter amount</p>
                         <div className="mt-1 flex items-center justify-center gap-1">
-                            <span className="text-[30px] font-bold text-[#A79BB2]">₹</span>
+                            <span className="text-[32px] font-bold text-[#A79BB2]">₹</span>
                             <input
                                 type="number"
                                 inputMode="decimal"
@@ -253,7 +253,7 @@ const MEWallet = () => {
                                 placeholder="0"
                                 aria-label="Withdrawal amount"
                                 style={{ width: `${Math.max(String(amount || '0').length, 1) + 1}ch` }}
-                                className="min-w-[2ch] max-w-[9ch] bg-transparent text-center text-[36px] font-bold text-[#1E1529] outline-none placeholder:text-[#CFC4D8] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                className="min-w-[2ch] max-w-[9ch] bg-transparent text-center text-[38px] font-bold text-[#1E1529] outline-none placeholder:text-[#CFC4D8] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                             />
                         </div>
                         <div className="mt-3 flex justify-center gap-2">
@@ -262,7 +262,7 @@ const MEWallet = () => {
                                     key={v}
                                     type="button"
                                     onClick={() => setAmount(String(v))}
-                                    className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${Number(amount) === v ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
+                                    className={`rounded-full px-3 py-1.5 text-[13.5px] font-semibold ${Number(amount) === v ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
                                 >
                                     {money(v)}
                                 </button>
@@ -270,16 +270,16 @@ const MEWallet = () => {
                             <button
                                 type="button"
                                 onClick={() => setAmount(String(balance))}
-                                className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${Number(amount) === balance && balance > 0 ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#6A2A8C] ring-1 ring-[#E6DAEE]'}`}
+                                className={`rounded-full px-3 py-1.5 text-[13.5px] font-semibold ${Number(amount) === balance && balance > 0 ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#6A2A8C] ring-1 ring-[#E6DAEE]'}`}
                             >
                                 Max
                             </button>
                         </div>
-                        <p className="mt-2.5 text-[11px] text-[#A79BB2]">Minimum withdrawal ₹50</p>
+                        <p className="mt-2.5 text-[12.5px] text-[#A79BB2]">Minimum withdrawal ₹50</p>
                     </div>
 
                     <div>
-                        <span className="mb-2 block text-[13px] font-semibold text-[#2E2238]">Send to</span>
+                        <span className="mb-2 block text-[14.5px] font-semibold text-[#2E2238]">Send to</span>
                         <div className="grid grid-cols-3 gap-2">
                             {[
                                 { id: 'upi', label: 'UPI ID', icon: Smartphone },
@@ -290,7 +290,7 @@ const MEWallet = () => {
                                     key={m.id}
                                     type="button"
                                     onClick={() => setMethod(m.id)}
-                                    className={`flex flex-col items-center gap-1.5 rounded-2xl py-3.5 text-[12px] font-semibold transition-colors ${method === m.id ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#6F6279]'}`}
+                                    className={`flex flex-col items-center gap-1.5 rounded-2xl py-3.5 text-[13.5px] font-semibold transition-colors ${method === m.id ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#6F6279]'}`}
                                 >
                                     <m.icon size={19} /> {m.label}
                                 </button>
@@ -319,12 +319,12 @@ const MEWallet = () => {
                             ) : (
                                 <>
                                     <UploadCloud size={26} className="text-[#6A2A8C]" />
-                                    <span className="text-[12px] font-semibold text-gray-500">Tap to upload QR image</span>
+                                    <span className="text-[13.5px] font-semibold text-gray-500">Tap to upload QR image</span>
                                 </>
                             )}
                         </label>
                     )}
-                    <p className="text-center text-[11px] text-gray-400">Money is sent to your selected method after admin review.</p>
+                    <p className="text-center text-[12.5px] text-gray-400">Money is sent to your selected method after admin review.</p>
                 </div>
             </Sheet>
         </PullToRefresh>

@@ -77,7 +77,7 @@ const NotificationSettings = () => {
                         <ArrowLeft size={20} />
                     </button>
                     <div>
-                        <h1 className="text-[17px] font-bold leading-tight">Notifications</h1>
+                        <h1 className="text-[18.5px] font-bold leading-tight">Notifications</h1>
                         <p className="text-xs text-gray-500">Choose what you want to hear about</p>
                     </div>
                 </div>

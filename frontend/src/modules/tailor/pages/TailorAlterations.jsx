@@ -148,10 +148,10 @@ const TailorAlterations = () => {
                             <div key={alt._id} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex flex-col gap-3 hover:shadow-md transition-all">
                                 <div className="flex justify-between items-start">
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold tracking-wider uppercase mb-1">Alt ID: {alt.alterationId}</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold tracking-wider uppercase mb-1">Alt ID: {alt.alterationId}</p>
                                         <h3 className="text-sm font-black text-gray-900">{alt.customer?.name || 'Customer'}</h3>
                                     </div>
-                                    <span className={`px-2.5 py-1 text-[10px] font-black uppercase tracking-widest rounded-lg border ${getStatusStyle(alt.quotationStatus)}`}>
+                                    <span className={`px-2.5 py-1 text-[11.5px] font-black uppercase tracking-widest rounded-lg border ${getStatusStyle(alt.quotationStatus)}`}>
                                         {alt.quotationStatus}
                                     </span>
                                 </div>
@@ -164,7 +164,7 @@ const TailorAlterations = () => {
                                     </div>
                                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                                         <p className="text-xs text-gray-700 line-clamp-2 font-medium">{alt.description}</p>
-                                        <p className="text-[10px] font-bold text-[#843D9B] mt-1">View Full Details ({alt.images?.length || 0} Images) &rarr;</p>
+                                        <p className="text-[11.5px] font-bold text-[#843D9B] mt-1">View Full Details ({alt.images?.length || 0} Images) &rarr;</p>
                                     </div>
                                 </div>
 
@@ -177,13 +177,13 @@ const TailorAlterations = () => {
                                     </button>
                                 ) : (
                                     <div className="mt-2 flex justify-between items-center bg-gray-50 px-3.5 py-2.5 rounded-xl border border-gray-100">
-                                        <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Your Quote</span>
+                                        <span className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest">Your Quote</span>
                                         <span className="text-sm font-black text-[#843D9B]">₹{alt.quoteAmount}</span>
                                     </div>
                                 )}
 
                                 {alt.paymentStatus === 'paid' && alt.quotationStatus === 'accepted' && (
-                                    <div className="mt-1 flex items-center justify-center gap-1 text-[10px] font-black text-emerald-600 bg-emerald-50 py-1.5 rounded-lg border border-emerald-100">
+                                    <div className="mt-1 flex items-center justify-center gap-1 text-[11.5px] font-black text-emerald-600 bg-emerald-50 py-1.5 rounded-lg border border-emerald-100">
                                         <CheckCircle size={12} /> Payment Received. Order Auto-Created.
                                     </div>
                                 )}
@@ -208,7 +208,7 @@ const TailorAlterations = () => {
                         
                         <div className="space-y-6">
                             <div>
-                                <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-3 block">Garment Images ({selectedAlt.images?.length})</label>
+                                <label className="text-[11.5px] font-black text-gray-500 uppercase tracking-widest mb-3 block">Garment Images ({selectedAlt.images?.length})</label>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                                     {selectedAlt.images?.map((img, idx) => (
                                         <div 
@@ -223,19 +223,19 @@ const TailorAlterations = () => {
                             </div>
 
                             <div className="bg-gray-50/80 rounded-2xl p-4 border border-gray-200/80">
-                                <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5 block">Customer Requirements & Notes</label>
+                                <label className="text-[11.5px] font-black text-gray-500 uppercase tracking-widest mb-1.5 block">Customer Requirements & Notes</label>
                                 <p className="text-xs font-semibold text-gray-800 leading-relaxed whitespace-pre-wrap">{selectedAlt.description || 'No description provided.'}</p>
                             </div>
 
                             {selectedAlt.deliveryAddress && (
                                 <div className="bg-purple-50/60 rounded-2xl p-4 border border-purple-100/80">
-                                    <label className="text-[10px] font-black text-[#843D9B] uppercase tracking-widest mb-1.5 block">📍 Pickup & Delivery Address</label>
+                                    <label className="text-[11.5px] font-black text-[#843D9B] uppercase tracking-widest mb-1.5 block">📍 Pickup & Delivery Address</label>
                                     <p className="text-xs font-bold text-gray-900">{selectedAlt.deliveryAddress.receiverName || selectedAlt.customer?.name}</p>
                                     <p className="text-xs font-medium text-gray-700 mt-0.5">
                                         {selectedAlt.deliveryAddress.street}, {selectedAlt.deliveryAddress.city}, {selectedAlt.deliveryAddress.state} - {selectedAlt.deliveryAddress.zipCode}
                                     </p>
                                     {selectedAlt.deliveryAddress.phoneNumber && (
-                                        <p className="text-[11px] font-bold text-gray-500 mt-1">Phone: {selectedAlt.deliveryAddress.phoneNumber}</p>
+                                        <p className="text-[12.5px] font-bold text-gray-500 mt-1">Phone: {selectedAlt.deliveryAddress.phoneNumber}</p>
                                     )}
                                 </div>
                             )}
@@ -305,7 +305,7 @@ const TailorAlterations = () => {
 
                         <div className="space-y-4">
                             <div>
-                                <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5 block">Quote Amount (₹) *</label>
+                                <label className="text-[11.5px] font-black text-gray-500 uppercase tracking-widest mb-1.5 block">Quote Amount (₹) *</label>
                                 <div className="relative">
                                     <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-xs">₹</span>
                                     <input 
@@ -319,7 +319,7 @@ const TailorAlterations = () => {
                             </div>
 
                             <div>
-                                <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5 block">Estimated Delivery Time *</label>
+                                <label className="text-[11.5px] font-black text-gray-500 uppercase tracking-widest mb-1.5 block">Estimated Delivery Time *</label>
                                 <input 
                                     type="text" 
                                     placeholder="e.g. 2-3 Days"

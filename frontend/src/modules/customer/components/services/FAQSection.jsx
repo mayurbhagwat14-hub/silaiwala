@@ -36,7 +36,7 @@ const FAQSection = () => {
                 </div>
                 <div>
                     <h2 className="text-lg font-black text-gray-900 tracking-tight">Need Help?</h2>
-                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Frequently Asked Questions</p>
+                    <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest">Frequently Asked Questions</p>
                 </div>
             </div>
 
@@ -54,7 +54,7 @@ const FAQSection = () => {
                         </button>
                         {openIndex === index && (
                             <div className="px-4 pb-5 pt-0 animate-in fade-in slide-in-from-top-1 duration-300">
-                                <div className="text-[11px] text-gray-500 leading-relaxed font-medium border-t border-gray-50 pt-3" dangerouslySetInnerHTML={{ __html: item.content }} />
+                                <div className="text-[12.5px] text-gray-500 leading-relaxed font-medium border-t border-gray-50 pt-3" dangerouslySetInnerHTML={{ __html: item.content }} />
                             </div>
                         )}
                     </div>

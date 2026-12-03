@@ -54,14 +54,14 @@ const ReportedIssues = () => {
                         >
                             <div className="flex justify-between items-start mb-3">
                                 <div>
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                                         {issue.issueId ? `${issue.issueId} • ` : ''}Order {issue.originalOrder?.orderId}
                                     </p>
                                     <h3 className="text-sm font-black text-gray-900 uppercase truncate pr-4">
                                         {issue.customer?.name}
                                     </h3>
                                 </div>
-                                <span className={`px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-wider ${
+                                <span className={`px-2 py-1 rounded-md text-[10.5px] font-black uppercase tracking-wider ${
                                     issue.status === 'pending' ? 'bg-amber-100 text-amber-700' :
                                     issue.status === 'accepted' || issue.status === 'pickup_pending' ? 'bg-blue-100 text-blue-700' :
                                     issue.status === 'resolved' ? 'bg-green-100 text-green-700' :
@@ -76,7 +76,7 @@ const ReportedIssues = () => {
                             </p>
 
                             <div className="flex justify-between items-center pt-3 border-t border-gray-50">
-                                <span className="text-[10px] font-bold text-gray-400">
+                                <span className="text-[11.5px] font-bold text-gray-400">
                                     {new Date(issue.createdAt).toLocaleDateString()}
                                 </span>
                                 <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center">

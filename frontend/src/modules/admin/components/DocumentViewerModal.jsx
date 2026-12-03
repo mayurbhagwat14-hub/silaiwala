@@ -102,11 +102,11 @@ export const DocumentViewerModal = ({ doc, isOpen, onClose }) => {
                             <div>
                                 <h3 className="text-base font-black tracking-tight text-white">{docName}</h3>
                                 <div className="flex items-center gap-2 mt-0.5">
-                                    <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
+                                    <span className="text-[11.5px] font-bold text-neutral-400 uppercase tracking-widest">
                                         {isPdf ? 'PDF Document' : isImage ? 'Image File' : 'Attachment'}
                                     </span>
                                     {doc.status && (
-                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
+                                        <span className={`text-[10.5px] font-black uppercase px-2 py-0.5 rounded-full border ${
                                             doc.status === 'verified' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' :
                                             doc.status === 'rejected' ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' :
                                             'bg-amber-500/20 text-amber-400 border-amber-500/30'
@@ -242,7 +242,7 @@ export const AdminDocumentGrid = ({ documents = [], onPreview, title = "Submitte
             <div className="p-6 bg-gray-50/80 border border-dashed border-gray-200 rounded-2xl text-center">
                 <FileText size={32} className="mx-auto text-gray-300 mb-2" />
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">No Document Attachments Uploaded</p>
-                <p className="text-[11px] text-gray-400 mt-1">The user did not upload any separate document files during registration.</p>
+                <p className="text-[12.5px] text-gray-400 mt-1">The user did not upload any separate document files during registration.</p>
             </div>
         );
     }
@@ -251,10 +251,10 @@ export const AdminDocumentGrid = ({ documents = [], onPreview, title = "Submitte
         <div className="space-y-3">
             {title && (
                 <div className="flex items-center justify-between">
-                    <h4 className="text-[11px] font-black uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+                    <h4 className="text-[12.5px] font-black uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
                         <FileCheck size={13} className="text-primary" /> {title} ({documents.length})
                     </h4>
-                    <span className="text-[10px] font-bold text-gray-400">Click any card to preview</span>
+                    <span className="text-[11.5px] font-bold text-gray-400">Click any card to preview</span>
                 </div>
             )}
 
@@ -308,7 +308,7 @@ export const AdminDocumentGrid = ({ documents = [], onPreview, title = "Submitte
                                             {name}
                                         </h5>
                                         {status && (
-                                            <span className={`text-[8px] font-black uppercase px-1.5 py-0.5 rounded border shrink-0 ${
+                                            <span className={`text-[9.5px] font-black uppercase px-1.5 py-0.5 rounded border shrink-0 ${
                                                 status === 'verified' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
                                                 status === 'rejected' ? 'bg-red-50 text-red-600 border-red-200' :
                                                 'bg-amber-50 text-amber-700 border-amber-200'
@@ -317,7 +317,7 @@ export const AdminDocumentGrid = ({ documents = [], onPreview, title = "Submitte
                                             </span>
                                         )}
                                     </div>
-                                    <p className="text-[10px] text-gray-400 font-medium mt-0.5 flex items-center gap-1">
+                                    <p className="text-[11.5px] text-gray-400 font-medium mt-0.5 flex items-center gap-1">
                                         {isImg ? <ImageIcon size={10} /> : <FileText size={10} />}
                                         {isImg ? 'Photo / Image' : 'Document File'}
                                     </p>
@@ -329,7 +329,7 @@ export const AdminDocumentGrid = ({ documents = [], onPreview, title = "Submitte
                                 <button
                                     type="button"
                                     onClick={() => onPreview({ ...doc, name, url })}
-                                    className="flex-1 py-1.5 bg-primary/5 hover:bg-primary text-primary hover:text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1"
+                                    className="flex-1 py-1.5 bg-primary/5 hover:bg-primary text-primary hover:text-white rounded-lg text-[11.5px] font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1"
                                 >
                                     <Eye size={11} /> Preview
                                 </button>
@@ -337,7 +337,7 @@ export const AdminDocumentGrid = ({ documents = [], onPreview, title = "Submitte
                                     href={url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="p-1.5 bg-gray-50 hover:bg-gray-200 text-gray-600 rounded-lg text-[10px] font-bold transition-colors"
+                                    className="p-1.5 bg-gray-50 hover:bg-gray-200 text-gray-600 rounded-lg text-[11.5px] font-bold transition-colors"
                                     title="Open in new tab"
                                 >
                                     <ExternalLink size={12} />

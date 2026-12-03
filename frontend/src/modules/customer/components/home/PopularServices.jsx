@@ -14,16 +14,16 @@ export const SectionHeader = ({ title, to, icon: Icon, subtitle }) => (
             {Icon && <Icon size={24} strokeWidth={1.7} className="mt-0.5 shrink-0 text-[#6A2385]" />}
             <div className="min-w-0">
                 <h2
-                    className="text-[18px] font-bold leading-tight tracking-[-0.01em] text-[#1A1523] sm:text-[20px]"
+                    className="text-[19.5px] font-bold leading-tight tracking-[-0.01em] text-[#1A1523] sm:text-[22px]"
                     style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                 >
                     {title}
                 </h2>
-                {subtitle && <p className="mt-0.5 truncate text-[11.5px] text-gray-500">{subtitle}</p>}
+                {subtitle && <p className="mt-0.5 truncate text-[13px] text-gray-500">{subtitle}</p>}
             </div>
         </div>
         {to && (
-            <Link to={to} className="mt-1 flex shrink-0 items-center gap-1 text-[13px] font-semibold text-[#6A2385]">
+            <Link to={to} className="mt-1 flex shrink-0 items-center gap-1 text-[14.5px] font-semibold text-[#6A2385]">
                 View All <ArrowRight size={14} />
             </Link>
         )}
@@ -98,7 +98,7 @@ const PopularServices = () => {
                                 </span>
                             )}
                         </span>
-                        <span className="truncate px-1.5 py-2 text-center text-[12px] font-semibold text-[#1A1523]">{c.name}</span>
+                        <span className="truncate px-1.5 py-2 text-center text-[13.5px] font-semibold text-[#1A1523]">{c.name}</span>
                     </Link>
                 ))}
             </div>

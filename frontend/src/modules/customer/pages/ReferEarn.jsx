@@ -33,7 +33,7 @@ const ReferEarn = () => {
                 <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[17px] font-bold">Refer & Earn</h1>
+                <h1 className="text-[18.5px] font-bold">Refer & Earn</h1>
             </div>
 
             <div className="bg-white px-6 pb-6 pt-6 text-center text-[#1E1529]">
@@ -53,7 +53,7 @@ const ReferEarn = () => {
 
             <div className="max-w-md mx-auto px-6">
                 <div className="bg-white rounded-3xl p-6 shadow-xl border border-gray-100">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center mb-4">Your Referral Code</p>
+                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest text-center mb-4">Your Referral Code</p>
                     <div className="flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">
                         <span className="flex-1 text-xl font-black text-primary tracking-widest text-center uppercase">{referralCode}</span>
                         <button
@@ -126,7 +126,7 @@ const ReferEarn = () => {
                     <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
                         <Ticket size={80} />
                     </div>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase mb-1">Referral points earned</p>
+                    <p className="text-[11.5px] font-bold text-gray-400 uppercase mb-1">Referral points earned</p>
                     <div className="flex items-baseline gap-1">
                         <span className="text-3xl font-black">{referralStats?.referralEarnings || 0}</span>
                         <span className="text-sm text-gray-300 font-bold">pts</span>
@@ -136,12 +136,12 @@ const ReferEarn = () => {
                     </div>
                     <div className="mt-4 flex gap-4">
                         <div className="flex-1">
-                            <p className="text-[10px] text-gray-400">Total Referrals</p>
+                            <p className="text-[11.5px] text-gray-400">Total Referrals</p>
                             <p className="text-sm font-bold">{referralStats?.totalReferrals || 0} Friends</p>
                         </div>
                         <div className="w-px h-8 bg-white/10" />
                         <div className="flex-1 text-right">
-                            <p className="text-[10px] text-gray-400">Your balance</p>
+                            <p className="text-[11.5px] text-gray-400">Your balance</p>
                             <p className="text-sm font-bold">{referralStats?.loyaltyPoints ?? 0} pts</p>
                         </div>
                     </div>

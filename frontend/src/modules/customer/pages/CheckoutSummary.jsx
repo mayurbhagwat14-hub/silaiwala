@@ -686,15 +686,15 @@ const CheckoutSummary = () => {
                             <button onClick={() => navigate('/user/cart')} aria-label="Cart" className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#6A2385] hover:bg-[#F6EEFA] cursor-pointer">
                                 <ShoppingCart size={22} />
                                 {cartItems.length > 0 && (
-                                    <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E64980] px-1 text-[9.5px] font-bold text-white">
+                                    <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E64980] px-1 text-[11px] font-bold text-white">
                                         {cartItems.length}
                                     </span>
                                 )}
                             </button>
                         </div>
                     </div>
-                    <h1 className="mt-3 text-center text-[20px] font-extrabold leading-tight tracking-tight text-[#1A1523]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Review &amp; Place Order</h1>
-                    <p className="mt-1 text-center text-[12px] leading-snug text-gray-500">
+                    <h1 className="mt-3 text-center text-[22px] font-extrabold leading-tight tracking-tight text-[#1A1523]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Review &amp; Place Order</h1>
+                    <p className="mt-1 text-center text-[13.5px] leading-snug text-gray-500">
                         {isServiceCheckout && currentCheckoutItems.length > 1
                             ? `${currentCheckoutItems.length} outfits · one tailor · one delivery`
                             : isServiceCheckout ? 'Check your details, price and confirm your stitching order' : 'Check your details and confirm your order'}
@@ -717,7 +717,7 @@ const CheckoutSummary = () => {
                 {bulkOrderId && bulkOrder ? (
                     <div className="relative overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
                         <div className="absolute top-0 right-0 p-3">
-                            <span className="px-3 py-1 bg-primary/5 text-primary rounded-full text-[10px] font-black uppercase tracking-widest border border-primary/10">Bulk Order Deposit</span>
+                            <span className="px-3 py-1 bg-primary/5 text-primary rounded-full text-[11.5px] font-black uppercase tracking-widest border border-primary/10">Bulk Order Deposit</span>
                         </div>
                         <h3 className="text-sm font-bold text-gray-900 mb-4 tracking-tight">Inquiry Review</h3>
                         <div className="flex gap-5">
@@ -729,11 +729,11 @@ const CheckoutSummary = () => {
                                 <p className="text-xs text-gray-500 font-semibold mt-1">{bulkOrder.organizationName || 'Bulk Inquiry'}</p>
                                 <div className="mt-4 flex items-center gap-6">
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Quantity</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Quantity</p>
                                         <p className="text-sm font-bold text-gray-900">{bulkOrder.estimatedQuantity} Units</p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Total Quote</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Total Quote</p>
                                         <p className="text-sm font-bold text-gray-900">₹{bulkOrder.quote.totalAmount.toLocaleString()}</p>
                                     </div>
                                 </div>
@@ -745,7 +745,7 @@ const CheckoutSummary = () => {
                         {currentCheckoutItems.map((item, idx) => (
                             <div key={item.basketId || idx} className="space-y-3">
                                 {currentCheckoutItems.length > 1 && (
-                                    <p className="inline-flex rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6A2385] ring-1 ring-[#E4D6EC]">
+                                    <p className="inline-flex rounded-full bg-white px-3 py-1 text-[12.5px] font-bold uppercase tracking-wider text-[#6A2385] ring-1 ring-[#E4D6EC]">
                                         Outfit {idx + 1} of {currentCheckoutItems.length}
                                     </p>
                                 )}
@@ -760,7 +760,7 @@ const CheckoutSummary = () => {
                     </div>
                 ) : (
                     <div className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
-                        <h3 className="text-[15px] font-bold text-[#1A1523] mb-3">Cart Items ({cartItems.length})</h3>
+                        <h3 className="text-[16.5px] font-bold text-[#1A1523] mb-3">Cart Items ({cartItems.length})</h3>
                         <div className="space-y-4">
                             {cartItems.map((item) => {
                                 const isItemAlteration = item.isAlteration;
@@ -797,10 +797,10 @@ const CheckoutSummary = () => {
                                 {hasTailorAtHome ? <Home size={20} strokeWidth={1.7} /> : needsFabricPickup ? <Truck size={20} strokeWidth={1.7} /> : <Package size={20} strokeWidth={1.7} />}
                             </span>
                             <div className="min-w-0 flex-1">
-                                <p className="text-[14px] font-bold text-[#1A1523]">
+                                <p className="text-[15.5px] font-bold text-[#1A1523]">
                                     {hasTailorAtHome ? 'Home Visit Selected' : needsFabricPickup ? 'Fabric Pickup' : 'No Pickup Needed'}
                                 </p>
-                                <p className="text-[12px] leading-snug text-[#4B4453]">
+                                <p className="text-[13.5px] leading-snug text-[#4B4453]">
                                     {hasTailorAtHome
                                         ? 'Our executive will collect measurements at your home at the time you pick below.'
                                         : needsFabricPickup
@@ -809,7 +809,7 @@ const CheckoutSummary = () => {
                                 </p>
                             </div>
                             {hasTailorAtHome && (
-                                <span className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-bold ${visitFee > 0 ? 'bg-[#F3E9F8] text-[#6A2385]' : 'bg-emerald-50 text-emerald-600'}`}>
+                                <span className={`flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-bold ${visitFee > 0 ? 'bg-[#F3E9F8] text-[#6A2385]' : 'bg-emerald-50 text-emerald-600'}`}>
                                     <Gift size={13} /> {visitFee > 0 ? `₹${visitFee}` : 'FREE'}
                                 </span>
                             )}
@@ -833,8 +833,8 @@ const CheckoutSummary = () => {
                                 <div className="flex w-[44%] shrink-0 items-center gap-2 border-r border-dashed border-[#E4D6EC] p-3">
                                     <Calendar size={20} strokeWidth={1.7} className="shrink-0 text-[#6A2385]" />
                                     <div className="min-w-0">
-                                        <p className="text-[13.5px] font-bold capitalize text-[#1A1523]">{checkoutDeliveryType} Delivery</p>
-                                        <p className="text-[12px] text-[#4B4453]">{checkoutDeliveryDays} Days · by {estimatedDeliveryDate}</p>
+                                        <p className="text-[15px] font-bold capitalize text-[#1A1523]">{checkoutDeliveryType} Delivery</p>
+                                        <p className="text-[13.5px] text-[#4B4453]">{checkoutDeliveryDays} Days · by {estimatedDeliveryDate}</p>
                                     </div>
                                 </div>
                             )}
@@ -845,8 +845,8 @@ const CheckoutSummary = () => {
                             >
                                 <MapPin size={20} strokeWidth={1.7} className="shrink-0 text-[#6A2385]" />
                                 <span className="min-w-0 flex-1">
-                                    <span className="block text-[13.5px] font-bold text-[#1A1523]">Deliver to</span>
-                                    <span className="line-clamp-2 block text-[12px] leading-snug text-[#4B4453]">
+                                    <span className="block text-[15px] font-bold text-[#1A1523]">Deliver to</span>
+                                    <span className="line-clamp-2 block text-[13.5px] leading-snug text-[#4B4453]">
                                         {selectedAddress?.receiverName ? `${selectedAddress.receiverName}, ` : ''}{formatCheckoutAddress(selectedAddress)}
                                     </span>
                                 </span>
@@ -908,9 +908,9 @@ const CheckoutSummary = () => {
                             value={specialInstructions}
                             onChange={(e) => setSpecialInstructions(e.target.value)}
                             placeholder="E.g., Use fine finishing and same neck design as the reference image."
-                            className="w-full resize-none bg-transparent text-[13px] text-[#1A1523] outline-none placeholder:text-gray-400"
+                            className="w-full resize-none bg-transparent text-[14.5px] text-[#1A1523] outline-none placeholder:text-gray-400"
                         />
-                        {specialInstructions.length > 0 && <p className="text-right text-[10.5px] text-gray-400">{specialInstructions.length}/300</p>}
+                        {specialInstructions.length > 0 && <p className="text-right text-[12px] text-gray-400">{specialInstructions.length}/300</p>}
                     </div>
                 </ReviewCard>
 
@@ -923,8 +923,8 @@ const CheckoutSummary = () => {
                     ].map(({ icon: Icon, title, sub }) => (
                         <div key={title} className="flex flex-col items-center px-1 text-center">
                             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]"><Icon size={18} strokeWidth={1.8} /></span>
-                            <p className="mt-1.5 text-[12px] font-bold text-[#1A1523]">{title}</p>
-                            <p className="text-[10.5px] text-[#4B4453]">{sub}</p>
+                            <p className="mt-1.5 text-[13.5px] font-bold text-[#1A1523]">{title}</p>
+                            <p className="text-[12px] text-[#4B4453]">{sub}</p>
                         </div>
                     ))}
                 </div>
@@ -935,25 +935,25 @@ const CheckoutSummary = () => {
             <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-[24px] bg-white/95 px-4 pt-3.5 shadow-[0_-12px_36px_-12px_rgba(42,15,56,0.22)] backdrop-blur-2xl" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
                 <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
                     <div className="min-w-0 text-left">
-                        <p className="text-[11px] font-semibold text-gray-500">Total Payable</p>
+                        <p className="text-[12.5px] font-semibold text-gray-500">Total Payable</p>
                         <div className="flex items-baseline gap-2.5">
-                            <span className="text-[22px] font-extrabold leading-tight text-[#1A1523]">₹{finalTotal.toLocaleString('en-IN')}</span>
+                            <span className="text-[24px] font-extrabold leading-tight text-[#1A1523]">₹{finalTotal.toLocaleString('en-IN')}</span>
                             <button
                                 type="button"
                                 onClick={() => document.getElementById('price-breakdown')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                                className="flex items-center gap-0.5 whitespace-nowrap rounded-full bg-[#F6EEFA] px-2 py-0.5 text-[11px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC] cursor-pointer"
+                                className="flex items-center gap-0.5 whitespace-nowrap rounded-full bg-[#F6EEFA] px-2 py-0.5 text-[12.5px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC] cursor-pointer"
                             >
                                 View Breakdown <ChevronUp size={14} />
                             </button>
                         </div>
                         {effectiveAdvancePct < 100 && (
-                            <p className="text-[11px] font-semibold text-[#6A2385]">Pay now ₹{advanceAmount.toLocaleString('en-IN')} (advance {effectiveAdvancePct}%)</p>
+                            <p className="text-[12.5px] font-semibold text-[#6A2385]">Pay now ₹{advanceAmount.toLocaleString('en-IN')} (advance {effectiveAdvancePct}%)</p>
                         )}
                     </div>
                     <button
                         onClick={handlePayment}
                         disabled={isProcessing || !selectedAddress}
-                        className="flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] px-6 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(74,18,101,0.9)] transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                        className="flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] px-6 py-3.5 text-[16.5px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(74,18,101,0.9)] transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                     >
                         {isProcessing ? (
                             <><Loader2 size={18} className="animate-spin" /> Submitting...</>

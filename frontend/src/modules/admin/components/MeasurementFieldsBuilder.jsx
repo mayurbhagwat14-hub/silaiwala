@@ -55,10 +55,10 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
         <div className="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 space-y-3">
             <div className="flex justify-between items-start gap-2">
                 <div>
-                    <p className="text-[10px] font-black uppercase text-indigo-700 tracking-widest">
+                    <p className="text-[11.5px] font-black uppercase text-indigo-700 tracking-widest">
                         Dynamic Measurement Fields
                     </p>
-                    <p className="text-[10px] text-gray-500 font-medium mt-0.5">
+                    <p className="text-[11.5px] text-gray-500 font-medium mt-0.5">
                         Heading → fields → next heading. Use ↑ ↓ to reorder. Customer, tailor &amp; admin see the same order.
                     </p>
                 </div>
@@ -74,7 +74,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                 isRequired: false,
                             })
                         }
-                        className="px-3 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg text-[10px] font-bold flex items-center gap-1 hover:bg-indigo-50 transition-all cursor-pointer shadow-xs"
+                        className="px-3 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg text-[11.5px] font-bold flex items-center gap-1 hover:bg-indigo-50 transition-all cursor-pointer shadow-xs"
                     >
                         <Type size={12} /> Add Heading
                     </button>
@@ -89,7 +89,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                 isRequired: true,
                             })
                         }
-                        className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-[10px] font-bold flex items-center gap-1 hover:bg-indigo-700 transition-all cursor-pointer shadow-xs"
+                        className="px-3 py-1 bg-indigo-600 text-white rounded-lg text-[11.5px] font-bold flex items-center gap-1 hover:bg-indigo-700 transition-all cursor-pointer shadow-xs"
                     >
                         <Plus size={12} /> Add Field
                     </button>
@@ -98,7 +98,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
 
             {presets.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-1 pb-1 border-y border-indigo-100/60">
-                    <span className="text-[9px] font-black uppercase text-indigo-900 tracking-wider">
+                    <span className="text-[10.5px] font-black uppercase text-indigo-900 tracking-wider">
                         ⚡ 1-Click Field Templates:
                     </span>
                     {presets.map((preset) => (
@@ -106,7 +106,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                             key={preset.key}
                             type="button"
                             onClick={() => onLoadPreset?.(preset)}
-                            className="px-2 py-0.5 bg-indigo-100/80 hover:bg-indigo-200 text-indigo-800 rounded-md text-[9px] font-bold transition-all shadow-2xs cursor-pointer"
+                            className="px-2 py-0.5 bg-indigo-100/80 hover:bg-indigo-200 text-indigo-800 rounded-md text-[10.5px] font-bold transition-all shadow-2xs cursor-pointer"
                         >
                             + {preset.name}
                         </button>
@@ -115,7 +115,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
             )}
 
             {list.length === 0 ? (
-                <p className="text-[10px] text-gray-400 italic">
+                <p className="text-[11.5px] text-gray-400 italic">
                     No rows yet. Add a Heading (e.g. Top), then Add Field under it. Or pick a template above.
                 </p>
             ) : (
@@ -137,7 +137,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                 <div className="flex gap-0">
                                     {/* Reorder column */}
                                     <div className="flex flex-col items-center justify-center gap-0.5 px-1.5 py-2 bg-black/[0.03] border-r border-indigo-100/80 shrink-0">
-                                        <span className="text-[8px] font-black text-indigo-400 tabular-nums mb-0.5">
+                                        <span className="text-[9.5px] font-black text-indigo-400 tabular-nums mb-0.5">
                                             {idx + 1}
                                         </span>
                                         <button
@@ -167,7 +167,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                             <div className="flex-1 space-y-1 min-w-0">
                                                 <div className="flex items-center justify-between gap-2 flex-wrap">
                                                     <span
-                                                        className={`text-[9px] font-black uppercase tracking-wider ${
+                                                        className={`text-[10.5px] font-black uppercase tracking-wider ${
                                                             isHeading ? 'text-indigo-800' : 'text-indigo-900/70'
                                                         }`}
                                                     >
@@ -176,7 +176,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                                             : 'Field label'}
                                                     </span>
                                                     {!isHeading && field.key ? (
-                                                        <span className="text-[8px] font-mono font-bold text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
+                                                        <span className="text-[9.5px] font-mono font-bold text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
                                                             key: {field.key}
                                                         </span>
                                                     ) : null}
@@ -205,7 +205,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                                                 field.isRequired === false ? true : false,
                                                         })
                                                     }
-                                                    className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all shrink-0 mt-4 ${
+                                                    className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-bold transition-all shrink-0 mt-4 ${
                                                         field.isRequired !== false
                                                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                             : 'bg-gray-100 text-gray-500 border border-gray-200'
@@ -227,7 +227,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
 
                                         {!isHeading && (
                                             <div className="flex items-center gap-2 pt-1 border-t border-indigo-50">
-                                                <span className="text-[9px] font-medium text-gray-400 shrink-0">
+                                                <span className="text-[10.5px] font-medium text-gray-400 shrink-0">
                                                     Sample Inch:
                                                 </span>
                                                 <input
@@ -237,14 +237,14 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                                         patchAt(idx, { placeholder: e.target.value })
                                                     }
                                                     placeholder="e.g. 34"
-                                                    className="flex-1 px-2.5 py-1 bg-gray-50 border border-gray-200 rounded-lg text-[10px] font-medium text-gray-800 outline-none focus:border-indigo-500 focus:bg-white transition-all"
+                                                    className="flex-1 px-2.5 py-1 bg-gray-50 border border-gray-200 rounded-lg text-[11.5px] font-medium text-gray-800 outline-none focus:border-indigo-500 focus:bg-white transition-all"
                                                 />
                                             </div>
                                         )}
 
                                         {/* Insert below — easy mid-list add */}
                                         <div className="flex flex-wrap gap-1.5 pt-1 border-t border-dashed border-indigo-100/80">
-                                            <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wider self-center mr-0.5">
+                                            <span className="text-[9.5px] font-bold text-gray-400 uppercase tracking-wider self-center mr-0.5">
                                                 Insert below:
                                             </span>
                                             <button
@@ -258,7 +258,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                                         isRequired: false,
                                                     })
                                                 }
-                                                className="px-2 py-0.5 text-[9px] font-bold text-indigo-700 bg-white border border-indigo-200 rounded-md hover:bg-indigo-50"
+                                                className="px-2 py-0.5 text-[10.5px] font-bold text-indigo-700 bg-white border border-indigo-200 rounded-md hover:bg-indigo-50"
                                             >
                                                 + Heading
                                             </button>
@@ -273,7 +273,7 @@ const MeasurementFieldsBuilder = ({ fields = [], onChange, presets = [], onLoadP
                                                         isRequired: true,
                                                     })
                                                 }
-                                                className="px-2 py-0.5 text-[9px] font-bold text-white bg-indigo-600 rounded-md hover:bg-indigo-700"
+                                                className="px-2 py-0.5 text-[10.5px] font-bold text-white bg-indigo-600 rounded-md hover:bg-indigo-700"
                                             >
                                                 + Field
                                             </button>

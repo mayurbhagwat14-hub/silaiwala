@@ -245,7 +245,7 @@ const MeasurementsPage = () => {
                                             </option>
                                         ))}
                                     </select>
-                                    <p className="text-[10px] text-gray-400 font-medium ml-1">
+                                    <p className="text-[11.5px] text-gray-400 font-medium ml-1">
                                         Measurement form below matches the service admin configured.
                                     </p>
                                 </div>
@@ -259,7 +259,7 @@ const MeasurementsPage = () => {
                                                         key={`heading-${idx}-${field.label}`}
                                                         className="col-span-2 pt-2 first:pt-0"
                                                     >
-                                                        <p className="text-[10px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
+                                                        <p className="text-[11.5px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
                                                             {field.label}
                                                         </p>
                                                     </div>
@@ -363,10 +363,10 @@ const MeasurementsPage = () => {
                                                     {m.profileName}
                                                 </h4>
                                                 <div className="flex items-center gap-2 mt-1 flex-wrap">
-                                                    <span className="text-[10px] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full border border-primary/10">
+                                                    <span className="text-[11.5px] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full border border-primary/10">
                                                         {m.garmentType}
                                                     </span>
-                                                    <span className="text-[10px] text-gray-400">
+                                                    <span className="text-[11.5px] text-gray-400">
                                                         • {Object.keys(m.measurements || {}).filter((k) => k !== 'measurementLayout').length} metrics
                                                     </span>
                                                 </div>

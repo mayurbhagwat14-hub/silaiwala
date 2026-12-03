@@ -288,7 +288,7 @@ const NewMeasurementRequestAlert = () => {
                                 <h3 className="text-sm font-black text-white tracking-widest uppercase mb-0.5 animate-pulse">
                                     New Dispatch Request
                                 </h3>
-                                <p className="text-[10px] font-bold text-purple-300 tracking-widest leading-none">
+                                <p className="text-[11.5px] font-bold text-purple-300 tracking-widest leading-none">
                                     EST. EARNINGS: ₹{request.earnings || 150}.00
                                 </p>
                             </div>
@@ -306,11 +306,11 @@ const NewMeasurementRequestAlert = () => {
                         {/* Customer Visit Location Card */}
                         <div className="bg-white/5 p-4 rounded-2xl border border-white/10 space-y-3">
                             <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                                <span className="text-[11.5px] font-black text-emerald-400 uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full flex items-center gap-1.5">
                                     <User size={12} /> Customer Measurement Visit
                                 </span>
                                 {request.distance && (
-                                    <span className="text-[10px] font-black text-purple-300 bg-purple-500/10 border border-primary/20 px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    <span className="text-[11.5px] font-black text-purple-300 bg-purple-500/10 border border-primary/20 px-2 py-0.5 rounded-full flex items-center gap-1">
                                         <Navigation size={10} /> {request.distance}
                                     </span>
                                 )}
@@ -334,7 +334,7 @@ const NewMeasurementRequestAlert = () => {
                                     </div>
                                     <a
                                         href={`tel:${request.customerPhone}`}
-                                        className="text-[10px] font-black uppercase tracking-wider text-purple-300 bg-purple-500/20 hover:bg-purple-500/30 px-3 py-1 rounded-lg border border-primary/40 transition-colors"
+                                        className="text-[11.5px] font-black uppercase tracking-wider text-purple-300 bg-purple-500/20 hover:bg-purple-500/30 px-3 py-1 rounded-lg border border-primary/40 transition-colors"
                                     >
                                         Call Customer
                                     </a>
@@ -356,7 +356,7 @@ const NewMeasurementRequestAlert = () => {
                         {/* Distance Note */}
                         <div className="flex items-center gap-2 text-white/60 px-1">
                             <MapPin size={12} className="text-purple-400" />
-                            <p className="text-[11px] font-bold tracking-wide italic">
+                            <p className="text-[12.5px] font-bold tracking-wide italic">
                                 {request.distance ? `${request.distance} away from your current location` : 'Nearby your current location'}
                             </p>
                         </div>
@@ -367,7 +367,7 @@ const NewMeasurementRequestAlert = () => {
                                 style={{ opacity: textOpacity }}
                                 className="absolute inset-0 flex items-center justify-center pointer-events-none"
                             >
-                                <span className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] flex items-center gap-2">
+                                <span className="text-[11.5px] font-black text-white/40 uppercase tracking-[0.3em] flex items-center gap-2">
                                     Swipe to Accept <ArrowRight size={12} />
                                 </span>
                             </motion.div>

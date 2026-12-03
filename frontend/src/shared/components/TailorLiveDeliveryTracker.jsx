@@ -142,7 +142,7 @@ const TailorLiveDeliveryTracker = ({ order, socket, onDeliveryComplete }) => {
           <Navigation size={16} className="text-[#843D9B] animate-pulse" />
           Self Delivery - Live Route
         </h3>
-        <div className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-100 animate-pulse">
+        <div className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[11.5px] font-bold rounded-full border border-emerald-100 animate-pulse">
           Broadcasting GPS
         </div>
       </div>
@@ -192,7 +192,7 @@ const TailorLiveDeliveryTracker = ({ order, socket, onDeliveryComplete }) => {
           </div>
           <div>
             <h4 className="text-sm font-bold text-gray-900">{order.customer?.name || 'Customer'}</h4>
-            <p className="text-[10px] text-gray-500 font-medium leading-none mt-1">Delivery Address Location</p>
+            <p className="text-[11.5px] text-gray-500 font-medium leading-none mt-1">Delivery Address Location</p>
           </div>
         </div>
 
@@ -217,7 +217,7 @@ const TailorLiveDeliveryTracker = ({ order, socket, onDeliveryComplete }) => {
               <span className="text-sm font-black">₹{order.remainingPaymentAmount}</span>
             </div>
             
-            <p className="text-[10px] text-amber-700 font-medium">
+            <p className="text-[11.5px] text-amber-700 font-medium">
               Collect it in cash, or ask the customer to pay in their app — an online payment shows up here automatically.
             </p>
 
@@ -236,7 +236,7 @@ const TailorLiveDeliveryTracker = ({ order, socket, onDeliveryComplete }) => {
         )}
 
         <div className="space-y-2">
-          <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 block">
+          <label className="text-[11.5px] font-black uppercase tracking-widest text-gray-500 block">
             Customer Delivery OTP
           </label>
           <input

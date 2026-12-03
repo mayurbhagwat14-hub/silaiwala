@@ -7,10 +7,10 @@ import React from 'react';
  */
 const BrandLogo = ({ size = 'md', showTagline = true, className = '' }) => {
     const s = size === 'sm'
-        ? { mark: 'h-8', name: 'text-[20px]', tag: 'text-[7.5px]' }
+        ? { mark: 'h-8', name: 'text-[22px]', tag: 'text-[9px]' }
         : size === 'lg'
-            ? { mark: 'h-14', name: 'text-[32px]', tag: 'text-[10px]' }
-            : { mark: 'h-10', name: 'text-[25px]', tag: 'text-[8.5px]' };
+            ? { mark: 'h-14', name: 'text-[34px]', tag: 'text-[11.5px]' }
+            : { mark: 'h-10', name: 'text-[27px]', tag: 'text-[10px]' };
 
     return (
         <div className={`flex items-center gap-2 ${className}`}>

@@ -93,20 +93,20 @@ const ActiveOrderBanner = () => {
                         <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F6EEFA] text-[#6A2385]">
                             {image ? <img src={image} alt="" className="h-full w-full object-cover" /> : <Package size={22} />}
                             {items.length > 1 && (
-                                <span className="absolute bottom-0 right-0 rounded-tl-md bg-black/70 px-1 text-[9px] font-bold text-white">{items.length}</span>
+                                <span className="absolute bottom-0 right-0 rounded-tl-md bg-black/70 px-1 text-[10.5px] font-bold text-white">{items.length}</span>
                             )}
                         </span>
 
                         <div className="min-w-0 flex-1">
-                            <p className={`flex items-center gap-1.5 text-[11.5px] font-semibold ${outForDelivery ? 'text-emerald-600' : 'text-[#6A2385]'}`}>
+                            <p className={`flex items-center gap-1.5 text-[13px] font-semibold ${outForDelivery ? 'text-emerald-600' : 'text-[#6A2385]'}`}>
                                 <span className="relative flex h-2 w-2 shrink-0">
                                     <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${outForDelivery ? 'bg-emerald-500' : 'bg-[#8E44AD]'}`} />
                                     <span className={`relative inline-flex h-2 w-2 rounded-full ${outForDelivery ? 'bg-emerald-500' : 'bg-[#6A2385]'}`} />
                                 </span>
                                 <span className="truncate">{stageText(order.status)}</span>
                             </p>
-                            <p className="mt-0.5 truncate text-[13.5px] font-bold capitalize text-[#1A1523]">{title.toLowerCase()}</p>
-                            <p className="truncate text-[11px] text-gray-400">
+                            <p className="mt-0.5 truncate text-[15px] font-bold capitalize text-[#1A1523]">{title.toLowerCase()}</p>
+                            <p className="truncate text-[12.5px] text-gray-400">
                                 #{order.orderId || String(order._id).slice(-6)}
                                 {active.length > 1 && (
                                     <button
@@ -120,7 +120,7 @@ const ActiveOrderBanner = () => {
                             </p>
                         </div>
 
-                        <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-2 pl-3 pr-2 text-[12px] font-semibold text-white">
+                        <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-2 pl-3 pr-2 text-[13.5px] font-semibold text-white">
                             Track <ChevronRight size={15} />
                         </span>
                         <button

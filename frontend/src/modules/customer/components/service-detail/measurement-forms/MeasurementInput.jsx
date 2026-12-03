@@ -4,9 +4,9 @@ import { cn } from '../../../../../utils/cn';
 const MeasurementInput = ({ label, value, onChange, placeholder, min, max, error, className }) => {
     return (
         <div className={cn("flex flex-col gap-1", className)}>
-            <label className="text-[9px] font-black text-[#843D9B] uppercase tracking-wider ml-1 min-h-[2.6rem] flex flex-col justify-end pb-1.5 leading-[1.1]">
+            <label className="text-[10.5px] font-black text-[#843D9B] uppercase tracking-wider ml-1 min-h-[2.6rem] flex flex-col justify-end pb-1.5 leading-[1.1]">
                 <span className="line-clamp-2 mb-0.5">{label}</span>
-                <span className="text-[8px] text-indigo-300 font-black lowercase tracking-widest">(in)</span>
+                <span className="text-[9.5px] text-indigo-300 font-black lowercase tracking-widest">(in)</span>
             </label>
             <div className="relative">
                 <input
@@ -24,7 +24,7 @@ const MeasurementInput = ({ label, value, onChange, placeholder, min, max, error
                     )}
                 />
             </div>
-            {error && <span className="text-[10px] text-error ml-1">{error}</span>}
+            {error && <span className="text-[11.5px] text-error ml-1">{error}</span>}
         </div>
     );
 };

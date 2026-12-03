@@ -79,7 +79,7 @@ const EmbroideryPage = () => {
                         </button>
                         <div>
                             <h1 className="text-lg font-black text-gray-900 leading-none">Embroidery Hub</h1>
-                            <p className="text-[10px] text-primary font-bold uppercase tracking-widest mt-1">Custom Art for your outfits</p>
+                            <p className="text-[11.5px] text-primary font-bold uppercase tracking-widest mt-1">Custom Art for your outfits</p>
                         </div>
                     </div>
                     <div className="w-10 h-10 rounded-2xl bg-[#843D9B] flex items-center justify-center text-[#E2C17D] shadow-lg shadow-[#843D9B]/20">
@@ -100,10 +100,10 @@ const EmbroideryPage = () => {
                             <div className="flex justify-between items-end px-2">
                                 <div>
                                     <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest">{category.name}</h3>
-                                    <p className="text-[10px] text-gray-400 font-bold">{category.description}</p>
+                                    <p className="text-[11.5px] text-gray-400 font-bold">{category.description}</p>
                                 </div>
                                 {selectedDesigns[category.id]?.length > 0 && (
-                                    <span className="text-[10px] font-black text-primary bg-indigo-50 px-2 py-0.5 rounded-full uppercase">
+                                    <span className="text-[11.5px] font-black text-primary bg-indigo-50 px-2 py-0.5 rounded-full uppercase">
                                         {selectedDesigns[category.id].length} Selected
                                     </span>
                                 )}
@@ -134,8 +134,8 @@ const EmbroideryPage = () => {
                                                     </div>
                                                 )}
                                                 <div className="absolute bottom-3 left-4">
-                                                    <p className="text-[11px] font-black text-white uppercase tracking-wider">{design.name}</p>
-                                                    <p className="text-[10px] font-bold text-white/80">₹{design.price}</p>
+                                                    <p className="text-[12.5px] font-black text-white uppercase tracking-wider">{design.name}</p>
+                                                    <p className="text-[11.5px] font-bold text-white/80">₹{design.price}</p>
                                                 </div>
                                             </div>
                                         </motion.div>
@@ -148,7 +148,7 @@ const EmbroideryPage = () => {
                     <div className="bg-white rounded-[2rem] p-10 text-center border border-dashed border-gray-200">
                         <Sparkles className="w-10 h-10 text-gray-200 mx-auto mb-4" />
                         <h3 className="text-sm font-black text-gray-900 uppercase">No Designs Available</h3>
-                        <p className="text-[10px] text-gray-400 mt-2">Come back later for new premium embellishments.</p>
+                        <p className="text-[11.5px] text-gray-400 mt-2">Come back later for new premium embellishments.</p>
                     </div>
                 )}
 
@@ -160,10 +160,10 @@ const EmbroideryPage = () => {
                         </div>
                         <div>
                             <h3 className="text-xs font-black text-gray-900 uppercase tracking-widest">Pricing Policy</h3>
-                            <p className="text-[10px] text-gray-400 font-bold">Standard rates per outfit</p>
+                            <p className="text-[11.5px] text-gray-400 font-bold">Standard rates per outfit</p>
                         </div>
                     </div>
-                    <p className="text-[11px] text-gray-500 font-medium leading-relaxed">
+                    <p className="text-[12.5px] text-gray-500 font-medium leading-relaxed">
                         Embellishment prices are indicative and may vary based on the length and density of the work. Our master will provide a final quote upon fabric inspection.
                     </p>
                 </div>

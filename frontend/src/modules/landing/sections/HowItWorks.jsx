@@ -99,7 +99,7 @@ const HowItWorks = () => {
                     >
                       <Glyph icon={icon} size={24} strokeWidth={1.7} />
                       <span
-                        className={`absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold ring-2 ring-white ${
+                        className={`absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full text-[11.5px] font-bold ring-2 ring-white ${
                           isActive ? 'bg-[#1A1523] text-white' : 'bg-[#F3E9F8] text-[#843D9B]'
                         }`}
                       >
@@ -113,10 +113,10 @@ const HowItWorks = () => {
                           : 'ring-1 ring-transparent group-hover:bg-[#FBF8FD]'
                       }`}
                     >
-                      <h3 className="text-[17px] font-semibold text-[#1A1523]" style={{ fontFamily: SANS }}>
+                      <h3 className="text-[18.5px] font-semibold text-[#1A1523]" style={{ fontFamily: SANS }}>
                         {title}
                       </h3>
-                      <p className="mt-2 text-[13px] leading-relaxed text-[#6B6575]">{desc}</p>
+                      <p className="mt-2 text-[14.5px] leading-relaxed text-[#6B6575]">{desc}</p>
                     </div>
                   </button>
                 </motion.li>
@@ -139,13 +139,13 @@ const HowItWorks = () => {
               <motion.li key={title} variants={fadeUp} custom={i} className="relative flex gap-4">
                 <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-[#843D9B] shadow-[0_10px_24px_-12px_rgba(74,21,96,0.5)] ring-1 ring-[#EDE5F3]">
                   <Glyph icon={icon} size={22} strokeWidth={1.7} />
-                  <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#843D9B] text-[9px] font-bold text-white ring-2 ring-white">
+                  <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#843D9B] text-[10.5px] font-bold text-white ring-2 ring-white">
                     {i + 1}
                   </span>
                 </span>
                 <div className="min-w-0 flex-1 rounded-[20px] bg-[#FBF8FD] p-4 ring-1 ring-[#EDE5F3]">
-                  <h3 className="text-[17px] font-semibold text-[#1A1523]" style={{ fontFamily: SANS }}>{title}</h3>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#6B6575]">{desc}</p>
+                  <h3 className="text-[18.5px] font-semibold text-[#1A1523]" style={{ fontFamily: SANS }}>{title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#6B6575]">{desc}</p>
                 </div>
               </motion.li>
             ))}

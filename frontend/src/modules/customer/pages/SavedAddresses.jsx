@@ -28,7 +28,7 @@ const typeIcon = (type) => (TYPES.find((t) => t.id === type) || TYPES[2]).icon;
 
 const Field = ({ label, className = '', ...props }) => (
     <label className={`block ${className}`}>
-        <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-gray-500">{label}</span>
+        <span className="mb-1.5 block text-[12.5px] font-semibold uppercase tracking-wider text-gray-500">{label}</span>
         <input
             {...props}
             className="h-11 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm font-medium text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-[#843D9B] focus:ring-2 focus:ring-[#843D9B]/15"
@@ -123,7 +123,7 @@ const AddressPage = () => {
                         <ArrowLeft size={20} />
                     </button>
                     <div className="min-w-0 flex-1">
-                        <h1 className="text-[17px] font-bold leading-tight text-gray-900">Saved Addresses</h1>
+                        <h1 className="text-[18.5px] font-bold leading-tight text-gray-900">Saved Addresses</h1>
                         <p className="text-xs text-gray-500">
                             {addresses.length > 0 ? `${addresses.length} saved for pickup & delivery` : 'For fabric pickup & delivery'}
                         </p>
@@ -162,7 +162,7 @@ const AddressPage = () => {
                                 </button>
                             </div>
 
-                            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-gray-500">Save as</span>
+                            <span className="mb-1.5 block text-[12.5px] font-semibold uppercase tracking-wider text-gray-500">Save as</span>
                             <div className="mb-5 grid grid-cols-3 gap-2">
                                 {TYPES.map(({ id, icon: Icon }) => {
                                     const active = formData.type === id;
@@ -262,7 +262,7 @@ const AddressPage = () => {
                                                     <div className="flex flex-wrap items-center gap-2">
                                                         <h3 className="text-sm font-bold text-gray-900">{addr.type || 'Address'}</h3>
                                                         {addr.isDefault && (
-                                                            <span className="inline-flex items-center gap-1 rounded-full bg-[#843D9B]/10 px-2 py-0.5 text-[10px] font-semibold text-[#843D9B]">
+                                                            <span className="inline-flex items-center gap-1 rounded-full bg-[#843D9B]/10 px-2 py-0.5 text-[11.5px] font-semibold text-[#843D9B]">
                                                                 <CheckCircle2 size={11} /> Default
                                                             </span>
                                                         )}
@@ -270,13 +270,13 @@ const AddressPage = () => {
                                                     {addr.receiverName && (
                                                         <p className="mt-1.5 text-sm font-semibold text-gray-800">{addr.receiverName}</p>
                                                     )}
-                                                    <p className="mt-0.5 break-words text-[13px] leading-relaxed text-gray-600">
+                                                    <p className="mt-0.5 break-words text-[14.5px] leading-relaxed text-gray-600">
                                                         {addr.street}
                                                         {cityLine && <><br />{cityLine}</>}
                                                         {addr.zipCode && ` - ${addr.zipCode}`}
                                                     </p>
                                                     {addr.phone && (
-                                                        <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-gray-600">
+                                                        <p className="mt-1.5 flex items-center gap-1.5 text-[14.5px] text-gray-600">
                                                             <Phone size={13} className="text-gray-400" /> {addr.phone}
                                                         </p>
                                                     )}

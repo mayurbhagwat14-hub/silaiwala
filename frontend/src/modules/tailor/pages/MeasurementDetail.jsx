@@ -137,7 +137,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                         <button onClick={() => navigate('/partner/measurements')} className="p-2 bg-white rounded-xl border border-gray-100 text-gray-600 shadow-sm hover:text-[#843D9B] transition-all">
                             <ArrowLeft size={16} strokeWidth={2.5} />
                         </button>
-                        <span className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Back to Profiles</span>
+                        <span className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest">Back to Profiles</span>
                     </div>
                 )}
 
@@ -149,10 +149,10 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                         </div>
                         <div className="min-w-0">
                             <h3 className="text-sm font-bold text-gray-900 leading-tight truncate">{finalProfile.name}</h3>
-                            <p className="text-[11px] font-medium text-gray-500 mt-0.5 truncate">ID: {finalProfile.clientId}</p>
+                            <p className="text-[12.5px] font-medium text-gray-500 mt-0.5 truncate">ID: {finalProfile.clientId}</p>
                             <div className="flex gap-1 mt-1.5">
                                 {finalProfile.tags.map((tag, idx) => (
-                                    <span key={idx} className={`text-[9px] font-semibold uppercase px-2 py-0.5 rounded-full ${idx === 1 ? 'bg-[#F5EDFA] text-[#843D9B]' : 'bg-blue-50 text-blue-600'}`}>
+                                    <span key={idx} className={`text-[10.5px] font-semibold uppercase px-2 py-0.5 rounded-full ${idx === 1 ? 'bg-[#F5EDFA] text-[#843D9B]' : 'bg-blue-50 text-blue-600'}`}>
                                         {tag}
                                     </span>
                                 ))}
@@ -193,7 +193,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-15">
                         <Ruler size={56} color="white" />
                     </div>
-                    <p className="text-[11px] text-white/75 font-semibold tracking-wide uppercase">{featuredMetric.label}</p>
+                    <p className="text-[12.5px] text-white/75 font-semibold tracking-wide uppercase">{featuredMetric.label}</p>
                     <p className="text-3xl font-bold tracking-tight leading-none mt-1.5">
                         {featuredMetric.value} <span className="text-sm font-medium opacity-80">inch</span>
                     </p>
@@ -203,7 +203,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                 <div className="grid grid-cols-2 gap-2">
                     {gridMetrics.map((m, idx) => (
                         <div key={idx} className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">{m.label}</p>
+                            <p className="text-[11.5px] font-semibold text-gray-500 uppercase tracking-wide">{m.label}</p>
                             {isEditing ? (
                                 <input
                                     type="number"
@@ -214,7 +214,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                                 />
                             ) : (
                                 <p className="text-base font-bold text-gray-900 mt-1 leading-none">
-                                    {m.value} <span className="text-[10px] font-medium text-gray-400">in</span>
+                                    {m.value} <span className="text-[11.5px] font-medium text-gray-400">in</span>
                                 </p>
                             )}
                         </div>
@@ -229,7 +229,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                                 <div className="w-7 h-7 bg-[#F5EDFA] rounded-lg flex items-center justify-center text-[#843D9B]">
                                     <Ruler size={14} />
                                 </div>
-                                <span className="text-[13px] font-medium text-gray-700">{m.label}</span>
+                                <span className="text-[14.5px] font-medium text-gray-700">{m.label}</span>
                             </div>
                             {isEditing ? (
                                 <input
@@ -248,12 +248,12 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
 
                 {/* Notes and Images */}
                 <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                    <h4 className="text-[11px] font-semibold text-gray-500 mb-1 uppercase tracking-wide">Executive Notes</h4>
-                    <p className="text-[13px] text-gray-700">{finalProfile.notes}</p>
+                    <h4 className="text-[12.5px] font-semibold text-gray-500 mb-1 uppercase tracking-wide">Executive Notes</h4>
+                    <p className="text-[14.5px] text-gray-700">{finalProfile.notes}</p>
                     
                     {finalProfile.pdfUrl && (
                         <div className="mt-4">
-                            <h4 className="text-[11px] font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Measurement Report (PDF)</h4>
+                            <h4 className="text-[12.5px] font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Measurement Report (PDF)</h4>
                             <a href={finalProfile.pdfUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-2.5 border border-[#E5D3F0] rounded-xl bg-white hover:bg-[#F5EDFA] transition-colors">
                                 <div className="flex items-center space-x-3 overflow-hidden">
                                     <div className="p-2 bg-[#F5EDFA] rounded-lg text-[#843D9B]">
@@ -267,7 +267,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
 
                     {finalProfile.images && finalProfile.images.length > 0 && (
                         <div className="mt-4">
-                            <h4 className="text-[11px] font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Reference Images</h4>
+                            <h4 className="text-[12.5px] font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">Reference Images</h4>
                             <div className="flex gap-2 overflow-x-auto pb-2">
                                 {finalProfile.images.map((img, idx) => (
                                     <img key={idx} src={img} alt={`Ref ${idx}`} className="h-20 w-20 object-cover rounded-lg border border-gray-200 shrink-0" />
@@ -304,7 +304,7 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                 {/* Footer Banner */}
                 <div className="bg-blue-50 text-blue-700 p-3 rounded-xl flex items-start gap-2.5 border border-blue-100">
                     <Info size={16} className="shrink-0 mt-0.5" />
-                    <p className="text-[11px] font-medium leading-relaxed">
+                    <p className="text-[12.5px] font-medium leading-relaxed">
                         Measurements were last updated on {finalProfile.updatedAt ? new Date(finalProfile.updatedAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' }) : new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })} by Measurement Executive {finalProfile.executive ? finalProfile.executive.name : 'Unknown'}.
                     </p>
                 </div>

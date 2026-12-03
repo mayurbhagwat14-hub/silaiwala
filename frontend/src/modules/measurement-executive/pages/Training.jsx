@@ -62,8 +62,8 @@ const TrainingRow = ({ item, onOpen }) => {
             <div className="h-[62px] w-[86px] shrink-0 overflow-hidden rounded-xl bg-[#F5EEF9]">
                 <Thumb item={item} onDuration={(d) => setDuration(fmtDuration(d))} />
             </div>
-            <p className="min-w-0 flex-1 text-[13.5px] font-semibold leading-snug line-clamp-2">{item.title}</p>
-            <span className="flex shrink-0 items-center gap-1 pr-1 text-[12px] font-semibold text-[#6A2A8C]">
+            <p className="min-w-0 flex-1 text-[15px] font-semibold leading-snug line-clamp-2">{item.title}</p>
+            <span className="flex shrink-0 items-center gap-1 pr-1 text-[13.5px] font-semibold text-[#6A2A8C]">
                 {isVideo ? <Play size={13} fill="currentColor" /> : <BookOpen size={14} />}
                 {isVideo ? duration || 'Watch' : 'Read'}
             </span>
@@ -127,7 +127,7 @@ const Training = () => {
                         )}
                     </div>
                 ) : active ? (
-                    <p className="whitespace-pre-line text-[13.5px] leading-relaxed text-[#4B3A57]">{stripHtml(active.content)}</p>
+                    <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#4B3A57]">{stripHtml(active.content)}</p>
                 ) : null}
             </Sheet>
         </Screen>

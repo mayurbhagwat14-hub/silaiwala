@@ -56,7 +56,7 @@ export const CustomToastCard = ({ t }) => {
 
       {/* Content text */}
       <div className="flex-1 min-w-0 pr-1">
-        <h4 className="font-bold text-sm sm:text-[15px] text-[#0F172A] tracking-tight leading-snug">
+        <h4 className="font-bold text-sm sm:text-[16.5px] text-[#0F172A] tracking-tight leading-snug">
           {title}
         </h4>
         {body ? (

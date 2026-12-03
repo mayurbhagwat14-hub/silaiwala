@@ -179,7 +179,7 @@ const AuthLayout = () => {
                                 {config.headings?.[currentImage]}
                             </motion.h1>
                         </AnimatePresence>
-                        <p className="text-white/80 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mt-1 drop-shadow-md">
+                        <p className="text-white/80 text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.2em] mt-1 drop-shadow-md">
                             {config.subheading}
                         </p>
                     </div>

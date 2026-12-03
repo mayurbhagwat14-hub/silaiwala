@@ -34,7 +34,7 @@ export const PageHeader = ({ title, onBack, right = null, backTo }) => {
             >
                 <ArrowLeft size={21} strokeWidth={2.2} />
             </button>
-            <h1 className="min-w-0 flex-1 truncate text-[17px] font-bold tracking-tight text-[#1E1529]">{title}</h1>
+            <h1 className="min-w-0 flex-1 truncate text-[18.5px] font-bold tracking-tight text-[#1E1529]">{title}</h1>
             {right}
         </header>
     );
@@ -79,7 +79,7 @@ export const Pill = ({ children, tone = 'purple', className = '' }) => {
         gray: 'bg-gray-100 text-gray-600',
     };
     return (
-        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${tones[tone] || tones.purple} ${className}`}>
+        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12.5px] font-semibold ${tones[tone] || tones.purple} ${className}`}>
             {children}
         </span>
     );
@@ -90,7 +90,7 @@ export const PrimaryButton = ({ children, loading = false, className = '', icon:
         type="button"
         {...props}
         disabled={props.disabled || loading}
-        className={`flex w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] px-5 py-3.5 text-[14px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(106,42,140,0.7)] transition-all hover:bg-[#55206F] active:scale-[0.99] disabled:opacity-50 disabled:shadow-none ${className}`}
+        className={`flex w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] px-5 py-3.5 text-[15.5px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(106,42,140,0.7)] transition-all hover:bg-[#55206F] active:scale-[0.99] disabled:opacity-50 disabled:shadow-none ${className}`}
     >
         {loading ? <Loader2 size={17} className="animate-spin" /> : Icon ? <Icon size={17} strokeWidth={2.2} /> : null}
         {children}
@@ -102,7 +102,7 @@ export const OutlineButton = ({ children, loading = false, className = '', icon:
         type="button"
         {...props}
         disabled={props.disabled || loading}
-        className={`flex w-full items-center justify-center gap-2 rounded-xl border border-[#D9C4E6] bg-white px-5 py-3 text-[14px] font-semibold text-[#6A2A8C] transition-all hover:bg-[#F5EEF9] active:scale-[0.99] disabled:opacity-50 ${className}`}
+        className={`flex w-full items-center justify-center gap-2 rounded-xl border border-[#D9C4E6] bg-white px-5 py-3 text-[15.5px] font-semibold text-[#6A2A8C] transition-all hover:bg-[#F5EEF9] active:scale-[0.99] disabled:opacity-50 ${className}`}
     >
         {loading ? <Loader2 size={17} className="animate-spin" /> : Icon ? <Icon size={17} strokeWidth={2.2} /> : null}
         {children}
@@ -119,7 +119,7 @@ export const SegmentTabs = ({ tabs, value, onChange, className = '' }) => (
                     key={t.id}
                     type="button"
                     onClick={() => onChange(t.id)}
-                    className={`flex-1 whitespace-nowrap rounded-lg px-2 py-2 text-[12.5px] font-semibold transition-all ${active ? 'bg-[#6A2A8C] text-white shadow-sm' : 'text-[#4B3A57] hover:bg-white/70'}`}
+                    className={`flex-1 whitespace-nowrap rounded-lg px-2 py-2 text-[14px] font-semibold transition-all ${active ? 'bg-[#6A2A8C] text-white shadow-sm' : 'text-[#4B3A57] hover:bg-white/70'}`}
                 >
                     {t.label}
                 </button>
@@ -215,8 +215,8 @@ export const Sheet = ({ open, onClose, title, subtitle, icon: Icon, children, fo
                                     </span>
                                 )}
                                 <div className="min-w-0 flex-1">
-                                    <h3 className="truncate text-[17px] font-bold leading-tight text-[#1E1529]">{title}</h3>
-                                    {subtitle && <p className="mt-0.5 text-[12.5px] leading-snug text-gray-500">{subtitle}</p>}
+                                    <h3 className="truncate text-[18.5px] font-bold leading-tight text-[#1E1529]">{title}</h3>
+                                    {subtitle && <p className="mt-0.5 text-[14px] leading-snug text-gray-500">{subtitle}</p>}
                                 </div>
                                 <button
                                     type="button"
@@ -248,26 +248,26 @@ export const Sheet = ({ open, onClose, title, subtitle, icon: Icon, children, fo
 /** Form row: label, control, then hint or error underneath */
 export const Field = ({ label, error, hint, optional = false, children }) => (
     <label className="block">
-        <span className="mb-1.5 flex items-baseline gap-1.5 text-[13px] font-semibold text-[#2E2238]">
+        <span className="mb-1.5 flex items-baseline gap-1.5 text-[14.5px] font-semibold text-[#2E2238]">
             {label}
-            {optional && <span className="text-[11.5px] font-normal text-gray-400">Optional</span>}
+            {optional && <span className="text-[13px] font-normal text-gray-400">Optional</span>}
         </span>
         {children}
         {error ? (
-            <span className="mt-1.5 block text-[11.5px] font-medium text-rose-500">{error}</span>
+            <span className="mt-1.5 block text-[13px] font-medium text-rose-500">{error}</span>
         ) : hint ? (
-            <span className="mt-1.5 block text-[11.5px] text-gray-400">{hint}</span>
+            <span className="mt-1.5 block text-[13px] text-gray-400">{hint}</span>
         ) : null}
     </label>
 );
 
 /** Filled, app-style text field */
 export const inputClass =
-    'h-[50px] w-full rounded-2xl border border-transparent bg-[#F6F2F9] px-4 text-[15px] font-medium text-[#1E1529] placeholder:font-normal placeholder:text-[#A79BB2] outline-none transition-all focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10';
+    'h-[50px] w-full rounded-2xl border border-transparent bg-[#F6F2F9] px-4 text-[16.5px] font-medium text-[#1E1529] placeholder:font-normal placeholder:text-[#A79BB2] outline-none transition-all focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10';
 
 /** Same look as inputClass for multi-line fields */
 export const textareaClass =
-    'w-full resize-none rounded-2xl border border-transparent bg-[#F6F2F9] px-4 py-3 text-[15px] font-medium text-[#1E1529] placeholder:font-normal placeholder:text-[#A79BB2] outline-none transition-all focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10';
+    'w-full resize-none rounded-2xl border border-transparent bg-[#F6F2F9] px-4 py-3 text-[16.5px] font-medium text-[#1E1529] placeholder:font-normal placeholder:text-[#A79BB2] outline-none transition-all focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10';
 
 /** iOS-style on/off switch */
 export const Toggle = ({ checked, onChange, disabled = false, label }) => (
@@ -297,8 +297,8 @@ export const MenuRow = ({ icon: Icon, title, subtitle, right, onClick, danger = 
             </span>
         )}
         <span className="min-w-0 flex-1">
-            <span className={`block text-[14px] font-semibold ${danger ? 'text-rose-600' : 'text-[#1E1529]'}`}>{title}</span>
-            {subtitle && <span className="block truncate text-[12px] text-gray-500">{subtitle}</span>}
+            <span className={`block text-[15.5px] font-semibold ${danger ? 'text-rose-600' : 'text-[#1E1529]'}`}>{title}</span>
+            {subtitle && <span className="block truncate text-[13.5px] text-gray-500">{subtitle}</span>}
         </span>
         {right}
         {chevron && (

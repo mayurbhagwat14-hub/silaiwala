@@ -191,7 +191,7 @@ const CustomerMembership = () => {
                     </button>
                     <div>
                         <h1 className="text-sm font-black uppercase tracking-wider text-gray-900">Membership</h1>
-                        <p className="text-[10px] text-gray-500 font-semibold">Sewzella Club</p>
+                        <p className="text-[11.5px] text-gray-500 font-semibold">Sewzella Club</p>
                     </div>
                 </div>
                 <div className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto my-auto">
@@ -223,12 +223,12 @@ const CustomerMembership = () => {
                     </button>
                     <div>
                         <h1 className="text-sm font-black uppercase tracking-wider text-gray-900">Sewzella Club</h1>
-                        <p className="text-[10px] text-gray-500 font-semibold">VIP Privileges & Savings</p>
+                        <p className="text-[11.5px] text-gray-500 font-semibold">VIP Privileges & Savings</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-1.5 px-3 py-1 bg-purple-50 border border-purple-200 rounded-full">
                     <Coins size={14} className="text-[#843D9B]" />
-                    <span className="text-[11px] font-black text-[#843D9B]">{points} pts</span>
+                    <span className="text-[12.5px] font-black text-[#843D9B]">{points} pts</span>
                 </div>
             </div>
 
@@ -244,14 +244,14 @@ const CustomerMembership = () => {
                                         <Crown size={20} />
                                     </span>
                                     <div>
-                                        <span className="text-[9px] font-black uppercase tracking-widest text-amber-300 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-300/30">
+                                        <span className="text-[10.5px] font-black uppercase tracking-widest text-amber-300 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-300/30">
                                             ACTIVE MEMBERSHIP
                                         </span>
                                         <h2 className="text-xl font-black mt-0.5 tracking-tight">{activePlan.name}</h2>
                                     </div>
                                 </div>
                                 <div className="text-right">
-                                    <span className="inline-block px-2.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-[11px] font-black">
+                                    <span className="inline-block px-2.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-[12.5px] font-black">
                                         {daysRemaining} {daysRemaining === 1 ? 'day' : 'days'} left
                                     </span>
                                 </div>
@@ -260,22 +260,22 @@ const CustomerMembership = () => {
                             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10 grid grid-cols-3 gap-2 text-center my-3">
                                 <div className="p-1">
                                     <Truck size={16} className="mx-auto text-amber-300 mb-1" />
-                                    <p className="text-[9px] font-bold text-gray-200 uppercase tracking-tight">Delivery</p>
-                                    <p className="text-[11px] font-black">{activePlan.freeDelivery ? 'FREE' : 'Standard'}</p>
+                                    <p className="text-[10.5px] font-bold text-gray-200 uppercase tracking-tight">Delivery</p>
+                                    <p className="text-[12.5px] font-black">{activePlan.freeDelivery ? 'FREE' : 'Standard'}</p>
                                 </div>
                                 <div className="p-1 border-x border-white/10">
                                     <Percent size={16} className="mx-auto text-amber-300 mb-1" />
-                                    <p className="text-[9px] font-bold text-gray-200 uppercase tracking-tight">Discount</p>
-                                    <p className="text-[11px] font-black">{activePlan.discountPercentage ? `${activePlan.discountPercentage}% OFF` : 'Standard'}</p>
+                                    <p className="text-[10.5px] font-bold text-gray-200 uppercase tracking-tight">Discount</p>
+                                    <p className="text-[12.5px] font-black">{activePlan.discountPercentage ? `${activePlan.discountPercentage}% OFF` : 'Standard'}</p>
                                 </div>
                                 <div className="p-1">
                                     <Zap size={16} className="mx-auto text-amber-300 mb-1" />
-                                    <p className="text-[9px] font-bold text-gray-200 uppercase tracking-tight">Support</p>
-                                    <p className="text-[11px] font-black">{activePlan.prioritySupport ? 'Priority VIP' : 'Normal'}</p>
+                                    <p className="text-[10.5px] font-bold text-gray-200 uppercase tracking-tight">Support</p>
+                                    <p className="text-[12.5px] font-black">{activePlan.prioritySupport ? 'Priority VIP' : 'Normal'}</p>
                                 </div>
                             </div>
 
-                            <p className="text-[10px] text-gray-300 font-medium flex items-center justify-between pt-1">
+                            <p className="text-[11.5px] text-gray-300 font-medium flex items-center justify-between pt-1">
                                 <span>Expires: {new Date(membership.planExpiryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                                 <span className="text-emerald-300 font-bold">● Active & Protected</span>
                             </p>
@@ -286,7 +286,7 @@ const CustomerMembership = () => {
                     <div className="bg-gradient-to-r from-[#6b2a80] to-[#843D9B] text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
                         <div className="flex items-start justify-between relative z-10">
                             <div>
-                                <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-2">
+                                <span className="inline-flex items-center gap-1 text-[11.5px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-2">
                                     <Sparkles size={11} /> Exclusive Club
                                 </span>
                                 <h2 className="text-xl font-black tracking-tight leading-snug">Sewzella VIP Membership</h2>
@@ -308,13 +308,13 @@ const CustomerMembership = () => {
                             <Coins size={22} />
                         </div>
                         <div>
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Loyalty Points Available</p>
+                            <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Loyalty Points Available</p>
                             <h3 className="text-lg font-black text-gray-900">{points} Points</h3>
                         </div>
                     </div>
                     <button
                         onClick={() => navigate('/user/rewards')}
-                        className="text-[11px] font-black text-[#843D9B] hover:underline flex items-center gap-0.5"
+                        className="text-[12.5px] font-black text-[#843D9B] hover:underline flex items-center gap-0.5"
                     >
                         History <ChevronRight size={14} />
                     </button>
@@ -352,7 +352,7 @@ const CustomerMembership = () => {
                                     }`}
                                 >
                                     {plan.isPopular && (
-                                        <span className="absolute -top-3 right-6 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
+                                        <span className="absolute -top-3 right-6 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10.5px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
                                             Most Popular
                                         </span>
                                     )}
@@ -363,20 +363,20 @@ const CustomerMembership = () => {
                                             <div className="flex items-center gap-2">
                                                 <h3 className="text-base font-black text-gray-900">{plan.name}</h3>
                                                 {isCurrent && (
-                                                    <span className="text-[9px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                                    <span className="text-[10.5px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
                                                         Current Plan
                                                     </span>
                                                 )}
                                             </div>
                                             {plan.description && (
-                                                <p className="text-[11px] text-gray-500 font-medium mt-0.5">{plan.description}</p>
+                                                <p className="text-[12.5px] text-gray-500 font-medium mt-0.5">{plan.description}</p>
                                             )}
                                         </div>
                                         <div className="text-right shrink-0">
                                             <div className="text-lg font-black text-[#843D9B]">
                                                 ₹{plan.price || 0}
                                             </div>
-                                            <span className="text-[10px] font-bold text-gray-400">
+                                            <span className="text-[11.5px] font-bold text-gray-400">
                                                 {plan.durationDays || 30} days
                                             </span>
                                         </div>
@@ -385,17 +385,17 @@ const CustomerMembership = () => {
                                     {/* Highlights Badge Bar */}
                                     <div className="flex flex-wrap gap-1.5 mb-3.5">
                                         {plan.freeDelivery && (
-                                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/60 rounded-lg">
+                                            <span className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/60 rounded-lg">
                                                 <Truck size={12} /> Free Delivery
                                             </span>
                                         )}
                                         {plan.discountPercentage > 0 && (
-                                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-purple-50 text-[#843D9B] border border-purple-200/60 rounded-lg">
+                                            <span className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 bg-purple-50 text-[#843D9B] border border-purple-200/60 rounded-lg">
                                                 <Percent size={12} /> {plan.discountPercentage}% Stitching Off
                                             </span>
                                         )}
                                         {plan.prioritySupport && (
-                                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200/60 rounded-lg">
+                                            <span className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200/60 rounded-lg">
                                                 <Zap size={12} /> Priority Support
                                             </span>
                                         )}
@@ -405,7 +405,7 @@ const CustomerMembership = () => {
                                     {plan.features?.length > 0 && (
                                         <div className="bg-gray-50/80 rounded-2xl p-3 mb-4 space-y-1.5 border border-gray-100">
                                             {plan.features.map((feat, idx) => (
-                                                <div key={idx} className="flex items-center gap-2 text-[11px] font-semibold text-gray-700">
+                                                <div key={idx} className="flex items-center gap-2 text-[12.5px] font-semibold text-gray-700">
                                                     <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
                                                     <span>{feat}</span>
                                                 </div>
@@ -472,7 +472,7 @@ const CustomerMembership = () => {
                 )}
 
                 {/* Assurance Footer */}
-                <div className="pt-4 pb-8 text-center text-gray-400 text-[10px] space-y-1">
+                <div className="pt-4 pb-8 text-center text-gray-400 text-[11.5px] space-y-1">
                     <p className="flex items-center justify-center gap-1 font-bold">
                         <ShieldCheck size={13} className="text-[#843D9B]" /> 100% Satisfaction Guaranteed with Sewzella VIP Protection
                     </p>

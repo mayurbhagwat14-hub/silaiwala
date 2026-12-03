@@ -118,7 +118,7 @@ const ExecutiveMeasurementGuideModal = ({ isOpen, onClose }) => {
                             <h3 className="text-sm font-black text-gray-900 leading-tight">
                                 {videoData?.title || "How to Measure Body Guide"}
                             </h3>
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                            <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">
                                 Standard Executive Training
                             </p>
                         </div>
@@ -143,7 +143,7 @@ const ExecutiveMeasurementGuideModal = ({ isOpen, onClose }) => {
                             <div className="p-6 text-center text-slate-400 space-y-2">
                                 <AlertCircle size={28} className="mx-auto text-slate-500" />
                                 <p className="text-xs font-semibold">No measurement guide video uploaded yet.</p>
-                                <p className="text-[10px] text-slate-500">The admin will upload the training video in CMS.</p>
+                                <p className="text-[11.5px] text-slate-500">The admin will upload the training video in CMS.</p>
                             </div>
                         ) : youtubeEmbed ? (
                             <iframe
@@ -193,7 +193,7 @@ const ExecutiveMeasurementGuideModal = ({ isOpen, onClose }) => {
                             <Sparkles size={14} />
                             <span>Executive Guidelines for Accurate Fit</span>
                         </div>
-                        <ul className="text-[11px] text-gray-600 space-y-1.5 pl-1">
+                        <ul className="text-[12.5px] text-gray-600 space-y-1.5 pl-1">
                             <li className="flex items-start gap-2">
                                 <CheckCircle2 size={13} className="text-emerald-500 shrink-0 mt-0.5" />
                                 <span>Always keep the measuring tape horizontal and snug, not pulled too tight.</span>
@@ -212,12 +212,12 @@ const ExecutiveMeasurementGuideModal = ({ isOpen, onClose }) => {
 
                 {/* Footer */}
                 <div className="p-3 bg-white border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 px-5">
-                    <span className="text-[10px] text-gray-400 font-medium">
+                    <span className="text-[11.5px] text-gray-400 font-medium">
                         Changes made in Admin CMS update here automatically
                     </span>
                     <button
                         onClick={onClose}
-                        className="bg-[#843D9B] text-white text-[11px] font-black uppercase tracking-wider px-5 py-2 rounded-xl hover:bg-[#6B2F7E] transition-all cursor-pointer shadow-md shadow-[#843D9B]/20"
+                        className="bg-[#843D9B] text-white text-[12.5px] font-black uppercase tracking-wider px-5 py-2 rounded-xl hover:bg-[#6B2F7E] transition-all cursor-pointer shadow-md shadow-[#843D9B]/20"
                     >
                         Got It
                     </button>

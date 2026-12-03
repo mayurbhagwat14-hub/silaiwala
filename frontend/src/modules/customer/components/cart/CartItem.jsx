@@ -26,17 +26,17 @@ const CartItem = ({ item, onUpdateQuantity, onRemove }) => {
                         </button>
                     </div>
                     {item.isAlteration ? (
-                        <div className="text-[10px] text-gray-500 mt-1 line-clamp-2 italic">
+                        <div className="text-[11.5px] text-gray-500 mt-1 line-clamp-2 italic">
                             {item.config?.alterationDescription}
                         </div>
                     ) : (
                         <div className="flex items-center gap-2 mt-1">
-                            <span className="text-[10px] font-bold bg-gray-100 px-2 py-0.5 rounded text-gray-600 uppercase">
+                            <span className="text-[11.5px] font-bold bg-gray-100 px-2 py-0.5 rounded text-gray-600 uppercase">
                                 Size: {item.selectedSize}
                             </span>
                             <div className="flex items-center gap-1">
                                 <span className="w-3 h-3 rounded-full border border-gray-200 shadow-sm" style={{ backgroundColor: item.selectedColor === 'Teal Green' ? '#1e3932' : item.selectedColor === 'Ruby Red' ? '#e11d48' : item.selectedColor === 'Mustard' ? '#facc15' : item.selectedColor }}></span>
-                                <span className="text-[10px] text-gray-500">{item.selectedColor}</span>
+                                <span className="text-[11.5px] text-gray-500">{item.selectedColor}</span>
                             </div>
                         </div>
                     )}
@@ -65,7 +65,7 @@ const CartItem = ({ item, onUpdateQuantity, onRemove }) => {
                             </button>
                         </div>
                     ) : (
-                        <div className="text-[10px] font-bold text-[#843D9B] bg-indigo-50 px-2 py-1 rounded">
+                        <div className="text-[11.5px] font-bold text-[#843D9B] bg-indigo-50 px-2 py-1 rounded">
                             Qty: 1
                         </div>
                     )}

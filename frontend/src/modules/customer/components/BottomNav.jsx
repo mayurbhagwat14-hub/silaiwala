@@ -64,7 +64,7 @@ const BottomNav = () => {
                                 className={active ? 'fill-[#5A1A78]/15 text-[#5A1A78]' : 'text-[#2A1F33]'}
                             />
                             <span
-                                className={`max-w-full truncate px-0.5 text-[10px] leading-none sm:text-[11px] ${
+                                className={`max-w-full truncate px-0.5 text-[11.5px] leading-none sm:text-[12.5px] ${
                                     active ? 'font-semibold text-[#5A1A78]' : 'font-medium text-[#2A1F33]'
                                 }`}
                             >

@@ -275,7 +275,7 @@ const TailorEarnings = () => {
                                 <ArrowUpRight size={200} color="white" />
                             </div>
                             <div className="relative z-10">
-                                <p className="text-[11px] text-white/70 font-semibold uppercase tracking-wider mb-2">
+                                <p className="text-[12.5px] text-white/70 font-semibold uppercase tracking-wider mb-2">
                                     Total Wallet Balance
                                 </p>
                                 <div className="flex items-baseline gap-1.5 mb-4 md:mb-6">
@@ -287,7 +287,7 @@ const TailorEarnings = () => {
                                 <div className="flex items-center justify-between gap-3">
                                     <div className="flex items-center gap-1.5 bg-white/15 px-2.5 py-1.5 rounded-full border border-white/20">
                                         <ArrowUpRight size={13} className="text-emerald-200" strokeWidth={3} />
-                                        <span className="text-[11px] font-semibold text-emerald-100">+12.5%</span>
+                                        <span className="text-[12.5px] font-semibold text-emerald-100">+12.5%</span>
                                     </div>
                                     <button 
                                         onClick={() => setShowWithdrawModal(true)}
@@ -348,7 +348,7 @@ const TailorEarnings = () => {
                             <div className="px-4 py-4 md:p-6 border-b border-gray-100 flex items-center justify-between">
                                 <div>
                                     <h3 className="text-lg font-bold text-gray-900 tracking-tight">Activity Log</h3>
-                                    <p className="text-[11px] text-gray-400 font-medium mt-0.5">Real-time transaction history</p>
+                                    <p className="text-[12.5px] text-gray-400 font-medium mt-0.5">Real-time transaction history</p>
                                 </div>
                                 {transactions.length > 15 && (
                                     <button 
@@ -385,11 +385,11 @@ const TailorEarnings = () => {
                                                     ) : (item.id.startsWith('AL') ? `Order #${item.id}` : item.id)}
                                                 </p>
                                                 <div className="flex items-center gap-2 mt-1">
-                                                    <p className="text-[11px] text-gray-400 font-medium">
+                                                    <p className="text-[12.5px] text-gray-400 font-medium">
                                                         {item.createdAt ? formatTime(item.createdAt) : item.time}
                                                     </p>
                                                     {item.withdrawalRequest?.proofOfPayment && (
-                                                        <a href={item.withdrawalRequest.proofOfPayment} target="_blank" rel="noreferrer" className="text-[9px] font-black text-[#843D9B] bg-[#843D9B]/10 px-1.5 py-0.5 rounded hover:bg-[#843D9B]/20 transition-colors flex items-center gap-1">
+                                                        <a href={item.withdrawalRequest.proofOfPayment} target="_blank" rel="noreferrer" className="text-[10.5px] font-black text-[#843D9B] bg-[#843D9B]/10 px-1.5 py-0.5 rounded hover:bg-[#843D9B]/20 transition-colors flex items-center gap-1">
                                                             <ArrowUpRight size={10} /> Receipt
                                                         </a>
                                                     )}
@@ -399,7 +399,7 @@ const TailorEarnings = () => {
                                                 <p className={`text-sm font-bold ${isCredit ? 'text-emerald-600' : 'text-rose-500'}`}>
                                                     {isCredit ? '+' : '-'}₹{(item.amount || 0).toLocaleString('en-IN')}
                                                 </p>
-                                                <span className={`text-[9px] font-semibold uppercase px-2 py-0.5 rounded-full tracking-wide ${item.badgeColor || getBadgeStyle(getBadgeLabel(item))}`}>
+                                                <span className={`text-[10.5px] font-semibold uppercase px-2 py-0.5 rounded-full tracking-wide ${item.badgeColor || getBadgeStyle(getBadgeLabel(item))}`}>
                                                     {item.badge || getBadgeLabel(item)}
                                                 </span>
                                             </div>
@@ -445,13 +445,13 @@ const TailorEarnings = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight leading-tight">Withdraw Funds</h3>
-                                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Directly to UPI</p>
+                                    <p className="text-[11.5px] font-black text-slate-400 uppercase tracking-widest mt-1">Directly to UPI</p>
                                 </div>
                             </div>
 
                             <form onSubmit={handleWithdrawRequest} className="space-y-6">
                                 <div>
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 block">Amount (₹)</label>
+                                    <label className="text-[11.5px] font-black text-slate-400 uppercase tracking-widest mb-2 block">Amount (₹)</label>
                                     <input
                                         type="number"
                                         value={withdrawAmount}
@@ -463,11 +463,11 @@ const TailorEarnings = () => {
                                         disabled={isSubmitting}
                                     />
                                     <div className="flex items-center justify-between mt-2 px-2">
-                                        <p className="text-[10px] font-bold text-slate-500">Available: ₹{stats.balance?.toLocaleString()}</p>
+                                        <p className="text-[11.5px] font-bold text-slate-500">Available: ₹{stats.balance?.toLocaleString()}</p>
                                         <button
                                             type="button"
                                             onClick={() => setWithdrawAmount(stats.balance)}
-                                            className="text-[10px] font-black text-[#843D9B] uppercase tracking-widest"
+                                            className="text-[11.5px] font-black text-[#843D9B] uppercase tracking-widest"
                                         >
                                             Max
                                         </button>
@@ -475,7 +475,7 @@ const TailorEarnings = () => {
                                 </div>
 
                                 <div>
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 block">UPI ID</label>
+                                    <label className="text-[11.5px] font-black text-slate-400 uppercase tracking-widest mb-2 block">UPI ID</label>
                                     <input
                                         type="text"
                                         value={upiId}

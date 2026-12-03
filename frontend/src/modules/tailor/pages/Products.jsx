@@ -466,7 +466,7 @@ const Products = () => {
             <div className="grid grid-cols-3 gap-2">
                 <button
                     onClick={() => { setActiveTab('samples'); setSearchQuery(''); }}
-                    className={`flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-xs font-bold rounded-xl transition-all duration-200 cursor-pointer min-w-0 ${
+                    className={`flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[12.5px] sm:text-xs font-bold rounded-xl transition-all duration-200 cursor-pointer min-w-0 ${
                         activeTab === 'samples' 
                             ? 'bg-[#843D9B] text-white shadow-md shadow-[#843D9B]/25 font-black' 
                             : 'bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50'
@@ -474,7 +474,7 @@ const Products = () => {
                 >
                     <Scissors size={14} className="shrink-0" /> 
                     <span className="truncate">Services</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black shrink-0 ${
+                    <span className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-black shrink-0 ${
                         activeTab === 'samples' ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-700'
                     }`}>
                         {offeredServicesCount}
@@ -483,7 +483,7 @@ const Products = () => {
 
                 <button
                     onClick={() => { setActiveTab('fabrics'); setSearchQuery(''); }}
-                    className={`flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-xs font-bold rounded-xl transition-all duration-200 cursor-pointer min-w-0 ${
+                    className={`flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[12.5px] sm:text-xs font-bold rounded-xl transition-all duration-200 cursor-pointer min-w-0 ${
                         activeTab === 'fabrics' 
                             ? 'bg-[#843D9B] text-white shadow-md shadow-[#843D9B]/25 font-black' 
                             : 'bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50'
@@ -491,7 +491,7 @@ const Products = () => {
                 >
                     <ShoppingBag size={14} className="shrink-0" /> 
                     <span className="truncate">Fabrics</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black shrink-0 ${
+                    <span className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-black shrink-0 ${
                         activeTab === 'fabrics' ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-700'
                     }`}>
                         {fabrics.length}
@@ -500,7 +500,7 @@ const Products = () => {
 
                 <button
                     onClick={() => { setActiveTab('garments'); setSearchQuery(''); }}
-                    className={`flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-xs font-bold rounded-xl transition-all duration-200 cursor-pointer min-w-0 ${
+                    className={`flex items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-3 px-1 sm:px-3 text-[12.5px] sm:text-xs font-bold rounded-xl transition-all duration-200 cursor-pointer min-w-0 ${
                         activeTab === 'garments' 
                             ? 'bg-[#843D9B] text-white shadow-md shadow-[#843D9B]/25 font-black' 
                             : 'bg-white border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-50'
@@ -508,7 +508,7 @@ const Products = () => {
                 >
                     <Package size={14} className="shrink-0" /> 
                     <span className="truncate">Garments</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black shrink-0 ${
+                    <span className={`text-[11.5px] px-1.5 py-0.5 rounded-full font-black shrink-0 ${
                         activeTab === 'garments' ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-700'
                     }`}>
                         {garments.length}
@@ -547,7 +547,7 @@ const Products = () => {
                             }`}
                         >
                             <span>Active in Shop</span>
-                            <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.2 rounded-full font-bold">
+                            <span className="bg-emerald-100 text-emerald-800 text-[11.5px] px-1.5 py-0.2 rounded-full font-bold">
                                 {activeServicesCount}
                             </span>
                         </button>
@@ -558,7 +558,7 @@ const Products = () => {
                             }`}
                         >
                             <span>Pending</span>
-                            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                            <span className={`text-[11.5px] px-1.5 py-0.2 rounded-full font-bold ${
                                 pendingServicesCount > 0 ? 'bg-amber-200 text-amber-900' : 'bg-gray-200 text-gray-600'
                             }`}>
                                 {pendingServicesCount}
@@ -632,28 +632,28 @@ const Products = () => {
                                             <div className="absolute top-2.5 left-2.5 z-10">
                                                 {isOffered ? (
                                                     isPending ? (
-                                                        <span className="inline-flex items-center gap-1 bg-amber-500/95 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md animate-pulse">
+                                                        <span className="inline-flex items-center gap-1 bg-amber-500/95 backdrop-blur-md text-white text-[11.5px] font-black px-2.5 py-1 rounded-full shadow-md animate-pulse">
                                                             <Clock size={12} strokeWidth={2.5} />
                                                             Pending Approval
                                                         </span>
                                                     ) : isRejected ? (
-                                                        <span className="inline-flex items-center gap-1 bg-red-600/95 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md">
+                                                        <span className="inline-flex items-center gap-1 bg-red-600/95 backdrop-blur-md text-white text-[11.5px] font-black px-2.5 py-1 rounded-full shadow-md">
                                                             <X size={12} strokeWidth={2.5} />
                                                             Rejected
                                                         </span>
                                                     ) : isActive ? (
-                                                        <span className="inline-flex items-center gap-1 bg-emerald-600/95 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md">
+                                                        <span className="inline-flex items-center gap-1 bg-emerald-600/95 backdrop-blur-md text-white text-[11.5px] font-black px-2.5 py-1 rounded-full shadow-md">
                                                             <CheckCircle2 size={12} strokeWidth={3} />
                                                             Active in Shop
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1 bg-slate-700/95 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md">
+                                                        <span className="inline-flex items-center gap-1 bg-slate-700/95 backdrop-blur-md text-white text-[11.5px] font-black px-2.5 py-1 rounded-full shadow-md">
                                                             <PauseCircle size={12} strokeWidth={2.5} />
                                                             Paused
                                                         </span>
                                                     )
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md">
+                                                    <span className="inline-flex items-center gap-1 bg-slate-900/80 backdrop-blur-md text-white text-[11.5px] font-bold px-2.5 py-1 rounded-full shadow-md">
                                                         Not Offered
                                                     </span>
                                                 )}
@@ -671,11 +671,11 @@ const Products = () => {
                                         <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2 sm:space-y-3">
                                             <div>
                                                 <div className="flex items-center justify-between gap-2 mb-1">
-                                                    <span className="text-[9px] font-black text-[#843D9B] uppercase tracking-wider">
+                                                    <span className="text-[10.5px] font-black text-[#843D9B] uppercase tracking-wider">
                                                         {cat.gender ? `${cat.gender.toUpperCase()} WEAR` : 'CUSTOM STITCHING'}
                                                     </span>
                                                     {cat.styles && cat.styles.length > 0 && (
-                                                        <span className="text-[9px] font-bold text-gray-400">
+                                                        <span className="text-[10.5px] font-bold text-gray-400">
                                                             {cat.styles.length} Styles
                                                         </span>
                                                     )}
@@ -686,7 +686,7 @@ const Products = () => {
                                                 </h4>
 
                                                 {cat.description && (
-                                                    <p className="text-[11px] text-gray-500 font-medium line-clamp-2 mt-1 leading-relaxed">
+                                                    <p className="text-[12.5px] text-gray-500 font-medium line-clamp-2 mt-1 leading-relaxed">
                                                         {cat.description}
                                                     </p>
                                                 )}
@@ -694,24 +694,24 @@ const Products = () => {
 
                                             {/* Pending / Rejection Banner */}
                                             {isPending && (
-                                                <div className="bg-amber-50 border border-amber-200/90 rounded-xl p-2 text-[11px] text-amber-900 font-medium space-y-1">
+                                                <div className="bg-amber-50 border border-amber-200/90 rounded-xl p-2 text-[12.5px] text-amber-900 font-medium space-y-1">
                                                     <div className="flex items-center gap-1.5 font-bold text-amber-800">
                                                         <Clock size={13} className="text-amber-600 shrink-0" />
                                                         <span>Pending Admin Approval</span>
                                                     </div>
-                                                    <p className="text-[10px] text-amber-700 leading-snug">
+                                                    <p className="text-[11.5px] text-amber-700 leading-snug">
                                                         Admin is reviewing your price & turnaround. Once approved, it will be visible on customer app.
                                                     </p>
                                                 </div>
                                             )}
 
                                             {isRejected && (
-                                                <div className="bg-red-50 border border-red-200 rounded-xl p-2 text-[11px] text-red-900 font-medium space-y-1">
+                                                <div className="bg-red-50 border border-red-200 rounded-xl p-2 text-[12.5px] text-red-900 font-medium space-y-1">
                                                     <div className="flex items-center gap-1.5 font-bold text-red-800">
                                                         <AlertCircle size={13} className="text-red-600 shrink-0" />
                                                         <span>Service Not Approved</span>
                                                     </div>
-                                                    <p className="text-[10px] text-red-700 leading-snug">
+                                                    <p className="text-[11.5px] text-red-700 leading-snug">
                                                         {myService.rejectionReason || "Please adjust your price or turnaround to meet platform requirements."}
                                                     </p>
                                                 </div>
@@ -723,13 +723,13 @@ const Products = () => {
                                                     <div>
                                                         <div className="flex items-baseline justify-between">
                                                             <div>
-                                                                <span className="text-[9px] font-black text-gray-400 uppercase tracking-wider block">Your Price</span>
+                                                                <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-wider block">Your Price</span>
                                                                 <span className="text-lg sm:text-xl font-black text-[#843D9B] tracking-tight leading-tight">
                                                                     ₹{myService.basePrice}
                                                                 </span>
                                                             </div>
                                                             <div className="text-right">
-                                                                <span className="text-[9px] font-black text-gray-400 uppercase tracking-wider block">Turnaround</span>
+                                                                <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-wider block">Turnaround</span>
                                                                 <span className="text-xs font-bold text-gray-700 flex items-center gap-1 justify-end">
                                                                     <Clock size={11} className="text-[#843D9B]" />
                                                                     {myService.deliveryTime || '3-5 DAYS'}
@@ -738,7 +738,7 @@ const Products = () => {
                                                         </div>
 
                                                         {cat.minPrice != null && cat.maxPrice != null && (
-                                                            <p className="text-[9px] font-semibold text-gray-400 mt-1">
+                                                            <p className="text-[10.5px] font-semibold text-gray-400 mt-1">
                                                                 Allowed Band: ₹{cat.minPrice} – ₹{cat.maxPrice}
                                                             </p>
                                                         )}
@@ -747,14 +747,14 @@ const Products = () => {
                                                     <div>
                                                         <div className="flex items-baseline justify-between">
                                                             <div>
-                                                                <span className="text-[9px] font-black text-gray-400 uppercase tracking-wider block">Suggested Price</span>
+                                                                <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-wider block">Suggested Price</span>
                                                                 <span className="text-lg font-black text-gray-900 tracking-tight">
                                                                     ₹{cat.basePrice || cat.minPrice || 499}
                                                                 </span>
                                                             </div>
                                                             {cat.minPrice != null && cat.maxPrice != null && (
                                                                 <div className="text-right">
-                                                                    <span className="text-[9px] font-black text-gray-400 uppercase tracking-wider block">Price Range</span>
+                                                                    <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-wider block">Price Range</span>
                                                                     <span className="text-xs font-bold text-gray-600">
                                                                         ₹{cat.minPrice} – ₹{cat.maxPrice}
                                                                     </span>
@@ -770,7 +770,7 @@ const Products = () => {
                                                         {isPending ? (
                                                             /* Pending: Show In-Review disabled badge + Edit & Delete */
                                                             <>
-                                                                <div className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 bg-amber-100 text-amber-800 border border-amber-200">
+                                                                <div className="flex-1 py-1.5 px-3 rounded-xl text-[11.5px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 bg-amber-100 text-amber-800 border border-amber-200">
                                                                     <Clock size={13} className="text-amber-700 animate-spin" />
                                                                     <span>Under Review</span>
                                                                 </div>
@@ -794,7 +794,7 @@ const Products = () => {
                                                             <>
                                                                 <button
                                                                     onClick={() => handleOpenServiceModal(cat, myService)}
-                                                                    className="flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-700 text-white transition-all cursor-pointer shadow-sm shadow-red-600/20 active:scale-95"
+                                                                    className="flex-1 py-1.5 px-3 rounded-xl text-[11.5px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-700 text-white transition-all cursor-pointer shadow-sm shadow-red-600/20 active:scale-95"
                                                                 >
                                                                     <RotateCcw size={13} />
                                                                     <span>Edit & Re-submit</span>
@@ -812,7 +812,7 @@ const Products = () => {
                                                             <>
                                                                 <button
                                                                     onClick={(e) => handleToggleService(myService._id, cat.name, e)}
-                                                                    className={`flex-1 py-1.5 px-3 rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                                                                    className={`flex-1 py-1.5 px-3 rounded-xl text-[11.5px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                                                                         isActive 
                                                                             ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200' 
                                                                             : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
@@ -901,11 +901,11 @@ const Products = () => {
                                             />
                                             <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10 flex flex-col gap-1">
                                                 {isOutOfStock ? (
-                                                    <span className="bg-rose-500/90 text-white text-[8px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider">
+                                                    <span className="bg-rose-500/90 text-white text-[9.5px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider">
                                                         Out of Stock
                                                     </span>
                                                 ) : (
-                                                    <span className="bg-emerald-500/90 text-white text-[8px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider">
+                                                    <span className="bg-emerald-500/90 text-white text-[9.5px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider">
                                                         In Stock
                                                     </span>
                                                 )}
@@ -914,13 +914,13 @@ const Products = () => {
 
                                         <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between">
                                             <div>
-                                                <span className="text-[9px] text-[#843D9B] uppercase tracking-wider font-extrabold truncate block mb-0.5">
+                                                <span className="text-[10.5px] text-[#843D9B] uppercase tracking-wider font-extrabold truncate block mb-0.5">
                                                     {item.category?.name || 'General'}
                                                 </span>
                                                 <h4 className="text-xs sm:text-sm font-extrabold text-gray-900 line-clamp-1 tracking-tight group-hover:text-[#843D9B] transition-colors">
                                                     {item.name || item.title}
                                                 </h4>
-                                                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5 sm:mt-1 flex items-center gap-1">
+                                                <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider mt-0.5 sm:mt-1 flex items-center gap-1">
                                                     <Package size={11} className="text-[#843D9B] shrink-0" /> 
                                                     <span>{item.stock || 0} {activeTab === 'fabrics' ? 'M Available' : 'In Stock'}</span>
                                                 </p>
@@ -928,7 +928,7 @@ const Products = () => {
 
                                             <div className="mt-2 pt-2 sm:mt-3 sm:pt-3 border-t border-gray-100 flex items-center justify-between gap-1">
                                                 <div className="min-w-0">
-                                                    <span className="text-[8px] font-black text-gray-400 uppercase tracking-wider block">Price</span>
+                                                    <span className="text-[9.5px] font-black text-gray-400 uppercase tracking-wider block">Price</span>
                                                     <span className="text-sm sm:text-base font-black text-[#843D9B] truncate block leading-tight">
                                                         ₹{currentPrice.toLocaleString()}
                                                     </span>
@@ -983,7 +983,7 @@ const Products = () => {
                                     />
                                 </div>
                                 <div className="flex-1 min-w-0 pr-6">
-                                    <div className="inline-flex items-center gap-1 bg-white/20 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">
+                                    <div className="inline-flex items-center gap-1 bg-white/20 text-white text-[10.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">
                                         <ShieldCheck size={11} />
                                         Official Platform Service
                                     </div>
@@ -1000,7 +1000,7 @@ const Products = () => {
                         {/* Notice for Tailor */}
                         <div className="px-4 sm:px-6 py-2.5 bg-[#F4EFFF] border-b border-[#E9DFFE] flex items-center gap-2">
                             <span className="text-xs">🛡️</span>
-                            <p className="text-[11px] font-semibold text-[#843D9B] leading-tight">
+                            <p className="text-[12.5px] font-semibold text-[#843D9B] leading-tight">
                                 Admin Approval Workflow: Once you submit your price, the request goes to Admin for review. Once approved, it will be visible to customers.
                             </p>
                         </div>
@@ -1022,7 +1022,7 @@ const Products = () => {
                                                 Your Stitching Price (₹) *
                                             </label>
                                             {selectedAdminCategory.minPrice != null && selectedAdminCategory.maxPrice != null && (
-                                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                                                <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded-md ${
                                                     isOutOfRange ? 'bg-red-50 text-red-600 border border-red-200' : 'text-[#843D9B] bg-[#843D9B]/10'
                                                 }`}>
                                                     Allowed: ₹{selectedAdminCategory.minPrice} – ₹{selectedAdminCategory.maxPrice}
@@ -1050,19 +1050,19 @@ const Products = () => {
 
                                         {/* Real-time Range Status Banner */}
                                         {isBelowMin && (
-                                            <p className="text-[11px] font-bold text-red-600 bg-red-50 p-2 rounded-xl border border-red-100 flex items-center gap-1.5 mt-1">
+                                            <p className="text-[12.5px] font-bold text-red-600 bg-red-50 p-2 rounded-xl border border-red-100 flex items-center gap-1.5 mt-1">
                                                 <span>⚠️</span>
                                                 <span>Price cannot be lower than ₹{selectedAdminCategory.minPrice} (Admin minimum limit).</span>
                                             </p>
                                         )}
                                         {isAboveMax && (
-                                            <p className="text-[11px] font-bold text-red-600 bg-red-50 p-2 rounded-xl border border-red-100 flex items-center gap-1.5 mt-1">
+                                            <p className="text-[12.5px] font-bold text-red-600 bg-red-50 p-2 rounded-xl border border-red-100 flex items-center gap-1.5 mt-1">
                                                 <span>⚠️</span>
                                                 <span>Price cannot exceed ₹{selectedAdminCategory.maxPrice} (Admin maximum limit).</span>
                                             </p>
                                         )}
                                         {!isOutOfRange && price > 0 && selectedAdminCategory.minPrice != null && selectedAdminCategory.maxPrice != null && (
-                                            <p className="text-[11px] font-bold text-emerald-700 bg-emerald-50 p-2 rounded-xl border border-emerald-100 flex items-center gap-1.5 mt-1">
+                                            <p className="text-[12.5px] font-bold text-emerald-700 bg-emerald-50 p-2 rounded-xl border border-emerald-100 flex items-center gap-1.5 mt-1">
                                                 <span>✓</span>
                                                 <span>Valid Price: ₹{price} is within the Admin allowed range (₹{selectedAdminCategory.minPrice} – ₹{selectedAdminCategory.maxPrice}).</span>
                                             </p>
@@ -1108,11 +1108,11 @@ const Products = () => {
                                         <label className="text-xs font-black text-gray-800 uppercase tracking-wide">
                                             Styles You Can Stitch
                                         </label>
-                                        <span className="text-[10px] font-bold text-gray-400">
+                                        <span className="text-[11.5px] font-bold text-gray-400">
                                             {serviceForm.selectedStyles.length} of {selectedAdminCategory.styles.length} Selected
                                         </span>
                                     </div>
-                                    <p className="text-[11px] text-gray-500 font-medium">
+                                    <p className="text-[12.5px] text-gray-500 font-medium">
                                         Uncheck any styles that you do not support for this garment:
                                     </p>
 
@@ -1153,7 +1153,7 @@ const Products = () => {
                                                             {style.name}
                                                         </p>
                                                         {style.description && (
-                                                            <p className="text-[10px] text-gray-400 truncate">{style.description}</p>
+                                                            <p className="text-[11.5px] text-gray-400 truncate">{style.description}</p>
                                                         )}
                                                     </div>
                                                     <div className={`w-5 h-5 rounded-full border flex items-center justify-center text-xs shrink-0 ${
@@ -1179,7 +1179,7 @@ const Products = () => {
 
                             return (
                                 <div className="p-4 sm:p-5 border-t border-gray-100 bg-gray-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                                    <div className="text-[11px] font-bold">
+                                    <div className="text-[12.5px] font-bold">
                                         {isBelowMin ? (
                                             <span className="text-red-600 flex items-center gap-1.5">
                                                 <span>⚠️</span> Below Min limit (Min: ₹{selectedAdminCategory.minPrice})

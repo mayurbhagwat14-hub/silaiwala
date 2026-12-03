@@ -603,10 +603,10 @@ const DeliveryRegister = () => {
           <div className="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center group-hover:bg-indigo-100 transition-colors">
             <FiCamera className="text-gray-400 group-hover:text-indigo-500" size={20} />
           </div>
-          <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Tap to Upload</span>
+          <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Tap to Upload</span>
         </div>
       )}
-      <p className="text-[10px] font-black text-gray-500 uppercase tracking-wider text-center mt-2">{label}</p>
+      <p className="text-[11.5px] font-black text-gray-500 uppercase tracking-wider text-center mt-2">{label}</p>
     </div>
   );
 
@@ -634,10 +634,10 @@ const DeliveryRegister = () => {
 
         {/* Title & Subtitle */}
         <div className="text-center mb-5 w-full">
-          <h1 className="text-2xl sm:text-[26px] font-bold text-[#0F172A] tracking-tight mb-1">
+          <h1 className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tracking-tight mb-1">
             Create Delivery Account
           </h1>
-          <p className="text-xs sm:text-[13px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
+          <p className="text-xs sm:text-[14.5px] font-medium text-[#64748B] max-w-[280px] mx-auto leading-relaxed">
             Register as a delivery partner with Sewzella
           </p>
         </div>
@@ -658,7 +658,7 @@ const DeliveryRegister = () => {
               {STEPS[currentStep - 1].title}
             </span>
           </div>
-          <span className="text-[10px] font-bold text-[#843D9B] bg-[#F4EFFF] border border-[#E9DFFE] px-2.5 py-1 rounded-full shrink-0">
+          <span className="text-[11.5px] font-bold text-[#843D9B] bg-[#F4EFFF] border border-[#E9DFFE] px-2.5 py-1 rounded-full shrink-0">
             Step {currentStep} of 3
           </span>
         </div>
@@ -694,11 +694,11 @@ const DeliveryRegister = () => {
                     ) : (
                       <div className="flex flex-col items-center">
                         <FiCamera className="text-[#843D9B] mb-0.5" size={20} />
-                        <span className="text-[9px] font-bold text-[#843D9B]">Upload</span>
+                        <span className="text-[10.5px] font-bold text-[#843D9B]">Upload</span>
                       </div>
                     )}
                   </div>
-                  <p className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider mt-1.5">Profile Photo (Optional)</p>
+                  <p className="text-[11.5px] font-bold text-[#64748B] uppercase tracking-wider mt-1.5">Profile Photo (Optional)</p>
                 </div>
 
                 {/* 2-Column Responsive Grid */}
@@ -717,7 +717,7 @@ const DeliveryRegister = () => {
                         className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                       />
                     </div>
-                    {fieldErrors.name && <p className="text-[11px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.name}</p>}
+                    {fieldErrors.name && <p className="text-[12.5px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.name}</p>}
                   </div>
 
                   <div>
@@ -739,7 +739,7 @@ const DeliveryRegister = () => {
                         className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                       />
                     </div>
-                    {fieldErrors.email && <p className="text-[11px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.email}</p>}
+                    {fieldErrors.email && <p className="text-[12.5px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.email}</p>}
                   </div>
 
                   <div>
@@ -777,7 +777,7 @@ const DeliveryRegister = () => {
                         </button>
                       )}
                     </div>
-                    {fieldErrors.phone && <p className="text-[11px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.phone}</p>}
+                    {fieldErrors.phone && <p className="text-[12.5px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.phone}</p>}
                   </div>
 
                   <div>
@@ -797,7 +797,7 @@ const DeliveryRegister = () => {
                         className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                       />
                     </div>
-                    {fieldErrors.emergencyContact && <p className="text-[11px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.emergencyContact}</p>}
+                    {fieldErrors.emergencyContact && <p className="text-[12.5px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.emergencyContact}</p>}
                   </div>
 
                   <div>
@@ -815,7 +815,7 @@ const DeliveryRegister = () => {
                         className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                       />
                     </div>
-                    {fieldErrors.aadharNumber && <p className="text-[11px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.aadharNumber}</p>}
+                    {fieldErrors.aadharNumber && <p className="text-[12.5px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.aadharNumber}</p>}
                   </div>
 
                   <div>
@@ -839,7 +839,7 @@ const DeliveryRegister = () => {
                         {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
                       </button>
                     </div>
-                    {fieldErrors.password && <p className="text-[11px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.password}</p>}
+                    {fieldErrors.password && <p className="text-[12.5px] text-red-500 font-semibold mt-1 text-left">{fieldErrors.password}</p>}
                   </div>
                 </div>
 
@@ -948,7 +948,7 @@ const DeliveryRegister = () => {
                         className="w-full text-xs sm:text-sm text-[#0F172A] font-medium uppercase tracking-wider bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                       />
                     </div>
-                    {fieldErrors.vehicleNumber && <p className="text-[11px] text-red-500 font-semibold mt-1">{fieldErrors.vehicleNumber}</p>}
+                    {fieldErrors.vehicleNumber && <p className="text-[12.5px] text-red-500 font-semibold mt-1">{fieldErrors.vehicleNumber}</p>}
                   </div>
                 </div>
 
@@ -959,7 +959,7 @@ const DeliveryRegister = () => {
                       type="button"
                       onClick={handleDetectLocation}
                       disabled={isLocating}
-                      className="flex items-center gap-1.5 px-2.5 py-1 bg-purple-50 border border-[#843D9B]/20 text-[#843D9B] text-[10px] font-bold rounded-lg hover:bg-purple-100 transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                      className="flex items-center gap-1.5 px-2.5 py-1 bg-purple-50 border border-[#843D9B]/20 text-[#843D9B] text-[11.5px] font-bold rounded-lg hover:bg-purple-100 transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
                     >
                       {isLocating ? (
                         <div className="w-3 h-3 border-2 border-[#843D9B] border-t-transparent animate-spin rounded-full" />
@@ -985,7 +985,7 @@ const DeliveryRegister = () => {
                         onPlaceSelect={handlePlaceSelect}
                       />
                       {formData.latitude && formData.longitude && (
-                        <p className="text-[10px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+                        <p className="text-[11.5px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
                           ✓ Pinned on Map: {Number(formData.latitude).toFixed(4)}, {Number(formData.longitude).toFixed(4)}
                         </p>
                       )}
@@ -1003,7 +1003,7 @@ const DeliveryRegister = () => {
                       />
                     </div>
                   )}
-                  {fieldErrors.address && <p className="text-[11px] text-red-500 font-semibold mt-1">{fieldErrors.address}</p>}
+                  {fieldErrors.address && <p className="text-[12.5px] text-red-500 font-semibold mt-1">{fieldErrors.address}</p>}
                 </div>
 
                 <div className="border-t border-gray-100 pt-3">
@@ -1026,7 +1026,7 @@ const DeliveryRegister = () => {
                           className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                         />
                       </div>
-                      {fieldErrors.accountHolderName && <p className="text-[11px] text-red-500 font-semibold mt-1">{fieldErrors.accountHolderName}</p>}
+                      {fieldErrors.accountHolderName && <p className="text-[12.5px] text-red-500 font-semibold mt-1">{fieldErrors.accountHolderName}</p>}
                     </div>
 
                     <div>
@@ -1042,7 +1042,7 @@ const DeliveryRegister = () => {
                           className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                         />
                       </div>
-                      {fieldErrors.accountNumber && <p className="text-[11px] text-red-500 font-semibold mt-1">{fieldErrors.accountNumber}</p>}
+                      {fieldErrors.accountNumber && <p className="text-[12.5px] text-red-500 font-semibold mt-1">{fieldErrors.accountNumber}</p>}
                     </div>
 
                     <div>
@@ -1058,7 +1058,7 @@ const DeliveryRegister = () => {
                           className="w-full text-xs sm:text-sm text-[#0F172A] font-medium bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                         />
                       </div>
-                      {fieldErrors.bankName && <p className="text-[11px] text-red-500 font-semibold mt-1">{fieldErrors.bankName}</p>}
+                      {fieldErrors.bankName && <p className="text-[12.5px] text-red-500 font-semibold mt-1">{fieldErrors.bankName}</p>}
                     </div>
 
                     <div>
@@ -1075,7 +1075,7 @@ const DeliveryRegister = () => {
                           className="w-full text-xs sm:text-sm text-[#0F172A] font-medium uppercase tracking-wider bg-transparent border-none outline-none focus:ring-0 p-0 placeholder:text-[#94A3B8]" 
                         />
                       </div>
-                      {fieldErrors.ifscCode && <p className="text-[11px] text-red-500 font-semibold mt-1">{fieldErrors.ifscCode}</p>}
+                      {fieldErrors.ifscCode && <p className="text-[12.5px] text-red-500 font-semibold mt-1">{fieldErrors.ifscCode}</p>}
                     </div>
                   </div>
                 </div>

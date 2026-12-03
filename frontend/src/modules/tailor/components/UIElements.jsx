@@ -34,7 +34,7 @@ export const Input = React.forwardRef(({ label, error, onFocus, onChange, classN
 
     return (
         <div className="space-y-1.5 w-full group">
-            {label && <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-2 transition-colors group-focus-within:text-[#843D9B]">{label}</label>}
+            {label && <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest pl-2 transition-colors group-focus-within:text-[#843D9B]">{label}</label>}
             <input
                 ref={ref}
                 onFocus={handleFocus}
@@ -44,7 +44,7 @@ export const Input = React.forwardRef(({ label, error, onFocus, onChange, classN
                     error ? 'border-red-300 bg-red-50/40 focus:border-red-500' : 'border-transparent focus:border-[#843D9B] focus:bg-white'
                 } ${className}`}
             />
-            {error && <p className="text-[10px] text-red-500 font-bold pl-2">{error}</p>}
+            {error && <p className="text-[11.5px] text-red-500 font-bold pl-2">{error}</p>}
         </div>
     );
 });

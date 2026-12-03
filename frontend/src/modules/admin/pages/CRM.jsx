@@ -19,11 +19,11 @@ const StatCard = ({ icon: Icon, title, value, trend, isPositive, subtitle, iconC
         <Icon size={20} strokeWidth={2.5} />
       </div>
       <div className="flex flex-col min-w-0">
-        <h4 className="text-gray-500 text-[11px] font-medium truncate">{title}</h4>
-        <p className="text-[20px] font-bold text-gray-900 leading-tight truncate">{value}</p>
+        <h4 className="text-gray-500 text-[12.5px] font-medium truncate">{title}</h4>
+        <p className="text-[22px] font-bold text-gray-900 leading-tight truncate">{value}</p>
       </div>
     </div>
-    <div className="flex items-center gap-1 text-[11px] font-medium whitespace-nowrap">
+    <div className="flex items-center gap-1 text-[12.5px] font-medium whitespace-nowrap">
       <span className={`flex items-center gap-0.5 ${isPositive ? 'text-green-500' : 'text-red-500'}`}>
         {isPositive ? <MoveUpRight size={12} strokeWidth={3} /> : <MoveDownRight size={12} strokeWidth={3} />}
         {trend}
@@ -125,13 +125,13 @@ const CRM = () => {
         {/* Growth Area Chart (col-span-2) */}
         <div className="bg-white p-5 rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] border border-gray-100 lg:col-span-2 flex flex-col">
           <div className="flex justify-between items-center mb-6">
-            <div className="flex items-center gap-4 text-[11px] font-medium text-gray-500">
+            <div className="flex items-center gap-4 text-[12.5px] font-medium text-gray-500">
                <h3 className="font-bold text-gray-900 text-sm mr-2">Customer Growth Overview</h3>
                <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 bg-[#8b5cf6]"></span> New Customers</div>
                <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 bg-[#4c1d95] border-t border-dashed"></span> Repeat Customers</div>
                <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#c4b5fd]"></span> Total Customers</div>
             </div>
-            <select className="bg-white border border-gray-200 text-gray-600 text-[11px] rounded focus:ring-primary focus:border-primary px-2 py-1 outline-none font-medium">
+            <select className="bg-white border border-gray-200 text-gray-600 text-[12.5px] rounded focus:ring-primary focus:border-primary px-2 py-1 outline-none font-medium">
               <option>This Week</option>
             </select>
           </div>
@@ -186,12 +186,12 @@ const CRM = () => {
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                   <span className="text-sm font-bold text-gray-900 leading-tight">{summary.totalCustomers.toLocaleString()}</span>
-                  <span className="text-[8px] font-medium text-gray-500">Total Customers</span>
+                  <span className="text-[9.5px] font-medium text-gray-500">Total Customers</span>
                 </div>
               </div>
               <div className="w-1/2 pl-3 flex flex-col justify-center gap-1.5">
                   {pieData.map((item, idx) => (
-                      <div key={idx} className="flex justify-between items-center text-[9px] xl:text-[10px]">
+                      <div key={idx} className="flex justify-between items-center text-[10.5px] xl:text-[11.5px]">
                           <div className="flex items-center gap-1.5">
                               <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: PIE_COLORS[idx] }}></div>
                               <span className="font-medium text-gray-600 truncate max-w-[50px] xl:max-w-[70px]">{item.name}</span>
@@ -215,7 +215,7 @@ const CRM = () => {
                 <Crown size={80} className="absolute -right-4 -bottom-4 text-white/10 rotate-12" />
                 <div className="flex justify-between items-start mb-4 relative z-10">
                    <div>
-                       <p className="text-purple-200 text-[10px] mb-0.5">Total Members</p>
+                       <p className="text-purple-200 text-[11.5px] mb-0.5">Total Members</p>
                        <p className="text-xl font-bold">{loyalty.totalMembers.toLocaleString()}</p>
                    </div>
                    <Crown size={20} className="text-yellow-400" />
@@ -223,38 +223,38 @@ const CRM = () => {
                 
                 <div className="flex justify-between border-t border-purple-400/30 pt-3 relative z-10">
                     <div>
-                        <p className="text-[9px] text-purple-200 mb-0.5">Points Issued</p>
+                        <p className="text-[10.5px] text-purple-200 mb-0.5">Points Issued</p>
                         <p className="font-bold text-xs">{loyalty.pointsIssued.toLocaleString()}</p>
                     </div>
                     <div className="text-right">
-                        <p className="text-[9px] text-purple-200 mb-0.5">Points Redeemed</p>
+                        <p className="text-[10.5px] text-purple-200 mb-0.5">Points Redeemed</p>
                         <p className="font-bold text-xs">{loyalty.pointsRedeemed.toLocaleString()}</p>
                     </div>
                 </div>
             </div>
             
             <div className="px-4 pb-4 flex-1">
-                <h4 className="text-[10px] font-bold text-gray-900 mb-2">Top Membership Tiers</h4>
+                <h4 className="text-[11.5px] font-bold text-gray-900 mb-2">Top Membership Tiers</h4>
                 <div className="space-y-1.5">
-                    <div className="flex justify-between items-center text-[11px]">
+                    <div className="flex justify-between items-center text-[12.5px]">
                         <div className="flex items-center gap-2 font-medium text-gray-700">
                             <span className="text-blue-500 text-sm">💎</span> Diamond
                         </div>
                         <span className="font-bold text-gray-900">{loyalty.tiers.diamond.toLocaleString()} <span className="text-gray-400 font-medium ml-1">({((loyalty.tiers.diamond/Math.max(loyalty.totalMembers, 1))*100).toFixed(1)}%)</span></span>
                     </div>
-                    <div className="flex justify-between items-center text-[11px]">
+                    <div className="flex justify-between items-center text-[12.5px]">
                         <div className="flex items-center gap-2 font-medium text-gray-700">
                             <span className="text-gray-400 text-sm">💿</span> Platinum
                         </div>
                         <span className="font-bold text-gray-900">{loyalty.tiers.platinum.toLocaleString()} <span className="text-gray-400 font-medium ml-1">({((loyalty.tiers.platinum/Math.max(loyalty.totalMembers, 1))*100).toFixed(1)}%)</span></span>
                     </div>
-                    <div className="flex justify-between items-center text-[11px]">
+                    <div className="flex justify-between items-center text-[12.5px]">
                         <div className="flex items-center gap-2 font-medium text-gray-700">
                             <span className="text-yellow-500 text-sm">🏆</span> Gold
                         </div>
                         <span className="font-bold text-gray-900">{loyalty.tiers.gold.toLocaleString()} <span className="text-gray-400 font-medium ml-1">({((loyalty.tiers.gold/Math.max(loyalty.totalMembers, 1))*100).toFixed(1)}%)</span></span>
                     </div>
-                    <div className="flex justify-between items-center text-[11px]">
+                    <div className="flex justify-between items-center text-[12.5px]">
                         <div className="flex items-center gap-2 font-medium text-gray-700">
                             <span className="text-gray-300 text-sm">🥈</span> Silver
                         </div>
@@ -274,8 +274,8 @@ const CRM = () => {
             <h3 className="font-bold text-gray-900 text-sm">Recent Customers</h3>
           </div>
           <div className="overflow-x-auto flex-1 p-4 pt-0">
-            <table className="w-full text-left text-[11px]">
-              <thead className="text-[10px] text-gray-500 font-medium border-b border-gray-50">
+            <table className="w-full text-left text-[12.5px]">
+              <thead className="text-[11.5px] text-gray-500 font-medium border-b border-gray-50">
                 <tr>
                   <th className="px-2 py-3">Customer ID</th>
                   <th className="px-2 py-3">Customer Name</th>
@@ -292,7 +292,7 @@ const CRM = () => {
                   <tr key={i} className="hover:bg-gray-50/50">
                     <td className="px-2 py-3 font-medium text-gray-500">{cust.displayId}</td>
                     <td className="px-2 py-3 flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold overflow-hidden shrink-0 text-[9px]">
+                        <div className="w-6 h-6 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold overflow-hidden shrink-0 text-[10.5px]">
                             {cust.profileImage && cust.profileImage !== 'default_profile.png' ? <img src={cust.profileImage} alt="" className="w-full h-full object-cover" /> : cust.name.charAt(0)}
                         </div>
                         <span className="font-bold text-gray-900 whitespace-nowrap">{cust.name}</span>
@@ -318,22 +318,22 @@ const CRM = () => {
         <div className="bg-white p-4 rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.05)] border border-gray-100 flex flex-col">
             <div className="flex justify-between items-center mb-4">
                 <h3 className="font-bold text-gray-900 text-sm">Top Customers (By Spend)</h3>
-                <button onClick={() => navigate('/admin/customers')} className="text-[11px] text-indigo-600 font-bold hover:underline">View All</button>
+                <button onClick={() => navigate('/admin/customers')} className="text-[12.5px] text-indigo-600 font-bold hover:underline">View All</button>
             </div>
             <div className="flex flex-col gap-3 flex-1">
                 {topCustomers.slice(0, 5).map((cust, i) => (
                     <div key={i} className="flex items-center gap-3">
-                        <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${i === 0 ? 'bg-orange-100 text-orange-600' : i === 1 ? 'bg-gray-100 text-gray-500' : i === 2 ? 'bg-orange-50 text-orange-400' : 'text-gray-400'}`}>
+                        <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[11.5px] font-bold shrink-0 ${i === 0 ? 'bg-orange-100 text-orange-600' : i === 1 ? 'bg-gray-100 text-gray-500' : i === 2 ? 'bg-orange-50 text-orange-400' : 'text-gray-400'}`}>
                             {i + 1}
                         </div>
-                        <div className="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold overflow-hidden shrink-0 text-[11px]">
+                        <div className="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold overflow-hidden shrink-0 text-[12.5px]">
                             {cust.profileImage && cust.profileImage !== 'default_profile.png' ? <img src={cust.profileImage} alt="" className="w-full h-full object-cover" /> : cust.name.charAt(0)}
                         </div>
                         <div className="flex-1 min-w-0">
-                            <h4 className="font-bold text-gray-900 truncate text-[11px]">{cust.name}</h4>
-                            <p className="text-[10px] text-gray-400 truncate">{cust.location}</p>
+                            <h4 className="font-bold text-gray-900 truncate text-[12.5px]">{cust.name}</h4>
+                            <p className="text-[11.5px] text-gray-400 truncate">{cust.location}</p>
                         </div>
-                        <div className="font-bold text-gray-900 text-[12px]">
+                        <div className="font-bold text-gray-900 text-[13.5px]">
                             ₹{cust.totalSpend.toLocaleString()}
                         </div>
                     </div>
@@ -351,24 +351,24 @@ const CRM = () => {
                 <div className="p-2 bg-[#eef2ff] text-[#6366f1] rounded-lg">
                     <Link2 size={16} strokeWidth={2.5} />
                 </div>
-                <h4 className="font-bold text-gray-900 text-[12px]">Referral Overview</h4>
+                <h4 className="font-bold text-gray-900 text-[13.5px]">Referral Overview</h4>
             </div>
             <div className="flex justify-between items-end mb-4">
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Total Referrals</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Total Referrals</span>
                     <span className="text-base font-bold text-gray-900 leading-none">{referrals.total.toLocaleString()}</span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Successful</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Successful</span>
                     <span className="text-base font-bold text-gray-900 leading-none">{referrals.successful.toLocaleString()}</span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Referral Earnings</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Referral Earnings</span>
                     <span className="text-base font-bold text-gray-900 leading-none">₹{referrals.earnings.toLocaleString()}</span>
                 </div>
             </div>
             <div className="mt-auto text-center border-t border-gray-50 pt-2">
-                <button onClick={() => setIsReferralModalOpen(true)} className="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">View Details</button>
+                <button onClick={() => setIsReferralModalOpen(true)} className="text-[12.5px] font-bold text-indigo-600 hover:underline cursor-pointer">View Details</button>
             </div>
         </div>
 
@@ -378,24 +378,24 @@ const CRM = () => {
                 <div className="p-2 bg-[#fff1f2] text-[#f43f5e] rounded-lg">
                     <LifeBuoy size={16} strokeWidth={2.5} />
                 </div>
-                <h4 className="font-bold text-gray-900 text-[12px]">Support Tickets</h4>
+                <h4 className="font-bold text-gray-900 text-[13.5px]">Support Tickets</h4>
             </div>
             <div className="flex justify-between items-end mb-4">
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Open Tickets</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Open Tickets</span>
                     <span className="text-base font-bold text-[#f43f5e] leading-none">{support.open}</span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Pending</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Pending</span>
                     <span className="text-base font-bold text-[#f59e0b] leading-none">{support.pending}</span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Resolved</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Resolved</span>
                     <span className="text-base font-bold text-[#10b981] leading-none">{support.resolved}</span>
                 </div>
             </div>
             <div className="mt-auto text-center border-t border-gray-50 pt-2">
-                <button onClick={() => navigate('/admin/support')} className="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">View Tickets</button>
+                <button onClick={() => navigate('/admin/support')} className="text-[12.5px] font-bold text-indigo-600 hover:underline cursor-pointer">View Tickets</button>
             </div>
         </div>
 
@@ -405,24 +405,24 @@ const CRM = () => {
                 <div className="p-2 bg-[#f5f3ff] text-[#8b5cf6] rounded-lg">
                     <Star size={16} strokeWidth={2.5} />
                 </div>
-                <h4 className="font-bold text-gray-900 text-[12px]">Feedback & Reviews</h4>
+                <h4 className="font-bold text-gray-900 text-[13.5px]">Feedback & Reviews</h4>
             </div>
             <div className="flex justify-between items-end mb-4">
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Avg. Rating</span>
-                    <span className="text-base font-bold text-gray-900 leading-none">{feedback.avgRating} <span className="text-[10px] font-medium text-gray-400">/ 5</span></span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Avg. Rating</span>
+                    <span className="text-base font-bold text-gray-900 leading-none">{feedback.avgRating} <span className="text-[11.5px] font-medium text-gray-400">/ 5</span></span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Total Reviews</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Total Reviews</span>
                     <span className="text-base font-bold text-gray-900 leading-none">{feedback.totalReviews.toLocaleString()}</span>
                 </div>
                 <div className="flex flex-col">
-                    <span className="text-[10px] text-gray-400 font-medium mb-1">Negative</span>
+                    <span className="text-[11.5px] text-gray-400 font-medium mb-1">Negative</span>
                     <span className="text-base font-bold text-[#f43f5e] leading-none">{feedback.negativeReviews}</span>
                 </div>
             </div>
             <div className="mt-auto text-center border-t border-gray-50 pt-2">
-                <button onClick={() => setIsReviewsModalOpen(true)} className="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer">View Reviews</button>
+                <button onClick={() => setIsReviewsModalOpen(true)} className="text-[12.5px] font-bold text-indigo-600 hover:underline cursor-pointer">View Reviews</button>
             </div>
         </div>
 
@@ -433,28 +433,28 @@ const CRM = () => {
                     <div className="p-2 bg-[#312e81] text-white rounded-lg">
                         <TargetIcon size={16} strokeWidth={2.5} />
                     </div>
-                    <h4 className="font-bold text-gray-900 text-[12px]">AI Customer Insights</h4>
+                    <h4 className="font-bold text-gray-900 text-[13.5px]">AI Customer Insights</h4>
                 </div>
-                <button onClick={() => navigate('/admin/customers')} className="text-[10px] font-bold text-indigo-600 hover:underline cursor-pointer">View All</button>
+                <button onClick={() => navigate('/admin/customers')} className="text-[11.5px] font-bold text-indigo-600 hover:underline cursor-pointer">View All</button>
             </div>
             <div className="flex flex-col gap-2 mb-2">
                 <div className="flex justify-between items-center">
-                    <span className="flex items-center gap-2 text-[11px] font-medium text-gray-800">
+                    <span className="flex items-center gap-2 text-[12.5px] font-medium text-gray-800">
                         <MoveUpRight size={14} className="text-[#10b981]" strokeWidth={3} /> High value customers
                     </span>
-                    <span className="font-bold text-[11px] text-[#10b981]">{aiInsights.highValue.toLocaleString()}</span>
+                    <span className="font-bold text-[12.5px] text-[#10b981]">{aiInsights.highValue.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                    <span className="flex items-center gap-2 text-[11px] font-medium text-gray-800">
+                    <span className="flex items-center gap-2 text-[12.5px] font-medium text-gray-800">
                         <MoveUpRight size={14} className="text-[#3b82f6]" strokeWidth={3} /> Likely to reorder
                     </span>
-                    <span className="font-bold text-[11px] text-[#3b82f6]">{aiInsights.likelyToReorder.toLocaleString()}</span>
+                    <span className="font-bold text-[12.5px] text-[#3b82f6]">{aiInsights.likelyToReorder.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                    <span className="flex items-center gap-2 text-[11px] font-medium text-gray-800">
+                    <span className="flex items-center gap-2 text-[12.5px] font-medium text-gray-800">
                         <MoveDownRight size={14} className="text-[#f43f5e]" strokeWidth={3} /> At risk (Churn)
                     </span>
-                    <span className="font-bold text-[11px] text-[#f43f5e]">{aiInsights.atRisk.toLocaleString()}</span>
+                    <span className="font-bold text-[12.5px] text-[#f43f5e]">{aiInsights.atRisk.toLocaleString()}</span>
                 </div>
             </div>
         </div>
@@ -498,15 +498,15 @@ const CRM = () => {
               <div className="p-6 flex-1 overflow-y-auto space-y-6 custom-scrollbar">
                 <div className="grid grid-cols-3 gap-3">
                   <div className="bg-gray-50 p-3.5 rounded-2xl border border-gray-100 text-center">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Referrals</span>
+                    <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Total Referrals</span>
                     <p className="text-xl font-black text-gray-900 mt-1">{referrals.total.toLocaleString()}</p>
                   </div>
                   <div className="bg-green-50/50 p-3.5 rounded-2xl border border-green-100 text-center">
-                    <span className="text-[10px] font-bold text-green-600 uppercase tracking-wider">Successful</span>
+                    <span className="text-[11.5px] font-bold text-green-600 uppercase tracking-wider">Successful</span>
                     <p className="text-xl font-black text-green-700 mt-1">{referrals.successful.toLocaleString()}</p>
                   </div>
                   <div className="bg-indigo-50/50 p-3.5 rounded-2xl border border-indigo-100 text-center">
-                    <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">Points Awarded</span>
+                    <span className="text-[11.5px] font-bold text-indigo-600 uppercase tracking-wider">Points Awarded</span>
                     <p className="text-xl font-black text-indigo-700 mt-1">₹{referrals.earnings.toLocaleString()}</p>
                   </div>
                 </div>
@@ -602,18 +602,18 @@ const CRM = () => {
               <div className="p-6 flex-1 overflow-y-auto space-y-6 custom-scrollbar">
                 <div className="grid grid-cols-3 gap-3">
                   <div className="bg-amber-50/50 p-4 rounded-2xl border border-amber-100 text-center">
-                    <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Average Rating</span>
+                    <span className="text-[11.5px] font-bold text-amber-600 uppercase tracking-wider">Average Rating</span>
                     <div className="flex items-center justify-center gap-1.5 mt-1">
                       <span className="text-2xl font-black text-gray-900">{feedback.avgRating}</span>
                       <Star size={18} className="text-amber-500 fill-amber-500" />
                     </div>
                   </div>
                   <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 text-center">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Reviews</span>
+                    <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Total Reviews</span>
                     <p className="text-2xl font-black text-gray-900 mt-1">{feedback.totalReviews.toLocaleString()}</p>
                   </div>
                   <div className="bg-rose-50/50 p-4 rounded-2xl border border-rose-100 text-center">
-                    <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Negative (&lt; 3★)</span>
+                    <span className="text-[11.5px] font-bold text-rose-600 uppercase tracking-wider">Negative (&lt; 3★)</span>
                     <p className="text-2xl font-black text-rose-700 mt-1">{feedback.negativeReviews}</p>
                   </div>
                 </div>
@@ -633,7 +633,7 @@ const CRM = () => {
                       <div className="flex-1 bg-gray-200 h-2 rounded-full overflow-hidden">
                         <div className="bg-amber-500 h-full rounded-full" style={{ width: `${pct}%` }}></div>
                       </div>
-                      <span className="text-[10px] font-bold text-gray-400 w-10 text-right">{pct}%</span>
+                      <span className="text-[11.5px] font-bold text-gray-400 w-10 text-right">{pct}%</span>
                     </div>
                   ))}
                 </div>

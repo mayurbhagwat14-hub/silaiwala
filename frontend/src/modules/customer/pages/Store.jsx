@@ -93,7 +93,7 @@ const StorePage = () => {
 
                             <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-10 max-w-[80%] sm:max-w-[60%] space-y-2">
                                 {bannerBadge && (
-                                    <span className="inline-flex w-fit px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest bg-white/20 border border-white/30">
+                                    <span className="inline-flex w-fit px-2.5 py-0.5 rounded-full text-[10.5px] font-black uppercase tracking-widest bg-white/20 border border-white/30">
                                         {bannerBadge}
                                     </span>
                                 )}

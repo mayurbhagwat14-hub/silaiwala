@@ -656,7 +656,7 @@ const CreateOrderForUser = () => {
                                                 <div>
                                                     <div className="flex items-center gap-2">
                                                         <h3 className="font-black text-base text-gray-900">{selectedCustomer.name}</h3>
-                                                        <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-black flex items-center gap-1">
+                                                        <span className="text-[11.5px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-black flex items-center gap-1">
                                                             <CheckCircle2 size={11} /> Selected
                                                         </span>
                                                     </div>
@@ -672,7 +672,7 @@ const CreateOrderForUser = () => {
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <div className="flex items-center gap-3 mt-2 text-[11px] text-gray-500">
+                                                    <div className="flex items-center gap-3 mt-2 text-[12.5px] text-gray-500">
                                                         <span>Orders: <strong className="text-gray-800">{selectedCustomer.orderCount || 0}</strong></span>
                                                         <span>•</span>
                                                         <span>Total Spent: <strong className="text-gray-800">₹{selectedCustomer.totalSpent || 0}</strong></span>
@@ -767,7 +767,7 @@ const CreateOrderForUser = () => {
                                                                             {u.name || 'Unnamed'}
                                                                         </h4>
                                                                         {u.orderCount > 0 && (
-                                                                            <span className="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-black shrink-0">
+                                                                            <span className="text-[11.5px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-black shrink-0">
                                                                                 {u.orderCount} ord
                                                                             </span>
                                                                         )}
@@ -776,16 +776,16 @@ const CreateOrderForUser = () => {
                                                                         <Phone size={12} className="text-gray-400 shrink-0" />
                                                                         <span>{u.phoneNumber || 'No phone'}</span>
                                                                     </p>
-                                                                    <p className="text-[11px] text-gray-400 mt-0.5 flex items-center gap-1.5 truncate">
+                                                                    <p className="text-[12.5px] text-gray-400 mt-0.5 flex items-center gap-1.5 truncate">
                                                                         <Mail size={12} className="text-gray-400 shrink-0" />
                                                                         <span className="truncate">{u.email || 'No email'}</span>
                                                                     </p>
                                                                 </div>
                                                             </div>
 
-                                                            <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500 font-medium">
+                                                            <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-[12.5px] text-gray-500 font-medium">
                                                                 <span>Spent: <strong className="text-gray-800">₹{u.totalSpent || 0}</strong></span>
-                                                                <span className="text-[11px] font-bold text-[#843D9B] group-hover:underline flex items-center gap-0.5">
+                                                                <span className="text-[12.5px] font-bold text-[#843D9B] group-hover:underline flex items-center gap-0.5">
                                                                     Select <ChevronRight size={13} />
                                                                 </span>
                                                             </div>
@@ -830,7 +830,7 @@ const CreateOrderForUser = () => {
 
                                 {/* Category Pills */}
                                 <div>
-                                    <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                    <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                         Select Garment Category
                                     </label>
                                     <div className="flex flex-wrap gap-2">
@@ -859,7 +859,7 @@ const CreateOrderForUser = () => {
 
                                 {/* Services Grid */}
                                 <div>
-                                    <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                    <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                         Available Services in {selectedCategory?.name || 'Category'}
                                     </label>
 
@@ -914,20 +914,20 @@ const CreateOrderForUser = () => {
                                                             </div>
 
                                                             <div className="flex-1 min-w-0">
-                                                                <span className="text-[9px] font-black uppercase tracking-wider text-[#843D9B] bg-purple-100/60 px-2 py-0.5 rounded-md">
+                                                                <span className="text-[10.5px] font-black uppercase tracking-wider text-[#843D9B] bg-purple-100/60 px-2 py-0.5 rounded-md">
                                                                     {svc.category?.name || 'Stitching'}
                                                                 </span>
                                                                 <h3 className="font-black text-sm text-gray-900 mt-1 line-clamp-1">{svc.title}</h3>
-                                                                <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-2">{svc.description}</p>
+                                                                <p className="text-[12.5px] text-gray-500 mt-0.5 line-clamp-2">{svc.description}</p>
                                                                 <div className="flex items-center gap-2 mt-2">
                                                                     <span className="text-base font-black text-[#843D9B]">₹{svc.basePrice}</span>
-                                                                    <span className="text-[10px] text-gray-400 font-semibold">• {svc.deliveryTime || '3-5 Days'}</span>
+                                                                    <span className="text-[11.5px] text-gray-400 font-semibold">• {svc.deliveryTime || '3-5 Days'}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
 
                                                         {svc.rating && (
-                                                            <div className="flex items-center gap-2 mt-3 pt-2 border-t border-gray-100 text-[10px] text-gray-500 font-semibold">
+                                                            <div className="flex items-center gap-2 mt-3 pt-2 border-t border-gray-100 text-[11.5px] text-gray-500 font-semibold">
                                                                 <span className="flex items-center gap-1 text-amber-500 font-bold">
                                                                     <Star size={12} fill="currentColor" /> {svc.rating}
                                                                 </span>
@@ -945,7 +945,7 @@ const CreateOrderForUser = () => {
                                 {/* Style Variants (if available on service) */}
                                 {selectedService?.selectedStyles && selectedService.selectedStyles.length > 0 && (
                                     <div className="pt-4 border-t border-gray-100">
-                                        <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                        <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                             Select Style Pattern / Variant
                                         </label>
                                         <div className="flex flex-wrap gap-2">
@@ -974,7 +974,7 @@ const CreateOrderForUser = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-gray-100">
                                         {/* Fabric Source Selection */}
                                         <div>
-                                            <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                            <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                                 Fabric Source
                                             </label>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -991,7 +991,7 @@ const CreateOrderForUser = () => {
                                                         {fabricSource === 'customer' && <Check size={16} className="text-[#843D9B]" />}
                                                     </div>
                                                     <p className="font-bold text-xs text-gray-900">Customer's Own Fabric</p>
-                                                    <p className="text-[10px] text-gray-500 mt-1">Delivery partner will pick up cloth from customer doorstep.</p>
+                                                    <p className="text-[11.5px] text-gray-500 mt-1">Delivery partner will pick up cloth from customer doorstep.</p>
                                                 </div>
 
                                                 <div
@@ -1007,14 +1007,14 @@ const CreateOrderForUser = () => {
                                                         {fabricSource === 'platform' && <Check size={16} className="text-[#843D9B]" />}
                                                     </div>
                                                     <p className="font-bold text-xs text-gray-900">Platform / Tailor Fabric</p>
-                                                    <p className="text-[10px] text-gray-500 mt-1">Tailor will supply premium fabric matching the design.</p>
+                                                    <p className="text-[11.5px] text-gray-500 mt-1">Tailor will supply premium fabric matching the design.</p>
                                                 </div>
                                             </div>
                                         </div>
 
                                         {/* Delivery Priority */}
                                         <div>
-                                            <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                            <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                                 Delivery Speed & Type
                                             </label>
                                             <div className="grid grid-cols-3 gap-2">
@@ -1032,9 +1032,9 @@ const CreateOrderForUser = () => {
                                                                 : 'border-gray-200 hover:border-gray-300 bg-white'
                                                         }`}
                                                     >
-                                                        <span className="text-[9px] font-bold text-[#843D9B] uppercase block">{d.tag}</span>
+                                                        <span className="text-[10.5px] font-bold text-[#843D9B] uppercase block">{d.tag}</span>
                                                         <p className="font-black text-xs text-gray-900 mt-0.5">{d.name}</p>
-                                                        <p className="text-[10px] text-gray-500 mt-0.5">{d.time}</p>
+                                                        <p className="text-[11.5px] text-gray-500 mt-0.5">{d.time}</p>
                                                     </div>
                                                 ))}
                                             </div>
@@ -1086,7 +1086,7 @@ const CreateOrderForUser = () => {
                                                     }`}
                                                 >
                                                     {isServiceOwner && (
-                                                        <span className="absolute -top-2.5 right-4 bg-emerald-600 text-white text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-sm">
+                                                        <span className="absolute -top-2.5 right-4 bg-emerald-600 text-white text-[10.5px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-sm">
                                                             Catalog Creator
                                                         </span>
                                                     )}
@@ -1105,24 +1105,24 @@ const CreateOrderForUser = () => {
                                                                 <h3 className="font-black text-sm text-gray-900 truncate">{shopName}</h3>
                                                                 {isSelected && <CheckCircle2 size={18} className="text-[#843D9B] shrink-0 ml-1" />}
                                                             </div>
-                                                            <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">
+                                                            <p className="text-[12.5px] text-gray-500 font-medium truncate mt-0.5">
                                                                 Master: {t.user?.name || t.name || 'Master Tailor'}
                                                             </p>
                                                             <div className="flex items-center gap-2 mt-2">
-                                                                <span className="flex items-center gap-1 text-[11px] font-bold text-amber-500">
+                                                                <span className="flex items-center gap-1 text-[12.5px] font-bold text-amber-500">
                                                                     <Star size={12} fill="currentColor" /> {t.rating || '4.8'}
                                                                 </span>
-                                                                <span className="text-[10px] text-gray-400">({t.reviewsCount || 24}+ reviews)</span>
+                                                                <span className="text-[11.5px] text-gray-400">({t.reviewsCount || 24}+ reviews)</span>
                                                             </div>
                                                         </div>
                                                     </div>
 
-                                                    <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
+                                                    <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-[12.5px] text-gray-500">
                                                         <span className="flex items-center gap-1 truncate text-gray-600">
                                                             <MapPin size={12} className="text-gray-400 shrink-0" />
                                                             {t.address?.city || t.city || 'Verified Hub'}
                                                         </span>
-                                                        <span className="text-[10px] bg-purple-100 text-[#843D9B] font-bold px-2 py-0.5 rounded-md shrink-0">
+                                                        <span className="text-[11.5px] bg-purple-100 text-[#843D9B] font-bold px-2 py-0.5 rounded-md shrink-0">
                                                             {t.specializations?.[0] || 'Expert Fit'}
                                                         </span>
                                                     </div>
@@ -1148,7 +1148,7 @@ const CreateOrderForUser = () => {
 
                                 {/* Measurement Method 4 Cards */}
                                 <div>
-                                    <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                    <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                         Measurement Option
                                     </label>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1202,12 +1202,12 @@ const CreateOrderForUser = () => {
                                                         <div className={`p-2 rounded-xl ${isSelected ? 'bg-[#843D9B] text-white' : 'bg-gray-100 text-gray-600'}`}>
                                                             <Icon size={18} />
                                                         </div>
-                                                        <span className={`text-[9px] font-black px-2 py-0.5 rounded-full ${m.tagColor}`}>
+                                                        <span className={`text-[10.5px] font-black px-2 py-0.5 rounded-full ${m.tagColor}`}>
                                                             {m.tag}
                                                         </span>
                                                     </div>
                                                     <h3 className="font-black text-sm text-gray-900">{m.title}</h3>
-                                                    <p className="text-[11px] text-gray-500 mt-1 leading-snug">{m.desc}</p>
+                                                    <p className="text-[12.5px] text-gray-500 mt-1 leading-snug">{m.desc}</p>
                                                 </div>
                                             );
                                         })}
@@ -1254,12 +1254,12 @@ const CreateOrderForUser = () => {
                                                     <h4 className="text-xs font-black uppercase tracking-wider text-gray-900">
                                                         Measurement Form: <span className="text-[#843D9B]">{selectedService?.title || selectedCategory?.name || 'Selected Service'}</span>
                                                     </h4>
-                                                    <p className="text-[10px] text-gray-500 font-medium">
+                                                    <p className="text-[11.5px] text-gray-500 font-medium">
                                                         Accurate fields configured specifically for this service outfit (in inches)
                                                     </p>
                                                 </div>
                                             </div>
-                                            <span className="text-[10px] font-black bg-purple-100 text-[#843D9B] px-3 py-1 rounded-full uppercase tracking-wider self-start sm:self-auto">
+                                            <span className="text-[11.5px] font-black bg-purple-100 text-[#843D9B] px-3 py-1 rounded-full uppercase tracking-wider self-start sm:self-auto">
                                                 {selectedCategory?.name || 'Service Form'}
                                             </span>
                                         </div>
@@ -1277,7 +1277,7 @@ const CreateOrderForUser = () => {
                                                 const fieldKey = field.key || field.id || field.name;
                                                 return (
                                                     <div key={fieldKey}>
-                                                        <label className="text-[11px] font-bold text-gray-700 mb-1 flex items-center justify-between">
+                                                        <label className="text-[12.5px] font-bold text-gray-700 mb-1 flex items-center justify-between">
                                                             <span className="truncate">{field.label}</span>
                                                             {field.isRequired && <span className="text-red-500 font-black ml-0.5">*</span>}
                                                         </label>
@@ -1294,7 +1294,7 @@ const CreateOrderForUser = () => {
                                                                 }}
                                                                 className="w-full px-3 pr-8 py-2.5 bg-white border border-gray-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-[#843D9B] focus:ring-2 focus:ring-purple-100 shadow-xs"
                                                             />
-                                                            <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 font-bold pointer-events-none">
+                                                            <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11.5px] text-gray-400 font-bold pointer-events-none">
                                                                 in
                                                             </span>
                                                         </div>
@@ -1304,7 +1304,7 @@ const CreateOrderForUser = () => {
                                         </div>
 
                                         <div>
-                                            <label className="text-[11px] font-bold text-gray-600 mb-1 block">
+                                            <label className="text-[12.5px] font-bold text-gray-600 mb-1 block">
                                                 Special Fitting Instructions / Notes
                                             </label>
                                             <textarea
@@ -1330,7 +1330,7 @@ const CreateOrderForUser = () => {
                                             onChange={(url) => setSlipImage(url)}
                                         />
                                         <div>
-                                            <label className="text-[11px] font-bold text-gray-600 mb-1 block">
+                                            <label className="text-[12.5px] font-bold text-gray-600 mb-1 block">
                                                 Notes for Slip
                                             </label>
                                             <textarea
@@ -1347,7 +1347,7 @@ const CreateOrderForUser = () => {
                                 {/* Quantity & Optional Style Addons */}
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-gray-100">
                                     <div>
-                                        <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                        <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                             Quantity
                                         </label>
                                         <div className="flex items-center gap-3">
@@ -1368,7 +1368,7 @@ const CreateOrderForUser = () => {
                                     </div>
 
                                     <div className="md:col-span-2">
-                                        <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
+                                        <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider mb-2 block">
                                             Style Addons & Embellishments (Optional)
                                         </label>
                                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1389,7 +1389,7 @@ const CreateOrderForUser = () => {
                                                     >
                                                         <div className="min-w-0 pr-1">
                                                             <p className="font-bold text-xs text-gray-900 truncate">{addon.name}</p>
-                                                            <p className="text-[10px] font-black text-[#843D9B] mt-0.5">+₹{addon.price}</p>
+                                                            <p className="text-[11.5px] font-black text-[#843D9B] mt-0.5">+₹{addon.price}</p>
                                                         </div>
                                                         {isSelected && <Check size={14} className="text-[#843D9B] shrink-0" />}
                                                     </div>
@@ -1470,16 +1470,16 @@ const CreateOrderForUser = () => {
                                                             {addr.type || 'Home'}
                                                         </span>
                                                         {addr.isDefault && (
-                                                            <span className="text-[9px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
+                                                            <span className="text-[10.5px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
                                                                 Default
                                                             </span>
                                                         )}
                                                     </div>
                                                     <p className="text-xs font-bold text-gray-900 mt-2">{addr.street}</p>
-                                                    <p className="text-[11px] text-gray-500 mt-0.5">
+                                                    <p className="text-[12.5px] text-gray-500 mt-0.5">
                                                         {addr.city}, {addr.state} - {addr.zipCode}
                                                     </p>
-                                                    <p className="text-[10px] text-gray-400 mt-1">
+                                                    <p className="text-[11.5px] text-gray-400 mt-1">
                                                         📞 {addr.receiverName || selectedCustomer.name} ({addr.phone || selectedCustomer.phoneNumber || 'N/A'})
                                                     </p>
                                                 </div>
@@ -1529,7 +1529,7 @@ const CreateOrderForUser = () => {
                                                 >
                                                     {mapMarker && <MarkerF position={mapMarker} />}
                                                 </GoogleMap>
-                                                <p className="text-[10px] text-gray-600 bg-white/95 px-3 py-1.5 absolute bottom-2 left-2 rounded-lg font-semibold shadow">
+                                                <p className="text-[11.5px] text-gray-600 bg-white/95 px-3 py-1.5 absolute bottom-2 left-2 rounded-lg font-semibold shadow">
                                                     📍 Click anywhere on map to drop pin & auto-detect address
                                                 </p>
                                             </div>
@@ -1537,7 +1537,7 @@ const CreateOrderForUser = () => {
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                                             <div className="sm:col-span-2">
-                                                <label className="text-[11px] font-bold text-gray-600 mb-1 block">Full Street Address *</label>
+                                                <label className="text-[12.5px] font-bold text-gray-600 mb-1 block">Full Street Address *</label>
                                                 <input
                                                     type="text"
                                                     value={newAddress.street}
@@ -1547,7 +1547,7 @@ const CreateOrderForUser = () => {
                                                 />
                                             </div>
                                             <div>
-                                                <label className="text-[11px] font-bold text-gray-600 mb-1 block">City *</label>
+                                                <label className="text-[12.5px] font-bold text-gray-600 mb-1 block">City *</label>
                                                 <input
                                                     type="text"
                                                     value={newAddress.city}
@@ -1557,7 +1557,7 @@ const CreateOrderForUser = () => {
                                                 />
                                             </div>
                                             <div>
-                                                <label className="text-[11px] font-bold text-gray-600 mb-1 block">Pincode *</label>
+                                                <label className="text-[12.5px] font-bold text-gray-600 mb-1 block">Pincode *</label>
                                                 <input
                                                     type="text"
                                                     value={newAddress.zipCode}
@@ -1567,7 +1567,7 @@ const CreateOrderForUser = () => {
                                                 />
                                             </div>
                                             <div>
-                                                <label className="text-[11px] font-bold text-gray-600 mb-1 block">Contact Name</label>
+                                                <label className="text-[12.5px] font-bold text-gray-600 mb-1 block">Contact Name</label>
                                                 <input
                                                     type="text"
                                                     value={newAddress.receiverName}
@@ -1577,7 +1577,7 @@ const CreateOrderForUser = () => {
                                                 />
                                             </div>
                                             <div>
-                                                <label className="text-[11px] font-bold text-gray-600 mb-1 block">Contact Phone Number</label>
+                                                <label className="text-[12.5px] font-bold text-gray-600 mb-1 block">Contact Phone Number</label>
                                                 <input
                                                     type="text"
                                                     value={newAddress.phone}
@@ -1620,7 +1620,7 @@ const CreateOrderForUser = () => {
                                                 <div className="flex-1 min-w-0">
                                                     <div className="flex items-start justify-between">
                                                         <div>
-                                                            <span className="text-[9px] font-black uppercase tracking-wider text-[#843D9B] bg-purple-100 px-2 py-0.5 rounded">
+                                                            <span className="text-[10.5px] font-black uppercase tracking-wider text-[#843D9B] bg-purple-100 px-2 py-0.5 rounded">
                                                                 {selectedService?.category?.name || 'Custom Stitching'}
                                                             </span>
                                                             <h3 className="font-black text-base text-gray-900 mt-1">{selectedService?.title}</h3>
@@ -1631,17 +1631,17 @@ const CreateOrderForUser = () => {
                                                     </div>
 
                                                     <div className="flex flex-wrap items-center gap-2 mt-2">
-                                                        <span className="text-[10px] bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full font-bold">
+                                                        <span className="text-[11.5px] bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full font-bold">
                                                             Qty: {quantity}
                                                         </span>
-                                                        <span className="text-[10px] bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full font-bold">
+                                                        <span className="text-[11.5px] bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full font-bold">
                                                             {fabricSource === 'customer' ? '👗 Customer Fabric' : '🏪 Platform Fabric'}
                                                         </span>
-                                                        <span className="text-[10px] bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full font-bold capitalize">
+                                                        <span className="text-[11.5px] bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full font-bold capitalize">
                                                             🚀 {deliveryType} Delivery
                                                         </span>
                                                         {selectedStyleVariant && (
-                                                            <span className="text-[10px] bg-purple-100 text-[#843D9B] px-2.5 py-0.5 rounded-full font-bold">
+                                                            <span className="text-[11.5px] bg-purple-100 text-[#843D9B] px-2.5 py-0.5 rounded-full font-bold">
                                                                 Pattern: {selectedStyleVariant.name}
                                                             </span>
                                                         )}
@@ -1653,13 +1653,13 @@ const CreateOrderForUser = () => {
                                         {/* Tailor & Customer Quick Card */}
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                             <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                                                <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">Tailor Boutique</p>
+                                                <p className="text-[11.5px] uppercase font-bold text-gray-400 mb-1">Tailor Boutique</p>
                                                 <p className="font-black text-sm text-gray-900">{selectedTailor?.shopName || selectedTailor?.name}</p>
                                                 <p className="text-xs text-gray-500 mt-0.5">Master: {selectedTailor?.user?.name || selectedTailor?.name}</p>
                                             </div>
 
                                             <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                                                <p className="text-[10px] uppercase font-bold text-gray-400 mb-1">Ordering For Customer</p>
+                                                <p className="text-[11.5px] uppercase font-bold text-gray-400 mb-1">Ordering For Customer</p>
                                                 <p className="font-black text-sm text-gray-900">{selectedCustomer?.name}</p>
                                                 <p className="text-xs text-gray-500 mt-0.5">{selectedCustomer?.phoneNumber || selectedCustomer?.email}</p>
                                             </div>
@@ -1677,7 +1677,7 @@ const CreateOrderForUser = () => {
                                             {measurementMethod === 'self' && Object.keys(measurementData).length > 0 && (
                                                 <div className="flex flex-wrap gap-2 mt-2">
                                                     {Object.entries(measurementData).filter(([, v]) => v).map(([k, v]) => (
-                                                        <span key={k} className="text-[10px] bg-white text-gray-700 rounded-lg px-2.5 py-1 font-bold border border-blue-100 shadow-2xs">
+                                                        <span key={k} className="text-[11.5px] bg-white text-gray-700 rounded-lg px-2.5 py-1 font-bold border border-blue-100 shadow-2xs">
                                                             {k}: {v}"
                                                         </span>
                                                     ))}
@@ -1700,7 +1700,7 @@ const CreateOrderForUser = () => {
                                             </p>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                                 <div>
-                                                    <label className="text-[10px] uppercase font-bold text-gray-400 mb-1 block">Scheduled Date</label>
+                                                    <label className="text-[11.5px] uppercase font-bold text-gray-400 mb-1 block">Scheduled Date</label>
                                                     <input
                                                         type="date"
                                                         value={scheduledDate}
@@ -1710,7 +1710,7 @@ const CreateOrderForUser = () => {
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="text-[10px] uppercase font-bold text-gray-400 mb-1 block">Time Slot</label>
+                                                    <label className="text-[11.5px] uppercase font-bold text-gray-400 mb-1 block">Time Slot</label>
                                                     <select
                                                         value={scheduledTimeSlot}
                                                         onChange={(e) => setScheduledTimeSlot(e.target.value)}
@@ -1727,7 +1727,7 @@ const CreateOrderForUser = () => {
 
                                         {/* Payment Collection Option */}
                                         <div className="space-y-2">
-                                            <label className="text-[10px] uppercase font-bold text-gray-400 tracking-wider block">
+                                            <label className="text-[11.5px] uppercase font-bold text-gray-400 tracking-wider block">
                                                 Payment Status for This Order
                                             </label>
                                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1746,7 +1746,7 @@ const CreateOrderForUser = () => {
                                                         }`}
                                                     >
                                                         <p className="font-bold text-xs text-gray-900">{p.label}</p>
-                                                        <p className="text-[10px] text-gray-500 mt-0.5 leading-tight">{p.desc}</p>
+                                                        <p className="text-[11.5px] text-gray-500 mt-0.5 leading-tight">{p.desc}</p>
                                                     </div>
                                                 ))}
                                             </div>
@@ -1760,7 +1760,7 @@ const CreateOrderForUser = () => {
                                                 <h3 className="font-black text-sm uppercase tracking-wider text-purple-200 flex items-center gap-2">
                                                     <CreditCard size={16} /> Bill Details
                                                 </h3>
-                                                <span className="text-[10px] bg-white/10 px-2.5 py-0.5 rounded-full font-bold">
+                                                <span className="text-[11.5px] bg-white/10 px-2.5 py-0.5 rounded-full font-bold">
                                                     Verified
                                                 </span>
                                             </div>
@@ -1846,7 +1846,7 @@ const CreateOrderForUser = () => {
                                                             <span className="font-black text-2xl text-white">₹{priceSummary.total}</span>
                                                         </div>
 
-                                                        <div className="p-3 bg-white/5 rounded-xl border border-white/10 space-y-1.5 text-[11px]">
+                                                        <div className="p-3 bg-white/5 rounded-xl border border-white/10 space-y-1.5 text-[12.5px]">
                                                             <div className="flex justify-between text-purple-200">
                                                                 <span>Advance Due (50%):</span>
                                                                 <span className="font-bold">₹{Math.round(priceSummary.total / 2)}</span>

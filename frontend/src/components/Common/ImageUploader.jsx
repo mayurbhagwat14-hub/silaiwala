@@ -103,15 +103,15 @@ const ImageUploader = ({
                     ) : (
                         <div className="flex flex-col items-center">
                             <Camera className={error ? 'text-red-400 mb-1' : 'text-[#843D9B]/60 mb-1'} size={20} />
-                            <span className={`text-[9px] font-bold uppercase ${error ? 'text-red-500' : 'text-[#843D9B]/60'}`}>Photo</span>
+                            <span className={`text-[10.5px] font-bold uppercase ${error ? 'text-red-500' : 'text-[#843D9B]/60'}`}>Photo</span>
                         </div>
                     )}
                 </div>
                 {label && (
-                    <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider mt-1.5">{label}</span>
+                    <span className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider mt-1.5">{label}</span>
                 )}
                 {error && (
-                    <span className="text-[10px] text-red-500 font-bold mt-1">{error}</span>
+                    <span className="text-[11.5px] text-red-500 font-bold mt-1">{error}</span>
                 )}
                 
                 <input
@@ -136,7 +136,7 @@ const ImageUploader = ({
                         <div className="bg-white w-full max-w-sm rounded-[2rem] p-4 space-y-2 animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 sm:zoom-in-95" onClick={e => e.stopPropagation()}>
                             <div className="text-center pb-2 pt-2">
                                 <h3 className="text-base font-black text-gray-900 tracking-tight">Upload Photo</h3>
-                                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Choose a source for your image</p>
+                                <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Choose a source for your image</p>
                             </div>
                             <button onClick={triggerCamera} className="w-full py-4 bg-gray-50 rounded-2xl flex items-center justify-center gap-3 font-black text-[#843D9B] active:bg-gray-100 transition-colors">
                                 <Camera size={18} /> Take Photo
@@ -158,7 +158,7 @@ const ImageUploader = ({
     return (
         <div className={`space-y-2 ${className}`}>
             {label && (
-                <label className="block text-[10px] uppercase font-bold text-gray-500 tracking-widest">
+                <label className="block text-[11.5px] uppercase font-bold text-gray-500 tracking-widest">
                     {label}
                 </label>
             )}
@@ -202,7 +202,7 @@ const ImageUploader = ({
                         <p className="text-sm font-bold text-gray-700 group-hover:text-[#843D9B] transition-colors">
                             Click to upload image
                         </p>
-                        <p className="text-[10px] text-gray-400 font-medium mt-1 uppercase tracking-wider">
+                        <p className="text-[11.5px] text-gray-400 font-medium mt-1 uppercase tracking-wider">
                             PNG, JPG or WEBP (Max. {maxSizeMB}MB)
                         </p>
                     </div>
@@ -225,7 +225,7 @@ const ImageUploader = ({
                 />
             </div>
             {error && (
-                <p className="text-[10px] text-red-500 font-bold pl-2">{error}</p>
+                <p className="text-[11.5px] text-red-500 font-bold pl-2">{error}</p>
             )}
 
             {/* Upload Options Modal */}
@@ -234,7 +234,7 @@ const ImageUploader = ({
                     <div className="bg-white w-full max-w-sm rounded-[2rem] p-4 space-y-2 animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 sm:zoom-in-95" onClick={e => e.stopPropagation()}>
                         <div className="text-center pb-2 pt-2">
                             <h3 className="text-base font-black text-gray-900 tracking-tight">Upload Photo</h3>
-                            <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Choose a source for your image</p>
+                            <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Choose a source for your image</p>
                         </div>
                         <button onClick={triggerCamera} className="w-full py-4 bg-gray-50 rounded-2xl flex items-center justify-center gap-3 font-black text-[#843D9B] active:bg-gray-100 transition-colors">
                             <Camera size={18} /> Take Photo

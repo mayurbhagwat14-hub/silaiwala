@@ -38,8 +38,8 @@ const ServiceGrid = () => {
                             />
                         </span>
                         <span className="flex max-w-full flex-col items-center text-center">
-                            <span className="truncate text-[12px] font-semibold leading-tight text-[#1A1523]">{service.title}</span>
-                            <span className="truncate text-[9.5px] font-medium leading-tight text-[#8C8794]">{service.subtitle}</span>
+                            <span className="truncate text-[13.5px] font-semibold leading-tight text-[#1A1523]">{service.title}</span>
+                            <span className="truncate text-[11px] font-medium leading-tight text-[#8C8794]">{service.subtitle}</span>
                         </span>
                     </motion.button>
                 ))}

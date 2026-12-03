@@ -57,9 +57,9 @@ const StopCard = ({ title, name, address, phone, tone = 'purple', done = false }
     <div className="flex items-start gap-3">
       <MapPin size={20} className={`mt-0.5 shrink-0 ${tone === 'red' ? 'text-rose-500' : 'text-[#6A2A8C]'}`} fill="currentColor" fillOpacity={0.15} />
       <div className="min-w-0 flex-1">
-        <p className="text-[12px] font-semibold text-gray-500">{title}{done && <span className="ml-1.5 text-emerald-600">· Done</span>}</p>
-        <p className="truncate text-[15px] font-bold">{name || '—'}</p>
-        <p className="mt-0.5 text-[12.5px] leading-snug text-[#4B3A57]">{address}</p>
+        <p className="text-[13.5px] font-semibold text-gray-500">{title}{done && <span className="ml-1.5 text-emerald-600">· Done</span>}</p>
+        <p className="truncate text-[16.5px] font-bold">{name || '—'}</p>
+        <p className="mt-0.5 text-[14px] leading-snug text-[#4B3A57]">{address}</p>
       </div>
       {phone ? (
         <a href={`tel:${phone}`} aria-label={`Call ${name}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#6A2A8C] ring-1 ring-[#E3D0F0] hover:bg-[#F5EEF9]">
@@ -436,7 +436,7 @@ const DeliveryOrderDetail = () => {
       <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-white p-6 text-center">
         <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#F5EEF9] text-[#6A2A8C]"><AlertTriangle size={26} /></span>
         <h2 className="text-lg font-bold">Task not found</h2>
-        <p className="mb-6 mt-1 max-w-[260px] text-[13px] text-gray-500">It may have been reassigned or cancelled.</p>
+        <p className="mb-6 mt-1 max-w-[260px] text-[14.5px] text-gray-500">It may have been reassigned or cancelled.</p>
         <PrimaryButton className="max-w-[240px]" onClick={() => navigate('/delivery/dashboard')}>Back to Home</PrimaryButton>
       </div>
     );
@@ -462,9 +462,9 @@ const DeliveryOrderDetail = () => {
         <CenterScreen>
           <div className="pt-10" />
           <SuccessBadge />
-          <h1 className="mt-4 text-[22px] font-bold">{isFabricPickup ? 'Fabric Delivered!' : 'Delivery Completed!'}</h1>
-          <p className="mt-1 text-[14px] font-semibold text-[#6A2A8C]">Order #{orderNo}</p>
-          <p className="mt-1 text-[13px] text-gray-500">Package delivered successfully to {dropoffName || 'the receiver'}.</p>
+          <h1 className="mt-4 text-[24px] font-bold">{isFabricPickup ? 'Fabric Delivered!' : 'Delivery Completed!'}</h1>
+          <p className="mt-1 text-[15.5px] font-semibold text-[#6A2A8C]">Order #{orderNo}</p>
+          <p className="mt-1 text-[14.5px] text-gray-500">Package delivered successfully to {dropoffName || 'the receiver'}.</p>
           <Card className="mt-5 divide-y divide-[#F3ECF7] px-4 text-left">
             <InfoRow icon={IndianRupee} label="Earnings" value={`+${money(earning)}`} valueClass="text-emerald-600" />
             <InfoRow icon={Route} label="Distance" value={totalTripDistanceKm ? `${totalTripDistanceKm.toFixed(1)} km` : kmText} />
@@ -486,13 +486,13 @@ const DeliveryOrderDetail = () => {
         <PageHeader title="Pickup Confirmed" onBack={() => setJustPickedUp(false)} />
         <CenterScreen>
           <SuccessBadge />
-          <h1 className="mt-3 text-[21px] font-bold">Pickup Successful!</h1>
-          <p className="mt-1 text-[14px] font-semibold text-[#6A2A8C]">Order #{orderNo}</p>
-          <p className="mt-1 text-[13px] text-gray-500">Collected from</p>
-          <p className="text-[15px] font-bold">{pickupName}</p>
+          <h1 className="mt-3 text-[23px] font-bold">Pickup Successful!</h1>
+          <p className="mt-1 text-[15.5px] font-semibold text-[#6A2A8C]">Order #{orderNo}</p>
+          <p className="mt-1 text-[14.5px] text-gray-500">Collected from</p>
+          <p className="text-[16.5px] font-bold">{pickupName}</p>
           <Card className="mt-5 flex items-center gap-3 p-3.5 text-left">
             <Package size={20} className="text-[#6A2A8C]" />
-            <span className="flex-1 text-[13.5px]">{packageLabel(order)}</span>
+            <span className="flex-1 text-[15px]">{packageLabel(order)}</span>
           </Card>
         </CenterScreen>
         <ActionBar>
@@ -515,8 +515,8 @@ const DeliveryOrderDetail = () => {
           <PageHeader title={isPickup ? 'Pickup Verification' : 'Delivery Verification'} onBack={back} />
           <CenterScreen>
             {isPickup && !isFabricPickup ? <ShopIllustration /> : <PhoneShieldIllustration />}
-            <h1 className="mt-3 text-[20px] font-bold">{isPickup ? 'Verify Pickup' : 'Verify Delivery'}</h1>
-            <p className="mx-auto mt-1 max-w-[280px] text-[13px] text-gray-500">
+            <h1 className="mt-3 text-[22px] font-bold">{isPickup ? 'Verify Pickup' : 'Verify Delivery'}</h1>
+            <p className="mx-auto mt-1 max-w-[280px] text-[14.5px] text-gray-500">
               {isPickup ? `Confirm with the ${otpFrom} using the OTP sent to them.` : `Confirm delivery with the ${otpFrom} using the OTP sent to them.`}
             </p>
             <button
@@ -525,13 +525,13 @@ const DeliveryOrderDetail = () => {
               className="mx-auto mt-6 flex w-40 flex-col items-center gap-2 rounded-2xl bg-white py-5 shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#E3D0F0]"
             >
               <RectangleEllipsis size={28} className="text-[#6A2A8C]" />
-              <span className="text-[13.5px] font-semibold">Enter OTP</span>
+              <span className="text-[15px] font-semibold">Enter OTP</span>
             </button>
           </CenterScreen>
           <ActionBar>
             <OutlineButton onClick={() => navigate(`/delivery/orders/${id}/tracking`)}>Back to Navigation</OutlineButton>
             {isPickup && (
-              <button type="button" onClick={() => setIsCancellationModalOpen(true)} className="w-full py-1.5 text-[12.5px] font-semibold text-rose-500">Cancel Trip</button>
+              <button type="button" onClick={() => setIsCancellationModalOpen(true)} className="w-full py-1.5 text-[14px] font-semibold text-rose-500">Cancel Trip</button>
             )}
           </ActionBar>
           <CancellationModal isOpen={isCancellationModalOpen} onClose={() => setIsCancellationModalOpen(false)} onConfirm={confirmCancellation} isSubmitting={isCancelling} />
@@ -545,16 +545,16 @@ const DeliveryOrderDetail = () => {
           <PageHeader title={isPickup ? 'Enter Pickup OTP' : 'Enter Delivery OTP'} onBack={back} />
           <CenterScreen>
             <PhoneShieldIllustration />
-            <h1 className="mt-2 text-[19px] font-bold">{isPickup ? 'Enter Pickup OTP' : 'Enter Delivery OTP'}</h1>
-            <p className="mx-auto mb-5 mt-1 max-w-[290px] text-[13px] text-gray-500">Ask the {otpFrom} for the 6-digit OTP to verify {isPickup ? 'the pickup' : 'the delivery'}.</p>
+            <h1 className="mt-2 text-[21px] font-bold">{isPickup ? 'Enter Pickup OTP' : 'Enter Delivery OTP'}</h1>
+            <p className="mx-auto mb-5 mt-1 max-w-[290px] text-[14.5px] text-gray-500">Ask the {otpFrom} for the 6-digit OTP to verify {isPickup ? 'the pickup' : 'the delivery'}.</p>
             <OtpBoxes value={otpValue} onChange={setOtpValue} />
-            <button type="button" onClick={handleOtpResend} disabled={isResending} className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#6A2A8C] disabled:opacity-50">
+            <button type="button" onClick={handleOtpResend} disabled={isResending} className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#6A2A8C] disabled:opacity-50">
               <RotateCw size={13} className={isResending ? 'animate-spin' : ''} /> Resend OTP
             </button>
 
             {isPickup && (
               <div className="mt-5 text-left">
-                <p className="mb-2 text-[13px] font-semibold">Parcel photo</p>
+                <p className="mb-2 text-[14.5px] font-semibold">Parcel photo</p>
                 <PhotoCapture
                   photo={pickupPhoto}
                   processing={photoProcessing}
@@ -570,8 +570,8 @@ const DeliveryOrderDetail = () => {
               <Card className="mt-5 p-4 text-left">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[12px] text-gray-500">Collect from customer</p>
-                    <p className="text-[22px] font-bold">{formatPrice(amountDue)}</p>
+                    <p className="text-[13.5px] text-gray-500">Collect from customer</p>
+                    <p className="text-[24px] font-bold">{formatPrice(amountDue)}</p>
                   </div>
                   <Wallet size={24} className="text-[#6A2A8C]" />
                 </div>
@@ -584,7 +584,7 @@ const DeliveryOrderDetail = () => {
                       key={m.id}
                       type="button"
                       onClick={() => openPayment(m.id)}
-                      className={`flex items-center justify-center gap-2 rounded-xl py-3 text-[13px] font-semibold ${paymentSelection === m.id ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#4B3A57]'}`}
+                      className={`flex items-center justify-center gap-2 rounded-xl py-3 text-[14.5px] font-semibold ${paymentSelection === m.id ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#4B3A57]'}`}
                     >
                       <m.icon size={17} /> {m.label}
                     </button>
@@ -613,7 +613,7 @@ const DeliveryOrderDetail = () => {
                 className="h-full w-full"
               />
             </div>
-            <p className="mt-3 text-center text-[12px] text-gray-500">Scan with any UPI app. Continue once the payment shows as received.</p>
+            <p className="mt-3 text-center text-[13.5px] text-gray-500">Scan with any UPI app. Continue once the payment shows as received.</p>
             <PrimaryButton className="mt-4" onClick={() => setShowQRModal(false)}>Payment Received</PrimaryButton>
           </Sheet>
         </div>
@@ -638,15 +638,15 @@ const DeliveryOrderDetail = () => {
           ) : (
             <>
               <SignaturePad onChange={setSignature} />
-              <p className="text-center text-[11.5px] text-gray-400">Optional — a photo is still required.</p>
+              <p className="text-center text-[13px] text-gray-400">Optional — a photo is still required.</p>
             </>
           )}
-          <div className="flex gap-2 text-[12px]">
+          <div className="flex gap-2 text-[13.5px]">
             <Pill tone={deliveryPhoto ? 'green' : 'gray'}>{deliveryPhoto ? '✓ Photo added' : 'Photo required'}</Pill>
             {signature && <Pill tone="green">✓ Signed</Pill>}
           </div>
           <label className="block text-left">
-            <span className="mb-1.5 flex items-baseline gap-1.5 text-[13px] font-semibold">Add delivery note <span className="text-[11.5px] font-normal text-gray-400">Optional</span></span>
+            <span className="mb-1.5 flex items-baseline gap-1.5 text-[14.5px] font-semibold">Add delivery note <span className="text-[13px] font-normal text-gray-400">Optional</span></span>
             <textarea rows={3} maxLength={300} value={deliveryNote} onChange={(e) => setDeliveryNote(e.target.value)} placeholder="e.g. Delivered to customer at the gate" className={textareaClass} />
           </label>
         </div>
@@ -668,7 +668,7 @@ const DeliveryOrderDetail = () => {
       <PageHeader title="Order Details" />
       <div className="space-y-3 px-4 pb-44">
         <div className="flex items-center justify-between">
-          <p className="text-[15px] font-bold text-[#6A2A8C]">#{orderNo}</p>
+          <p className="text-[16.5px] font-bold text-[#6A2A8C]">#{orderNo}</p>
           <Pill tone={statusPill.tone}>{statusPill.text}</Pill>
         </div>
 
@@ -684,7 +684,7 @@ const DeliveryOrderDetail = () => {
         </Card>
 
         {!isAvailableTask && !isAssignedToMe && (
-          <div className="rounded-2xl bg-rose-50 px-4 py-3 text-center text-[13px] font-medium text-rose-600">This task is assigned to another partner.</div>
+          <div className="rounded-2xl bg-rose-50 px-4 py-3 text-center text-[14.5px] font-medium text-rose-600">This task is assigned to another partner.</div>
         )}
       </div>
 
@@ -719,7 +719,7 @@ const DeliveryOrderDetail = () => {
               {currentPhase === 'pickup' ? "I've Arrived at Pickup" : "I've Arrived at Drop"}
             </OutlineButton>
             {currentPhase === 'pickup' && (
-              <button type="button" onClick={() => setIsCancellationModalOpen(true)} className="w-full py-1 text-[12.5px] font-semibold text-rose-500">Cancel Trip</button>
+              <button type="button" onClick={() => setIsCancellationModalOpen(true)} className="w-full py-1 text-[14px] font-semibold text-rose-500">Cancel Trip</button>
             )}
           </>
         ) : (

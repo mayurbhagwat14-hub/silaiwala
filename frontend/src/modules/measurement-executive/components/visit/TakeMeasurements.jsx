@@ -17,7 +17,7 @@ export const StepperRow = ({ label, value, unit = 'in', onChange }) => {
     };
     return (
         <div className="flex items-center justify-between gap-3 py-2.5">
-            <span className="min-w-0 flex-1 truncate text-[13.5px] text-[#1E1529]">{label}</span>
+            <span className="min-w-0 flex-1 truncate text-[15px] text-[#1E1529]">{label}</span>
             <div className="flex shrink-0 items-center gap-1.5">
                 <button
                     type="button"
@@ -37,9 +37,9 @@ export const StepperRow = ({ label, value, unit = 'in', onChange }) => {
                         placeholder="0.0"
                         onChange={(e) => onChange(e.target.value)}
                         aria-label={label}
-                        className="w-11 bg-transparent text-right text-[13.5px] font-semibold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                        className="w-11 bg-transparent text-right text-[15px] font-semibold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     />
-                    <span className="text-[12px] text-gray-500">{unit}</span>
+                    <span className="text-[13.5px] text-gray-500">{unit}</span>
                 </label>
                 <button
                     type="button"
@@ -68,8 +68,8 @@ const TakeMeasurements = ({
             <Card className="flex items-center gap-3 p-3.5">
                 <Avatar src={imageUrl(request.customer?.profileImage)} name={request.customer?.name} size={44} />
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-[15.5px] font-bold leading-tight">{request.customer?.name || 'Customer'}</p>
-                    <p className="mt-0.5 text-[12.5px] text-gray-500">{refLabel(request)}</p>
+                    <p className="truncate text-[17px] font-bold leading-tight">{request.customer?.name || 'Customer'}</p>
+                    <p className="mt-0.5 text-[14px] text-gray-500">{refLabel(request)}</p>
                     {service && <Pill className="mt-1.5">{service}</Pill>}
                 </div>
             </Card>
@@ -82,7 +82,7 @@ const TakeMeasurements = ({
                             key={it.id}
                             type="button"
                             onClick={() => onSelectItem(it.id)}
-                            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${it.id === activeItemId ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
+                            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-semibold ${it.id === activeItemId ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
                         >
                             {it.name}
                         </button>
@@ -99,8 +99,8 @@ const TakeMeasurements = ({
             {tab === 'standard' && (
                 <Card className="px-3.5 pb-1.5 pt-3">
                     <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-[14px] font-bold">{heading}</h3>
-                        <button type="button" onClick={onOpenGuide} className="flex items-center gap-1 text-[12px] font-semibold text-[#6A2A8C]">
+                        <h3 className="text-[15.5px] font-bold">{heading}</h3>
+                        <button type="button" onClick={onOpenGuide} className="flex items-center gap-1 text-[13.5px] font-semibold text-[#6A2A8C]">
                             <BookOpen size={14} /> Guide
                         </button>
                     </div>
@@ -114,8 +114,8 @@ const TakeMeasurements = ({
 
             {tab === 'custom' && (
                 <Card className="px-3.5 pb-3.5 pt-3">
-                    <h3 className="text-[14px] font-bold">Custom Measurements</h3>
-                    <p className="mt-0.5 text-[12px] text-gray-500">Extra points this customer asked for.</p>
+                    <h3 className="text-[15.5px] font-bold">Custom Measurements</h3>
+                    <p className="mt-0.5 text-[13.5px] text-gray-500">Extra points this customer asked for.</p>
                     {customFields.length > 0 ? (
                         <div className="mt-1 divide-y divide-[#F3ECF7]">
                             {customFields.map((f) => (
@@ -123,13 +123,13 @@ const TakeMeasurements = ({
                             ))}
                         </div>
                     ) : (
-                        <p className="mt-3 rounded-xl bg-[#F5EEF9] px-3 py-3 text-center text-[12px] text-[#4B3A57]">No custom measurements yet.</p>
+                        <p className="mt-3 rounded-xl bg-[#F5EEF9] px-3 py-3 text-center text-[13.5px] text-[#4B3A57]">No custom measurements yet.</p>
                     )}
                     <div className="mt-3 grid grid-cols-2 gap-2">
-                        <button type="button" onClick={onAddCustom} className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C9A8DD] py-2.5 text-[12.5px] font-semibold text-[#6A2A8C] hover:bg-[#F5EEF9]">
+                        <button type="button" onClick={onAddCustom} className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C9A8DD] py-2.5 text-[14px] font-semibold text-[#6A2A8C] hover:bg-[#F5EEF9]">
                             <Plus size={15} /> Add Measurement
                         </button>
-                        <button type="button" onClick={onAddItem} className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C9A8DD] py-2.5 text-[12.5px] font-semibold text-[#6A2A8C] hover:bg-[#F5EEF9]">
+                        <button type="button" onClick={onAddItem} className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#C9A8DD] py-2.5 text-[14px] font-semibold text-[#6A2A8C] hover:bg-[#F5EEF9]">
                             <Plus size={15} /> Add Garment
                         </button>
                     </div>
@@ -139,7 +139,7 @@ const TakeMeasurements = ({
             {tab === 'notes' && (
                 <Card className="space-y-4 p-3.5">
                     <div>
-                        <h3 className="mb-2 text-[14px] font-bold">Notes <span className="font-normal text-gray-400">(optional)</span></h3>
+                        <h3 className="mb-2 text-[15.5px] font-bold">Notes <span className="font-normal text-gray-400">(optional)</span></h3>
                         <div className="relative">
                             <textarea
                                 rows={4}
@@ -147,9 +147,9 @@ const TakeMeasurements = ({
                                 value={notes}
                                 onChange={(e) => onNotesChange(e.target.value)}
                                 placeholder="Fitting, style or customer preferences…"
-                                className="w-full resize-none rounded-xl border border-[#E6DAEE] p-3 text-[13px] outline-none focus:border-[#6A2A8C] focus:ring-2 focus:ring-[#6A2A8C]/15"
+                                className="w-full resize-none rounded-xl border border-[#E6DAEE] p-3 text-[14.5px] outline-none focus:border-[#6A2A8C] focus:ring-2 focus:ring-[#6A2A8C]/15"
                             />
-                            <span className="absolute bottom-2 right-3 text-[10.5px] text-gray-400">{notes.length}/200</span>
+                            <span className="absolute bottom-2 right-3 text-[12px] text-gray-400">{notes.length}/200</span>
                         </div>
                     </div>
                     <ReferenceImages images={referenceImages} onAddPhotos={onAddPhotos} onRemovePhoto={onRemovePhoto} />
@@ -158,7 +158,7 @@ const TakeMeasurements = ({
 
             <div className="space-y-2 pt-1">
                 <PrimaryButton onClick={onSubmit} loading={submitting}>Save &amp; Next</PrimaryButton>
-                <button type="button" onClick={onSaveDraft} className="flex w-full items-center justify-center gap-1.5 py-2 text-[12.5px] font-semibold text-[#6A2A8C]">
+                <button type="button" onClick={onSaveDraft} className="flex w-full items-center justify-center gap-1.5 py-2 text-[14px] font-semibold text-[#6A2A8C]">
                     <Save size={14} /> Save draft
                 </button>
             </div>

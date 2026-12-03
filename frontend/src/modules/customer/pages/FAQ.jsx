@@ -161,7 +161,7 @@ const FAQ = () => {
                 >
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[17px] font-bold tracking-tight">Help &amp; FAQs</h1>
+                <h1 className="text-[18.5px] font-bold tracking-tight">Help &amp; FAQs</h1>
             </div>
 
             <div className="max-w-lg mx-auto px-4 py-6 space-y-4">
@@ -171,7 +171,7 @@ const FAQ = () => {
                     </div>
                     <div>
                         <h2 className="text-sm font-bold text-gray-900">Frequently asked questions</h2>
-                        <p className="text-[11px] text-gray-500 mt-0.5">Find quick answers about orders, stitching &amp; delivery</p>
+                        <p className="text-[12.5px] text-gray-500 mt-0.5">Find quick answers about orders, stitching &amp; delivery</p>
                     </div>
                 </div>
 

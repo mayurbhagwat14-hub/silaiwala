@@ -172,7 +172,7 @@ const StoreProductDetail = () => {
             {toast && (
                 <div
                     className={cn(
-                        'fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full shadow-lg text-[10px] font-black uppercase tracking-widest animate-in slide-in-from-top-2 fade-in duration-300',
+                        'fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full shadow-lg text-[11.5px] font-black uppercase tracking-widest animate-in slide-in-from-top-2 fade-in duration-300',
                         toast.type === 'error' ? 'bg-red-500 text-white' : 'bg-primary text-white'
                     )}
                 >
@@ -223,28 +223,28 @@ const StoreProductDetail = () => {
                 badge={
                     <div className="bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
                     <Star size={11} className="fill-amber-400 text-amber-400" />
-                    <span className="text-[11px] font-black text-gray-900">{rating.toFixed(1)}</span>
-                    <span className="text-[9px] font-semibold text-gray-400">· {reviewCount}</span>
+                    <span className="text-[12.5px] font-black text-gray-900">{rating.toFixed(1)}</span>
+                    <span className="text-[10.5px] font-semibold text-gray-400">· {reviewCount}</span>
                 </div>
                 }
             />
 
             <div className="relative mt-3 px-4 space-y-3.5">
                 <div className="bg-white rounded-2xl border border-gray-100/80 shadow-sm p-4">
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">{brandLabel}</p>
+                    <p className="text-[10.5px] font-black uppercase tracking-[0.2em] text-primary">{brandLabel}</p>
                     <h1 className="mt-1 text-xl font-black text-gray-900 tracking-tight leading-snug">
                         {productTitle}
                     </h1>
                     <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/5 border border-primary/10 px-2.5 py-1">
-                        <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">Store</span>
-                        <span className="text-[10px] font-black text-primary uppercase tracking-wide truncate max-w-[180px]">
+                        <span className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider">Store</span>
+                        <span className="text-[11.5px] font-black text-primary uppercase tracking-wide truncate max-w-[180px]">
                             {storeName}
                         </span>
                     </div>
 
                     <div className="mt-4 pt-3.5 border-t border-dashed border-gray-100">
                         <div className="flex items-baseline gap-2 flex-wrap">
-                            <span className="text-[26px] font-black text-gray-900 tracking-tight leading-none">
+                            <span className="text-[28px] font-black text-gray-900 tracking-tight leading-none">
                                 ₹{price.toLocaleString('en-IN')}
                             </span>
                             {originalPrice > price && (
@@ -252,13 +252,13 @@ const StoreProductDetail = () => {
                                     <span className="text-sm text-gray-400 line-through font-semibold">
                                         ₹{originalPrice.toLocaleString('en-IN')}
                                     </span>
-                                    <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
+                                    <span className="text-[11.5px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
                                         {discount}% OFF
                                     </span>
                                 </>
                             )}
                         </div>
-                        <p className="mt-2 text-[10px] font-semibold text-gray-500 leading-relaxed">
+                        <p className="mt-2 text-[11.5px] font-semibold text-gray-500 leading-relaxed">
                             Fabric ₹{price.toLocaleString('en-IN')}
                             <span className="text-gray-300 mx-1">·</span>
                             Stitch ₹{estStitching.toLocaleString('en-IN')}
@@ -290,8 +290,8 @@ const StoreProductDetail = () => {
                                 <Shirt size={15} />
                             </div>
                             <div>
-                                <p className="text-[12px] font-black text-gray-900">Product Specifications</p>
-                                <p className="text-[10px] text-gray-400 font-medium">Fabric, fit & care details</p>
+                                <p className="text-[13.5px] font-black text-gray-900">Product Specifications</p>
+                                <p className="text-[11.5px] text-gray-400 font-medium">Fabric, fit & care details</p>
                             </div>
                         </div>
                         <ChevronDown
@@ -309,10 +309,10 @@ const StoreProductDetail = () => {
                                             key={`${spec.label}-${String(spec.value).slice(0, 12)}`}
                                             className="rounded-xl bg-gray-50/80 border border-gray-100/60 px-3 py-2.5"
                                         >
-                                            <p className="text-[8px] font-black uppercase tracking-wider text-gray-400 mb-0.5">
+                                            <p className="text-[9.5px] font-black uppercase tracking-wider text-gray-400 mb-0.5">
                                                 {spec.label}
                                             </p>
-                                            <p className="text-[12px] font-bold text-gray-900 leading-snug">
+                                            <p className="text-[13.5px] font-bold text-gray-900 leading-snug">
                                                 {spec.value}
                                             </p>
                                         </div>
@@ -320,15 +320,15 @@ const StoreProductDetail = () => {
                                 </div>
                             )}
                             {productData.description && (
-                                <p className="text-[12px] text-gray-500 leading-relaxed font-medium">
+                                <p className="text-[13.5px] text-gray-500 leading-relaxed font-medium">
                                     {productData.description}
                                 </p>
                             )}
                             <div className="rounded-xl bg-gray-50/80 border border-gray-100/60 px-3 py-2.5">
-                                <p className="text-[8px] font-black uppercase tracking-wider text-gray-400 mb-0.5">
+                                <p className="text-[9.5px] font-black uppercase tracking-wider text-gray-400 mb-0.5">
                                     Return & Exchange
                                 </p>
-                                <p className="text-[12px] font-bold text-gray-900 leading-snug">
+                                <p className="text-[13.5px] font-bold text-gray-900 leading-snug">
                                     7-day easy returns if unused with tags intact.
                                 </p>
                             </div>
@@ -349,8 +349,8 @@ const StoreProductDetail = () => {
                             <div className="mx-auto w-8 h-8 rounded-full bg-primary/8 text-primary flex items-center justify-center mb-1.5">
                                 <item.icon size={14} strokeWidth={2} />
                             </div>
-                            <p className="text-[9px] font-black text-gray-900 leading-tight">{item.title}</p>
-                            <p className="text-[8px] text-gray-400 font-medium mt-0.5">{item.sub}</p>
+                            <p className="text-[10.5px] font-black text-gray-900 leading-tight">{item.title}</p>
+                            <p className="text-[9.5px] text-gray-400 font-medium mt-0.5">{item.sub}</p>
                         </div>
                     ))}
                 </div>
@@ -362,7 +362,7 @@ const StoreProductDetail = () => {
                         <button
                             type="button"
                             onClick={handleAddToCart}
-                            className="flex-1 h-[48px] rounded-2xl border-2 border-primary text-primary bg-white font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                            className="flex-1 h-[48px] rounded-2xl border-2 border-primary text-primary bg-white font-black text-[12.5px] uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition"
                         >
                             <ShoppingBag size={15} />
                             Add to Cart
@@ -370,13 +370,13 @@ const StoreProductDetail = () => {
                         <button
                             type="button"
                             onClick={handleBuyNow}
-                            className="flex-[1.15] h-[48px] rounded-2xl bg-primary text-white font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/30 active:scale-[0.98] transition"
+                            className="flex-[1.15] h-[48px] rounded-2xl bg-primary text-white font-black text-[12.5px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/30 active:scale-[0.98] transition"
                         >
                             <Zap size={15} fill="currentColor" />
                             Buy · ₹{price.toLocaleString('en-IN')}
                         </button>
                     </div>
-                    <div className="mt-2 mb-1.5 flex items-center justify-center gap-3.5 text-[8px] font-bold text-gray-400 uppercase tracking-wider">
+                    <div className="mt-2 mb-1.5 flex items-center justify-center gap-3.5 text-[9.5px] font-bold text-gray-400 uppercase tracking-wider">
                         <span className="flex items-center gap-1">
                             <ShieldCheck size={10} className="text-primary" /> Secure
                         </span>

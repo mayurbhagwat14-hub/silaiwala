@@ -127,14 +127,14 @@ const CouponOfferSection = ({
                             <Check size={16} className="text-emerald-600 shrink-0" />
                             <div className="flex-1 min-w-0">
                                 <p className="text-xs font-black text-emerald-800 tracking-wide">{appliedCoupon.code}</p>
-                                <p className="text-[10px] text-emerald-700 font-medium">
+                                <p className="text-[11.5px] text-emerald-700 font-medium">
                                     You save ₹{Math.round(appliedCoupon.discount || 0).toLocaleString('en-IN')}
                                 </p>
                             </div>
                             <button
                                 type="button"
                                 onClick={removeCoupon}
-                                className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 hover:underline cursor-pointer"
+                                className="text-[11.5px] font-bold uppercase tracking-wider text-emerald-800 hover:underline cursor-pointer"
                             >
                                 Remove
                             </button>
@@ -155,7 +155,7 @@ const CouponOfferSection = ({
                                 type="button"
                                 disabled={applying}
                                 onClick={() => applyCode(code)}
-                                className="shrink-0 px-4 py-2.5 rounded-xl bg-[#F3E8FF] text-[#843D9B] text-[11px] font-black uppercase tracking-wider hover:bg-[#E9D5FF] disabled:opacity-60 cursor-pointer"
+                                className="shrink-0 px-4 py-2.5 rounded-xl bg-[#F3E8FF] text-[#843D9B] text-[12.5px] font-black uppercase tracking-wider hover:bg-[#E9D5FF] disabled:opacity-60 cursor-pointer"
                             >
                                 {applying ? <Loader2 size={14} className="animate-spin" /> : 'Apply'}
                             </button>
@@ -174,13 +174,13 @@ const CouponOfferSection = ({
                 {/* Available offers */}
                 <div className={cn('min-w-0 flex flex-col', isCompact && 'pt-1')}>
                     {!isCompact && (
-                        <p className="text-[11px] italic text-slate-500 font-medium mb-3">Available Offers</p>
+                        <p className="text-[12.5px] italic text-slate-500 font-medium mb-3">Available Offers</p>
                     )}
                     <button
                         type="button"
                         onClick={() => (showOffers ? setShowOffers(false) : loadOffers())}
                         className={cn(
-                            'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer',
+                            'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed text-[12.5px] font-black uppercase tracking-wider transition-colors cursor-pointer',
                             isCompact ? 'w-full' : 'w-full sm:w-auto self-start',
                             showOffers
                                 ? 'border-[#843D9B] bg-[#Faf5ff] text-[#843D9B]'
@@ -221,18 +221,18 @@ const CouponOfferSection = ({
                                                 <span className="text-xs font-black text-slate-900 tracking-wide">
                                                     {offer.code}
                                                 </span>
-                                                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                                <span className="text-[11.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                                                     {formatOfferLabel(offer)}
                                                 </span>
                                             </div>
-                                            <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">
+                                            <p className="text-[11.5px] text-slate-500 mt-0.5 line-clamp-1">
                                                 {offer.description ||
                                                     (offer.minOrderAmount
                                                         ? `Min order ₹${offer.minOrderAmount}`
                                                         : 'Valid on this order')}
                                             </p>
                                             {belowMin && (
-                                                <p className="text-[10px] text-amber-600 font-bold mt-0.5">
+                                                <p className="text-[11.5px] text-amber-600 font-bold mt-0.5">
                                                     Add ₹{Math.ceil((offer.minOrderAmount || 0) - orderAmount)} more to use
                                                 </p>
                                             )}
@@ -242,7 +242,7 @@ const CouponOfferSection = ({
                                             disabled={isApplied || applying || belowMin}
                                             onClick={() => applyCode(offer.code)}
                                             className={cn(
-                                                'shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+                                                'shrink-0 px-3 py-1.5 rounded-lg text-[11.5px] font-black uppercase tracking-wider cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
                                                 isApplied
                                                     ? 'bg-emerald-50 text-emerald-700'
                                                     : 'bg-[#843D9B] text-white hover:bg-[#843D9B]'
@@ -258,7 +258,7 @@ const CouponOfferSection = ({
                     <button
                         type="button"
                         onClick={() => setShowOffers(false)}
-                        className="mt-3 mx-auto flex items-center gap-1 text-[10px] font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
+                        className="mt-3 mx-auto flex items-center gap-1 text-[11.5px] font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
                     >
                         <X size={12} /> Close
                     </button>

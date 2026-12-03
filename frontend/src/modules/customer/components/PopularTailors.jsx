@@ -30,7 +30,7 @@ const ShopPhoto = ({ src, name }) => {
     return (
       <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#843D9B] to-[#4A1560]">
         <Scissors size={90} className="absolute -bottom-4 -right-3 rotate-12 text-white/10" />
-        <span className="text-[54px] font-semibold text-white/90" style={{ fontFamily: SERIF }}>{initial}</span>
+        <span className="text-[56px] font-semibold text-white/90" style={{ fontFamily: SERIF }}>{initial}</span>
       </div>
     );
   }
@@ -82,18 +82,18 @@ const TailorCard = ({ tailor, index, onOpen }) => {
         <div className="relative h-44 overflow-hidden bg-[#F4EEF8] sm:h-48">
           <ShopPhoto src={tailor.user?.profileImage} name={name} />
           {specialities[0] && (
-            <span className="absolute left-3 top-3 max-w-[60%] truncate rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+            <span className="absolute left-3 top-3 max-w-[60%] truncate rounded-full bg-black/55 px-3 py-1 text-[12.5px] font-semibold text-white backdrop-blur-sm">
               {specialities[0]}
             </span>
           )}
           {distance && (
             <span className="absolute right-3 top-3 flex flex-col items-center rounded-xl bg-white/95 px-2.5 py-1 leading-none shadow-sm">
-              <span className="text-[13px] font-extrabold text-gray-900">{distanceNum}</span>
-              <span className="mt-0.5 text-[8px] font-bold uppercase text-gray-500">km</span>
+              <span className="text-[14.5px] font-extrabold text-gray-900">{distanceNum}</span>
+              <span className="mt-0.5 text-[9.5px] font-bold uppercase text-gray-500">km</span>
             </span>
           )}
           {isVerified && (
-            <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-bold text-[#843D9B] shadow-sm">
+            <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-bold text-[#843D9B] shadow-sm">
               <BadgeCheck size={13} className="fill-[#843D9B] text-white" /> Verified
             </span>
           )}
@@ -101,21 +101,21 @@ const TailorCard = ({ tailor, index, onOpen }) => {
 
         <div className="p-4">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="min-w-0 truncate text-[16px] font-semibold leading-tight text-gray-900">{name}</h3>
+            <h3 className="min-w-0 truncate text-[17.5px] font-semibold leading-tight text-gray-900">{name}</h3>
             {hasReviews ? (
-              <span className="flex shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-2 py-0.5 text-[12px] font-bold text-white">
+              <span className="flex shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-2 py-0.5 text-[13.5px] font-bold text-white">
                 {rating.toFixed(1)} <Star size={11} className="fill-white" />
               </span>
             ) : (
-              <span className="flex shrink-0 items-center gap-1 rounded-lg bg-[#843D9B]/10 px-2 py-0.5 text-[11px] font-bold text-[#843D9B]">
+              <span className="flex shrink-0 items-center gap-1 rounded-lg bg-[#843D9B]/10 px-2 py-0.5 text-[12.5px] font-bold text-[#843D9B]">
                 <Sparkles size={11} /> New
               </span>
             )}
           </div>
-          <p className="mt-1 truncate text-[13px] text-gray-500">
+          <p className="mt-1 truncate text-[14.5px] text-gray-500">
             {specialities.length ? specialities.join(' · ') : 'Custom stitching & alterations'}
           </p>
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed border-gray-200 pt-3 text-[12px]">
+          <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed border-gray-200 pt-3 text-[13.5px]">
             <span className="flex min-w-0 items-center gap-1 truncate text-gray-500">
               <MapPin size={12} className="shrink-0" />
               <span className="truncate">{place || 'Near you'}{hasReviews ? ` · ${reviews} review${reviews > 1 ? 's' : ''}` : ''}</span>
@@ -212,7 +212,7 @@ const PopularTailors = () => {
         <div className="-mx-4 mb-4 flex items-center gap-2 overflow-x-auto px-4 py-1 md:-mx-6 md:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link
             to="/user/tailors"
-            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#E6E3EA] bg-white pl-3 pr-3.5 text-[12.5px] font-semibold text-gray-800 transition-colors hover:border-[#843D9B]/40"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#E6E3EA] bg-white pl-3 pr-3.5 text-[14px] font-semibold text-gray-800 transition-colors hover:border-[#843D9B]/40"
           >
             <SlidersHorizontal size={14} className="text-[#843D9B]" /> Filters
           </Link>
@@ -221,7 +221,7 @@ const PopularTailors = () => {
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`relative isolate flex h-9 shrink-0 items-center rounded-full border px-4 text-[12.5px] font-semibold transition-colors ${
+              className={`relative isolate flex h-9 shrink-0 items-center rounded-full border px-4 text-[14px] font-semibold transition-colors ${
                 filter === f.id ? 'border-[#843D9B] text-white' : 'border-[#E6E3EA] bg-white text-gray-700 hover:border-[#843D9B]/40'
               }`}
             >
@@ -240,12 +240,12 @@ const PopularTailors = () => {
 
       <div className="mb-3.5 flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400">
+          <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-gray-400">
             {safeTailors.length > 0 ? `${safeTailors.length} tailor${safeTailors.length > 1 ? 's' : ''} near you` : 'Tailors near you'}
           </p>
-          <h2 className="mt-0.5 text-[18px] font-semibold leading-tight text-gray-900">Featured Tailors</h2>
+          <h2 className="mt-0.5 text-[19.5px] font-semibold leading-tight text-gray-900">Featured Tailors</h2>
         </div>
-        <Link to="/user/tailors" className="flex shrink-0 items-center gap-0.5 text-[12.5px] font-semibold text-[#843D9B]">
+        <Link to="/user/tailors" className="flex shrink-0 items-center gap-0.5 text-[14px] font-semibold text-[#843D9B]">
           See all <ChevronRight size={15} />
         </Link>
       </div>
@@ -256,8 +256,8 @@ const PopularTailors = () => {
         </div>
       ) : safeTailors.length > 0 && displayTailors.length === 0 ? (
         <div className="rounded-[22px] bg-white px-5 py-6 text-center ring-1 ring-[#EFE8F4]">
-          <p className="text-[13.5px] font-semibold text-[#1A1523]">{EMPTY[filter] || 'No tailors match this filter'}</p>
-          <button type="button" onClick={() => setFilter('all')} className="mt-2 text-[12px] font-semibold text-[#843D9B]">
+          <p className="text-[15px] font-semibold text-[#1A1523]">{EMPTY[filter] || 'No tailors match this filter'}</p>
+          <button type="button" onClick={() => setFilter('all')} className="mt-2 text-[13.5px] font-semibold text-[#843D9B]">
             Show all tailors
           </button>
         </div>
@@ -266,9 +266,9 @@ const PopularTailors = () => {
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3E9F8] text-[#843D9B]">
             <Store size={22} />
           </span>
-          <p className="mt-3 text-[14px] font-semibold text-[#1A1523]">No tailors in this area yet</p>
-          <p className="mt-1 text-[12px] text-[#6B6575]">Try changing your location, or browse all tailors.</p>
-          <Link to="/user/tailors" className="mt-4 rounded-full bg-[#843D9B] px-5 py-2 text-[12px] font-bold text-white">
+          <p className="mt-3 text-[15.5px] font-semibold text-[#1A1523]">No tailors in this area yet</p>
+          <p className="mt-1 text-[13.5px] text-[#6B6575]">Try changing your location, or browse all tailors.</p>
+          <Link to="/user/tailors" className="mt-4 rounded-full bg-[#843D9B] px-5 py-2 text-[13.5px] font-bold text-white">
             Browse tailors
           </Link>
         </div>

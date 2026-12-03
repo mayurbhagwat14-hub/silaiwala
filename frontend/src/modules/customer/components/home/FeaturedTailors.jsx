@@ -51,8 +51,8 @@ const TailorCard = ({ tailor, favourite, onToggleFavourite, onBook }) => {
             <span className="h-[62px] w-[62px] overflow-hidden rounded-full ring-2 ring-[#F3E9F8]">
                 <Avatar src={photo} name={name} />
             </span>
-            <h3 className="mt-2 w-full truncate text-center text-[13.5px] font-semibold text-[#1A1523]">{name}</h3>
-            <p className="mt-1 flex items-center gap-1 text-[13px]">
+            <h3 className="mt-2 w-full truncate text-center text-[15px] font-semibold text-[#1A1523]">{name}</h3>
+            <p className="mt-1 flex items-center gap-1 text-[14.5px]">
                 {reviews > 0 && rating > 0 ? (
                     <>
                         <Star size={15} className="fill-[#F5A623] text-[#F5A623]" />
@@ -63,14 +63,14 @@ const TailorCard = ({ tailor, favourite, onToggleFavourite, onBook }) => {
                     <span className="font-medium text-[#7B2D93]">New</span>
                 )}
             </p>
-            <p className="mt-0.5 flex w-full items-center justify-center gap-1 text-[12.5px] text-gray-600">
+            <p className="mt-0.5 flex w-full items-center justify-center gap-1 text-[14px] text-gray-600">
                 <MapPin size={13} className="shrink-0 fill-gray-700 text-gray-700 [&>circle]:fill-white" />
                 <span className="truncate">{place}</span>
             </p>
             <button
                 type="button"
                 onClick={() => onBook(tailor._id)}
-                className="mt-2 w-full rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 text-[12.5px] font-semibold text-white transition-transform active:scale-95"
+                className="mt-2 w-full rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 text-[14px] font-semibold text-white transition-transform active:scale-95"
             >
                 Book Now
             </button>
@@ -144,9 +144,9 @@ const FeaturedTailors = () => {
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3E9F8] text-[#7B2D93]">
                         <Store size={22} />
                     </span>
-                    <p className="mt-3 text-[14px] font-semibold text-[#1A1523]">No tailors in this area yet</p>
-                    <p className="mt-1 text-[12px] text-gray-500">Try changing your location, or browse all tailors.</p>
-                    <Link to="/user/tailors" className="mt-4 rounded-full bg-[#7B2D93] px-5 py-2 text-[12px] font-bold text-white">
+                    <p className="mt-3 text-[15.5px] font-semibold text-[#1A1523]">No tailors in this area yet</p>
+                    <p className="mt-1 text-[13.5px] text-gray-500">Try changing your location, or browse all tailors.</p>
+                    <Link to="/user/tailors" className="mt-4 rounded-full bg-[#7B2D93] px-5 py-2 text-[13.5px] font-bold text-white">
                         Browse tailors
                     </Link>
                 </div>

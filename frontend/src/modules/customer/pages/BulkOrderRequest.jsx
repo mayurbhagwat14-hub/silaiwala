@@ -152,28 +152,28 @@ const BulkOrderRequest = () => {
                 <input
                     type="text"
                     placeholder="Organization / Company Name"
-                    className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.organizationName ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                    className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.organizationName ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                     value={formData.organizationName}
                     onChange={e => {
                         setFormData({ ...formData, organizationName: e.target.value });
                         if (errors.organizationName) setErrors({ ...errors, organizationName: null });
                     }}
                 />
-                {errors.organizationName && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.organizationName}</p>}
+                {errors.organizationName && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.organizationName}</p>}
             </div>
             <div className="relative group">
                 <Users className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${errors.contactPerson ? 'text-error' : 'text-[#843D9B]'}`} size={14} />
                 <input
                     type="text"
                     placeholder="Contact Liaison Person"
-                    className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.contactPerson ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                    className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.contactPerson ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                     value={formData.contactPerson}
                     onChange={e => {
                         setFormData({ ...formData, contactPerson: e.target.value });
                         if (errors.contactPerson) setErrors({ ...errors, contactPerson: null });
                     }}
                 />
-                {errors.contactPerson && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.contactPerson}</p>}
+                {errors.contactPerson && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.contactPerson}</p>}
             </div>
             <div className="grid grid-cols-2 gap-3">
                 <div className="relative">
@@ -181,7 +181,7 @@ const BulkOrderRequest = () => {
                     <input
                         type="tel"
                         placeholder="Connect Phone"
-                        className={`w-full pl-9 py-2.5 bg-gray-50/50 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.phoneNumber ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                        className={`w-full pl-9 py-2.5 bg-gray-50/50 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.phoneNumber ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                         value={formData.phoneNumber}
                         maxLength={10}
                         onChange={e => {
@@ -190,21 +190,21 @@ const BulkOrderRequest = () => {
                             if (errors.phoneNumber) setErrors({ ...errors, phoneNumber: null });
                         }}
                     />
-                    {errors.phoneNumber && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.phoneNumber}</p>}
+                    {errors.phoneNumber && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.phoneNumber}</p>}
                 </div>
                 <div className="relative">
                     <Mail className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${errors.email ? 'text-error' : 'text-[#843D9B]'}`} size={14} />
                     <input
                         type="email"
                         placeholder="Auth Email"
-                        className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.email ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                        className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.email ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                         value={formData.email}
                         onChange={e => {
                             setFormData({ ...formData, email: e.target.value });
                             if (errors.email) setErrors({ ...errors, email: null });
                         }}
                     />
-                    {errors.email && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.email}</p>}
+                    {errors.email && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.email}</p>}
                 </div>
             </div>
             <div className="relative group">
@@ -212,34 +212,34 @@ const BulkOrderRequest = () => {
                 <textarea
                     rows="2"
                     placeholder="Full Logistics Address"
-                    className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[11px] font-black outline-none resize-none transition-all ${errors.address ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                    className={`w-full pl-10 py-2.5 bg-gray-50/50 border rounded-xl text-[12.5px] font-black outline-none resize-none transition-all ${errors.address ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                     value={formData.address}
                     onChange={e => {
                         setFormData({ ...formData, address: e.target.value });
                         if (errors.address) setErrors({ ...errors, address: null });
                     }}
                 />
-                {errors.address && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.address}</p>}
+                {errors.address && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.address}</p>}
             </div>
             <div className="grid grid-cols-2 gap-3">
                 <div className="flex flex-col">
                     <input
                         type="text"
                         placeholder="Service City"
-                        className={`w-full px-4 py-2.5 bg-gray-50/50 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.city ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                        className={`w-full px-4 py-2.5 bg-gray-50/50 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.city ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                         value={formData.city}
                         onChange={e => {
                             setFormData({ ...formData, city: e.target.value });
                             if (errors.city) setErrors({ ...errors, city: null });
                         }}
                     />
-                    {errors.city && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.city}</p>}
+                    {errors.city && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.city}</p>}
                 </div>
                 <div className="flex flex-col">
                     <input
                         type="text"
                         placeholder="Pincode"
-                        className={`w-full px-4 py-2.5 bg-gray-50/50 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.pincode ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                        className={`w-full px-4 py-2.5 bg-gray-50/50 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.pincode ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                         value={formData.pincode}
                         maxLength={6}
                         onChange={e => {
@@ -248,7 +248,7 @@ const BulkOrderRequest = () => {
                             if (errors.pincode) setErrors({ ...errors, pincode: null });
                         }}
                     />
-                    {errors.pincode && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.pincode}</p>}
+                    {errors.pincode && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.pincode}</p>}
                 </div>
             </div>
             <button
@@ -265,7 +265,7 @@ const BulkOrderRequest = () => {
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
             <div className="grid grid-cols-4 gap-1.5 px-0.5">
                 {['corporate', 'school', 'wholesale', 'other'].map(type => (
-                    <button key={type} onClick={() => setFormData({ ...formData, orderType: type })} className={`py-2.5 rounded-xl border text-[8px] font-black uppercase transition-all shadow-sm ${formData.orderType === type ? 'bg-[#843D9B] text-white border-[#843D9B] shadow-indigo-100' : 'bg-white text-gray-400 border-gray-100 h-full flex items-center justify-center'}`}>{type}</button>
+                    <button key={type} onClick={() => setFormData({ ...formData, orderType: type })} className={`py-2.5 rounded-xl border text-[9.5px] font-black uppercase transition-all shadow-sm ${formData.orderType === type ? 'bg-[#843D9B] text-white border-[#843D9B] shadow-indigo-100' : 'bg-white text-gray-400 border-gray-100 h-full flex items-center justify-center'}`}>{type}</button>
                 ))}
             </div>
 
@@ -275,14 +275,14 @@ const BulkOrderRequest = () => {
                     <input
                         type="text"
                         placeholder="Product Type (e.g. Uniforms, Shirts)"
-                        className={`w-full pl-10 py-3 bg-gray-50/30 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.serviceType ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                        className={`w-full pl-10 py-3 bg-gray-50/30 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.serviceType ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                         value={formData.serviceType}
                         onChange={e => {
                             setFormData({ ...formData, serviceType: e.target.value });
                             if (errors.serviceType) setErrors({ ...errors, serviceType: null });
                         }}
                     />
-                    {errors.serviceType && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.serviceType}</p>}
+                    {errors.serviceType && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.serviceType}</p>}
                 </div>
 
                 <div className="flex gap-3">
@@ -291,50 +291,50 @@ const BulkOrderRequest = () => {
                         <input
                             type="number"
                             placeholder="Qty"
-                            className={`w-full pl-10 py-3 bg-gray-50/30 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.estimatedQuantity ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                            className={`w-full pl-10 py-3 bg-gray-50/30 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.estimatedQuantity ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                             value={formData.estimatedQuantity || ''}
                             onChange={e => {
                                 setFormData({ ...formData, estimatedQuantity: parseInt(e.target.value) || 0 });
                                 if (errors.estimatedQuantity) setErrors({ ...errors, estimatedQuantity: null });
                             }}
                         />
-                        {errors.estimatedQuantity && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.estimatedQuantity}</p>}
+                        {errors.estimatedQuantity && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.estimatedQuantity}</p>}
                     </div>
                     <div className="relative flex-[1.5]">
                         <Calendar className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${errors.expectedDeliveryDate ? 'text-error' : 'text-gray-300'}`} size={14} />
                         <input
                             type="date"
-                            className={`w-full pl-10 py-3 bg-gray-50/30 border rounded-xl text-[11px] font-black outline-none transition-all ${errors.expectedDeliveryDate ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
+                            className={`w-full pl-10 py-3 bg-gray-50/30 border rounded-xl text-[12.5px] font-black outline-none transition-all ${errors.expectedDeliveryDate ? 'border-red-200 bg-indigo-50/30' : 'border-gray-100'}`}
                             value={formData.expectedDeliveryDate}
                             onChange={e => {
                                 setFormData({ ...formData, expectedDeliveryDate: e.target.value });
                                 if (errors.expectedDeliveryDate) setErrors({ ...errors, expectedDeliveryDate: null });
                             }}
                         />
-                        {errors.expectedDeliveryDate && <p className="text-[8px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.expectedDeliveryDate}</p>}
+                        {errors.expectedDeliveryDate && <p className="text-[9.5px] text-error font-bold uppercase mt-1 px-1 tracking-widest">{errors.expectedDeliveryDate}</p>}
                     </div>
                 </div>
             </div>
 
             <div className="space-y-2">
                 <div className="flex items-center justify-between px-1">
-                    <p className="text-[9px] font-black text-gray-400 uppercase italic tracking-widest">Fabric Choice</p>
+                    <p className="text-[10.5px] font-black text-gray-400 uppercase italic tracking-widest">Fabric Choice</p>
                     <Info size={10} className="text-gray-300" />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                     <button onClick={() => setFormData({ ...formData, fabricPreference: 'platform-provided' })} className={`p-3 rounded-2xl border text-left transition-all ${formData.fabricPreference === 'platform-provided' ? 'border-[#843D9B] bg-[#843D9B]/5 ring-1 ring-[#843D9B]/20' : 'bg-white border-gray-100'}`}>
-                        <p className={`text-[10px] font-black uppercase tracking-tight ${formData.fabricPreference === 'platform-provided' ? 'text-[#843D9B]' : 'text-gray-900'}`}>{appName} Premium</p>
-                        <p className="text-[8px] text-gray-400 font-medium leading-tight mt-0.5">We source high quality material</p>
+                        <p className={`text-[11.5px] font-black uppercase tracking-tight ${formData.fabricPreference === 'platform-provided' ? 'text-[#843D9B]' : 'text-gray-900'}`}>{appName} Premium</p>
+                        <p className="text-[9.5px] text-gray-400 font-medium leading-tight mt-0.5">We source high quality material</p>
                     </button>
                     <button onClick={() => setFormData({ ...formData, fabricPreference: 'customer-provided' })} className={`p-3 rounded-2xl border text-left transition-all ${formData.fabricPreference === 'customer-provided' ? 'border-[#843D9B] bg-[#843D9B]/5 ring-1 ring-[#843D9B]/20' : 'bg-white border-gray-100'}`}>
-                        <p className={`text-[10px] font-black uppercase tracking-tight ${formData.fabricPreference === 'customer-provided' ? 'text-[#843D9B]' : 'text-gray-900'}`}>Self-Provided</p>
-                        <p className="text-[8px] text-gray-400 font-medium leading-tight mt-0.5">Send your material to us</p>
+                        <p className={`text-[11.5px] font-black uppercase tracking-tight ${formData.fabricPreference === 'customer-provided' ? 'text-[#843D9B]' : 'text-gray-900'}`}>Self-Provided</p>
+                        <p className="text-[9.5px] text-gray-400 font-medium leading-tight mt-0.5">Send your material to us</p>
                     </button>
                 </div>
             </div>
 
             <div className="space-y-2">
-                <p className="text-[9px] font-black text-gray-400 uppercase italic tracking-widest px-1">Measurement Strategy</p>
+                <p className="text-[10.5px] font-black text-gray-400 uppercase italic tracking-widest px-1">Measurement Strategy</p>
                 <div className="grid grid-cols-1 gap-2">
                     {[
                         { id: 'standard-sizes', label: 'Standard Sizing', desc: 'Breakdown of S, M, L, XL' },
@@ -345,8 +345,8 @@ const BulkOrderRequest = () => {
                             <div className="flex items-center gap-4">
                                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all ${formData.measurementMethod === opt.id ? 'bg-[#843D9B] border-[#843D9B] text-white' : 'border-gray-200 text-transparent'}`}><Check size={10} strokeWidth={4} /></div>
                                 <div className="text-left">
-                                    <p className={`text-[10px] font-black uppercase tracking-tight ${formData.measurementMethod === opt.id ? 'text-[#843D9B]' : 'text-gray-800'}`}>{opt.label}</p>
-                                    <p className="text-[8px] text-gray-400 font-medium">{opt.desc}</p>
+                                    <p className={`text-[11.5px] font-black uppercase tracking-tight ${formData.measurementMethod === opt.id ? 'text-[#843D9B]' : 'text-gray-800'}`}>{opt.label}</p>
+                                    <p className="text-[9.5px] text-gray-400 font-medium">{opt.desc}</p>
                                 </div>
                             </div>
                         </button>
@@ -363,15 +363,15 @@ const BulkOrderRequest = () => {
                         exit={{ opacity: 0, y: -10 }}
                         className="bg-indigo-50/30 p-4 rounded-[2rem] border border-indigo-100/50"
                     >
-                        <p className="text-[9px] font-black text-[#843D9B] uppercase italic mb-3 text-center tracking-[0.2em]">Breakdown Required</p>
+                        <p className="text-[10.5px] font-black text-[#843D9B] uppercase italic mb-3 text-center tracking-[0.2em]">Breakdown Required</p>
                         <div className="grid grid-cols-5 gap-2">
                             {['S', 'M', 'L', 'XL', 'XXL'].map(size => (
                                 <div key={size} className="text-center space-y-1.5">
-                                    <p className="text-[10px] font-black text-gray-800">{size}</p>
+                                    <p className="text-[11.5px] font-black text-gray-800">{size}</p>
                                     <input
                                         type="number"
                                         min="0"
-                                        className="w-full py-2 bg-white border border-gray-100 rounded-xl text-center text-[11px] font-black outline-none focus:border-[#843D9B] focus:ring-1 focus:ring-indigo-100"
+                                        className="w-full py-2 bg-white border border-gray-100 rounded-xl text-center text-[12.5px] font-black outline-none focus:border-[#843D9B] focus:ring-1 focus:ring-indigo-100"
                                         value={formData.sizeDistribution[size]}
                                         onChange={(e) => {
                                             const newVal = parseInt(e.target.value) || 0;
@@ -401,24 +401,24 @@ const BulkOrderRequest = () => {
                             {formData.measurementSheet ? <Check size={20} /> : <ImageIcon size={20} />}
                         </div>
                         <div>
-                            <p className="text-[11px] font-black uppercase text-gray-900 tracking-tight">{formData.measurementSheet || 'Upload Digital Sheet'}</p>
-                            <p className="text-[8px] text-gray-400 font-medium">CSV, Excel or PDF accepted</p>
+                            <p className="text-[12.5px] font-black uppercase text-gray-900 tracking-tight">{formData.measurementSheet || 'Upload Digital Sheet'}</p>
+                            <p className="text-[9.5px] text-gray-400 font-medium">CSV, Excel or PDF accepted</p>
                         </div>
-                        <label className="inline-block px-6 py-2 bg-gray-900 text-white rounded-xl text-[9px] font-black uppercase cursor-pointer transition-all hover:bg-black active:scale-95">
+                        <label className="inline-block px-6 py-2 bg-gray-900 text-white rounded-xl text-[10.5px] font-black uppercase cursor-pointer transition-all hover:bg-black active:scale-95">
                             {isUploading ? <span className="flex items-center gap-2"><Clock size={10} className="animate-spin" /> {uploadProgress}%</span> : 'Browse Files'}
                             <input type="file" className="hidden" onChange={handleFileChange} disabled={isUploading} />
                         </label>
-                        {errors.measurementSheet && <p className="text-[8px] text-error font-bold uppercase tracking-widest">{errors.measurementSheet}</p>}
+                        {errors.measurementSheet && <p className="text-[9.5px] text-error font-bold uppercase tracking-widest">{errors.measurementSheet}</p>}
                     </motion.div>
                 )}
             </AnimatePresence>
 
             <div className="flex gap-3 pt-3">
-                <button onClick={handleBack} className="flex-1 py-4 bg-gray-50 text-gray-400 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all active:scale-[0.98]">Back</button>
+                <button onClick={handleBack} className="flex-1 py-4 bg-gray-50 text-gray-400 rounded-2xl font-black text-[11.5px] uppercase tracking-widest transition-all active:scale-[0.98]">Back</button>
                 <button
                     onClick={handleSubmit}
                     disabled={isSubmitting || isUploading}
-                    className="flex-[2] py-4 bg-[#843D9B] text-white rounded-2xl font-black text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-indigo-100 transition-all hover:translate-y-[-2px] active:scale-[0.98] disabled:opacity-50"
+                    className="flex-[2] py-4 bg-[#843D9B] text-white rounded-2xl font-black text-[12.5px] uppercase tracking-[0.2em] shadow-xl shadow-indigo-100 transition-all hover:translate-y-[-2px] active:scale-[0.98] disabled:opacity-50"
                 >
                     {isSubmitting ? 'Processing...' : 'Submit Final Inquiry'}
                 </button>
@@ -430,10 +430,10 @@ const BulkOrderRequest = () => {
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-6">
             <div className="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4 text-green-500 border border-green-100"><Check size={24} strokeWidth={4} /></div>
             <h2 className="text-lg font-black text-gray-900 mb-1">Submitted!</h2>
-            <p className="text-[10px] text-gray-500 mb-6 uppercase tracking-widest px-4">Expert review in progress. Quote ready in 24h.</p>
+            <p className="text-[11.5px] text-gray-500 mb-6 uppercase tracking-widest px-4">Expert review in progress. Quote ready in 24h.</p>
             <div className="space-y-2">
-                <button onClick={() => navigate('/user/bulk-orders')} className="w-full py-3 bg-gray-900 text-white rounded-xl font-black text-[9px] uppercase tracking-widest">Track Inquiries</button>
-                <button onClick={() => navigate('/user')} className="w-full py-3 bg-white text-gray-400 rounded-xl font-black text-[9px] uppercase border border-gray-100">Home</button>
+                <button onClick={() => navigate('/user/bulk-orders')} className="w-full py-3 bg-gray-900 text-white rounded-xl font-black text-[10.5px] uppercase tracking-widest">Track Inquiries</button>
+                <button onClick={() => navigate('/user')} className="w-full py-3 bg-white text-gray-400 rounded-xl font-black text-[10.5px] uppercase border border-gray-100">Home</button>
             </div>
         </motion.div>
     );
@@ -442,7 +442,7 @@ const BulkOrderRequest = () => {
         <div className="min-h-screen bg-white pb-8">
             <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 py-3 flex items-center gap-4">
                 <button onClick={() => navigate(-1)} className="p-2 -ml-2 text-gray-800"><ArrowLeft size={20} /></button>
-                <div className="flex-1 leading-none"><h1 className="text-base font-black text-gray-900">Bulk Inquiry</h1><p className="text-[8px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Wholesale & School</p></div>
+                <div className="flex-1 leading-none"><h1 className="text-base font-black text-gray-900">Bulk Inquiry</h1><p className="text-[9.5px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Wholesale & School</p></div>
             </div>
             <div className="max-w-xl mx-auto px-4 mt-4">
                 <div className="flex items-center justify-between mb-6 px-1">
@@ -452,7 +452,7 @@ const BulkOrderRequest = () => {
                                 <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${currentStep >= step.id ? 'bg-[#843D9B] text-white shadow-lg' : 'bg-white text-gray-200 border border-gray-50'}`}>
                                     {React.cloneElement(step.icon, { size: 14 })}
                                 </div>
-                                <span className={`text-[7px] font-black uppercase absolute -bottom-4 whitespace-nowrap ${currentStep >= step.id ? 'text-[#843D9B]' : 'text-gray-300'}`}>{step.title}</span>
+                                <span className={`text-[8.5px] font-black uppercase absolute -bottom-4 whitespace-nowrap ${currentStep >= step.id ? 'text-[#843D9B]' : 'text-gray-300'}`}>{step.title}</span>
                             </div>
                             {idx < steps.length - 1 && <div className={`flex-1 h-[1.5px] mx-1 rounded-full ${currentStep > step.id ? 'bg-[#843D9B]' : 'bg-gray-100'}`} />}
                         </React.Fragment>

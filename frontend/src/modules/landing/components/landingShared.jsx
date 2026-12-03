@@ -80,12 +80,12 @@ export const BrandLogo = ({ src, appName = 'Sewzella', size = 'md', showTagline 
         {src ? (
           <img src={src} alt="" className="h-full w-full object-contain" />
         ) : (
-          <span className="text-[22px] font-semibold text-[#843D9B]" style={{ fontFamily: SERIF }}>S</span>
+          <span className="text-[24px] font-semibold text-[#843D9B]" style={{ fontFamily: SERIF }}>S</span>
         )}
       </span>
       <span aria-hidden="true" className="flex min-w-0 flex-col leading-none">
         <span
-          className={`whitespace-nowrap font-semibold tracking-[-0.01em] text-[#1A1523] ${lg ? 'text-[30px]' : 'text-[21px] sm:text-[24px]'}`}
+          className={`whitespace-nowrap font-semibold tracking-[-0.01em] text-[#1A1523] ${lg ? 'text-[32px]' : 'text-[23px] sm:text-[26px]'}`}
           style={{ fontFamily: SERIF }}
         >
           {isSewZella ? (
@@ -99,7 +99,7 @@ export const BrandLogo = ({ src, appName = 'Sewzella', size = 'md', showTagline 
         {showTagline && (
           <span
             className={`mt-1 flex items-center gap-1.5 whitespace-nowrap font-semibold uppercase text-[#8E7A9B] ${
-              lg ? 'text-[9.5px] tracking-[0.32em]' : 'text-[7.5px] tracking-[0.26em] sm:text-[8.5px]'
+              lg ? 'text-[11px] tracking-[0.32em]' : 'text-[9px] tracking-[0.26em] sm:text-[10px]'
             }`}
           >
             <span className="h-px w-3 bg-[#C9A8D8]" />
@@ -122,7 +122,7 @@ export const Shine = () => (
 
 export const Eyebrow = ({ icon, children, tone = 'light' }) => (
   <span
-    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] sm:text-[11.5px] ${
+    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.1em] sm:text-[13px] ${
       tone === 'dark'
         ? 'bg-white/10 text-white/85 ring-1 ring-white/15'
         : 'bg-[#F3E9F8] text-[#843D9B] ring-1 ring-[#E7D6F0]'
@@ -138,7 +138,7 @@ export const SectionHeading = ({ eyebrow, icon, title, accent, lede, align = 'ce
   <motion.div variants={fadeUp} className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
     {eyebrow && <Eyebrow icon={icon} tone={tone}>{eyebrow}</Eyebrow>}
     <h2
-      className={`mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.015em] sm:text-[40px] lg:text-[46px] ${
+      className={`mt-4 text-[32px] font-semibold leading-[1.1] tracking-[-0.015em] sm:text-[42px] lg:text-[48px] ${
         tone === 'dark' ? 'text-white' : 'text-[#1A1523]'
       }`}
       style={{ fontFamily: SANS }}
@@ -154,7 +154,7 @@ export const SectionHeading = ({ eyebrow, icon, title, accent, lede, align = 'ce
       )}
     </h2>
     {lede && (
-      <p className={`mt-4 text-[14.5px] leading-relaxed md:text-[16px] ${tone === 'dark' ? 'text-white/70' : 'text-[#6B6575]'}`}>
+      <p className={`mt-4 text-[16px] leading-relaxed md:text-[17.5px] ${tone === 'dark' ? 'text-white/70' : 'text-[#6B6575]'}`}>
         {lede}
       </p>
     )}
@@ -197,8 +197,8 @@ export const StoreButtons = ({ tone = 'light', className = '' }) => {
         <Shine />
         <PlayIcon />
         <span className="min-w-0 text-left leading-none">
-          <span className="block text-[8.5px] uppercase tracking-[0.12em] text-white/70 sm:text-[9.5px]">Get it on</span>
-          <span className="mt-1 block truncate text-[14px] font-semibold sm:text-[16px]">Google Play</span>
+          <span className="block text-[10px] uppercase tracking-[0.12em] text-white/70 sm:text-[11px]">Get it on</span>
+          <span className="mt-1 block truncate text-[15.5px] font-semibold sm:text-[17.5px]">Google Play</span>
         </span>
       </a>
       <span
@@ -210,8 +210,8 @@ export const StoreButtons = ({ tone = 'light', className = '' }) => {
       >
         <AppleIcon />
         <span className="min-w-0 text-left leading-none">
-          <span className="block truncate text-[8.5px] uppercase tracking-[0.12em] opacity-70 sm:text-[9.5px]">Coming soon on</span>
-          <span className="mt-1 block truncate text-[14px] font-semibold sm:text-[16px]">App Store</span>
+          <span className="block truncate text-[10px] uppercase tracking-[0.12em] opacity-70 sm:text-[11px]">Coming soon on</span>
+          <span className="mt-1 block truncate text-[15.5px] font-semibold sm:text-[17.5px]">App Store</span>
         </span>
       </span>
     </div>

@@ -193,7 +193,7 @@ export const showDeduplicatedToast = ({
           {displayIcon}
         </div>
         <div className="flex-1 min-w-0 text-left">
-          <p className="text-[11px] font-black uppercase tracking-wider text-purple-300 truncate">
+          <p className="text-[12.5px] font-black uppercase tracking-wider text-purple-300 truncate">
             {title}
           </p>
           <p className="text-xs font-semibold text-slate-100 mt-0.5 line-clamp-2 leading-snug">

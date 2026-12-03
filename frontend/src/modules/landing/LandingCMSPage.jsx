@@ -196,7 +196,7 @@ const LandingCMSPage = ({ forcedSlug }) => {
         <div className="absolute -bottom-16 -left-16 w-80 h-80 rounded-full bg-purple-300/20 blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-purple-100 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[12.5px] font-semibold text-purple-100 shadow-xs">
             <Scale size={13} className="text-pink-300" />
             <span>Official Policy & Guidelines</span>
           </div>
@@ -209,7 +209,7 @@ const LandingCMSPage = ({ forcedSlug }) => {
             {fallback?.subtitle || 'Please review our guidelines, rights, and service agreements carefully.'}
           </p>
 
-          <div className="flex items-center justify-center gap-2.5 pt-1 text-[11px] font-medium text-purple-200 flex-wrap">
+          <div className="flex items-center justify-center gap-2.5 pt-1 text-[12.5px] font-medium text-purple-200 flex-wrap">
             <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1 rounded-full border border-white/10">
               <Clock size={12} className="text-pink-300" />
               Effective: {fallback?.effectiveDate || 'January 2026'}
@@ -275,10 +275,10 @@ const LandingCMSPage = ({ forcedSlug }) => {
                     <Icon size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs sm:text-[13px] font-bold text-gray-900 tracking-tight">
+                    <h4 className="text-xs sm:text-[14.5px] font-bold text-gray-900 tracking-tight">
                       {chip.title}
                     </h4>
-                    <p className="text-[11px] text-gray-500 font-normal mt-1 leading-snug">
+                    <p className="text-[12.5px] text-gray-500 font-normal mt-1 leading-snug">
                       {chip.desc}
                     </p>
                   </div>
@@ -297,7 +297,7 @@ const LandingCMSPage = ({ forcedSlug }) => {
           <article className="bg-white p-4 sm:p-7 md:p-9 rounded-2xl sm:rounded-3xl shadow-xs border border-purple-100/70 w-full max-w-full overflow-hidden">
             <div 
               className="w-full max-w-full overflow-hidden break-words [overflow-wrap:anywhere] [word-break:break-word]
-                         text-[13.5px] sm:text-[14.5px] leading-[1.75] text-slate-700
+                         text-[15px] sm:text-[16px] leading-[1.75] text-slate-700
                          [&_h1]:text-xl sm:[&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-slate-900 [&_h1]:tracking-tight [&_h1]:mb-3 [&_h1]:mt-6 [&_h1:first-child]:mt-0
                          [&_h2]:text-base sm:[&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-[#843D9B] [&_h2]:tracking-tight [&_h2]:mt-6 [&_h2]:mb-2.5
                          [&_h3]:text-sm sm:[&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-900 [&_h3]:mt-5 [&_h3]:mb-2
@@ -324,7 +324,7 @@ const LandingCMSPage = ({ forcedSlug }) => {
                     <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight group-hover:text-[#843D9B] transition-colors">
                       {clause.title}
                     </h2>
-                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                    <span className="text-[11.5px] font-semibold text-slate-400 uppercase tracking-wider">
                       Clause Section
                     </span>
                   </div>
@@ -332,7 +332,7 @@ const LandingCMSPage = ({ forcedSlug }) => {
 
                 <div 
                   className="w-full max-w-full overflow-hidden break-words [overflow-wrap:anywhere] [word-break:break-word]
-                             text-[13px] sm:text-[14px] leading-relaxed text-slate-600 space-y-3 pl-0 sm:pl-11
+                             text-[14.5px] sm:text-[15.5px] leading-relaxed text-slate-600 space-y-3 pl-0 sm:pl-11
                              [&_p]:leading-relaxed
                              [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ul]:my-2.5 [&_ul]:marker:text-[#843D9B]
                              [&_li]:text-slate-700 [&_li]:leading-relaxed
@@ -361,13 +361,13 @@ const LandingCMSPage = ({ forcedSlug }) => {
         <div className="bg-gradient-to-br from-white via-purple-50/40 to-pink-50/30 rounded-3xl p-6 sm:p-8 border border-purple-200/80 shadow-md">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-lg">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#843D9B] bg-purple-100/70 px-2.5 py-0.5 rounded-full inline-block">
+              <span className="text-[11.5px] font-black uppercase tracking-widest text-[#843D9B] bg-purple-100/70 px-2.5 py-0.5 rounded-full inline-block">
                 Dedicated Support
               </span>
               <h3 className="text-lg sm:text-xl font-black text-gray-900 font-['Outfit',sans-serif]">
                 Questions about our policies?
               </h3>
-              <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed font-medium">
+              <p className="text-xs sm:text-[14.5px] text-gray-600 leading-relaxed font-medium">
                 Our customer concierge team is available to help resolve any queries regarding tailoring standards, fit adjustments, or account security.
               </p>
             </div>

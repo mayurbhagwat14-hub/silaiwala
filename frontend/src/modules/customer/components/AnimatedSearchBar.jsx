@@ -121,7 +121,7 @@ const AnimatedSearchBar = ({ className = "", value, onChange, onSearch, hideBack
                 onKeyDown={handleSearch}
                 onFocus={() => setIsFocused(true)}
                 placeholder={livePlaceholder}
-                className={`w-full h-full pl-10 pr-12 text-[13px] font-medium focus:outline-none focus:ring-0 transition-all placeholder:text-gray-400 relative z-10 ${hideBackground ? 'bg-transparent border-transparent shadow-none' : 'bg-white border border-transparent rounded-[1.25rem] focus:bg-white focus:ring-4 focus:ring-white/20 focus:border-white shadow-inner'} ${className.includes('py-') ? '' : 'py-3 sm:py-3.5'}`}
+                className={`w-full h-full pl-10 pr-12 text-[14.5px] font-medium focus:outline-none focus:ring-0 transition-all placeholder:text-gray-400 relative z-10 ${hideBackground ? 'bg-transparent border-transparent shadow-none' : 'bg-white border border-transparent rounded-[1.25rem] focus:bg-white focus:ring-4 focus:ring-white/20 focus:border-white shadow-inner'} ${className.includes('py-') ? '' : 'py-3 sm:py-3.5'}`}
             />
 
             <div className="absolute inset-y-0 right-0 z-20 flex items-center pr-1.5">
@@ -141,7 +141,7 @@ const AnimatedSearchBar = ({ className = "", value, onChange, onSearch, hideBack
                         className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-100 overflow-hidden z-50"
                     >
                         <div className="p-1.5">
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 pt-2 pb-1">Suggestions</p>
+                            <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest px-3 pt-2 pb-1">Suggestions</p>
                             {filteredSuggestions.map((suggestion, idx) => (
                                 <button
                                     key={idx}

@@ -108,7 +108,7 @@ const LandingNavbar = () => {
                 to={item.path}
                 onClick={(e) => handleNavClick(e, item)}
                 aria-current={isActive(item) ? 'page' : undefined}
-                className={`relative isolate rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors duration-300 ${
+                className={`relative isolate rounded-full px-4 py-2 text-[15px] font-medium transition-colors duration-300 ${
                   isActive(item) ? 'text-[#843D9B]' : 'text-[#3A3343] hover:text-[#843D9B]'
                 }`}
               >
@@ -130,7 +130,7 @@ const LandingNavbar = () => {
             href={APP_LINKS.customer}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative hidden items-center gap-2 overflow-hidden rounded-full bg-[#843D9B] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(132,61,155,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#74338a] sm:inline-flex"
+            className="group relative hidden items-center gap-2 overflow-hidden rounded-full bg-[#843D9B] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(132,61,155,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#74338a] sm:inline-flex"
           >
             <Shine />
             <Download size={15} strokeWidth={2.2} />
@@ -163,7 +163,7 @@ const LandingNavbar = () => {
                   <Link
                     to={item.path}
                     onClick={(e) => handleNavClick(e, item)}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-[15px] font-medium transition-colors ${
+                    className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-[16.5px] font-medium transition-colors ${
                       isActive(item) ? 'bg-[#F3E9F8] text-[#843D9B]' : 'text-[#2A2433] hover:bg-[#FBF8FD]'
                     }`}
                   >
@@ -177,7 +177,7 @@ const LandingNavbar = () => {
               href={APP_LINKS.customer}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#843D9B] px-5 py-3.5 text-[14px] font-semibold text-white"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#843D9B] px-5 py-3.5 text-[15.5px] font-semibold text-white"
             >
               <Download size={16} />
               Download the App

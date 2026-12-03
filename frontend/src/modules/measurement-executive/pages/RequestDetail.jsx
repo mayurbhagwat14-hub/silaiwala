@@ -417,7 +417,7 @@ const RequestDetail = () => {
                                     <button
                                         type="button"
                                         onClick={() => { setMenuOpen(false); openAdminWhatsApp(`Hi Sewzella team, I need help with measurement visit for order #${request.order?.orderId || ''}.`); }}
-                                        className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[13px] font-medium hover:bg-[#F5EEF9]"
+                                        className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-[14.5px] font-medium hover:bg-[#F5EEF9]"
                                     >
                                         <HelpCircle size={15} /> Help & Support
                                     </button>
@@ -425,7 +425,7 @@ const RequestDetail = () => {
                                         <button
                                             type="button"
                                             onClick={handleCancelTask}
-                                            className="flex w-full items-center gap-2.5 border-t border-[#F3ECF7] px-4 py-2.5 text-left text-[13px] font-medium text-rose-600 hover:bg-rose-50"
+                                            className="flex w-full items-center gap-2.5 border-t border-[#F3ECF7] px-4 py-2.5 text-left text-[14.5px] font-medium text-rose-600 hover:bg-rose-50"
                                         >
                                             <AlertTriangle size={15} /> Cancel Visit
                                         </button>

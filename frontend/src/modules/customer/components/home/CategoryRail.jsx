@@ -34,12 +34,12 @@ const CategoryRail = () => {
                         <span className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full bg-white text-[#6A2385] shadow-[0_8px_18px_-8px_rgba(90,31,110,0.35)] ring-1 ring-[#F3ECF7] sm:h-[68px] sm:w-[68px]">
                             <ItemIcon size={30} />
                             {badge && (
-                                <span className="absolute -right-1 -top-1.5 rounded-full bg-[#E5243B] px-1.5 py-px text-[9px] font-bold text-white shadow">
+                                <span className="absolute -right-1 -top-1.5 rounded-full bg-[#E5243B] px-1.5 py-px text-[10.5px] font-bold text-white shadow">
                                     {badge}
                                 </span>
                             )}
                         </span>
-                        <span className="w-full whitespace-nowrap text-center text-[11px] font-semibold leading-tight text-[#1A1523] sm:text-[12px]">
+                        <span className="w-full whitespace-nowrap text-center text-[12.5px] font-semibold leading-tight text-[#1A1523] sm:text-[13.5px]">
                             {label.replace('\n', ' ')}
                         </span>
                     </motion.button>

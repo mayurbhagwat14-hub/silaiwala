@@ -118,7 +118,7 @@ const LandingSupportPage = () => {
         <div className="absolute -bottom-16 -left-16 w-80 h-80 rounded-full bg-purple-300/20 blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-purple-100 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[12.5px] font-semibold text-purple-100 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Dedicated Customer Concierge</span>
           </div>
@@ -131,7 +131,7 @@ const LandingSupportPage = () => {
             Have questions about custom bridal wear, doorstep measurements, or an ongoing tailoring order? We are here to assist you at every step.
           </p>
 
-          <div className="flex items-center justify-center gap-3 pt-1 text-[11px] font-medium text-purple-200 flex-wrap">
+          <div className="flex items-center justify-center gap-3 pt-1 text-[12.5px] font-medium text-purple-200 flex-wrap">
             <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1 rounded-full border border-white/10">
               <Clock size={12} className="text-pink-300" />
               Hours: Mon - Sat, 9:00 AM - 8:30 PM IST
@@ -158,14 +158,14 @@ const LandingSupportPage = () => {
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <MessageCircle size={20} />
                 </div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-emerald-100/60 text-emerald-800 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11.5px] font-semibold uppercase tracking-wider bg-emerald-100/60 text-emerald-800 px-2.5 py-0.5 rounded-full">
                   Fast Reply
                 </span>
               </div>
               <h3 className="text-sm font-bold text-gray-900">
                 WhatsApp Concierge
               </h3>
-              <p className="text-[11px] text-gray-500 font-normal mt-1 leading-snug">
+              <p className="text-[12.5px] text-gray-500 font-normal mt-1 leading-snug">
                 Instant chat with our styling and measurement experts.
               </p>
             </div>
@@ -193,7 +193,7 @@ const LandingSupportPage = () => {
               <h3 className="text-sm font-bold text-gray-900">
                 Direct Call Helpline
               </h3>
-              <p className="text-[11px] text-gray-500 font-normal mt-1 leading-snug">
+              <p className="text-[12.5px] text-gray-500 font-normal mt-1 leading-snug">
                 Speak directly with an artisan manager.
               </p>
             </div>
@@ -224,7 +224,7 @@ const LandingSupportPage = () => {
               <h3 className="text-sm font-bold text-gray-900">
                 Email Inquiries
               </h3>
-              <p className="text-[11px] text-gray-500 font-normal mt-1 leading-snug">
+              <p className="text-[12.5px] text-gray-500 font-normal mt-1 leading-snug">
                 Detailed design briefs and commercial requests.
               </p>
             </div>
@@ -244,14 +244,14 @@ const LandingSupportPage = () => {
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <MapPin size={20} />
                 </div>
-                <span className="text-[10px] font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">
+                <span className="text-[11.5px] font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">
                   Atelier
                 </span>
               </div>
               <h3 className="text-sm font-bold text-gray-900">
                 Studio & Atelier
               </h3>
-              <p className="text-[11px] text-gray-500 font-normal mt-1 leading-snug">
+              <p className="text-[12.5px] text-gray-500 font-normal mt-1 leading-snug">
                 Fashion District, Vijay Nagar, Indore, Madhya Pradesh 452010.
               </p>
             </div>
@@ -269,7 +269,7 @@ const LandingSupportPage = () => {
         {/* Form Container */}
         <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 border border-purple-100/70 shadow-xs w-full max-w-full overflow-hidden">
           <div className="text-center max-w-xl mx-auto mb-7 space-y-1.5">
-            <span className="text-[11px] font-semibold text-[#843D9B] bg-purple-50 px-3 py-1 rounded-full inline-block">
+            <span className="text-[12.5px] font-semibold text-[#843D9B] bg-purple-50 px-3 py-1 rounded-full inline-block">
               Send a Direct Message
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
@@ -461,7 +461,7 @@ const LandingSupportPage = () => {
                     <ChevronDown size={18} className={`shrink-0 text-gray-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#843D9B]' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-4.5 pb-4.5 text-xs sm:text-[13px] text-gray-600 font-medium leading-relaxed border-t border-gray-100 pt-3 animate-in fade-in duration-200">
+                    <div className="px-4.5 pb-4.5 text-xs sm:text-[14.5px] text-gray-600 font-medium leading-relaxed border-t border-gray-100 pt-3 animate-in fade-in duration-200">
                       {faq.a}
                     </div>
                   )}

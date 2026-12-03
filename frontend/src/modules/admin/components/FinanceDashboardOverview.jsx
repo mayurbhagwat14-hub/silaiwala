@@ -61,8 +61,8 @@ const FinanceDashboardOverview = ({ data }) => {
                             {recentPaidOrder ? (
                                 <div className="flex items-center gap-2 mt-1">
                                     <span className="text-xs font-bold text-gray-700">Order #{recentPaidOrder.orderId}</span>
-                                    <span className="text-[10px] font-black uppercase bg-green-50 text-green-600 px-2 py-0.5 rounded-full">{recentPaidOrder.status}</span>
-                                    <span className="text-[10px] font-black uppercase bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">{recentPaidOrder.paymentStatus}</span>
+                                    <span className="text-[11.5px] font-black uppercase bg-green-50 text-green-600 px-2 py-0.5 rounded-full">{recentPaidOrder.status}</span>
+                                    <span className="text-[11.5px] font-black uppercase bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">{recentPaidOrder.paymentStatus}</span>
                                 </div>
                             ) : (
                                 <span className="text-xs text-gray-500 mt-1 block">No recent paid orders</span>
@@ -90,7 +90,7 @@ const FinanceDashboardOverview = ({ data }) => {
                                 {/* Admin Receivable */}
                                 <div className="space-y-3">
                                     <h3 className="text-xs font-bold text-gray-500 uppercase tracking-widest">Admin Receivable (Breakdown)</h3>
-                                    <div className="space-y-2 text-[11px] font-medium text-gray-600">
+                                    <div className="space-y-2 text-[12.5px] font-medium text-gray-600">
                                         <div className="flex justify-between"><span>Delivery Fee</span><span>{formatCurrency(recentPaidOrder.deliveryFee)}</span></div>
                                         <div className="flex justify-between"><span>Platform Fee</span><span>{formatCurrency(recentPaidOrder.platformFee)}</span></div>
                                         <div className="flex justify-between"><span>GST Collected</span><span>{formatCurrency(recentPaidOrder.gstAmount)}</span></div>
@@ -112,7 +112,7 @@ const FinanceDashboardOverview = ({ data }) => {
                                 {/* Payment Info */}
                                 <div className="space-y-3">
                                     <h3 className="text-xs font-bold text-blue-500 uppercase tracking-widest">Payment Info</h3>
-                                    <div className="space-y-2 text-[11px] font-medium text-gray-600">
+                                    <div className="space-y-2 text-[12.5px] font-medium text-gray-600">
                                         <div className="flex justify-between"><span>Payment Method</span><span className="font-bold">{recentPaidOrder.razorpayOrderId ? 'Online' : 'Cash'}</span></div>
                                         <div className="flex justify-between"><span>Transaction ID</span><span className="font-bold text-gray-900">{recentPaidOrder.transactionId || recentPaidOrder.paymentId || 'N/A'}</span></div>
                                         <div className="flex justify-between"><span>Payment Time</span><span>{formatDateTime(recentPaidOrder.paidAt || recentPaidOrder.createdAt)}</span></div>
@@ -181,7 +181,7 @@ const FinanceDashboardOverview = ({ data }) => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="text-[10px] text-gray-400 font-bold uppercase tracking-wider border-b border-gray-100">
+                                <tr className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider border-b border-gray-100">
                                     <th className="pb-2">Order ID</th>
                                     <th className="pb-2">Customer</th>
                                     <th className="pb-2">Total</th>
@@ -200,7 +200,7 @@ const FinanceDashboardOverview = ({ data }) => {
                                     </tr>
                                 ))}
                                 {(!recentPartialPayments || recentPartialPayments.length === 0) && (
-                                    <tr><td colSpan="5" className="py-4 text-center text-gray-400 text-[10px]">No recent partial payments</td></tr>
+                                    <tr><td colSpan="5" className="py-4 text-center text-gray-400 text-[11.5px]">No recent partial payments</td></tr>
                                 )}
                             </tbody>
                         </table>
@@ -223,19 +223,19 @@ const FinanceDashboardOverview = ({ data }) => {
                                     </div>
                                     <div>
                                         <h4 className="text-xs font-bold text-gray-900 capitalize">{txn.category?.replace(/_/g, ' ')}</h4>
-                                        <p className="text-[10px] font-medium text-gray-500">{txn.user?.name} ({txn.user?.role})</p>
+                                        <p className="text-[11.5px] font-medium text-gray-500">{txn.user?.name} ({txn.user?.role})</p>
                                     </div>
                                 </div>
                                 <div className="text-right">
                                     <p className={`text-xs font-black ${isPositive ? 'text-green-600' : 'text-red-600'}`}>
                                         {isPositive ? '+' : '-'}{formatCurrency(txn.amount)}
                                     </p>
-                                    <p className="text-[10px] font-medium text-gray-400">{formatDate(txn.createdAt)}</p>
+                                    <p className="text-[11.5px] font-medium text-gray-400">{formatDate(txn.createdAt)}</p>
                                 </div>
                             </div>
                         )})}
                         {(!recentTransactions || recentTransactions.length === 0) && (
-                            <p className="text-center text-gray-400 text-[10px] py-4">No recent transactions</p>
+                            <p className="text-center text-gray-400 text-[11.5px] py-4">No recent transactions</p>
                         )}
                     </div>
                 </div>
@@ -250,7 +250,7 @@ const FinanceDashboardOverview = ({ data }) => {
                         {/* Static Donut Chart Representation using CSS */}
                         <div className="relative w-32 h-32 rounded-full flex items-center justify-center shrink-0 border-[16px] border-primary cursor-pointer hover:scale-105 transition-transform duration-300 hover:shadow-lg hover:shadow-purple-500/20" style={{ borderRightColor: '#10b981', borderBottomColor: '#f59e0b', borderLeftColor: '#ef4444'}}>
                            <div className="absolute inset-0 m-auto flex flex-col items-center justify-center bg-white rounded-full">
-                               <span className="text-[10px] font-bold text-gray-400 text-center leading-tight">Total Net<br/>Earned</span>
+                               <span className="text-[11.5px] font-bold text-gray-400 text-center leading-tight">Total Net<br/>Earned</span>
                                <span className="text-xs font-black text-gray-900 mt-1">{formatCurrency(summary.netPlatformEarnings)}</span>
                            </div>
                         </div>
@@ -261,7 +261,7 @@ const FinanceDashboardOverview = ({ data }) => {
                                 { label: 'Delivery Charges Collected', value: formatCurrency(summary.totalDeliveryCharges), color: 'bg-green-500' },
                                 { label: 'GST Collected', value: formatCurrency(summary.totalGSTCollected), color: 'bg-red-500' },
                             ].map((item, i) => (
-                                <div key={i} className="flex justify-between items-center text-[10px]">
+                                <div key={i} className="flex justify-between items-center text-[11.5px]">
                                     <div className="flex items-center gap-2">
                                         <span className={`w-2 h-2 rounded-full ${item.color}`}></span>
                                         <span className="font-bold text-gray-600">{item.label}</span>

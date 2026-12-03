@@ -51,7 +51,7 @@ const PartnerBanners = () => {
 
                     <div className="relative z-10 flex-1 min-w-0 max-w-[75%] p-4 md:p-6 flex flex-col justify-center">
                         {banner.badge && (
-                            <span className="self-start text-[9px] font-semibold uppercase tracking-wider text-white bg-white/20 px-2 py-0.5 rounded-full mb-2">
+                            <span className="self-start text-[10.5px] font-semibold uppercase tracking-wider text-white bg-white/20 px-2 py-0.5 rounded-full mb-2">
                                 {banner.badge}
                             </span>
                         )}

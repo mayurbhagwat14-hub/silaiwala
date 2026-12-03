@@ -47,7 +47,7 @@ const BankDetailsSheet = ({ open, onClose, bankDetails, onSaved }) => {
             subtitle="Your earnings are paid out to this account"
             footer={<PrimaryButton loading={saving} onClick={submit}>Save Details</PrimaryButton>}
         >
-            <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#F1FAF4] px-3.5 py-3 text-[12px] leading-snug text-emerald-800">
+            <div className="mb-4 flex items-start gap-2.5 rounded-2xl bg-[#F1FAF4] px-3.5 py-3 text-[13.5px] leading-snug text-emerald-800">
                 <ShieldCheck size={17} className="mt-px shrink-0 text-emerald-600" />
                 Details are stored securely and only used for your payouts.
             </div>
@@ -65,13 +65,13 @@ const BankDetailsSheet = ({ open, onClose, bankDetails, onSaved }) => {
                     <input value={form.ifscCode || ''} onChange={set('ifscCode', (v) => v.toUpperCase().trim())} maxLength={11} placeholder="SBIN0001234" className={`${inputClass} uppercase tracking-wider`} />
                 </Field>
             </div>
-            <div className="my-5 flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-wider text-[#A79BB2]">
+            <div className="my-5 flex items-center gap-3 text-[13px] font-bold uppercase tracking-wider text-[#A79BB2]">
                 <span className="h-px flex-1 bg-[#EEE6F3]" /> or <span className="h-px flex-1 bg-[#EEE6F3]" />
             </div>
             <Field label="UPI ID" optional hint="Faster payouts to any UPI app">
                 <input value={form.upiId || ''} onChange={set('upiId', (v) => v.trim())} placeholder="name@upi" autoCapitalize="none" className={inputClass} />
             </Field>
-            {error && <p className="mt-4 rounded-xl bg-rose-50 px-3.5 py-2.5 text-[12.5px] font-medium text-rose-600">{error}</p>}
+            {error && <p className="mt-4 rounded-xl bg-rose-50 px-3.5 py-2.5 text-[14px] font-medium text-rose-600">{error}</p>}
         </Sheet>
     );
 };

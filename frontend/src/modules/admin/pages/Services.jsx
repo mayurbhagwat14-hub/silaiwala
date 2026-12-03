@@ -610,7 +610,7 @@ const AdminServices = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     <th className="px-6 py-4">Service Details</th>
                                     <th className="px-6 py-4">Price Range</th>
                                     <th className="px-6 py-4">Est. Delivery</th>
@@ -636,11 +636,11 @@ const AdminServices = () => {
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <span className="text-sm font-black text-gray-900">{service.name}</span>
-                                                    <span className="text-[10px] text-gray-400 font-medium group-hover:text-gray-600 line-clamp-1 max-w-[200px]">
+                                                    <span className="text-[11.5px] text-gray-400 font-medium group-hover:text-gray-600 line-clamp-1 max-w-[200px]">
                                                         {service.description}
                                                     </span>
                                                     {service.productCount > 0 && (
-                                                        <span className="mt-1 text-[9px] font-bold text-primary bg-indigo-50 px-1.5 py-0.5 rounded-md w-fit">
+                                                        <span className="mt-1 text-[10.5px] font-bold text-primary bg-indigo-50 px-1.5 py-0.5 rounded-md w-fit">
                                                             {service.productCount} Linked Products
                                                         </span>
                                                     )}
@@ -660,7 +660,7 @@ const AdminServices = () => {
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className="px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider bg-green-100 text-green-700 border-green-200">
+                                            <span className="px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider bg-green-100 text-green-700 border-green-200">
                                                 Active
                                             </span>
                                         </td>
@@ -720,7 +720,7 @@ const AdminServices = () => {
                                             <Tag size={16} className="text-primary" />
                                             <h3 className="text-sm font-black text-gray-900 uppercase tracking-wider">{category}</h3>
                                             <div className="h-px bg-gray-100 flex-1"></div>
-                                            <span className="text-[10px] font-bold text-gray-400">{services.length} Services</span>
+                                            <span className="text-[11.5px] font-bold text-gray-400">{services.length} Services</span>
                                         </div>
                                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                             {services.map((service) => (
@@ -760,16 +760,16 @@ const AdminServices = () => {
                                                                 </div>
                                                             </div>
                                                             <div className="flex items-center gap-1.5 mt-1">
-                                                                <div className="h-4 w-4 rounded-full bg-gray-100 flex items-center justify-center text-[8px] font-bold text-gray-500">
+                                                                <div className="h-4 w-4 rounded-full bg-gray-100 flex items-center justify-center text-[9.5px] font-bold text-gray-500">
                                                                     {service.tailor?.shopName?.[0]}
                                                                 </div>
-                                                                <span className="text-[10px] font-bold text-gray-500 truncate">{service.tailor?.shopName}</span>
+                                                                <span className="text-[11.5px] font-bold text-gray-500 truncate">{service.tailor?.shopName}</span>
                                                             </div>
                                                             <div className="flex items-center justify-between gap-3 mt-3">
-                                                                <div className="flex items-center gap-1 text-[9px] font-bold text-gray-400">
+                                                                <div className="flex items-center gap-1 text-[10.5px] font-bold text-gray-400">
                                                                     <Clock size={12} /> {service.deliveryTime}
                                                                 </div>
-                                                                <span className="text-[9px] font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                                                <span className="text-[10.5px] font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md flex items-center gap-1">
                                                                     <Eye size={10} /> Details
                                                                 </span>
                                                             </div>
@@ -823,13 +823,13 @@ const AdminServices = () => {
                                                     <span className="text-xs font-black text-primary">₹{service.basePrice}</span>
                                                 </div>
                                                 <div className="flex items-center gap-1.5 mt-1">
-                                                    <span className="text-[10px] font-bold text-gray-500 truncate">Tailor: {service.tailor?.shopName}</span>
+                                                    <span className="text-[11.5px] font-bold text-gray-500 truncate">Tailor: {service.tailor?.shopName}</span>
                                                 </div>
                                                 <div className="flex items-center justify-between gap-3 mt-3">
-                                                    <div className="flex items-center gap-1 text-[9px] font-bold text-gray-400">
+                                                    <div className="flex items-center gap-1 text-[10.5px] font-bold text-gray-400">
                                                         <Clock size={12} /> {service.deliveryTime}
                                                     </div>
-                                                    <span className="text-[9px] font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                                    <span className="text-[10.5px] font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md flex items-center gap-1">
                                                         <Eye size={10} /> Full Details
                                                     </span>
                                                 </div>
@@ -838,13 +838,13 @@ const AdminServices = () => {
                                         <div className="flex gap-2 pt-2 border-t border-gray-50" onClick={(e) => e.stopPropagation()}>
                                             <button 
                                                 onClick={() => handleApproveService(service._id)}
-                                                className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black py-2 rounded-xl uppercase tracking-widest transition-colors shadow-sm cursor-pointer"
+                                                className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-[11.5px] font-black py-2 rounded-xl uppercase tracking-widest transition-colors shadow-sm cursor-pointer"
                                             >
                                                 Approve
                                             </button>
                                             <button 
                                                 onClick={() => handleRejectService(service._id)}
-                                                className="flex-1 bg-red-500 hover:bg-red-600 text-white text-[10px] font-black py-2 rounded-xl uppercase tracking-widest transition-colors shadow-sm cursor-pointer"
+                                                className="flex-1 bg-red-500 hover:bg-red-600 text-white text-[11.5px] font-black py-2 rounded-xl uppercase tracking-widest transition-colors shadow-sm cursor-pointer"
                                             >
                                                 Reject
                                             </button>
@@ -877,13 +877,13 @@ const AdminServices = () => {
                                                         </div>
                                                         <div className="flex-1 min-w-0">
                                                             <h4 className="text-sm font-black text-gray-900 truncate group-hover:text-primary transition-colors">{product.name}</h4>
-                                                            <span className="text-[9px] font-black uppercase text-indigo-600">
+                                                            <span className="text-[10.5px] font-black uppercase text-indigo-600">
                                                                 {product.productType === 'fabric' ? 'Fabric' : 'Garment'}
                                                             </span>
                                                             <p className="text-xs font-black text-primary mt-1">₹{product.price}</p>
                                                             <div className="flex items-center justify-between gap-2 mt-1">
-                                                                <p className="text-[10px] text-gray-500 truncate">Tailor: {product.tailor?.shopName}</p>
-                                                                <span className="text-[9px] font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                                                <p className="text-[11.5px] text-gray-500 truncate">Tailor: {product.tailor?.shopName}</p>
+                                                                <span className="text-[10.5px] font-black text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md flex items-center gap-1">
                                                                     <Eye size={10} /> Details
                                                                 </span>
                                                             </div>
@@ -892,13 +892,13 @@ const AdminServices = () => {
                                                     <div className="flex gap-2 pt-2 border-t border-gray-50" onClick={(e) => e.stopPropagation()}>
                                                         <button
                                                             onClick={() => handleApproveProduct(product._id)}
-                                                            className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-[10px] font-black py-2 rounded-xl uppercase transition-colors cursor-pointer"
+                                                            className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-[11.5px] font-black py-2 rounded-xl uppercase transition-colors cursor-pointer"
                                                         >
                                                             Approve
                                                         </button>
                                                         <button
                                                             onClick={() => handleRejectProduct(product._id)}
-                                                            className="flex-1 bg-red-500 hover:bg-red-600 text-white text-[10px] font-black py-2 rounded-xl uppercase transition-colors cursor-pointer"
+                                                            className="flex-1 bg-red-500 hover:bg-red-600 text-white text-[11.5px] font-black py-2 rounded-xl uppercase transition-colors cursor-pointer"
                                                         >
                                                             Reject
                                                         </button>
@@ -917,19 +917,19 @@ const AdminServices = () => {
                             <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden flex flex-col">
                                 <div className="p-5 border-b border-gray-100 bg-gray-50/50">
                                     <h3 className="text-sm font-black text-gray-900 tracking-tight">Platform Commission</h3>
-                                    <p className="text-[10px] text-gray-500 font-medium mt-0.5">Global commission rates per order type</p>
+                                    <p className="text-[11.5px] text-gray-500 font-medium mt-0.5">Global commission rates per order type</p>
                                 </div>
                                 <div className="p-5 space-y-4">
                                     <div className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-bold text-gray-900">Stitching Services</p>
-                                            <p className="text-[10px] text-gray-500 mt-0.5">Applied to tailor orders</p>
+                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Applied to tailor orders</p>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span className="text-lg font-black text-primary">{platformSettings.stitchingCommission}%</span>
                                             <button 
                                                 onClick={() => handleEditSetting('stitchingCommission', platformSettings.stitchingCommission, 'Stitching Services Commission (%)')}
-                                                className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                                                className="text-[11.5px] font-bold text-primary hover:underline cursor-pointer"
                                             >
                                                 Edit
                                             </button>
@@ -938,13 +938,13 @@ const AdminServices = () => {
                                     <div className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-bold text-gray-900">Readymade Store</p>
-                                            <p className="text-[10px] text-gray-500 mt-0.5">Applied to marketplace vendors</p>
+                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Applied to marketplace vendors</p>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span className="text-lg font-black text-primary">{platformSettings.readymadeCommission}%</span>
                                             <button 
                                                 onClick={() => handleEditSetting('readymadeCommission', platformSettings.readymadeCommission, 'Readymade Store Commission (%)')}
-                                                className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                                                className="text-[11.5px] font-bold text-primary hover:underline cursor-pointer"
                                             >
                                                 Edit
                                             </button>
@@ -956,19 +956,19 @@ const AdminServices = () => {
                             <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden flex flex-col">
                                 <div className="p-5 border-b border-gray-100 bg-gray-50/50">
                                     <h3 className="text-sm font-black text-gray-900 tracking-tight">Delivery Charges</h3>
-                                    <p className="text-[10px] text-gray-500 font-medium mt-0.5">Base rates for pickup and delivery</p>
+                                    <p className="text-[11.5px] text-gray-500 font-medium mt-0.5">Base rates for pickup and delivery</p>
                                 </div>
                                 <div className="p-5 space-y-4">
                                     <div className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-bold text-gray-900">Base Pickup Fee</p>
-                                            <p className="text-[10px] text-gray-500 mt-0.5">For first 5km</p>
+                                            <p className="text-[11.5px] text-gray-500 mt-0.5">For first 5km</p>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span className="text-lg font-black text-gray-900">₹{platformSettings.basePickupFee}</span>
                                             <button 
                                                 onClick={() => handleEditSetting('basePickupFee', platformSettings.basePickupFee, 'Base Pickup Fee (₹)')}
-                                                className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                                                className="text-[11.5px] font-bold text-primary hover:underline cursor-pointer"
                                             >
                                                 Edit
                                             </button>
@@ -977,13 +977,13 @@ const AdminServices = () => {
                                     <div className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-bold text-gray-900">Per KM Charge</p>
-                                            <p className="text-[10px] text-gray-500 mt-0.5">Beyond base distance</p>
+                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Beyond base distance</p>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span className="text-lg font-black text-gray-900">₹{platformSettings.perKmCharge}</span>
                                             <button 
                                                 onClick={() => handleEditSetting('perKmCharge', platformSettings.perKmCharge, 'Per KM Charge (₹)')}
-                                                className="text-[10px] font-bold text-primary hover:underline cursor-pointer"
+                                                className="text-[11.5px] font-bold text-primary hover:underline cursor-pointer"
                                             >
                                                 Edit
                                             </button>
@@ -1021,7 +1021,7 @@ const AdminServices = () => {
 
                             <div className="p-6 flex-1 overflow-y-auto space-y-5 custom-scrollbar">
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Service Title</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Service Title</label>
                                     <input 
                                         type="text" 
                                         value={newService.title}
@@ -1033,7 +1033,7 @@ const AdminServices = () => {
 
 
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Target Audience / Filter Tag</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Target Audience / Filter Tag</label>
                                     <div className="space-y-2">
                                         <select
                                             value={['all', 'women', 'men', 'bridal', 'kids'].includes(newService.gender) ? newService.gender : 'custom'}
@@ -1066,7 +1066,7 @@ const AdminServices = () => {
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Suggested Price (₹)</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Suggested Price (₹)</label>
                                         <input 
                                             type="number" 
                                             min="0"
@@ -1083,10 +1083,10 @@ const AdminServices = () => {
                                             placeholder="400" 
                                             className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors shadow-sm" 
                                         />
-                                        <p className="text-[9px] text-gray-400 font-medium mt-1">Default shown to tailors as hint</p>
+                                        <p className="text-[10.5px] text-gray-400 font-medium mt-1">Default shown to tailors as hint</p>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Est. Delivery Time</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Est. Delivery Time</label>
                                         <input 
                                             type="text" 
                                             value={newService.deliveryTime}
@@ -1097,11 +1097,11 @@ const AdminServices = () => {
                                     </div>
                                 </div>
                                 <div className="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 space-y-3">
-                                    <p className="text-[10px] font-black uppercase text-indigo-600 tracking-widest">Tailor Price Band</p>
-                                    <p className="text-[10px] text-gray-500 font-medium -mt-1">Tailors must set their price within this range when creating services under this category.</p>
+                                    <p className="text-[11.5px] font-black uppercase text-indigo-600 tracking-widest">Tailor Price Band</p>
+                                    <p className="text-[11.5px] text-gray-500 font-medium -mt-1">Tailors must set their price within this range when creating services under this category.</p>
                                     <div className="grid grid-cols-2 gap-3">
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Min Price (₹)</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Min Price (₹)</label>
                                             <input 
                                                 type="number" 
                                                 min="0"
@@ -1117,7 +1117,7 @@ const AdminServices = () => {
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Max Price (₹)</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Max Price (₹)</label>
                                             <input 
                                                 type="number" 
                                                 min="0"
@@ -1135,7 +1135,7 @@ const AdminServices = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Description</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Description</label>
                                     <textarea 
                                         rows={3} 
                                         value={newService.description}
@@ -1145,7 +1145,7 @@ const AdminServices = () => {
                                     ></textarea>
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category Image</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category Image</label>
                                     <div className="flex gap-4 items-center">
                                         <div className="h-16 w-16 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center overflow-hidden shrink-0">
                                             <img src={newService.image} alt="Preview" className="w-full h-full object-cover" />
@@ -1173,7 +1173,7 @@ const AdminServices = () => {
                                                 value={newService.image}
                                                 onChange={e => setNewService({...newService, image: e.target.value})}
                                                 placeholder="Or paste IMAGE URL here..." 
-                                                className="w-full px-4 py-2 bg-gray-50 border border-transparent rounded-lg text-[10px] font-medium text-gray-500 outline-none focus:bg-white focus:border-gray-200 transition-all" 
+                                                className="w-full px-4 py-2 bg-gray-50 border border-transparent rounded-lg text-[11.5px] font-medium text-gray-500 outline-none focus:bg-white focus:border-gray-200 transition-all" 
                                             />
                                         </div>
                                     </div>
@@ -1183,8 +1183,8 @@ const AdminServices = () => {
                                 <div className="bg-purple-50/50 border border-purple-100 rounded-xl p-4 space-y-3">
                                     <div className="flex justify-between items-center">
                                         <div>
-                                            <p className="text-[10px] font-black uppercase text-primary tracking-widest">Style Variants</p>
-                                            <p className="text-[10px] text-gray-500 font-medium">Define selectable style types (e.g. Anarkali, Straight, A-line) under this category.</p>
+                                            <p className="text-[11.5px] font-black uppercase text-primary tracking-widest">Style Variants</p>
+                                            <p className="text-[11.5px] text-gray-500 font-medium">Define selectable style types (e.g. Anarkali, Straight, A-line) under this category.</p>
                                         </div>
                                         <button
                                             type="button"
@@ -1192,7 +1192,7 @@ const AdminServices = () => {
                                                 const updated = [...(newService.styles || []), { name: '', image: '', description: '' }];
                                                 setNewService({ ...newService, styles: updated });
                                             }}
-                                            className="px-3 py-1 bg-primary text-white rounded-lg text-[10px] font-bold flex items-center gap-1 hover:bg-primary-dark transition-all cursor-pointer shadow-xs shrink-0"
+                                            className="px-3 py-1 bg-primary text-white rounded-lg text-[11.5px] font-bold flex items-center gap-1 hover:bg-primary-dark transition-all cursor-pointer shadow-xs shrink-0"
                                         >
                                             <Plus size={12} /> Add Style
                                         </button>
@@ -1200,7 +1200,7 @@ const AdminServices = () => {
 
                                     {/* 1-Click Style Presets */}
                                     <div className="flex flex-wrap items-center gap-1.5 pt-1 pb-1 border-y border-purple-100/60">
-                                        <span className="text-[9px] font-black uppercase text-purple-900 tracking-wider">⚡ Quick Add Styles:</span>
+                                        <span className="text-[10.5px] font-black uppercase text-purple-900 tracking-wider">⚡ Quick Add Styles:</span>
                                         {STYLE_PRESETS.map((preset) => (
                                             <button
                                                 key={preset.category}
@@ -1211,7 +1211,7 @@ const AdminServices = () => {
                                                     setNewService({ ...newService, styles: [...(newService.styles || []), ...newStyles] });
                                                     toast.success(`Added ${preset.category} styles`);
                                                 }}
-                                                className="px-2 py-0.5 bg-purple-100/80 hover:bg-purple-200 text-purple-800 rounded-md text-[9px] font-bold transition-all shadow-2xs cursor-pointer"
+                                                className="px-2 py-0.5 bg-purple-100/80 hover:bg-purple-200 text-purple-800 rounded-md text-[10.5px] font-bold transition-all shadow-2xs cursor-pointer"
                                             >
                                                 + {preset.category}
                                             </button>
@@ -1219,7 +1219,7 @@ const AdminServices = () => {
                                     </div>
                                     
                                     {(newService.styles || []).length === 0 ? (
-                                        <p className="text-[10px] text-gray-400 italic">No style variants defined yet.</p>
+                                        <p className="text-[11.5px] text-gray-400 italic">No style variants defined yet.</p>
                                     ) : (
                                         <div className="space-y-2.5">
                                             {(newService.styles || []).map((style, idx) => (
@@ -1281,7 +1281,7 @@ const AdminServices = () => {
                                                                 />
                                                                 <button
                                                                     type="button"
-                                                                    className="px-2.5 py-1.5 bg-purple-100 text-primary hover:bg-purple-200 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors"
+                                                                    className="px-2.5 py-1.5 bg-purple-100 text-primary hover:bg-purple-200 rounded-lg text-[11.5px] font-bold flex items-center gap-1 transition-colors"
                                                                 >
                                                                     <Upload size={12} />
                                                                     <span>Upload</span>
@@ -1296,7 +1296,7 @@ const AdminServices = () => {
                                                                     setNewService({ ...newService, styles: copy });
                                                                 }}
                                                                 placeholder="Or paste photo URL..."
-                                                                className="flex-1 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[10px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
+                                                                className="flex-1 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[11.5px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
                                                             />
                                                         </div>
 
@@ -1310,7 +1310,7 @@ const AdminServices = () => {
                                                                 setNewService({ ...newService, styles: copy });
                                                             }}
                                                             placeholder="Short description (optional)"
-                                                            className="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[10px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
+                                                            className="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[11.5px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
                                                         />
                                                     </div>
                                                 </div>
@@ -1373,7 +1373,7 @@ const AdminServices = () => {
 
                             <div className="p-6 flex-1 overflow-y-auto space-y-5 custom-scrollbar">
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category Title</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category Title</label>
                                     <input 
                                         type="text" 
                                         value={editingCategory.name}
@@ -1384,7 +1384,7 @@ const AdminServices = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Target Audience / Filter Tag</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Target Audience / Filter Tag</label>
                                     <div className="space-y-2">
                                         <select
                                             value={['all', 'women', 'men', 'bridal', 'kids'].includes(editingCategory.gender) ? editingCategory.gender : 'custom'}
@@ -1417,7 +1417,7 @@ const AdminServices = () => {
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Suggested Price (₹)</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Suggested Price (₹)</label>
                                         <input 
                                             type="number" 
                                             min="0"
@@ -1434,10 +1434,10 @@ const AdminServices = () => {
                                             placeholder="400" 
                                             className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors shadow-sm" 
                                         />
-                                        <p className="text-[9px] text-gray-400 font-medium mt-1">Default shown to tailors as hint</p>
+                                        <p className="text-[10.5px] text-gray-400 font-medium mt-1">Default shown to tailors as hint</p>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Est. Delivery Time</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Est. Delivery Time</label>
                                         <input 
                                             type="text" 
                                             value={editingCategory.deliveryTime}
@@ -1448,11 +1448,11 @@ const AdminServices = () => {
                                     </div>
                                 </div>
                                 <div className="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 space-y-3">
-                                    <p className="text-[10px] font-black uppercase text-indigo-600 tracking-widest">Tailor Price Band</p>
-                                    <p className="text-[10px] text-gray-500 font-medium -mt-1">Tailors must set their price within this range when creating services under this category.</p>
+                                    <p className="text-[11.5px] font-black uppercase text-indigo-600 tracking-widest">Tailor Price Band</p>
+                                    <p className="text-[11.5px] text-gray-500 font-medium -mt-1">Tailors must set their price within this range when creating services under this category.</p>
                                     <div className="grid grid-cols-2 gap-3">
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Min Price (₹)</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Min Price (₹)</label>
                                             <input 
                                                 type="number" 
                                                 min="0"
@@ -1468,7 +1468,7 @@ const AdminServices = () => {
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Max Price (₹)</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Max Price (₹)</label>
                                             <input 
                                                 type="number" 
                                                 min="0"
@@ -1486,7 +1486,7 @@ const AdminServices = () => {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Description</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Description</label>
                                     <textarea 
                                         rows={3} 
                                         value={editingCategory.description}
@@ -1496,7 +1496,7 @@ const AdminServices = () => {
                                     ></textarea>
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category Image</label>
+                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category Image</label>
                                     <div className="flex gap-4 items-center">
                                         <div className="h-16 w-16 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center overflow-hidden shrink-0">
                                             <img src={editingCategory.image} alt="Preview" className="w-full h-full object-cover" />
@@ -1524,7 +1524,7 @@ const AdminServices = () => {
                                                 value={editingCategory.image}
                                                 onChange={e => setEditingCategory({...editingCategory, image: e.target.value})}
                                                 placeholder="Or paste IMAGE URL here..." 
-                                                className="w-full px-4 py-2 bg-gray-50 border border-transparent rounded-lg text-[10px] font-medium text-gray-500 outline-none focus:bg-white focus:border-gray-200 transition-all" 
+                                                className="w-full px-4 py-2 bg-gray-50 border border-transparent rounded-lg text-[11.5px] font-medium text-gray-500 outline-none focus:bg-white focus:border-gray-200 transition-all" 
                                             />
                                         </div>
                                     </div>
@@ -1534,8 +1534,8 @@ const AdminServices = () => {
                                 <div className="bg-purple-50/50 border border-purple-100 rounded-xl p-4 space-y-3">
                                     <div className="flex justify-between items-center">
                                         <div>
-                                            <p className="text-[10px] font-black uppercase text-primary tracking-widest">Style Variants</p>
-                                            <p className="text-[10px] text-gray-500 font-medium">Define selectable style types (e.g. Anarkali, Straight, A-line) under this category.</p>
+                                            <p className="text-[11.5px] font-black uppercase text-primary tracking-widest">Style Variants</p>
+                                            <p className="text-[11.5px] text-gray-500 font-medium">Define selectable style types (e.g. Anarkali, Straight, A-line) under this category.</p>
                                         </div>
                                         <button
                                             type="button"
@@ -1543,7 +1543,7 @@ const AdminServices = () => {
                                                 const updated = [...(editingCategory.styles || []), { name: '', image: '', description: '' }];
                                                 setEditingCategory({ ...editingCategory, styles: updated });
                                             }}
-                                            className="px-3 py-1 bg-primary text-white rounded-lg text-[10px] font-bold flex items-center gap-1 hover:bg-primary-dark transition-all cursor-pointer shadow-xs shrink-0"
+                                            className="px-3 py-1 bg-primary text-white rounded-lg text-[11.5px] font-bold flex items-center gap-1 hover:bg-primary-dark transition-all cursor-pointer shadow-xs shrink-0"
                                         >
                                             <Plus size={12} /> Add Style
                                         </button>
@@ -1551,7 +1551,7 @@ const AdminServices = () => {
 
                                     {/* 1-Click Style Presets */}
                                     <div className="flex flex-wrap items-center gap-1.5 pt-1 pb-1 border-y border-purple-100/60">
-                                        <span className="text-[9px] font-black uppercase text-purple-900 tracking-wider">⚡ Quick Add Styles:</span>
+                                        <span className="text-[10.5px] font-black uppercase text-purple-900 tracking-wider">⚡ Quick Add Styles:</span>
                                         {STYLE_PRESETS.map((preset) => (
                                             <button
                                                 key={preset.category}
@@ -1562,7 +1562,7 @@ const AdminServices = () => {
                                                     setEditingCategory({ ...editingCategory, styles: [...(editingCategory.styles || []), ...newStyles] });
                                                     toast.success(`Added ${preset.category} styles`);
                                                 }}
-                                                className="px-2 py-0.5 bg-purple-100/80 hover:bg-purple-200 text-purple-800 rounded-md text-[9px] font-bold transition-all shadow-2xs cursor-pointer"
+                                                className="px-2 py-0.5 bg-purple-100/80 hover:bg-purple-200 text-purple-800 rounded-md text-[10.5px] font-bold transition-all shadow-2xs cursor-pointer"
                                             >
                                                 + {preset.category}
                                             </button>
@@ -1570,7 +1570,7 @@ const AdminServices = () => {
                                     </div>
                                     
                                     {(editingCategory.styles || []).length === 0 ? (
-                                        <p className="text-[10px] text-gray-400 italic">No style variants defined yet.</p>
+                                        <p className="text-[11.5px] text-gray-400 italic">No style variants defined yet.</p>
                                     ) : (
                                         <div className="space-y-2.5">
                                             {(editingCategory.styles || []).map((style, idx) => (
@@ -1632,7 +1632,7 @@ const AdminServices = () => {
                                                                 />
                                                                 <button
                                                                     type="button"
-                                                                    className="px-2.5 py-1.5 bg-purple-100 text-primary hover:bg-purple-200 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors"
+                                                                    className="px-2.5 py-1.5 bg-purple-100 text-primary hover:bg-purple-200 rounded-lg text-[11.5px] font-bold flex items-center gap-1 transition-colors"
                                                                 >
                                                                     <Upload size={12} />
                                                                     <span>Upload</span>
@@ -1647,7 +1647,7 @@ const AdminServices = () => {
                                                                     setEditingCategory({ ...editingCategory, styles: copy });
                                                                 }}
                                                                 placeholder="Or paste photo URL..."
-                                                                className="flex-1 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[10px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
+                                                                className="flex-1 px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[11.5px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
                                                             />
                                                         </div>
 
@@ -1661,7 +1661,7 @@ const AdminServices = () => {
                                                                 setEditingCategory({ ...editingCategory, styles: copy });
                                                             }}
                                                             placeholder="Short description (optional)"
-                                                            className="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[10px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
+                                                            className="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-[11.5px] font-medium text-gray-800 outline-none focus:border-primary focus:bg-white transition-all"
                                                         />
                                                     </div>
                                                 </div>
@@ -1719,10 +1719,10 @@ const AdminServices = () => {
                             <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-100">
+                                        <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-black uppercase tracking-wider bg-indigo-50 text-indigo-600 border border-indigo-100">
                                             {viewingDetailItem.itemType === 'service' ? 'Stitching Service' : (viewingDetailItem.item?.productType === 'fabric' ? 'Fabric' : 'Garment')}
                                         </span>
-                                        <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${
+                                        <span className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-black uppercase tracking-wider border ${
                                             viewingDetailItem.item?.status === 'approved' || viewingDetailItem.item?.isActive
                                                 ? 'bg-green-50 text-green-700 border-green-200'
                                                 : viewingDetailItem.item?.status === 'rejected'
@@ -1761,12 +1761,12 @@ const AdminServices = () => {
                                         {/* Price & Delivery Card */}
                                         <div className="bg-primary/5 border border-primary/10 rounded-2xl p-4 flex justify-between items-center">
                                             <div>
-                                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Listed Price</p>
+                                                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Listed Price</p>
                                                 <p className="text-2xl font-black text-primary">₹{viewingDetailItem.item?.basePrice || viewingDetailItem.item?.price || 0}</p>
                                             </div>
                                             {viewingDetailItem.item?.deliveryTime && (
                                                 <div className="text-right">
-                                                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Est. Delivery</p>
+                                                    <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Est. Delivery</p>
                                                     <p className="text-xs font-bold text-gray-800 flex items-center gap-1 justify-end mt-0.5">
                                                         <Clock size={12} className="text-primary" /> {viewingDetailItem.item?.deliveryTime}
                                                     </p>
@@ -1784,12 +1784,12 @@ const AdminServices = () => {
                                                 Category: <span className="text-primary">{viewingDetailItem.item?.category?.name || 'Uncategorized'}</span>
                                             </div>
                                             {viewingDetailItem.item?.category?.minPrice != null && viewingDetailItem.item?.category?.maxPrice != null && (
-                                                <div className="text-[10px] font-bold text-indigo-600 bg-indigo-50/80 px-2.5 py-1 rounded-lg w-fit">
+                                                <div className="text-[11.5px] font-bold text-indigo-600 bg-indigo-50/80 px-2.5 py-1 rounded-lg w-fit">
                                                     Category Price Band: ₹{viewingDetailItem.item.category.minPrice} – ₹{viewingDetailItem.item.category.maxPrice}
                                                 </div>
                                             )}
                                             {viewingDetailItem.item?.category?.basePrice != null && viewingDetailItem.item?.category?.minPrice == null && (
-                                                <div className="text-[10px] font-bold text-gray-500">
+                                                <div className="text-[11.5px] font-bold text-gray-500">
                                                     Suggested Price: ₹{viewingDetailItem.item.category.basePrice}
                                                 </div>
                                             )}
@@ -1797,7 +1797,7 @@ const AdminServices = () => {
 
                                         {/* Description */}
                                         <div>
-                                            <h4 className="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Description</h4>
+                                            <h4 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest mb-1">Description</h4>
                                             <p className="text-xs text-gray-700 font-medium leading-relaxed bg-white border border-gray-100 rounded-xl p-3">
                                                 {viewingDetailItem.item?.description || 'No description provided.'}
                                             </p>
@@ -1805,7 +1805,7 @@ const AdminServices = () => {
 
                                         {/* Tailor Info */}
                                         <div className="bg-white border border-gray-100 rounded-2xl p-4 space-y-2.5 shadow-sm">
-                                            <h4 className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Tailor Profile</h4>
+                                            <h4 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest">Tailor Profile</h4>
                                             <div className="flex items-center gap-3">
                                                 <div className="h-10 w-10 rounded-xl bg-gray-100 flex items-center justify-center font-bold text-gray-600 text-sm shrink-0 border border-gray-200">
                                                     {viewingDetailItem.item?.tailor?.shopName?.[0] || 'T'}
@@ -1815,14 +1815,14 @@ const AdminServices = () => {
                                                         {viewingDetailItem.item?.tailor?.shopName || 'Tailor Shop'}
                                                     </p>
                                                     {viewingDetailItem.item?.tailor?.user?.name && (
-                                                        <p className="text-[10px] text-gray-500 font-semibold flex items-center gap-1">
+                                                        <p className="text-[11.5px] text-gray-500 font-semibold flex items-center gap-1">
                                                             <User size={10} /> Owner: {viewingDetailItem.item.tailor.user.name}
                                                         </p>
                                                     )}
                                                 </div>
                                             </div>
                                             {(viewingDetailItem.item?.tailor?.user?.email || viewingDetailItem.item?.tailor?.user?.phone) && (
-                                                <div className="pt-2 border-t border-gray-100 grid grid-cols-1 gap-1 text-[10px] font-medium text-gray-500">
+                                                <div className="pt-2 border-t border-gray-100 grid grid-cols-1 gap-1 text-[11.5px] font-medium text-gray-500">
                                                     {viewingDetailItem.item.tailor.user.email && (
                                                         <div className="flex items-center gap-1.5 truncate">
                                                             <Mail size={11} className="text-gray-400" /> {viewingDetailItem.item.tailor.user.email}
@@ -1840,7 +1840,7 @@ const AdminServices = () => {
                                         {/* Optional Rejection Reason Input inside modal */}
                                         {viewingDetailItem.isPending && (
                                             <div>
-                                                <label className="block text-[10px] font-black uppercase text-red-500 tracking-widest mb-1">
+                                                <label className="block text-[11.5px] font-black uppercase text-red-500 tracking-widest mb-1">
                                                     Rejection Reason (Optional)
                                                 </label>
                                                 <input

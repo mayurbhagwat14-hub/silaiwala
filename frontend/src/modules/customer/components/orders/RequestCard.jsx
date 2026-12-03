@@ -57,24 +57,24 @@ const RequestCard = ({ image, title, displayId, createdAt, tailorName, price, st
 
                 {/* Details */}
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className={`inline-flex w-fit max-w-full items-center gap-1 truncate rounded-md px-2 py-[3px] text-[10.5px] font-semibold ${state.cls}`}>
+                    <span className={`inline-flex w-fit max-w-full items-center gap-1 truncate rounded-md px-2 py-[3px] text-[12px] font-semibold ${state.cls}`}>
                         <BadgeIcon size={11} className="shrink-0" /> {state.label}
                     </span>
                     <div className="mt-1.5 flex items-start justify-between gap-2">
-                        <h3 className="line-clamp-2 text-[15px] font-bold leading-tight text-[#1A1523]">{title}</h3>
+                        <h3 className="line-clamp-2 text-[16.5px] font-bold leading-tight text-[#1A1523]">{title}</h3>
                         {price ? (
-                            <span className="shrink-0 text-[16px] font-bold text-[#1A1523]">₹{Number(price).toLocaleString('en-IN')}</span>
+                            <span className="shrink-0 text-[17.5px] font-bold text-[#1A1523]">₹{Number(price).toLocaleString('en-IN')}</span>
                         ) : (
                             <ChevronRight size={17} className="shrink-0 text-gray-300 transition-colors group-hover:text-[#6A2385]" />
                         )}
                     </div>
-                    <p className="mt-0.5 truncate text-[11.5px] text-gray-400">#{displayId}</p>
-                    <p className="mt-1 flex items-center gap-1 text-[11.5px] text-[#4B4453]"><Calendar size={12} className="shrink-0 text-[#6A2385]" />{date}</p>
+                    <p className="mt-0.5 truncate text-[13px] text-gray-400">#{displayId}</p>
+                    <p className="mt-1 flex items-center gap-1 text-[13px] text-[#4B4453]"><Calendar size={12} className="shrink-0 text-[#6A2385]" />{date}</p>
                     <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="flex min-w-0 items-center gap-1 text-[11.5px] text-[#4B4453]">
+                        <span className="flex min-w-0 items-center gap-1 text-[13px] text-[#4B4453]">
                             <Store size={12} className="shrink-0 text-[#6A2385]" /><span className="truncate">{tailorName || 'Tailor'}</span>
                         </span>
-                        <span className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5 text-[11.5px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
+                        <span className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5 text-[13px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
                             View Details <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                         </span>
                     </div>
@@ -83,9 +83,9 @@ const RequestCard = ({ image, title, displayId, createdAt, tailorName, price, st
 
             {/* Note + progress */}
             <div className="mt-3 flex items-center gap-2">
-                <span className="line-clamp-2 w-[84px] shrink-0 text-[11px] leading-snug text-[#2A1F33]" title={note}>{note || '—'}</span>
+                <span className="line-clamp-2 w-[84px] shrink-0 text-[12.5px] leading-snug text-[#2A1F33]" title={note}>{note || '—'}</span>
                 {state.declined ? (
-                    <span className="flex flex-1 items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-[11.5px] font-medium text-red-600">
+                    <span className="flex flex-1 items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-[13px] font-medium text-red-600">
                         <XCircle size={13} /> The tailor declined this request
                     </span>
                 ) : (

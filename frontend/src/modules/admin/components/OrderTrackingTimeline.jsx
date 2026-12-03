@@ -25,7 +25,7 @@ const OrderTrackingTimeline = ({
 
   if (events.length === 0) {
     return (
-      <p className="text-[10px] text-gray-400 font-medium italic">No tracking updates yet.</p>
+      <p className="text-[11.5px] text-gray-400 font-medium italic">No tracking updates yet.</p>
     );
   }
 
@@ -56,14 +56,14 @@ const OrderTrackingTimeline = ({
               }`}
             >
               <div className="flex justify-between items-start gap-2">
-                <p className="text-[11px] font-black text-gray-900 uppercase tracking-tight">{label}</p>
-                <p className="text-[9px] text-gray-400 font-bold shrink-0 text-right">
+                <p className="text-[12.5px] font-black text-gray-900 uppercase tracking-tight">{label}</p>
+                <p className="text-[10.5px] text-gray-400 font-bold shrink-0 text-right">
                   {time}
                   {date ? ` • ${date}` : ''}
                 </p>
               </div>
               {event.message && (
-                <p className="text-[10px] text-gray-500 font-medium mt-1 leading-relaxed">{event.message}</p>
+                <p className="text-[11.5px] text-gray-500 font-medium mt-1 leading-relaxed">{event.message}</p>
               )}
               {event.proof && (
                 <a

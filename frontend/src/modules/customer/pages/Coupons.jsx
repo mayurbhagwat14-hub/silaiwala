@@ -67,7 +67,7 @@ const Coupons = () => {
                                         <span className="text-sm font-black text-gray-900 tracking-wide">
                                             {offer.code}
                                         </span>
-                                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                        <span className="text-[11.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                                             {offer.discountType === 'percentage'
                                                 ? `${offer.discountValue}% OFF`
                                                 : `₹${offer.discountValue} OFF`}
@@ -82,7 +82,7 @@ const Coupons = () => {
                                 </div>
                             </div>
                         ))}
-                        <p className="text-[11px] text-center text-gray-400 font-medium pt-2">
+                        <p className="text-[12.5px] text-center text-gray-400 font-medium pt-2">
                             Apply these codes on the checkout summary page
                         </p>
                     </div>

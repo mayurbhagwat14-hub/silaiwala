@@ -253,7 +253,7 @@ const AdminEmbroideryAddons = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-semibold text-[10px] uppercase tracking-wider border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-semibold text-[11.5px] uppercase tracking-wider border-b border-gray-100">
                                     <th className="px-6 py-4">Add-on Details</th>
                                     <th className="px-6 py-4">Category</th>
                                     <th className="px-6 py-4">Price</th>
@@ -278,14 +278,14 @@ const AdminEmbroideryAddons = () => {
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <span className="text-sm font-bold text-gray-900">{addon.name}</span>
-                                                    <span className="text-[10px] text-gray-400 font-medium group-hover:text-gray-600 line-clamp-1 max-w-[250px]">
+                                                    <span className="text-[11.5px] text-gray-400 font-medium group-hover:text-gray-600 line-clamp-1 max-w-[250px]">
                                                         {addon.description}
                                                     </span>
                                                 </div>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-indigo-50 text-[#843D9B] border border-indigo-100">
+                                            <span className="px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-indigo-50 text-[#843D9B] border border-indigo-100">
                                                 {addon.category}
                                             </span>
                                         </td>
@@ -295,7 +295,7 @@ const AdminEmbroideryAddons = () => {
                                         <td className="px-6 py-4">
                                             <button
                                                 onClick={() => handleToggleActive(addon)}
-                                                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold border transition-all ${addon.isActive
+                                                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11.5px] font-semibold border transition-all ${addon.isActive
                                                         ? 'bg-green-50 text-green-700 border-green-200 hover:bg-green-100'
                                                         : 'bg-gray-50 text-gray-400 border-gray-200 hover:bg-gray-100'
                                                     }`}
@@ -356,7 +356,7 @@ const AdminEmbroideryAddons = () => {
 
                             <div className="p-6 flex-1 overflow-y-auto space-y-5">
                                 <div>
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Add-on Name *</label>
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Add-on Name *</label>
                                     <input
                                         type="text"
                                         value={formData.name}
@@ -368,7 +368,7 @@ const AdminEmbroideryAddons = () => {
 
                                 <div className="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Price (₹) *</label>
+                                        <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Price (₹) *</label>
                                         <input
                                             type="number"
                                             value={formData.price}
@@ -379,11 +379,11 @@ const AdminEmbroideryAddons = () => {
                                     </div>
                                     <div>
                                         <div className="flex justify-between items-end mb-1.5">
-                                            <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider">Category *</label>
+                                            <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider">Category *</label>
                                             <button 
                                                 type="button"
                                                 onClick={() => setIsCreatingCategory(!isCreatingCategory)}
-                                                className="text-[10px] font-bold text-[#843D9B] uppercase tracking-wider hover:underline"
+                                                className="text-[11.5px] font-bold text-[#843D9B] uppercase tracking-wider hover:underline"
                                             >
                                                 {isCreatingCategory ? 'Select Existing' : '+ Add New'}
                                             </button>
@@ -413,7 +413,7 @@ const AdminEmbroideryAddons = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Description *</label>
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Description *</label>
                                     <textarea
                                         rows={3}
                                         value={formData.description}
@@ -424,7 +424,7 @@ const AdminEmbroideryAddons = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Main Image *</label>
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Main Image *</label>
                                     <div className="flex gap-4 items-center mb-6">
                                         <div className="h-16 w-16 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center overflow-hidden shrink-0">
                                             {formData.image ? (
@@ -456,13 +456,13 @@ const AdminEmbroideryAddons = () => {
                                                 value={formData.image}
                                                 onChange={e => setFormData({ ...formData, image: e.target.value })}
                                                 placeholder="Or paste MAIN IMAGE URL here..."
-                                                className="w-full px-4 py-2 bg-gray-50 border border-transparent rounded-lg text-[10px] font-medium text-gray-500 outline-none focus:bg-white focus:border-gray-200 transition-all"
+                                                className="w-full px-4 py-2 bg-gray-50 border border-transparent rounded-lg text-[11.5px] font-medium text-gray-500 outline-none focus:bg-white focus:border-gray-200 transition-all"
                                             />
                                         </div>
                                     </div>
 
                                     {/* Reference Images Grid */}
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-2 mt-4">Reference Images (Optional)</label>
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-2 mt-4">Reference Images (Optional)</label>
                                     <div className="grid grid-cols-2 gap-4">
                                         {['left', 'right', 'front', 'back'].map(view => (
                                             <div key={view} className="bg-gray-50/50 border border-gray-100 rounded-xl p-3 flex flex-col items-center justify-center gap-2 relative group overflow-hidden">
@@ -473,7 +473,7 @@ const AdminEmbroideryAddons = () => {
                                                         <Image size={16} className="text-gray-300" />
                                                     )}
                                                 </div>
-                                                <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">{view} View</span>
+                                                <span className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider">{view} View</span>
                                                 <input
                                                     type="file"
                                                     accept="image/*"

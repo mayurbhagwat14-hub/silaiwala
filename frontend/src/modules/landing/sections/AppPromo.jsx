@@ -50,7 +50,7 @@ const AppPromo = ({ appName }) => {
           />
           <motion.ul variants={fadeUp} custom={1} className="mt-8 space-y-3">
             {FEATURES.map(({ icon, label }) => (
-              <li key={label} className="flex items-center gap-3 text-[14.5px] font-medium text-[#3A3343]">
+              <li key={label} className="flex items-center gap-3 text-[16px] font-medium text-[#3A3343]">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#843D9B] ring-1 ring-[#EDE5F3]">
                   <Glyph icon={icon} size={17} strokeWidth={1.8} />
                 </span>
@@ -61,7 +61,7 @@ const AppPromo = ({ appName }) => {
           <motion.div variants={fadeUp} custom={2} className="mt-9">
             <StoreButtons />
           </motion.div>
-          <motion.p variants={fadeUp} custom={3} className="mt-8 text-[26px] text-[#843D9B]" style={{ fontFamily: SANS }}>
+          <motion.p variants={fadeUp} custom={3} className="mt-8 text-[28px] text-[#843D9B]" style={{ fontFamily: SANS }}>
             Style, your way.
           </motion.p>
         </Reveal>

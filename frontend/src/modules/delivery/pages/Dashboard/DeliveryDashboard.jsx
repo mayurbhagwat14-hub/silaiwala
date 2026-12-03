@@ -37,8 +37,8 @@ const StatCard = ({ icon: Icon, value, label, tint, onClick }) => (
     <button type="button" onClick={onClick} className={`flex items-center gap-2 rounded-2xl p-2.5 text-left ring-1 ${tint}`}>
         <Icon size={22} strokeWidth={1.9} className="shrink-0" />
         <span className="min-w-0">
-            <span className="block text-[17px] font-bold leading-tight">{value}</span>
-            <span className="block text-[10.5px] leading-tight opacity-75">{label}</span>
+            <span className="block text-[18.5px] font-bold leading-tight">{value}</span>
+            <span className="block text-[12px] leading-tight opacity-75">{label}</span>
         </span>
     </button>
 );
@@ -51,7 +51,7 @@ const QuickAction = ({ icon: Icon, label, onClick }) => (
         className="flex flex-col items-center gap-1.5 rounded-2xl bg-white px-1 py-3.5 shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6] active:scale-[0.97]"
     >
         <Icon size={25} strokeWidth={1.7} className="text-[#6A2A8C]" />
-        <span className="text-center text-[11px] font-semibold leading-tight text-[#1E1529]">{label}</span>
+        <span className="text-center text-[12.5px] font-semibold leading-tight text-[#1E1529]">{label}</span>
     </button>
 );
 
@@ -65,8 +65,8 @@ const ProgressDonut = ({ percent }) => {
                 <circle cx="44" cy="44" r={r} fill="none" stroke="#6A2A8C" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - percent / 100)} />
             </svg>
             <span className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-[18px] font-bold leading-none">{percent}%</span>
-                <span className="mt-0.5 text-[9.5px] text-gray-500">Completion</span>
+                <span className="text-[19.5px] font-bold leading-none">{percent}%</span>
+                <span className="mt-0.5 text-[11px] text-gray-500">Completion</span>
             </span>
         </div>
     );
@@ -138,8 +138,8 @@ const DeliveryDashboard = () => {
                 {/* App bar */}
                 <div className="flex items-center justify-between">
                     <div>
-                        <p className="text-[17px] font-bold leading-tight text-[#6A2A8C]">{appName}</p>
-                        <p className="text-[11.5px] text-gray-500">Delivery Partner</p>
+                        <p className="text-[18.5px] font-bold leading-tight text-[#6A2A8C]">{appName}</p>
+                        <p className="text-[13px] text-gray-500">Delivery Partner</p>
                     </div>
                     <div className="flex items-center gap-1">
                         <button type="button" onClick={openSOS} aria-label="Emergency SOS" className="flex h-10 w-10 items-center justify-center rounded-full text-rose-500 hover:bg-rose-50">
@@ -160,12 +160,12 @@ const DeliveryDashboard = () => {
                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6A2A8C] text-lg font-bold text-white">{name.charAt(0).toUpperCase()}</span>
                     )}
                     <div className="min-w-0 flex-1">
-                        <p className="text-[12px] text-gray-500">{greeting()},</p>
-                        <p className="truncate text-[16px] font-bold">{name} 👋</p>
+                        <p className="text-[13.5px] text-gray-500">{greeting()},</p>
+                        <p className="truncate text-[17.5px] font-bold">{name} 👋</p>
                     </div>
                     <div className="flex flex-col items-end gap-1">
                         <Toggle checked={Boolean(isOnline)} onChange={() => toggleAvailability?.()} label="Online status" />
-                        <span className={`text-[11px] font-semibold ${isOnline ? 'text-emerald-600' : 'text-gray-400'}`}>{isOnline ? 'Online' : 'Offline'}</span>
+                        <span className={`text-[12.5px] font-semibold ${isOnline ? 'text-emerald-600' : 'text-gray-400'}`}>{isOnline ? 'Online' : 'Offline'}</span>
                     </div>
                 </Card>
 
@@ -178,36 +178,36 @@ const DeliveryDashboard = () => {
 
                 {/* Active delivery */}
                 <button type="button" onClick={() => navigate('/delivery/tasks')} className="mt-5 flex w-full items-center justify-between">
-                    <h2 className="text-[15px] font-bold">Active Delivery</h2>
+                    <h2 className="text-[16.5px] font-bold">Active Delivery</h2>
                     <ChevronRight size={18} className="text-gray-400" />
                 </button>
                 {current ? (
                     <Card className="mt-2 p-3.5">
                         <div className="flex items-center justify-between">
-                            <p className="flex items-center gap-1.5 text-[14px] font-bold text-[#6A2A8C]"><Package size={16} /> #{shortOrderId(current)}</p>
-                            <span className="rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[11px] font-semibold text-[#6A2A8C]">In Progress</span>
+                            <p className="flex items-center gap-1.5 text-[15.5px] font-bold text-[#6A2A8C]"><Package size={16} /> #{shortOrderId(current)}</p>
+                            <span className="rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[12.5px] font-semibold text-[#6A2A8C]">In Progress</span>
                         </div>
                         <div className="mt-3 flex gap-3">
                             <div className="min-w-0 flex-1 space-y-2.5">
                                 <div className="flex gap-2">
                                     <MapPin size={16} className="mt-0.5 shrink-0 text-[#6A2A8C]" />
                                     <div className="min-w-0">
-                                        <p className="truncate text-[12.5px]"><b>Pickup:</b> {stops?.pickup?.name}</p>
-                                        <p className="truncate text-[11.5px] text-gray-500">{area(stops?.pickup?.address)}</p>
+                                        <p className="truncate text-[14px]"><b>Pickup:</b> {stops?.pickup?.name}</p>
+                                        <p className="truncate text-[13px] text-gray-500">{area(stops?.pickup?.address)}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-2">
                                     <MapPin size={16} className="mt-0.5 shrink-0 text-rose-500" />
                                     <div className="min-w-0">
-                                        <p className="truncate text-[12.5px]"><b>Deliver to:</b> {stops?.dropoff?.name}</p>
-                                        <p className="truncate text-[11.5px] text-gray-500">{area(stops?.dropoff?.address)}</p>
+                                        <p className="truncate text-[14px]"><b>Deliver to:</b> {stops?.dropoff?.name}</p>
+                                        <p className="truncate text-[13px] text-gray-500">{area(stops?.dropoff?.address)}</p>
                                     </div>
                                 </div>
                             </div>
                             <RouteThumb />
                         </div>
                         {km && (
-                            <div className="mt-3 flex items-center gap-4 border-t border-[#F3ECF7] pt-2.5 text-[12.5px] text-[#4B3A57]">
+                            <div className="mt-3 flex items-center gap-4 border-t border-[#F3ECF7] pt-2.5 text-[14px] text-[#4B3A57]">
                                 <span className="flex items-center gap-1.5"><Navigation size={14} className="text-[#6A2A8C]" /> {km.toFixed(1)} km</span>
                                 <span className="flex items-center gap-1.5"><Clock size={14} className="text-[#6A2A8C]" /> ~{Math.round(km * 3) + 2} mins</span>
                             </div>
@@ -215,23 +215,23 @@ const DeliveryDashboard = () => {
                         <button
                             type="button"
                             onClick={() => openActive('/tracking')}
-                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] py-3 text-[14px] font-semibold text-white hover:bg-[#55206F]"
+                            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] py-3 text-[15.5px] font-semibold text-white hover:bg-[#55206F]"
                         >
                             <Navigation size={16} fill="currentColor" /> Navigate
                         </button>
-                        <button type="button" onClick={() => openActive()} className="mt-1.5 w-full py-1.5 text-[12.5px] font-semibold text-[#6A2A8C]">
+                        <button type="button" onClick={() => openActive()} className="mt-1.5 w-full py-1.5 text-[14px] font-semibold text-[#6A2A8C]">
                             View order details
                         </button>
                     </Card>
                 ) : (
                     <Card className="mt-2 flex flex-col items-center px-6 py-7 text-center">
                         <span className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5EEF9] text-[#6A2A8C]"><Package size={22} /></span>
-                        <p className="text-[14px] font-semibold">{pending > 0 ? `${pending} new request${pending > 1 ? 's' : ''} waiting` : 'No active delivery'}</p>
-                        <p className="mt-0.5 text-[12px] text-gray-500">
+                        <p className="text-[15.5px] font-semibold">{pending > 0 ? `${pending} new request${pending > 1 ? 's' : ''} waiting` : 'No active delivery'}</p>
+                        <p className="mt-0.5 text-[13.5px] text-gray-500">
                             {pending > 0 ? 'Open Tasks to accept one.' : isOnline ? 'New requests will pop up here.' : 'Go online to receive requests.'}
                         </p>
                         {pending > 0 && (
-                            <button type="button" onClick={() => navigate('/delivery/tasks?tab=pending')} className="mt-3 rounded-xl bg-[#6A2A8C] px-5 py-2.5 text-[13px] font-semibold text-white">
+                            <button type="button" onClick={() => navigate('/delivery/tasks?tab=pending')} className="mt-3 rounded-xl bg-[#6A2A8C] px-5 py-2.5 text-[14.5px] font-semibold text-white">
                                 View requests
                             </button>
                         )}
@@ -239,7 +239,7 @@ const DeliveryDashboard = () => {
                 )}
 
                 {/* Quick actions */}
-                <h2 className="mt-5 text-[15px] font-bold">Quick Actions</h2>
+                <h2 className="mt-5 text-[16.5px] font-bold">Quick Actions</h2>
                 <div className="mt-2 grid grid-cols-3 gap-2.5">
                     <QuickAction icon={RectangleEllipsis} label="Enter OTP" onClick={() => openActive()} />
                     <QuickAction icon={Bike} label="My Routes" onClick={() => navigate('/delivery/routes')} />
@@ -250,10 +250,10 @@ const DeliveryDashboard = () => {
                 </div>
 
                 {/* Today's progress */}
-                <h2 className="mt-5 text-[15px] font-bold">Today's Progress</h2>
+                <h2 className="mt-5 text-[16.5px] font-bold">Today's Progress</h2>
                 <Card className="mt-2 flex items-center gap-4 p-4">
                     <ProgressDonut percent={percent} />
-                    <div className="flex-1 space-y-2 text-[13px]">
+                    <div className="flex-1 space-y-2 text-[14.5px]">
                         {[
                             ['Assigned', assigned, 'bg-[#6A2A8C]'],
                             ['Completed', completedToday, 'bg-emerald-500'],
@@ -273,8 +273,8 @@ const DeliveryDashboard = () => {
                     className="mt-4 flex w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#7B35A0] to-[#5A1F78] px-4 py-3.5 text-left text-white"
                 >
                     <span>
-                        <span className="block text-[14px] font-bold">Complete More Deliveries</span>
-                        <span className="block text-[12px] text-white/80">Earn higher rewards &amp; better ratings</span>
+                        <span className="block text-[15.5px] font-bold">Complete More Deliveries</span>
+                        <span className="block text-[13.5px] text-white/80">Earn higher rewards &amp; better ratings</span>
                     </span>
                     <Gift size={30} strokeWidth={1.6} className="shrink-0 text-amber-300" />
                 </button>

@@ -63,7 +63,7 @@ export const ReadymadeCollections = () => {
                         <span className="block aspect-[4/5] overflow-hidden bg-[#F6EEFA]">
                             <TileImage tile={t} className="object-top" />
                         </span>
-                        <span className="truncate px-1.5 py-1.5 text-center text-[11.5px] font-semibold text-[#1A1523]">{t.name}</span>
+                        <span className="truncate px-1.5 py-1.5 text-center text-[13px] font-semibold text-[#1A1523]">{t.name}</span>
                     </Link>
                 ))}
             </div>
@@ -87,7 +87,7 @@ export const FabricStore = () => {
                         <span className="block aspect-square overflow-hidden bg-[#F6EEFA]">
                             <TileImage tile={t} />
                         </span>
-                        <span className="truncate px-1.5 py-1.5 text-center text-[11.5px] font-semibold text-[#1A1523]">{t.name}</span>
+                        <span className="truncate px-1.5 py-1.5 text-center text-[13px] font-semibold text-[#1A1523]">{t.name}</span>
                     </Link>
                 ))}
             </div>

@@ -37,7 +37,7 @@ const PartnerSection = ({ appName }) => (
             {PERKS.map(({ icon, label }) => (
               <li
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-4 py-2 text-[12.5px] font-medium text-white/90 ring-1 ring-white/15"
+                className="inline-flex items-center gap-2 rounded-full bg-white/[0.08] px-4 py-2 text-[14px] font-medium text-white/90 ring-1 ring-white/15"
               >
                 <Glyph icon={icon} size={14} strokeWidth={1.8} className="text-[#E2C4EE]" />
                 {label}
@@ -49,7 +49,7 @@ const PartnerSection = ({ appName }) => (
               href={APP_LINKS.tailor}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[14px] font-bold text-[#4A1560] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_rgba(255,255,255,0.5)]"
+              className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-7 py-3.5 text-[15.5px] font-bold text-[#4A1560] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-14px_rgba(255,255,255,0.5)]"
             >
               <Shine />
               Join as a Tailor
@@ -59,7 +59,7 @@ const PartnerSection = ({ appName }) => (
               href={APP_LINKS.delivery}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[14px] font-bold text-white ring-1 ring-white/40 transition-all duration-300 hover:bg-white/10"
+              className="group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15.5px] font-bold text-white ring-1 ring-white/40 transition-all duration-300 hover:bg-white/10"
             >
               Join as a Delivery Partner
               <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:rotate-45" />
@@ -87,8 +87,8 @@ const PartnerSection = ({ appName }) => (
               <Bell size={18} />
             </span>
             <div>
-              <p className="text-[12.5px] font-bold text-[#1A1523]">New order request</p>
-              <p className="text-[11px] text-[#6B6575]">Accept it right from the app</p>
+              <p className="text-[14px] font-bold text-[#1A1523]">New order request</p>
+              <p className="text-[12.5px] text-[#6B6575]">Accept it right from the app</p>
             </div>
           </div>
         </motion.div>

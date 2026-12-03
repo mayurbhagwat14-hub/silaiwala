@@ -35,7 +35,7 @@ const LegalLinks = () => {
 
     return (
         <div className="mb-6">
-            <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Legal & Policies</h3>
+            <h3 className="text-[12.5px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Legal & Policies</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {docs.map((doc) => (
                     <MenuOption
@@ -173,14 +173,14 @@ const ProfilePage = () => {
                                 </div>
                             )}
                             {(activeOrder.items?.length || 0) > 1 && (
-                                <span className="absolute bottom-0 right-0 bg-primary text-white text-[8px] font-black px-1 rounded-tl">
+                                <span className="absolute bottom-0 right-0 bg-primary text-white text-[9.5px] font-black px-1 rounded-tl">
                                     {activeOrder.items.length}
                                 </span>
                             )}
                         </div>
                         <div className="flex-1 min-w-0">
-                            <span className="text-[9px] text-gray-400 font-bold uppercase tracking-wider mb-0.5 block">Current Order</span>
-                            <h4 className="text-[13px] font-bold text-gray-900 truncate mb-1">
+                            <span className="text-[10.5px] text-gray-400 font-bold uppercase tracking-wider mb-0.5 block">Current Order</span>
+                            <h4 className="text-[14.5px] font-bold text-gray-900 truncate mb-1">
                                 {formatOrderItemsTitle(activeOrder.items, {
                                     fallback: `Order #${activeOrder.orderId?.slice(-6) || ''}`,
                                 })}
@@ -189,13 +189,13 @@ const ProfilePage = () => {
                                 <div className="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
                                     <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
                                 </div>
-                                <span className="text-[10px] font-bold text-primary">{activeOrder.orderStatus || activeOrder.status || 'Processing'}</span>
+                                <span className="text-[11.5px] font-bold text-primary">{activeOrder.orderStatus || activeOrder.status || 'Processing'}</span>
                             </div>
                         </div>
                         <div className="shrink-0 flex flex-col items-end">
-                            <span className="text-[8px] text-gray-400 font-bold mb-1 uppercase tracking-wider">ETA</span>
-                            <span className="text-[10px] font-bold text-gray-700 mb-2">Tomorrow, 10:30 AM</span>
-                            <Link to={`/user/orders/${activeOrder._id}/track`} className="bg-primary hover:bg-primary-dark text-white px-3 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors">
+                            <span className="text-[9.5px] text-gray-400 font-bold mb-1 uppercase tracking-wider">ETA</span>
+                            <span className="text-[11.5px] font-bold text-gray-700 mb-2">Tomorrow, 10:30 AM</span>
+                            <Link to={`/user/orders/${activeOrder._id}/track`} className="bg-primary hover:bg-primary-dark text-white px-3 py-1.5 rounded-lg text-[11.5px] font-bold flex items-center gap-1 transition-colors">
                                 <MapPin size={10} /> Track Order
                             </Link>
                         </div>
@@ -204,7 +204,7 @@ const ProfilePage = () => {
 
                 {/* Account Management */}
                 <div className="mb-6">
-                    <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Account Management</h3>
+                    <h3 className="text-[12.5px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Account Management</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <MenuOption
                             icon={ShoppingBag}
@@ -237,7 +237,7 @@ const ProfilePage = () => {
 
                 {/* Rewards & Benefits Section (Horizontal Scroll) */}
                 <div className="mb-6">
-                    <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Rewards & Benefits</h3>
+                    <h3 className="text-[12.5px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Rewards & Benefits</h3>
                     <div className="flex overflow-x-auto gap-3 pb-2 -mx-4 px-4 custom-scrollbar hide-scroll-indicator scroll-smooth">
                         <MenuOption
                             layout="vertical"
@@ -279,7 +279,7 @@ const ProfilePage = () => {
                             color="text-pink-500"
                             label="Refer & Earn"
                             subLabel="Earn Rewards"
-                            extra={<span className="absolute -top-2 -right-2 bg-pink-500 text-[8px] font-black px-2 py-0.5 rounded-full text-white shadow-sm transform rotate-12 animate-pulse">NEW</span>}
+                            extra={<span className="absolute -top-2 -right-2 bg-pink-500 text-[9.5px] font-black px-2 py-0.5 rounded-full text-white shadow-sm transform rotate-12 animate-pulse">NEW</span>}
                             to="/user/refer"
                         />
                     </div>
@@ -311,23 +311,23 @@ const ProfilePage = () => {
                                     <div className="flex items-center gap-2 mb-0.5">
                                         <h4 className="text-sm font-bold tracking-tight">{planName}</h4>
                                         {hasActive ? (
-                                            <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+                                            <span className="text-[9.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
                                                 Active · {daysRemaining}d
                                             </span>
                                         ) : (
-                                            <span className="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                            <span className="text-[9.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
                                                 VIP Club
                                             </span>
                                         )}
                                     </div>
-                                    <p className="text-[9px] text-gray-300 font-medium leading-relaxed max-w-[200px]">
+                                    <p className="text-[10.5px] text-gray-300 font-medium leading-relaxed max-w-[200px]">
                                         {hasActive
                                             ? 'Enjoying FREE Delivery, Special Discounts & Priority Support'
                                             : 'Get FREE Pickup, Stitching Discounts & VIP Priority matching'}
                                     </p>
                                 </div>
                             </div>
-                            <button className="shrink-0 bg-white text-[#25103E] px-3 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 group-hover:bg-gray-100 transition-colors z-10">
+                            <button className="shrink-0 bg-white text-[#25103E] px-3 py-1.5 rounded-lg text-[11.5px] font-bold flex items-center gap-1 group-hover:bg-gray-100 transition-colors z-10">
                                 {hasActive ? 'Manage VIP' : 'Explore Club'} <ChevronRight size={12} />
                             </button>
                         </div>
@@ -336,7 +336,7 @@ const ProfilePage = () => {
 
                 {/* Settings Section */}
                 <div className="mb-6">
-                    <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Settings & Support</h3>
+                    <h3 className="text-[12.5px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">Settings & Support</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <MenuOption
                             icon={Globe}
@@ -393,7 +393,7 @@ const ProfilePage = () => {
                             </div>
                             <div className="text-left">
                                 <h4 className="text-xs font-bold text-indigo-900">Test Push Notification</h4>
-                                <p className="text-[10px] text-indigo-500 mt-0.5">Send a test alert to this device</p>
+                                <p className="text-[11.5px] text-indigo-500 mt-0.5">Send a test alert to this device</p>
                             </div>
                         </div>
                         <ChevronRight size={16} className="text-indigo-300" />
@@ -408,7 +408,7 @@ const ProfilePage = () => {
                             </div>
                             <div className="text-left">
                                 <h4 className="text-xs font-bold text-red-700">Logout Account</h4>
-                                <p className="text-[10px] text-red-500 mt-0.5">Sign out from this device</p>
+                                <p className="text-[11.5px] text-red-500 mt-0.5">Sign out from this device</p>
                             </div>
                         </div>
                         <ChevronRight size={16} className="text-red-300" />
@@ -424,7 +424,7 @@ const ProfilePage = () => {
                     </button>
                 </div>
 
-                <p className="text-center text-[9px] font-bold text-gray-400 pb-6 uppercase tracking-widest opacity-60">
+                <p className="text-center text-[10.5px] font-bold text-gray-400 pb-6 uppercase tracking-widest opacity-60">
                     {appName} • Version 1.0.0
                 </p>
 
@@ -440,7 +440,7 @@ const ProfilePage = () => {
                             <p className="text-xs text-gray-500 leading-relaxed">This action is <span className="font-bold text-red-600">permanent</span> and cannot be undone. All your data, orders, and measurements will be lost forever.</p>
                         </div>
                         <div>
-                            <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5 block">Type DELETE to confirm</label>
+                            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-widest mb-1.5 block">Type DELETE to confirm</label>
                             <input
                                 type="text"
                                 value={deleteConfirmText}
@@ -452,14 +452,14 @@ const ProfilePage = () => {
                         <div className="flex gap-2">
                             <button
                                 onClick={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
-                                className="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold text-[11px] uppercase tracking-wider hover:bg-gray-200 transition-all"
+                                className="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold text-[12.5px] uppercase tracking-wider hover:bg-gray-200 transition-all"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={handleDeleteAccount}
                                 disabled={deleteConfirmText !== 'DELETE' || isDeleting}
-                                className="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold text-[11px] uppercase tracking-wider hover:bg-red-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold text-[12.5px] uppercase tracking-wider hover:bg-red-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                             >
                                 {isDeleting ? 'Deleting...' : 'Delete'}
                             </button>

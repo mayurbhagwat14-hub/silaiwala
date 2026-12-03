@@ -148,7 +148,7 @@ const StyleAddonModal = ({
                                 <h3 className="text-lg font-black text-gray-900 tracking-tight leading-none">
                                     Style Add-ons
                                 </h3>
-                                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">
+                                <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">
                                     {categoryName || serviceTitle || 'This service'}
                                 </p>
                             </div>
@@ -187,7 +187,7 @@ const StyleAddonModal = ({
                                 <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
                                     No style add-ons for this service
                                 </p>
-                                <p className="text-[10px] text-gray-400 mt-2 px-6">
+                                <p className="text-[11.5px] text-gray-400 mt-2 px-6">
                                     Add them in Admin → Style Add-ons (for this category or Universal / All),
                                     or under Admin → Services for this category.
                                 </p>
@@ -221,7 +221,7 @@ const StyleAddonModal = ({
                                         <div className="flex-1 min-w-0">
                                             <p className="text-sm font-black text-gray-900 truncate">{addon.name}</p>
                                             {addon.description && (
-                                                <p className="text-[10px] text-gray-400 mt-0.5 line-clamp-2">
+                                                <p className="text-[11.5px] text-gray-400 mt-0.5 line-clamp-2">
                                                     {addon.description}
                                                 </p>
                                             )}

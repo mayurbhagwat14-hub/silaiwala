@@ -67,7 +67,7 @@ const MeasurementList = () => {
 
             <div className="flex-1 px-4 py-3 space-y-3.5">
                 {/* Title */}
-                <h2 className="text-[20px] font-black text-gray-900 tracking-tighter leading-none">
+                <h2 className="text-[22px] font-black text-gray-900 tracking-tighter leading-none">
                     Customer Measurements
                 </h2>
 
@@ -79,7 +79,7 @@ const MeasurementList = () => {
                         placeholder="Search by name or order ID..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-2xl focus:outline-none focus:border-[#843D9B] text-[13px] text-gray-900 shadow-sm"
+                        className="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-2xl focus:outline-none focus:border-[#843D9B] text-[14.5px] text-gray-900 shadow-sm"
                     />
                 </div>
 
@@ -89,7 +89,7 @@ const MeasurementList = () => {
                         <button
                             key={filter}
                             onClick={() => setActiveFilter(filter)}
-                            className={`whitespace-nowrap px-4 py-2 rounded-lg text-[10px] font-black tracking-wide transition-all ${
+                            className={`whitespace-nowrap px-4 py-2 rounded-lg text-[11.5px] font-black tracking-wide transition-all ${
                                 activeFilter === filter
                                     ? 'bg-[#843D9B] text-white shadow-sm'
                                     : 'text-gray-500'
@@ -121,17 +121,17 @@ const MeasurementList = () => {
                                             <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white ${profile.status === 'Expired' ? 'bg-red-400' : 'bg-[#10B981]'}`} />
                                         </div>
                                         <div>
-                                            <h4 className="text-[15px] font-black text-gray-900 leading-none">{profile.profileName}</h4>
-                                            <p className="text-[10px] text-gray-400 font-bold uppercase mt-1 leading-none">
+                                            <h4 className="text-[16.5px] font-black text-gray-900 leading-none">{profile.profileName}</h4>
+                                            <p className="text-[11.5px] text-gray-400 font-bold uppercase mt-1 leading-none">
                                                 {profile.updatedTime || new Date(profile.updatedAt).toLocaleDateString()}
                                             </p>
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-[18px] font-black text-[#843D9B] leading-none">
+                                        <p className="text-[19.5px] font-black text-[#843D9B] leading-none">
                                             {profile.metrics || Object.keys(profile.measurements || {}).length || '12'}
                                         </p>
-                                        <span className="text-[7px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">Metrics</span>
+                                        <span className="text-[8.5px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">Metrics</span>
                                     </div>
                                 </div>
 
@@ -140,7 +140,7 @@ const MeasurementList = () => {
                                         {(profile.tags || [profile.garmentType]).map((tag, idx) => (
                                             <span 
                                                 key={idx} 
-                                                className={`text-[8px] font-black uppercase px-2 py-0.5 rounded-md ${
+                                                className={`text-[9.5px] font-black uppercase px-2 py-0.5 rounded-md ${
                                                     tag === 'EXPIRED' 
                                                         ? 'bg-red-50 text-red-500' 
                                                         : 'bg-gray-50 text-gray-400 border border-gray-100'
@@ -150,7 +150,7 @@ const MeasurementList = () => {
                                             </span>
                                         ))}
                                     </div>
-                                    <button className="text-[11px] font-black text-[#843D9B] flex items-center gap-1">
+                                    <button className="text-[12.5px] font-black text-[#843D9B] flex items-center gap-1">
                                         View <ChevronRight size={12} strokeWidth={3} />
                                     </button>
                                 </div>

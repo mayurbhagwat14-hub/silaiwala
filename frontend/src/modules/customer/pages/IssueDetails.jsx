@@ -100,7 +100,7 @@ const IssueDetails = () => {
                     <h1 className="text-sm font-black text-gray-900 uppercase tracking-tight truncate">
                         {issue.issueId ? `${issue.issueId} - ` : ''}{issue.tailor?.shopName || 'Tailor'}
                     </h1>
-                    <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                    <p className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider">
                         Status: <span className="text-primary">{issue.status.replace(/_/g, ' ')}</span>
                     </p>
                 </div>
@@ -123,7 +123,7 @@ const IssueDetails = () => {
                         <div className="mt-4 p-4 bg-red-50 border border-red-100 rounded-2xl flex items-start gap-3">
                             <AlertCircle size={18} className="text-red-500 shrink-0 mt-0.5" />
                             <div>
-                                <p className="text-[11px] font-black uppercase tracking-wider text-red-900 mb-1">Rejected by Tailor</p>
+                                <p className="text-[12.5px] font-black uppercase tracking-wider text-red-900 mb-1">Rejected by Tailor</p>
                                 <p className="text-xs font-medium text-red-700 leading-relaxed">{issue.rejectionReason}</p>
                             </div>
                         </div>
@@ -133,7 +133,7 @@ const IssueDetails = () => {
                 {/* Divider */}
                 <div className="flex items-center gap-3 py-2 opacity-50">
                     <div className="h-px bg-gray-200 flex-1"></div>
-                    <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Conversation</span>
+                    <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-widest">Conversation</span>
                     <div className="h-px bg-gray-200 flex-1"></div>
                 </div>
 
@@ -152,8 +152,8 @@ const IssueDetails = () => {
                                     {msg.imageUrl && (
                                         <img src={msg.imageUrl} alt="attachment" className="w-full h-auto rounded-xl mb-3" />
                                     )}
-                                    {msg.message && <p className="text-[13px] font-medium leading-relaxed">{msg.message}</p>}
-                                    <p className={`text-[9px] font-bold mt-2 tracking-wider uppercase ${isMe ? 'text-white/70' : 'text-gray-400'}`}>
+                                    {msg.message && <p className="text-[14.5px] font-medium leading-relaxed">{msg.message}</p>}
+                                    <p className={`text-[10.5px] font-bold mt-2 tracking-wider uppercase ${isMe ? 'text-white/70' : 'text-gray-400'}`}>
                                         {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                     </p>
                                 </div>

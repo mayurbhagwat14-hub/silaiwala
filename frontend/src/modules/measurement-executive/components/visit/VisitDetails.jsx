@@ -44,8 +44,8 @@ const VisitDetails = ({
                 <div className="flex items-center gap-3">
                     <Avatar src={imageUrl(request.customer?.profileImage)} name={request.customer?.name} size={44} />
                     <div className="min-w-0 flex-1">
-                        <p className="truncate text-[16px] font-bold leading-tight">{request.customer?.name || 'Customer'}</p>
-                        <p className="mt-0.5 text-[12.5px] text-gray-500">{refLabel(request)}</p>
+                        <p className="truncate text-[17.5px] font-bold leading-tight">{request.customer?.name || 'Customer'}</p>
+                        <p className="mt-0.5 text-[14px] text-gray-500">{refLabel(request)}</p>
                     </div>
                     {phone && (
                         <a
@@ -61,8 +61,8 @@ const VisitDetails = ({
                 <div className="mt-3 flex items-start gap-2 border-t border-[#F3ECF7] pt-3">
                     <MapPin size={17} className="mt-0.5 shrink-0 text-[#6A2A8C]" />
                     <div className="min-w-0">
-                        <p className="text-[11.5px] text-gray-500">Address</p>
-                        <p className="text-[13.5px] font-semibold leading-snug">{formatFullAddress(request.customerAddress)}</p>
+                        <p className="text-[13px] text-gray-500">Address</p>
+                        <p className="text-[15px] font-semibold leading-snug">{formatFullAddress(request.customerAddress)}</p>
                     </div>
                 </div>
 
@@ -96,8 +96,8 @@ const VisitDetails = ({
 
                 {distanceText && (
                     <div className="absolute right-3 top-3 rounded-xl bg-white px-3 py-1.5 text-center shadow-md">
-                        <p className="text-[15px] font-bold leading-tight">{distanceText}</p>
-                        {route?.duration && <p className="text-[11px] text-gray-500">({route.duration})</p>}
+                        <p className="text-[16.5px] font-bold leading-tight">{distanceText}</p>
+                        {route?.duration && <p className="text-[12.5px] text-gray-500">({route.duration})</p>}
                     </div>
                 )}
 

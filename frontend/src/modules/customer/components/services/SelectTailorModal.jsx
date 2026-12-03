@@ -115,17 +115,17 @@ const SelectTailorModal = ({
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-black uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                                        <span className="text-[11.5px] font-black uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
                                             <Sparkles size={11} /> Choose Tailor
                                         </span>
-                                        <span className="text-[10px] font-bold text-gray-500">
+                                        <span className="text-[11.5px] font-bold text-gray-500">
                                             {sortedTailors.length} tailor{sortedTailors.length !== 1 ? 's' : ''} available
                                         </span>
                                     </div>
                                     <h2 className="text-base sm:text-lg font-black text-gray-900 truncate mt-0.5">
                                         {serviceGroup.title}
                                     </h2>
-                                    <p className="text-[11px] text-gray-500 line-clamp-1">
+                                    <p className="text-[12.5px] text-gray-500 line-clamp-1">
                                         Select a verified tailor who provides this service to order
                                     </p>
                                 </div>
@@ -142,13 +142,13 @@ const SelectTailorModal = ({
                             {/* Sort Filter Tabs */}
                             {sortedTailors.length > 1 && (
                                 <div className="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pt-1">
-                                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider shrink-0 mr-1">
+                                    <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider shrink-0 mr-1">
                                         Sort:
                                     </span>
                                     <button
                                         type="button"
                                         onClick={() => setSortBy('recommended')}
-                                        className={`px-3 py-1 rounded-xl text-[10px] font-bold transition-all shrink-0 cursor-pointer ${
+                                        className={`px-3 py-1 rounded-xl text-[11.5px] font-bold transition-all shrink-0 cursor-pointer ${
                                             sortBy === 'recommended'
                                                 ? 'bg-primary text-white shadow-sm'
                                                 : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
@@ -159,7 +159,7 @@ const SelectTailorModal = ({
                                     <button
                                         type="button"
                                         onClick={() => setSortBy('price_low')}
-                                        className={`px-3 py-1 rounded-xl text-[10px] font-bold transition-all shrink-0 cursor-pointer ${
+                                        className={`px-3 py-1 rounded-xl text-[11.5px] font-bold transition-all shrink-0 cursor-pointer ${
                                             sortBy === 'price_low'
                                                 ? 'bg-primary text-white shadow-sm'
                                                 : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
@@ -170,7 +170,7 @@ const SelectTailorModal = ({
                                     <button
                                         type="button"
                                         onClick={() => setSortBy('rating')}
-                                        className={`px-3 py-1 rounded-xl text-[10px] font-bold transition-all shrink-0 cursor-pointer ${
+                                        className={`px-3 py-1 rounded-xl text-[11.5px] font-bold transition-all shrink-0 cursor-pointer ${
                                             sortBy === 'rating'
                                                 ? 'bg-primary text-white shadow-sm'
                                                 : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
@@ -182,7 +182,7 @@ const SelectTailorModal = ({
                                         <button
                                             type="button"
                                             onClick={() => setSortBy('distance')}
-                                            className={`px-3 py-1 rounded-xl text-[10px] font-bold transition-all shrink-0 cursor-pointer ${
+                                            className={`px-3 py-1 rounded-xl text-[11.5px] font-bold transition-all shrink-0 cursor-pointer ${
                                                 sortBy === 'distance'
                                                     ? 'bg-primary text-white shadow-sm'
                                                     : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
@@ -248,18 +248,18 @@ const SelectTailorModal = ({
                                                             {tailor.tailorName}
                                                         </h3>
                                                         {isCheapest && (
-                                                            <span className="text-[8px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded">
+                                                            <span className="text-[9.5px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded">
                                                                 Lowest Price
                                                             </span>
                                                         )}
                                                         {isTopRated && (
-                                                            <span className="text-[8px] font-black uppercase tracking-wider bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded">
+                                                            <span className="text-[9.5px] font-black uppercase tracking-wider bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded">
                                                                 Top Rated
                                                             </span>
                                                         )}
                                                     </div>
 
-                                                    <div className="flex items-center gap-2 mt-1 flex-wrap text-[10px] text-gray-500">
+                                                    <div className="flex items-center gap-2 mt-1 flex-wrap text-[11.5px] text-gray-500">
                                                         <div className="flex items-center gap-0.5 font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">
                                                             <Star size={11} className="fill-amber-400 text-amber-400" />
                                                             <span>{tailor.rating ? Number(tailor.rating).toFixed(1) : '4.8'}</span>
@@ -290,7 +290,7 @@ const SelectTailorModal = ({
 
                                                 {/* Price & Book Button */}
                                                 <div className="flex flex-col items-end shrink-0 pl-2">
-                                                    <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400">
+                                                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-gray-400">
                                                         Price
                                                     </span>
                                                     <span className="text-base sm:text-lg font-black text-primary leading-tight">
@@ -299,7 +299,7 @@ const SelectTailorModal = ({
                                                     <button
                                                         type="button"
                                                         onClick={() => handleSelectTailor(tailor)}
-                                                        className="mt-1.5 px-3 py-1.5 bg-primary hover:bg-primary-dark active:scale-95 text-white rounded-xl text-[10px] sm:text-xs font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
+                                                        className="mt-1.5 px-3 py-1.5 bg-primary hover:bg-primary-dark active:scale-95 text-white rounded-xl text-[11.5px] sm:text-xs font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer"
                                                     >
                                                         <span>Select</span>
                                                         <ArrowRight size={12} />
@@ -314,7 +314,7 @@ const SelectTailorModal = ({
 
                         {/* Footer */}
                         <div className="p-3 sm:p-4 border-t border-gray-100 bg-white flex items-center justify-between gap-3 text-xs text-gray-500">
-                            <span className="text-[11px] font-medium text-gray-500">
+                            <span className="text-[12.5px] font-medium text-gray-500">
                                 Stitching price varies by tailor expertise & delivery time.
                             </span>
                             <button

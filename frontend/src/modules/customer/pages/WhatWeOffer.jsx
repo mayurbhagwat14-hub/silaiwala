@@ -88,8 +88,8 @@ const WhatWeOffer = () => {
                             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#F3EAFF] flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300 overflow-hidden">
                                 <img src={service.imgSrc} alt={service.label} className="w-[85%] h-[85%] object-contain object-top mix-blend-multiply -mt-1" />
                             </div>
-                            <h3 className="font-black text-gray-900 text-[11px] sm:text-sm uppercase tracking-wider mb-1 sm:mb-2 group-hover:text-[#843D9B] transition-colors">{service.label}</h3>
-                            <p className="text-[9px] sm:text-[10px] text-gray-500 font-medium leading-relaxed">{service.desc}</p>
+                            <h3 className="font-black text-gray-900 text-[12.5px] sm:text-sm uppercase tracking-wider mb-1 sm:mb-2 group-hover:text-[#843D9B] transition-colors">{service.label}</h3>
+                            <p className="text-[10.5px] sm:text-[11.5px] text-gray-500 font-medium leading-relaxed">{service.desc}</p>
                         </div>
                     ))}
                 </div>

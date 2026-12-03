@@ -43,7 +43,7 @@ const MyReviews = () => {
                 <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[17px] font-bold">My Reviews</h1>
+                <h1 className="text-[18.5px] font-bold">My Reviews</h1>
             </div>
 
             <div className="max-w-xl mx-auto p-4 py-8">
@@ -72,7 +72,7 @@ const MyReviews = () => {
                             <h2 className="text-xs font-black text-gray-400 uppercase tracking-widest">All Reviews ({reviews.length})</h2>
                             <div className="flex items-center gap-1.5 px-3 py-1 bg-primary rounded-full text-white">
                                 <Star size={12} className="fill-yellow-400 text-yellow-400" />
-                                <span className="text-[10px] font-black uppercase tracking-tight">
+                                <span className="text-[11.5px] font-black uppercase tracking-tight">
                                     {(reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)} Avg
                                 </span>
                             </div>
@@ -88,7 +88,7 @@ const MyReviews = () => {
                             >
                                 {/* Target Ribbon */}
                                 <div className="absolute top-0 right-0">
-                                    <div className={`px-4 py-1.5 text-[8px] font-black uppercase tracking-widest text-white ${
+                                    <div className={`px-4 py-1.5 text-[9.5px] font-black uppercase tracking-widest text-white ${
                                         review.targetType === 'Tailor' ? 'bg-primary' : 
                                         review.targetType === 'DeliveryPartner' ? 'bg-amber-600' : 'bg-blue-600'
                                     } rounded-bl-2xl flex items-center gap-2`}>
@@ -102,7 +102,7 @@ const MyReviews = () => {
                                     <div className="flex-1">
                                         <div className="flex items-center gap-1 mb-2">
                                             {renderStars(review.rating)}
-                                            <span className="ml-2 text-[10px] font-black text-gray-400">{review.rating.toFixed(1)}</span>
+                                            <span className="ml-2 text-[11.5px] font-black text-gray-400">{review.rating.toFixed(1)}</span>
                                         </div>
 
                                         <p className="text-sm text-gray-800 font-medium leading-relaxed mb-4 italic">
@@ -113,7 +113,7 @@ const MyReviews = () => {
                                         <div className="flex flex-wrap items-center gap-4 border-t border-gray-50 pt-4 mt-2">
                                             <div className="flex items-center gap-1.5">
                                                 <Calendar size={12} className="text-gray-400" />
-                                                <span className="text-[10px] font-black text-gray-400 uppercase">
+                                                <span className="text-[11.5px] font-black text-gray-400 uppercase">
                                                     {new Date(review.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                                 </span>
                                             </div>
@@ -121,7 +121,7 @@ const MyReviews = () => {
                                             {review.order && (
                                                 <div className="flex items-center gap-1.5">
                                                     <Package size={12} className="text-gray-400" />
-                                                    <span className="text-[10px] font-mono text-gray-400">#{review.order.orderId}</span>
+                                                    <span className="text-[11.5px] font-mono text-gray-400">#{review.order.orderId}</span>
                                                 </div>
                                             )}
                                         </div>

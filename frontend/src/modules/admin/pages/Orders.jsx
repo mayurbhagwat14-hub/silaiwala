@@ -332,7 +332,7 @@ const AdminOrders = () => {
                             <Package size={24} strokeWidth={2.5} />
                         </div>
                         <div>
-                            <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest mb-1">Total</p>
+                            <p className="text-[11.5px] text-gray-500 font-black uppercase tracking-widest mb-1">Total</p>
                             <p className="text-2xl font-black text-gray-900 leading-none">{totalOrders}</p>
                         </div>
                     </div>
@@ -341,7 +341,7 @@ const AdminOrders = () => {
                             <Scissors size={24} strokeWidth={2.5} />
                         </div>
                         <div>
-                            <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest mb-1">Stitching</p>
+                            <p className="text-[11.5px] text-gray-500 font-black uppercase tracking-widest mb-1">Stitching</p>
                             <p className="text-2xl font-black text-gray-900 leading-none">{totalStitching}</p>
                         </div>
                     </div>
@@ -350,7 +350,7 @@ const AdminOrders = () => {
                             <Package size={24} strokeWidth={2.5} />
                         </div>
                         <div>
-                            <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest mb-1">Store</p>
+                            <p className="text-[11.5px] text-gray-500 font-black uppercase tracking-widest mb-1">Store</p>
                             <p className="text-2xl font-black text-gray-900 leading-none">{totalStore}</p>
                         </div>
                     </div>
@@ -410,7 +410,7 @@ const AdminOrders = () => {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left whitespace-nowrap">
                         <thead>
-                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                 <th className="px-6 py-4">Order ID & Date</th>
                                 <th className="px-6 py-4">Customer</th>
                                 <th className="px-6 py-4">Service / Type</th>
@@ -429,24 +429,24 @@ const AdminOrders = () => {
                                     <td className="px-6 py-4">
                                         <div className="flex flex-col">
                                             <span className="text-xs font-black text-primary uppercase group-hover:underline">{order.id}</span>
-                                            <span className="text-[10px] text-gray-500 font-medium mt-0.5">{order.date}</span>
+                                            <span className="text-[11.5px] text-gray-500 font-medium mt-0.5">{order.date}</span>
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">
                                         <div className="flex flex-col">
                                             <span className="text-xs font-bold text-gray-900">{typeof order.customer === 'object' ? (order.customer?.name || order.customer?.email || 'Customer') : String(order.customer || '')}</span>
-                                            <span className="text-[10px] text-gray-400 font-medium">{order.phone}</span>
+                                            <span className="text-[11.5px] text-gray-400 font-medium">{order.phone}</span>
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">
                                         <div className="flex flex-col">
                                             <span className="text-xs font-bold text-gray-900">{order.service}</span>
-                                            <span className="text-[10px] text-gray-500 font-medium">
+                                            <span className="text-[11.5px] text-gray-500 font-medium">
                                                 {order.type}
                                                 {order.itemCount > 1 ? ` · ${order.itemCount} items` : ''}
                                             </span>
                                             {order.isMeasurementHome && (
-                                                <span className="inline-flex items-center gap-1 text-[9px] font-bold text-[#843D9B] bg-purple-50 px-1.5 py-0.5 rounded border border-purple-100 mt-1 w-fit">
+                                                <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#843D9B] bg-purple-50 px-1.5 py-0.5 rounded border border-purple-100 mt-1 w-fit">
                                                     📐 {order.scheduledDate ? `${order.scheduledDate}${order.scheduledTimeSlot ? ' (' + order.scheduledTimeSlot + ')' : ''}` : 'Home Visit (ASAP)'}
                                                 </span>
                                             )}
@@ -454,7 +454,7 @@ const AdminOrders = () => {
                                     </td>
                                     <td className="px-6 py-4 flex items-center gap-2">
                                         {order.tailor && order.tailor !== 'N/A' && (
-                                            <div className="h-6 w-6 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-500 shrink-0">
+                                            <div className="h-6 w-6 rounded-full bg-gray-100 flex items-center justify-center text-[11.5px] font-bold text-gray-500 shrink-0">
                                                 {(typeof order.tailor === 'object' ? (order.tailor?.shopName || order.tailor?.name || 'T') : String(order.tailor || 'T')).charAt(0)}
                                             </div>
                                         )}
@@ -463,7 +463,7 @@ const AdminOrders = () => {
                                     <td className="px-6 py-4 text-xs font-black text-gray-900">{order.amount}</td>
                                     <td className="px-6 py-4">
                                         <div className="flex items-center justify-between">
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(order.status)}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(order.status)}`}>
                                                 {order.status.replace(/-/g, ' ')}
                                             </span>
                                             <ChevronRight size={16} className="text-gray-300 group-hover:text-primary transition-colors" />
@@ -485,7 +485,7 @@ const AdminOrders = () => {
                 {/* Pagination Controls */}
                 {totalOrders > 0 && (
                     <div className="flex items-center justify-between border-t border-gray-100 bg-gray-50/30 px-6 py-3">
-                        <p className="text-[11px] text-gray-500 font-medium">
+                        <p className="text-[12.5px] text-gray-500 font-medium">
                             Showing <span className="font-bold text-gray-900">{(currentPage - 1) * limit + 1}</span> to <span className="font-bold text-gray-900">{Math.min(currentPage * limit, totalOrders)}</span> of <span className="font-bold text-gray-900">{totalOrders}</span> orders
                         </p>
                         <div className="flex items-center gap-2">
@@ -496,7 +496,7 @@ const AdminOrders = () => {
                             >
                                 Previous
                             </button>
-                            <span className="text-[11px] font-bold text-gray-700 bg-white border border-gray-200 px-3 py-1.5 rounded-lg">
+                            <span className="text-[12.5px] font-bold text-gray-700 bg-white border border-gray-200 px-3 py-1.5 rounded-lg">
                                 Page {currentPage} of {totalPages}
                             </span>
                             <button
@@ -533,11 +533,11 @@ const AdminOrders = () => {
                                 <div>
                                     <h2 className="text-lg font-black text-gray-900 tracking-tight flex items-center gap-2">
                                         Order {selectedOrder.id}
-                                        <span className={`px-2 py-0.5 rounded text-[9px] uppercase tracking-wider border ${getStatusStyle(selectedOrder.status)}`}>
+                                        <span className={`px-2 py-0.5 rounded text-[10.5px] uppercase tracking-wider border ${getStatusStyle(selectedOrder.status)}`}>
                                             {selectedOrder.status.replace(/-/g, ' ')}
                                         </span>
                                     </h2>
-                                    <p className="text-[10px] text-gray-500 font-bold mt-1">Placed on {selectedOrder.date}</p>
+                                    <p className="text-[11.5px] text-gray-500 font-bold mt-1">Placed on {selectedOrder.date}</p>
                                 </div>
                                 <button
                                     onClick={() => setSelectedOrder(null)}
@@ -551,7 +551,7 @@ const AdminOrders = () => {
 
                                 {/* Customer Info */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                         <User size={12} /> Customer Details
                                     </h3>
                                     <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 space-y-2">
@@ -559,31 +559,31 @@ const AdminOrders = () => {
                                         <p className="text-xs text-gray-600 font-medium">{selectedOrder.phone} • {selectedOrder.email}</p>
                                         <div className="flex items-start gap-2 pt-2 mt-2 border-t border-gray-200">
                                             <MapPin size={14} className="text-gray-400 mt-0.5 shrink-0" />
-                                            <p className="text-[11px] text-gray-500 font-medium">{typeof selectedOrder.address === 'object' ? `${selectedOrder.address.street || ''}, ${selectedOrder.address.city || ''}` : String(selectedOrder.address || '')}</p>
+                                            <p className="text-[12.5px] text-gray-500 font-medium">{typeof selectedOrder.address === 'object' ? `${selectedOrder.address.street || ''}, ${selectedOrder.address.city || ''}` : String(selectedOrder.address || '')}</p>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Order Spec */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                         <Package size={12} /> Service Specifications
                                     </h3>
                                     <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100">
                                         <div className="flex justify-between items-start">
                                             <div>
                                                 <p className="text-sm font-black text-gray-900">{typeof selectedOrder.service === 'object' ? 'Custom Garment' : String(selectedOrder.service || '')}</p>
-                                                <p className="text-[10px] font-bold text-primary uppercase mt-1">{selectedOrder.type}</p>
+                                                <p className="text-[11.5px] font-bold text-primary uppercase mt-1">{selectedOrder.type}</p>
                                             </div>
                                             <p className="text-sm font-black text-primary">{selectedOrder.amount}</p>
                                         </div>
                                         <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-gray-200">
                                             <div>
-                                                <p className="text-[9px] uppercase text-gray-400 font-bold">Measurements</p>
+                                                <p className="text-[10.5px] uppercase text-gray-400 font-bold">Measurements</p>
                                                 <p className="text-xs font-bold text-gray-700 mt-0.5">{selectedOrder.measurements}</p>
                                             </div>
                                             <div>
-                                                <p className="text-[9px] uppercase text-gray-400 font-bold">Fabric Source</p>
+                                                <p className="text-[10.5px] uppercase text-gray-400 font-bold">Fabric Source</p>
                                                 <p className="text-xs font-bold text-gray-700 mt-0.5">
                                                     {selectedOrder.items?.some(i => i.fabricSource === 'customer') ? 'Customer Pickup' : 'Self/Provided'}
                                                 </p>
@@ -592,13 +592,13 @@ const AdminOrders = () => {
 
                                         {selectedOrder.isMeasurementHome && (
                                             <div className="mt-3 pt-3 border-t border-purple-100 bg-purple-50/50 p-3 rounded-xl">
-                                                <p className="text-[10px] font-bold text-[#843D9B] uppercase flex items-center gap-1.5">
+                                                <p className="text-[11.5px] font-bold text-[#843D9B] uppercase flex items-center gap-1.5">
                                                     <Scissors size={12} /> Scheduled Measurement Visit
                                                 </p>
                                                 <p className="text-xs font-bold text-gray-800 mt-1">
                                                     📅 {selectedOrder.scheduledDate ? `${selectedOrder.scheduledDate}${selectedOrder.scheduledTimeSlot ? ' (' + selectedOrder.scheduledTimeSlot + ')' : ''}` : 'As soon as possible (ASAP)'}
                                                 </p>
-                                                <p className="text-[11px] text-gray-600 mt-0.5">
+                                                <p className="text-[12.5px] text-gray-600 mt-0.5">
                                                     Assigned Executive: <span className="font-bold text-[#843D9B]">{typeof selectedOrder.measurementExecutive === 'object' ? (selectedOrder.measurementExecutive?.name || 'Unassigned') : String(selectedOrder.measurementExecutive || 'Unassigned')}</span>
                                                 </p>
                                             </div>
@@ -607,7 +607,7 @@ const AdminOrders = () => {
                                         {/* Dynamic Measurements preview in side drawer */}
                                         {(selectedOrder.itemMeasurements || selectedOrder.executiveReport) && (
                                             <div className="mt-4 pt-4 border-t border-gray-200">
-                                                <p className="text-[9px] uppercase text-gray-400 font-bold mb-2 flex items-center gap-1.5"><Scissors size={10} /> Measurement Preview</p>
+                                                <p className="text-[10.5px] uppercase text-gray-400 font-bold mb-2 flex items-center gap-1.5"><Scissors size={10} /> Measurement Preview</p>
                                                 
                                                 {selectedOrder.itemMeasurements && Object.keys(selectedOrder.itemMeasurements).filter(k => k !== 'slipImage' && k !== 'measurementLayout' && typeof selectedOrder.itemMeasurements[k] !== 'object').length > 0 && (
                                                     <div className="mb-2">
@@ -628,7 +628,7 @@ const AdminOrders = () => {
                                                                 <div className="space-y-3 mb-2">
                                                                     {multiItems.map((entry, i) => (
                                                                         <div key={i}>
-                                                                            <p className="text-[10px] font-bold text-indigo-600 mb-1">
+                                                                            <p className="text-[11.5px] font-bold text-indigo-600 mb-1">
                                                                                 {entry.title || `Item ${i + 1}`}
                                                                             </p>
                                                                             <MeasurementDataDisplay
@@ -652,7 +652,7 @@ const AdminOrders = () => {
                                                 )}
                                                 
                                                 <p 
-                                                    className="text-[9px] font-bold text-primary mt-2 italic flex items-center gap-1 cursor-pointer hover:underline" 
+                                                    className="text-[10.5px] font-bold text-primary mt-2 italic flex items-center gap-1 cursor-pointer hover:underline" 
                                                     onClick={() => handleManageOrderDetails(selectedOrder.fullId)}
                                                 >
                                                     Click 'Manage Order Details' to view slips & full report
@@ -665,38 +665,38 @@ const AdminOrders = () => {
                                 {/* Assignment & Payment */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm space-y-3">
-                                        <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-1.5 border-b border-gray-100 pb-2">
+                                        <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-1.5 border-b border-gray-100 pb-2">
                                             <Scissors size={12} /> Assignments
                                         </h3>
                                         <div className="flex justify-between items-center">
                                             <div>
-                                                <p className="text-[10px] text-gray-400 font-bold">Tailor</p>
+                                                <p className="text-[11.5px] text-gray-400 font-bold">Tailor</p>
                                                 <p className="text-xs font-bold text-primary">{typeof selectedOrder.tailor === 'object' ? (selectedOrder.tailor?.shopName || selectedOrder.tailor?.name || 'Unassigned') : String(selectedOrder.tailor || 'Unassigned')}</p>
                                             </div>
-                                            <button onClick={() => { setAssignRole('tailor'); setIsAssignModalOpen(true); }} className="text-[10px] font-bold text-primary hover:underline">Reassign</button>
+                                            <button onClick={() => { setAssignRole('tailor'); setIsAssignModalOpen(true); }} className="text-[11.5px] font-bold text-primary hover:underline">Reassign</button>
                                         </div>
                                         <div className="flex justify-between items-center pt-2 border-t border-gray-50">
                                             <div>
-                                                <p className="text-[10px] text-gray-400 font-bold">Delivery Partner</p>
+                                                <p className="text-[11.5px] text-gray-400 font-bold">Delivery Partner</p>
                                                 <p className="text-xs font-bold text-primary">{typeof selectedOrder.deliveryPartner === 'object' ? (selectedOrder.deliveryPartner?.name || 'Unassigned') : String(selectedOrder.deliveryPartner || 'Unassigned')}</p>
                                             </div>
-                                            <button onClick={() => { setAssignRole('deliveryPartner'); setIsAssignModalOpen(true); }} className="text-[10px] font-bold text-primary hover:underline">Reassign</button>
+                                            <button onClick={() => { setAssignRole('deliveryPartner'); setIsAssignModalOpen(true); }} className="text-[11.5px] font-bold text-primary hover:underline">Reassign</button>
                                         </div>
                                         {selectedOrder.measurements !== 'Standard Profile' && (
                                             <div className="flex justify-between items-center pt-2 border-t border-gray-50">
                                                 <div>
-                                                    <p className="text-[10px] text-gray-400 font-bold">Measurement Executive</p>
+                                                    <p className="text-[11.5px] text-gray-400 font-bold">Measurement Executive</p>
                                                     <p className="text-xs font-bold text-primary">{typeof selectedOrder.measurementExecutive === 'object' ? (selectedOrder.measurementExecutive?.name || 'Unassigned') : String(selectedOrder.measurementExecutive || 'Unassigned')}</p>
                                                 </div>
-                                                <button onClick={() => { setAssignRole('measurementExecutive'); setIsAssignModalOpen(true); }} className="text-[10px] font-bold text-primary hover:underline">Reassign</button>
+                                                <button onClick={() => { setAssignRole('measurementExecutive'); setIsAssignModalOpen(true); }} className="text-[11.5px] font-bold text-primary hover:underline">Reassign</button>
                                             </div>
                                         )}
                                     </div>
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm space-y-2">
-                                        <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-1.5 border-b border-gray-100 pb-2 mb-3">
+                                        <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-1.5 border-b border-gray-100 pb-2 mb-3">
                                             <CreditCard size={12} /> Payment
                                         </h3>
-                                        <p className="text-[10px] text-gray-400 font-bold">Status</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold">Status</p>
                                         <div className="flex items-center gap-1.5 mt-0.5">
                                             {selectedOrder.paymentStatus.toLowerCase() === 'paid' ? <CheckCircle2 size={14} className="text-green-500" /> : <div className="w-2 h-2 rounded-full bg-orange-400" />}
                                             <p className="text-xs font-bold text-gray-900 capitalize">{selectedOrder.paymentStatus}</p>
@@ -704,7 +704,7 @@ const AdminOrders = () => {
                                         {selectedOrder.paymentStatus.toLowerCase() !== 'paid' && (
                                             <button
                                                 onClick={() => handleUpdatePaymentStatus(selectedOrder.fullId, 'paid')}
-                                                className="mt-2 text-[10px] font-black uppercase text-green-600 bg-green-50 px-3 py-1.5 rounded-lg hover:bg-green-600 hover:text-white transition-all w-full flex items-center justify-center gap-1"
+                                                className="mt-2 text-[11.5px] font-black uppercase text-green-600 bg-green-50 px-3 py-1.5 rounded-lg hover:bg-green-600 hover:text-white transition-all w-full flex items-center justify-center gap-1"
                                             >
                                                 <CheckCircle2 size={10} /> Mark as Paid
                                             </button>
@@ -714,7 +714,7 @@ const AdminOrders = () => {
 
                                 {/* Tracking History Timeline */}
                                 <div className="space-y-4">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                         <Clock size={12} /> Tracking Timeline
                                     </h3>
                                     <OrderTrackingTimeline
@@ -791,7 +791,7 @@ const AdminOrders = () => {
                                         <Package size={18} className="text-[#843D9B]" />
                                         Order Details — {manageOrderData.orderId || manageOrderData._id?.substring(0, 8)}
                                     </h2>
-                                    <p className="text-[10px] text-gray-500 font-medium mt-1">
+                                    <p className="text-[11.5px] text-gray-500 font-medium mt-1">
                                         Full order breakdown with items, pricing, and delivery info
                                     </p>
                                 </div>
@@ -809,23 +809,23 @@ const AdminOrders = () => {
                                 {/* Summary Row */}
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                     <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                                        <p className="text-[9px] uppercase text-gray-400 font-semibold tracking-wider">Status</p>
+                                        <p className="text-[10.5px] uppercase text-gray-400 font-semibold tracking-wider">Status</p>
                                         <p className={`text-xs font-bold mt-1 capitalize ${manageOrderData.status === 'delivered' || manageOrderData.status === 'completed' ? 'text-green-600' : 'text-gray-900'}`}>
                                             {manageOrderData.status?.replace(/-/g, ' ')}
                                         </p>
                                     </div>
                                     <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                                        <p className="text-[9px] uppercase text-gray-400 font-semibold tracking-wider">Payment</p>
+                                        <p className="text-[10.5px] uppercase text-gray-400 font-semibold tracking-wider">Payment</p>
                                         <p className={`text-xs font-bold mt-1 capitalize ${manageOrderData.paymentStatus === 'paid' ? 'text-green-600' : 'text-orange-500'}`}>
                                             {manageOrderData.paymentStatus || 'pending'}
                                         </p>
                                     </div>
                                     <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                                        <p className="text-[9px] uppercase text-gray-400 font-semibold tracking-wider">Total Amount</p>
+                                        <p className="text-[10.5px] uppercase text-gray-400 font-semibold tracking-wider">Total Amount</p>
                                         <p className="text-xs font-bold text-gray-900 mt-1">₹{(manageOrderData.totalAmount || 0).toLocaleString()}</p>
                                     </div>
                                     <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-                                        <p className="text-[9px] uppercase text-gray-400 font-semibold tracking-wider">Order Date</p>
+                                        <p className="text-[10.5px] uppercase text-gray-400 font-semibold tracking-wider">Order Date</p>
                                         <p className="text-xs font-bold text-gray-900 mt-1">{new Date(manageOrderData.createdAt).toLocaleDateString()}</p>
                                     </div>
                                 </div>
@@ -833,7 +833,7 @@ const AdminOrders = () => {
                                 {/* Customer & Address */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
-                                        <h4 className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider mb-2 flex items-center gap-1.5">
+                                        <h4 className="text-[11.5px] font-semibold uppercase text-gray-400 tracking-wider mb-2 flex items-center gap-1.5">
                                             <User size={12} /> Customer
                                         </h4>
                                         <p className="text-sm font-bold text-gray-900">{manageOrderData.customer?.name || 'N/A'}</p>
@@ -841,7 +841,7 @@ const AdminOrders = () => {
                                         <p className="text-xs text-gray-500">{manageOrderData.customer?.email || 'N/A'}</p>
                                     </div>
                                     <div className="bg-white border border-gray-100 p-4 rounded-xl shadow-sm">
-                                        <h4 className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider mb-2 flex items-center gap-1.5">
+                                        <h4 className="text-[11.5px] font-semibold uppercase text-gray-400 tracking-wider mb-2 flex items-center gap-1.5">
                                             <MapPin size={12} /> Delivery Address
                                         </h4>
                                         {manageOrderData.deliveryAddress ? (
@@ -859,7 +859,7 @@ const AdminOrders = () => {
                                 {/* Team Assignments */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="bg-indigo-50/50 border border-indigo-100 p-4 rounded-xl">
-                                        <h4 className="text-[10px] font-semibold uppercase text-blue-400 tracking-wider mb-2 flex items-center gap-1.5">
+                                        <h4 className="text-[11.5px] font-semibold uppercase text-blue-400 tracking-wider mb-2 flex items-center gap-1.5">
                                             <Scissors size={12} /> Assigned Tailor
                                         </h4>
                                         {manageOrderData.tailor ? (
@@ -873,18 +873,18 @@ const AdminOrders = () => {
                                     </div>
                                     {manageOrderData.deliveryProvider === 'shiprocket' ? (
                                         <div className="bg-purple-50/50 border border-purple-100 p-4 rounded-xl relative">
-                                            <h4 className="text-[10px] font-semibold uppercase text-purple-400 tracking-wider mb-2 flex items-center gap-1.5">
+                                            <h4 className="text-[11.5px] font-semibold uppercase text-purple-400 tracking-wider mb-2 flex items-center gap-1.5">
                                                 <Package size={12} /> Shiprocket Courier
                                             </h4>
                                             {manageOrderData.shiprocketDetails?.shipmentId ? (
                                                 <div>
                                                     <p className="text-sm font-bold text-gray-900">{manageOrderData.shiprocketDetails.courierName || 'Courier Assigned'}</p>
                                                     <p className="text-xs text-gray-500 mt-0.5">AWB: {manageOrderData.shiprocketDetails.awbCode || 'Pending'}</p>
-                                                    <p className="text-[10px] mt-1 inline-block px-2 py-0.5 bg-purple-100 text-primary rounded uppercase font-bold tracking-wider">
+                                                    <p className="text-[11.5px] mt-1 inline-block px-2 py-0.5 bg-purple-100 text-primary rounded uppercase font-bold tracking-wider">
                                                         {manageOrderData.shiprocketDetails.currentStatus || 'Processing'}
                                                     </p>
                                                     {manageOrderData.shiprocketDetails.trackingUrl && (
-                                                        <a href={manageOrderData.shiprocketDetails.trackingUrl} target="_blank" rel="noopener noreferrer" className="block mt-2 text-[10px] font-bold text-primary hover:underline">Track Shipment</a>
+                                                        <a href={manageOrderData.shiprocketDetails.trackingUrl} target="_blank" rel="noopener noreferrer" className="block mt-2 text-[11.5px] font-bold text-primary hover:underline">Track Shipment</a>
                                                     )}
                                                 </div>
                                             ) : (
@@ -892,8 +892,8 @@ const AdminOrders = () => {
                                                     <p className="text-xs text-purple-500 font-medium mb-2">Shipment Pending Generation</p>
                                                     {shiprocketValidation && !shiprocketValidation.isValid && (
                                                         <div className="bg-red-50 text-red-600 p-2 rounded-lg border border-red-100 mt-2">
-                                                            <p className="font-bold text-[10px] uppercase mb-1">Validation Blocking Shipment:</p>
-                                                            <ul className="list-disc pl-4 text-[10px] font-medium space-y-0.5">
+                                                            <p className="font-bold text-[11.5px] uppercase mb-1">Validation Blocking Shipment:</p>
+                                                            <ul className="list-disc pl-4 text-[11.5px] font-medium space-y-0.5">
                                                                 {shiprocketValidation.errors.map((err, idx) => (
                                                                     <li key={idx}>{err}</li>
                                                                 ))}
@@ -905,7 +905,7 @@ const AdminOrders = () => {
                                         </div>
                                     ) : (
                                         <div className="bg-orange-50/50 border border-orange-100 p-4 rounded-xl relative">
-                                            <h4 className="text-[10px] font-semibold uppercase text-orange-400 tracking-wider mb-2 flex items-center gap-1.5">
+                                            <h4 className="text-[11.5px] font-semibold uppercase text-orange-400 tracking-wider mb-2 flex items-center gap-1.5">
                                                 <Truck size={12} /> Delivery Partner
                                             </h4>
                                             {manageOrderData.deliveryPartner ? (
@@ -918,7 +918,7 @@ const AdminOrders = () => {
                                             )}
                                             <div className="mt-3 pt-3 border-t border-orange-200/50 flex justify-between items-center">
                                                 <div>
-                                                    <p className="text-[9px] uppercase text-orange-400 font-bold">Delivery Earning</p>
+                                                    <p className="text-[10.5px] uppercase text-orange-400 font-bold">Delivery Earning</p>
                                                     <p className="text-xs font-bold text-gray-900 mt-0.5">₹{manageOrderData.deliveryFee || 0}</p>
                                                 </div>
                                                 <button 
@@ -928,7 +928,7 @@ const AdminOrders = () => {
                                                             handleUpdateDeliveryFee(manageOrderData.fullId || manageOrderData._id, fee);
                                                         }
                                                     }}
-                                                    className="text-[10px] font-bold text-primary hover:underline bg-white px-2 py-1 rounded border border-gray-200"
+                                                    className="text-[11.5px] font-bold text-primary hover:underline bg-white px-2 py-1 rounded border border-gray-200"
                                                 >
                                                     Update
                                                 </button>
@@ -944,7 +944,7 @@ const AdminOrders = () => {
 
                                 {/* Order Items */}
                                 <div>
-                                    <h4 className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
+                                    <h4 className="text-[11.5px] font-semibold uppercase text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
                                         <Package size={12} /> Order Items ({manageOrderData.items?.length || 0})
                                     </h4>
                                     <div className="space-y-3">
@@ -957,20 +957,20 @@ const AdminOrders = () => {
                                                                 {item.service?.title || item.product?.name || `Item ${idx + 1}`}
                                                             </p>
                                                             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2">
-                                                                <span className="text-[10px] text-gray-500">
+                                                                <span className="text-[11.5px] text-gray-500">
                                                                     <span className="font-semibold text-gray-400">Qty:</span> {item.quantity || 1}
                                                                 </span>
-                                                                <span className="text-[10px] text-gray-500">
+                                                                <span className="text-[11.5px] text-gray-500">
                                                                     <span className="font-semibold text-gray-400">Fabric:</span> {item.fabricSource || 'N/A'}
                                                                 </span>
-                                                                <span className="text-[10px] text-gray-500">
+                                                                <span className="text-[11.5px] text-gray-500">
                                                                     <span className="font-semibold text-gray-400">Delivery:</span> {item.deliveryType || 'standard'}
                                                                 </span>
                                                             </div>
                                                             {/* Selected Style / Custom Reference Design */}
                                                             {(item.selectedStyle || item.configuration?.selectedStyle) && (
                                                                 <div className="mt-2 pt-2 border-t border-purple-100">
-                                                                    <p className="text-[9px] font-bold text-primary uppercase tracking-wider mb-1">
+                                                                    <p className="text-[10.5px] font-bold text-primary uppercase tracking-wider mb-1">
                                                                         {(item.selectedStyle || item.configuration?.selectedStyle).isCustom ? '📸 Custom Reference Design Photo' : '✂️ Selected Style Variant'}
                                                                     </p>
                                                                     <div className="flex items-center gap-3 bg-purple-50/60 p-2 rounded-xl border border-purple-100">
@@ -984,7 +984,7 @@ const AdminOrders = () => {
                                                                         )}
                                                                         <div>
                                                                             <p className="text-xs font-bold text-gray-900">{(item.selectedStyle || item.configuration?.selectedStyle).name || 'Custom Style'}</p>
-                                                                            <p className="text-[10px] text-gray-500 font-medium italic font-sans">
+                                                                            <p className="text-[11.5px] text-gray-500 font-medium italic font-sans">
                                                                                 {(item.selectedStyle || item.configuration?.selectedStyle).description || 'Reference photo provided by customer'}
                                                                             </p>
                                                                         </div>
@@ -994,10 +994,10 @@ const AdminOrders = () => {
                                                             {/* Style Add-ons */}
                                                             {item.styleAddons && item.styleAddons.length > 0 && (
                                                                 <div className="mt-2 pt-2 border-t border-gray-50">
-                                                                    <p className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Style Add-ons</p>
+                                                                    <p className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Style Add-ons</p>
                                                                     <div className="flex flex-wrap gap-1">
                                                                         {item.styleAddons.map((addon, addonIdx) => (
-                                                                            <span key={addonIdx} className="text-[10px] bg-indigo-50 text-[#843D9B] px-2 py-0.5 rounded-full border border-indigo-100 font-medium">
+                                                                            <span key={addonIdx} className="text-[11.5px] bg-indigo-50 text-[#843D9B] px-2 py-0.5 rounded-full border border-indigo-100 font-medium">
                                                                                 {addon.name} (+₹{addon.price || 0})
                                                                             </span>
                                                                         ))}
@@ -1007,7 +1007,7 @@ const AdminOrders = () => {
                                                             {/* Measurements */}
                                                             {item.measurements && Object.keys(item.measurements).length > 0 && (
                                                                 <div className="mt-2 pt-2 border-t border-gray-50">
-                                                                    <p className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Measurements</p>
+                                                                    <p className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Measurements</p>
                                                                     <MeasurementDataDisplay
                                                                         measurements={item.measurements}
                                                                         layoutFields={
@@ -1018,7 +1018,7 @@ const AdminOrders = () => {
                                                                     />
                                                                     {item.measurements.slipImage && (
                                                                         <div className="mt-2">
-                                                                            <p className="text-[9px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Measurement Slip / Reference</p>
+                                                                            <p className="text-[10.5px] font-semibold text-gray-400 uppercase tracking-wider mb-1">Measurement Slip / Reference</p>
                                                                             <a href={item.measurements.slipImage} target="_blank" rel="noopener noreferrer" className="inline-block p-1 border border-gray-200 rounded-lg bg-gray-50 hover:bg-gray-100 transition">
                                                                                 <img src={item.measurements.slipImage} alt="Measurement Slip" className="h-16 w-16 object-cover rounded" />
                                                                             </a>
@@ -1030,7 +1030,7 @@ const AdminOrders = () => {
                                                         <div className="text-right ml-4 shrink-0">
                                                             <p className="text-sm font-bold text-[#843D9B]">₹{(item.price || 0).toLocaleString()}</p>
                                                             {item.styleAddonsTotal > 0 && (
-                                                                <p className="text-[10px] text-gray-400 mt-0.5">+₹{item.styleAddonsTotal} add-ons</p>
+                                                                <p className="text-[11.5px] text-gray-400 mt-0.5">+₹{item.styleAddonsTotal} add-ons</p>
                                                             )}
                                                         </div>
                                                     </div>
@@ -1046,7 +1046,7 @@ const AdminOrders = () => {
                                     {/* Measurement Executive Report */}
                                     {manageOrderData.measurementRequest?.report && (
                                         <div className="bg-indigo-50/30 p-4 rounded-xl border border-indigo-100 mt-4">
-                                            <h4 className="text-[10px] font-semibold uppercase text-indigo-500 tracking-wider mb-3 flex items-center gap-1.5">
+                                            <h4 className="text-[11.5px] font-semibold uppercase text-indigo-500 tracking-wider mb-3 flex items-center gap-1.5">
                                                 <Scissors size={12} /> Measurement Executive Report
                                             </h4>
                                             {manageOrderData.measurementRequest.report.formData && (
@@ -1059,7 +1059,7 @@ const AdminOrders = () => {
                                                             <div className="space-y-4 mb-4">
                                                                 {multiItems.map((entry, i) => (
                                                                     <div key={i}>
-                                                                        <p className="text-[10px] font-bold text-indigo-600 mb-1">
+                                                                        <p className="text-[11.5px] font-bold text-indigo-600 mb-1">
                                                                             {entry.title || `Item ${i + 1}`}
                                                                         </p>
                                                                         <MeasurementDataDisplay
@@ -1083,14 +1083,14 @@ const AdminOrders = () => {
                                             )}
                                             {manageOrderData.measurementRequest.report.notes && (
                                                 <div className="bg-white p-3 rounded-lg border border-indigo-50 shadow-sm mb-4">
-                                                    <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1">Executive Notes</p>
+                                                    <p className="text-[10.5px] font-bold text-gray-400 uppercase tracking-widest mb-1">Executive Notes</p>
                                                     <p className="text-xs text-gray-700">{manageOrderData.measurementRequest.report.notes}</p>
                                                 </div>
                                             )}
                                             <div className="flex flex-wrap gap-4">
                                                 {manageOrderData.measurementRequest.report.pdfUrl && (
                                                     <div>
-                                                        <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">PDF Report</p>
+                                                        <p className="text-[10.5px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">PDF Report</p>
                                                         <a href={manageOrderData.measurementRequest.report.pdfUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-white border border-indigo-100 px-3 py-2 rounded-xl text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition-colors shadow-sm">
                                                             📄 View PDF
                                                         </a>
@@ -1098,7 +1098,7 @@ const AdminOrders = () => {
                                                 )}
                                                 {manageOrderData.measurementRequest.report.photos?.length > 0 && (
                                                     <div>
-                                                        <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Reference Photos</p>
+                                                        <p className="text-[10.5px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Reference Photos</p>
                                                         <div className="flex gap-2">
                                                             {manageOrderData.measurementRequest.report.photos.map((photo, i) => (
                                                                 <a key={i} href={photo} target="_blank" rel="noopener noreferrer" className="block border border-indigo-100 rounded-xl overflow-hidden shadow-sm hover:opacity-80 transition">
@@ -1115,7 +1115,7 @@ const AdminOrders = () => {
 
                                 {/* Price Breakdown */}
                                 <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
-                                    <h4 className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
+                                    <h4 className="text-[11.5px] font-semibold uppercase text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
                                         <CreditCard size={12} /> Price Breakdown
                                     </h4>
                                     <div className="space-y-2">
@@ -1146,7 +1146,7 @@ const AdminOrders = () => {
 
                                 {/* Tracking Timeline */}
                                 <div>
-                                        <h4 className="text-[10px] font-semibold uppercase text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
+                                        <h4 className="text-[11.5px] font-semibold uppercase text-gray-400 tracking-wider mb-3 flex items-center gap-1.5">
                                             <Clock size={12} /> Tracking History
                                         </h4>
                                         <OrderTrackingTimeline
@@ -1201,11 +1201,11 @@ const AdminOrders = () => {
                                     >
                                         <div className="flex flex-col">
                                             <span>{user.name}</span>
-                                            <span className="text-[10px] text-gray-400 font-medium">Joined: {user.joined}</span>
+                                            <span className="text-[11.5px] text-gray-400 font-medium">Joined: {user.joined}</span>
                                         </div>
                                         <div className="text-right">
-                                            <span className="text-[10px] font-medium">{user.phone}</span>
-                                            <p className={`text-[8px] uppercase tracking-widest mt-0.5 ${user.isActive ? 'text-green-600' : 'text-gray-400'}`}>
+                                            <span className="text-[11.5px] font-medium">{user.phone}</span>
+                                            <p className={`text-[9.5px] uppercase tracking-widest mt-0.5 ${user.isActive ? 'text-green-600' : 'text-gray-400'}`}>
                                                 {user.isActive ? 'Verified & Active' : 'Suspended'}
                                             </p>
                                         </div>

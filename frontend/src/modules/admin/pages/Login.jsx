@@ -60,7 +60,7 @@ const AdminLogin = () => {
 
                     <div className="text-center space-y-1 mb-8">
                         <h2 className="text-3xl font-black text-gray-900 tracking-tight">Admin Gate</h2>
-                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em]">Authorized Personnel Only</p>
+                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-[0.2em]">Authorized Personnel Only</p>
                     </div>
 
                     <div className="w-full">
@@ -73,7 +73,7 @@ const AdminLogin = () => {
                         <form onSubmit={handleSubmit} className="space-y-5">
                             {/* Email Field */}
                             <div className="space-y-2">
-                                <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">Admin Email</label>
+                                <label className="text-[11.5px] uppercase tracking-widest font-black text-gray-400 ml-1">Admin Email</label>
                                 <div className="relative group">
                                     <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#843D9B] transition-colors">
                                         <Mail size={18} />
@@ -92,7 +92,7 @@ const AdminLogin = () => {
 
                             {/* Password Field */}
                             <div className="space-y-2">
-                                <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">Password</label>
+                                <label className="text-[11.5px] uppercase tracking-widest font-black text-gray-400 ml-1">Password</label>
                                 <div className="relative group">
                                     <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#843D9B] transition-colors">
                                         <Lock size={18} />
@@ -120,7 +120,7 @@ const AdminLogin = () => {
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full mt-2 py-5 bg-[#843D9B] hover:bg-[#6B2F7E] text-white text-[11px] font-black rounded-2xl shadow-xl shadow-indigo-500/40 transition-all uppercase tracking-[0.15em] active:scale-[0.98] disabled:opacity-50 flex justify-center items-center gap-2"
+                                className="w-full mt-2 py-5 bg-[#843D9B] hover:bg-[#6B2F7E] text-white text-[12.5px] font-black rounded-2xl shadow-xl shadow-indigo-500/40 transition-all uppercase tracking-[0.15em] active:scale-[0.98] disabled:opacity-50 flex justify-center items-center gap-2"
                             >
                                 {isLoading ? (
                                     <RefreshCw size={18} className="animate-spin" />
@@ -135,7 +135,7 @@ const AdminLogin = () => {
                 {/* Footer Assurance */}
                 <div className="bg-gray-50/80 p-6 border-t border-gray-100 flex items-center justify-center gap-2">
                     <ShieldCheck size={14} className="text-[#843D9B]" />
-                    <p className="text-[9px] text-gray-400 font-bold uppercase tracking-widest">
+                    <p className="text-[10.5px] text-gray-400 font-bold uppercase tracking-widest">
                         Secure SSL Encrypted Session
                     </p>
                 </div>

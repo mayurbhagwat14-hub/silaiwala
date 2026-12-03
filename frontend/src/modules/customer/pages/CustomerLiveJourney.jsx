@@ -199,8 +199,8 @@ const CustomerLiveJourney = () => {
                     <ChevronLeft size={24} className="text-gray-800" />
                 </button>
                 <div className="text-center">
-                    <h2 className="text-[14px] font-black tracking-tight text-gray-900">Your Journey to Tailor</h2>
-                    <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Fabric drop-off</p>
+                    <h2 className="text-[15.5px] font-black tracking-tight text-gray-900">Your Journey to Tailor</h2>
+                    <p className="text-[11.5px] font-bold text-primary uppercase tracking-widest">Fabric drop-off</p>
                 </div>
                 <div className="w-10"></div>
             </div>
@@ -272,12 +272,12 @@ const CustomerLiveJourney = () => {
                 {/* Floating Stats */}
                 <div className="absolute top-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-gray-100/50 flex items-center justify-between">
                     <div>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Time Left</p>
+                        <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Time Left</p>
                         <p className="text-lg font-black text-gray-900 leading-none">{eta || '--'}</p>
                     </div>
                     <div className="h-8 w-px bg-gray-200"></div>
                     <div className="text-right">
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Distance</p>
+                        <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Distance</p>
                         <p className="text-lg font-black text-gray-900 leading-none">{distance || '--'}</p>
                     </div>
                 </div>

@@ -206,7 +206,7 @@ const AdminCMS = () => {
         if (!newContent.title || !newContent.content) return toast.error('Please provide Title and Video/Content link');
         setIsSubmitting(true);
         try {
-            const targetType = selectedTab === 'Measurement Video' ? 'video' : (selectedTab === 'Pages' ? 'legal' : (newContent.type || 'faq'));
+            const targetType = selectedTab === 'Measurement Video' ? 'video' : (selectedTab === 'Pages' ? 'legal' : 'faq');
             const payload = { ...newContent, type: targetType };
             if (!payload.slug) payload.slug = payload.title.toLowerCase().replace(/ /g, '-');
 
@@ -592,7 +592,7 @@ const AdminCMS = () => {
                                 <div className="h-40 bg-gray-100 relative overflow-hidden">
                                     <img src={banner.image} alt={banner.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                     <div className="absolute top-3 left-3">
-                                        <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider backdrop-blur-md ${getStatusStyle(banner.status)}`}>
+                                        <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider backdrop-blur-md ${getStatusStyle(banner.status)}`}>
                                             {banner.status}
                                         </span>
                                     </div>
@@ -608,7 +608,7 @@ const AdminCMS = () => {
                                 <div className="p-4 flex items-start justify-between gap-3">
                                     <div className="min-w-0">
                                         <h3 className="text-sm font-black text-gray-900 truncate">{banner.title}</h3>
-                                        <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Placement: {banner.targetLocation}</p>
+                                        <p className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest mt-1">Placement: {banner.targetLocation}</p>
                                     </div>
                                     <button
                                         type="button"
@@ -643,7 +643,7 @@ const AdminCMS = () => {
                                 </div>
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
-                                <span className="text-[11px] font-bold text-purple-700 bg-purple-100/80 px-3 py-1 rounded-full border border-purple-200">
+                                <span className="text-[12.5px] font-bold text-purple-700 bg-purple-100/80 px-3 py-1 rounded-full border border-purple-200">
                                     {landingCategories.length} Categories Live
                                 </span>
                             </div>
@@ -699,7 +699,7 @@ const AdminCMS = () => {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleToggleLandingCatActive(idx)}
-                                                        className={`px-2.5 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider backdrop-blur-md cursor-pointer flex items-center gap-1 shadow-sm transition-transform active:scale-95 ${isActive ? 'bg-emerald-500/90 text-white border-emerald-600' : 'bg-gray-800/80 text-white border-gray-700'}`}
+                                                        className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider backdrop-blur-md cursor-pointer flex items-center gap-1 shadow-sm transition-transform active:scale-95 ${isActive ? 'bg-emerald-500/90 text-white border-emerald-600' : 'bg-gray-800/80 text-white border-gray-700'}`}
                                                         title="Click to toggle visibility on landing page"
                                                     >
                                                         {isActive ? <Eye size={10} /> : <EyeOff size={10} />}
@@ -750,11 +750,11 @@ const AdminCMS = () => {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleOpenEditLandingCat(idx)}
-                                                        className="text-[11px] font-bold text-white bg-white/20 hover:bg-white/30 backdrop-blur-sm px-3 py-1 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
+                                                        className="text-[12.5px] font-bold text-white bg-white/20 hover:bg-white/30 backdrop-blur-sm px-3 py-1 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
                                                     >
                                                         <Upload size={12} /> Change Photo
                                                     </button>
-                                                    <span className="text-[10px] text-white/80 font-bold uppercase tracking-wider">
+                                                    <span className="text-[11.5px] text-white/80 font-bold uppercase tracking-wider">
                                                         Position #{idx + 1}
                                                     </span>
                                                 </div>
@@ -767,7 +767,7 @@ const AdminCMS = () => {
                                                         {cat.title}
                                                     </h3>
                                                     {cat.link && (
-                                                        <span className="text-[10px] text-gray-400 flex items-center gap-1 font-mono shrink-0">
+                                                        <span className="text-[11.5px] text-gray-400 flex items-center gap-1 font-mono shrink-0">
                                                             {cat.link}
                                                         </span>
                                                     )}
@@ -780,11 +780,11 @@ const AdminCMS = () => {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleOpenEditLandingCat(idx)}
-                                                        className="text-[11px] font-bold text-primary hover:text-primary-dark flex items-center gap-1 cursor-pointer"
+                                                        className="text-[12.5px] font-bold text-primary hover:text-primary-dark flex items-center gap-1 cursor-pointer"
                                                     >
                                                         Edit Photo & Details <Edit2 size={11} />
                                                     </button>
-                                                    <span className="text-[10px] font-bold text-gray-400">
+                                                    <span className="text-[11.5px] font-bold text-gray-400">
                                                         Slot {idx + 1} of {landingCategories.length}
                                                     </span>
                                                 </div>
@@ -805,7 +805,7 @@ const AdminCMS = () => {
                                     <Megaphone size={18} className="text-primary" />
                                     Broadcast Push Notification
                                 </h3>
-                                <p className="text-[10px] text-gray-500 font-medium mt-1">Send manual alerts to all active users</p>
+                                <p className="text-[11.5px] text-gray-500 font-medium mt-1">Send manual alerts to all active users</p>
                             </div>
 
                             <div className="space-y-4">
@@ -859,7 +859,7 @@ const AdminCMS = () => {
                             <Smartphone size={48} className="text-white/80 mb-4 relative z-10" />
                             <h3 className="text-lg font-black tracking-tight relative z-10">Automated Flows</h3>
                             <p className="text-xs text-white/70 mt-2 max-w-sm relative z-10">Transactional notifications (order updates, shipping, payments) are handled automatically by the system algorithms.</p>
-                            <button onClick={() => setIsLogsModalOpen(true)} className="mt-6 px-6 py-2.5 bg-white text-primary text-[10px] font-black rounded-xl hover:shadow-lg transition-all uppercase tracking-widest relative z-10">
+                            <button onClick={() => setIsLogsModalOpen(true)} className="mt-6 px-6 py-2.5 bg-white text-primary text-[11.5px] font-black rounded-xl hover:shadow-lg transition-all uppercase tracking-widest relative z-10">
                                 View Notification Logs
                             </button>
                         </div>
@@ -870,7 +870,7 @@ const AdminCMS = () => {
                     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     <th className="px-6 py-4">Document Title</th>
                                     <th className="px-6 py-4">Last Updated</th>
                                     <th className="px-6 py-4">Status</th>
@@ -887,7 +887,7 @@ const AdminCMS = () => {
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <span className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors">{doc.title}</span>
-                                                    <span className="text-[10px] text-gray-400 font-medium">/{doc.slug}</span>
+                                                    <span className="text-[11.5px] text-gray-400 font-medium">/{doc.slug}</span>
                                                 </div>
                                             </div>
                                         </td>
@@ -895,7 +895,7 @@ const AdminCMS = () => {
                                             <span className="text-xs font-bold text-gray-500">{new Date(doc.updatedAt).toLocaleDateString()}</span>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${doc.isActive ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${doc.isActive ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}`}>
                                                 {doc.isActive ? 'Published' : 'Draft'}
                                             </span>
                                         </td>
@@ -903,7 +903,7 @@ const AdminCMS = () => {
                                             <div className="flex justify-end gap-2">
                                                 <button
                                                     onClick={() => handleEditContent(doc)}
-                                                    className="px-4 py-2 bg-gray-50 text-primary text-[10px] font-black rounded-lg hover:bg-gray-100 uppercase tracking-widest border border-gray-200"
+                                                    className="px-4 py-2 bg-gray-50 text-primary text-[11.5px] font-black rounded-lg hover:bg-gray-100 uppercase tracking-widest border border-gray-200"
                                                 >
                                                     Edit
                                                 </button>
@@ -928,7 +928,7 @@ const AdminCMS = () => {
                     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     <th className="px-6 py-4">Question</th>
                                     <th className="px-6 py-4">Category</th>
                                     <th className="px-6 py-4">Status</th>
@@ -942,10 +942,10 @@ const AdminCMS = () => {
                                             <span className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors block truncate">{faq.title}</span>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className="text-[10px] font-black uppercase text-gray-400 tracking-widest">{faq.category}</span>
+                                            <span className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest">{faq.category}</span>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${faq.isActive ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${faq.isActive ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}`}>
                                                 {faq.isActive ? 'Active' : 'Hidden'}
                                             </span>
                                         </td>
@@ -953,7 +953,7 @@ const AdminCMS = () => {
                                             <div className="flex justify-end gap-2">
                                                 <button
                                                     onClick={() => handleEditContent(faq)}
-                                                    className="px-4 py-2 bg-gray-50 text-primary text-[10px] font-black rounded-lg hover:bg-gray-100 uppercase tracking-widest border border-gray-200"
+                                                    className="px-4 py-2 bg-gray-50 text-primary text-[11.5px] font-black rounded-lg hover:bg-gray-100 uppercase tracking-widest border border-gray-200"
                                                 >
                                                     Edit
                                                 </button>
@@ -987,10 +987,10 @@ const AdminCMS = () => {
                                         </div>
                                         <div className="min-w-0">
                                             <h4 className="text-sm font-extrabold text-gray-900 truncate">{vid.title}</h4>
-                                            <span className="text-[10px] text-gray-400 font-mono">/{vid.slug}</span>
+                                            <span className="text-[11.5px] text-gray-400 font-mono">/{vid.slug}</span>
                                         </div>
                                     </div>
-                                    <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider shrink-0 ${vid.isActive ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}`}>
+                                    <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider shrink-0 ${vid.isActive ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}`}>
                                         {vid.isActive ? 'Published' : 'Hidden'}
                                     </span>
                                 </div>
@@ -1008,7 +1008,7 @@ const AdminCMS = () => {
                                             <video src={vid.content} controls className="w-full h-full object-contain" />
                                         )}
                                     </div>
-                                    <div className="text-[11px] text-gray-600 truncate font-mono bg-gray-50 p-2.5 rounded-xl border border-gray-100 flex items-center justify-between">
+                                    <div className="text-[12.5px] text-gray-600 truncate font-mono bg-gray-50 p-2.5 rounded-xl border border-gray-100 flex items-center justify-between">
                                         <span className="truncate"><span className="font-bold text-gray-400">URL:</span> {vid.content}</span>
                                     </div>
                                 </div>
@@ -1016,7 +1016,7 @@ const AdminCMS = () => {
                                 <div className="p-3.5 bg-gray-50/50 border-t border-gray-100 flex justify-end gap-2">
                                     <button
                                         onClick={() => handleEditContent(vid)}
-                                        className="px-4 py-2 bg-white text-primary text-[10px] font-black rounded-lg hover:bg-purple-50 uppercase tracking-widest border border-purple-200 shadow-2xs cursor-pointer"
+                                        className="px-4 py-2 bg-white text-primary text-[11.5px] font-black rounded-lg hover:bg-purple-50 uppercase tracking-widest border border-purple-200 shadow-2xs cursor-pointer"
                                     >
                                         Edit Video
                                     </button>
@@ -1084,22 +1084,22 @@ const AdminCMS = () => {
                                 </div>
                                 <div className="p-6 space-y-5 flex-1 bg-white">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Banner Title (Internal)</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Banner Title (Internal)</label>
                                         <input type="text" value={newBanner.title} onChange={e => setNewBanner({ ...newBanner, title: e.target.value })} placeholder="e.g. Diwali Flash Sale" className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors" />
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Subtitle (Public)</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Subtitle (Public)</label>
                                             <input type="text" value={newBanner.subtitle} onChange={e => setNewBanner({ ...newBanner, subtitle: e.target.value })} placeholder="e.g. On your first custom stitching order" className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors" />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Badge Text</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Badge Text</label>
                                             <input type="text" value={newBanner.badge} onChange={e => setNewBanner({ ...newBanner, badge: e.target.value })} placeholder="e.g. LIMITED OFFER" className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors" />
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Placement Location</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Placement Location</label>
                                             <select value={newBanner.targetLocation} onChange={e => setNewBanner({ ...newBanner, targetLocation: e.target.value })} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors appearance-none">
                                                 <option value="Store Tab - Header Banner">Store Page - Top Banner (/user/store)</option>
                                                 <option value="Home Page - Top Carousel">Home Page - Top Carousel</option>
@@ -1108,7 +1108,7 @@ const AdminCMS = () => {
                                             </select>
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Gradient Color (Tailwind)</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Gradient Color (Tailwind)</label>
                                             <select value={newBanner.color} onChange={e => setNewBanner({ ...newBanner, color: e.target.value })} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors appearance-none">
                                                 <option value="bg-gradient-to-br from-[#843D9B] to-[#ff85a2]">SilaiWala Pink</option>
                                                 <option value="bg-gradient-to-br from-[#1e3e5a] to-[#2d5a8c]">Deep Ocean Blue</option>
@@ -1119,8 +1119,8 @@ const AdminCMS = () => {
                                     </div>
                                     <div>
                                         <div className="flex justify-between items-end mb-1.5">
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest">Banner Image *</label>
-                                            <span className="text-[9px] font-medium text-gray-400">Recommended: 1200×400 (3:1)</span>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest">Banner Image *</label>
+                                            <span className="text-[10.5px] font-medium text-gray-400">Recommended: 1200×400 (3:1)</span>
                                         </div>
                                         <div className="flex flex-col gap-3">
                                             <div className="relative">
@@ -1140,22 +1140,22 @@ const AdminCMS = () => {
                                                     ) : (
                                                         <ImageIcon size={24} className="text-gray-400" />
                                                     )}
-                                                    <span className="text-[10px] font-black uppercase tracking-widest text-gray-600">
+                                                    <span className="text-[11.5px] font-black uppercase tracking-widest text-gray-600">
                                                         {newBanner.image ? 'Change Image' : 'Upload Banner Image'}
                                                     </span>
-                                                    <span className="text-[9px] text-gray-400 font-medium">JPG, PNG or WEBP — upload required</span>
+                                                    <span className="text-[10.5px] text-gray-400 font-medium">JPG, PNG or WEBP — upload required</span>
                                                 </button>
                                             </div>
                                             {newBanner.image && isUploadedBannerImage(newBanner.image) && (
                                                 <div className="h-32 w-full rounded-xl border border-gray-100 overflow-hidden bg-gray-50 relative group">
                                                     <img src={newBanner.image} alt="Preview" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                                        <span className="text-[10px] font-black text-white uppercase tracking-widest bg-black/40 px-3 py-1.5 rounded-lg backdrop-blur-sm">Live Preview</span>
+                                                        <span className="text-[11.5px] font-black text-white uppercase tracking-widest bg-black/40 px-3 py-1.5 rounded-lg backdrop-blur-sm">Live Preview</span>
                                                     </div>
                                                     <button
                                                         type="button"
                                                         onClick={() => setNewBanner({ ...newBanner, image: '' })}
-                                                        className="absolute top-2 right-2 p-1.5 bg-white/90 text-red-600 rounded-lg text-[10px] font-black uppercase shadow-sm hover:bg-white"
+                                                        className="absolute top-2 right-2 p-1.5 bg-white/90 text-red-600 rounded-lg text-[11.5px] font-black uppercase shadow-sm hover:bg-white"
                                                     >
                                                         Remove
                                                     </button>
@@ -1206,7 +1206,7 @@ const AdminCMS = () => {
                                 </div>
                                 <div className="p-6 space-y-5 flex-1 bg-white overflow-y-auto max-h-[70vh]">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">
                                             {(selectedTab === 'Measurement Video' || newContent.type === 'video') ? 'Video Title' : (selectedTab === 'Pages' ? 'Document Title' : 'Question')}
                                         </label>
                                         <input 
@@ -1219,7 +1219,7 @@ const AdminCMS = () => {
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">URL Slug</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">URL Slug</label>
                                             <input 
                                                 type="text" 
                                                 value={newContent.slug} 
@@ -1229,7 +1229,7 @@ const AdminCMS = () => {
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Category</label>
                                             <select value={newContent.category} onChange={e => setNewContent({ ...newContent, category: e.target.value })} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors appearance-none">
                                                 <option value="customer">Customer</option>
                                                 <option value="general">General</option>
@@ -1243,7 +1243,7 @@ const AdminCMS = () => {
                                         <div className="space-y-4">
                                             <div>
                                                 <div className="flex justify-between items-center mb-1.5">
-                                                    <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest">
+                                                    <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest">
                                                         Video URL or Upload Video File
                                                     </label>
                                                     <label className="cursor-pointer text-xs font-bold text-primary bg-purple-100 hover:bg-purple-200 border border-purple-200 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-2xs">
@@ -1289,7 +1289,7 @@ const AdminCMS = () => {
                                                                 style={{ width: `${Math.max(3, videoUploadProgress)}%` }}
                                                             />
                                                         </div>
-                                                        <div className="flex justify-between items-center text-[10px] text-purple-600/80 mt-1.5 font-semibold">
+                                                        <div className="flex justify-between items-center text-[11.5px] text-purple-600/80 mt-1.5 font-semibold">
                                                             <span>Chunked Transfer: 512KB per piece</span>
                                                             <span>Please keep window open</span>
                                                         </div>
@@ -1303,7 +1303,7 @@ const AdminCMS = () => {
                                                     placeholder="https://www.youtube.com/watch?v=... or click Upload Video File" 
                                                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 outline-none focus:border-primary transition-colors" 
                                                 />
-                                                <p className="text-[10px] text-gray-400 mt-1.5 font-medium leading-relaxed">
+                                                <p className="text-[11.5px] text-gray-400 mt-1.5 font-medium leading-relaxed">
                                                     💡 <b>Option 1:</b> Click <b>Upload Video File</b> to pick any video (1 min, 2 min, 5 min+) from your PC. It will automatically upload in smooth 512KB chunks.<br />
                                                     💡 <b>Option 2:</b> Or paste a YouTube video link (e.g. https://www.youtube.com/watch?v=...) directly into the field above.
                                                 </p>
@@ -1312,7 +1312,7 @@ const AdminCMS = () => {
                                             {/* Video Live Preview */}
                                             {newContent.content && (
                                                 <div>
-                                                    <label className="block text-[10px] font-black uppercase text-primary tracking-widest mb-1.5">
+                                                    <label className="block text-[11.5px] font-black uppercase text-primary tracking-widest mb-1.5">
                                                         Video Live Preview
                                                     </label>
                                                     <div className="aspect-video w-full bg-slate-900 rounded-2xl overflow-hidden shadow-inner flex items-center justify-center relative border border-purple-200">
@@ -1332,7 +1332,7 @@ const AdminCMS = () => {
                                         </div>
                                     ) : (
                                         <div>
-                                            <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">{selectedTab === 'Pages' ? 'Full Content (Markdown/HTML supported)' : 'Answer Content'}</label>
+                                            <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">{selectedTab === 'Pages' ? 'Full Content (Markdown/HTML supported)' : 'Answer Content'}</label>
                                             <ReactQuill theme="snow" value={newContent.content} onChange={content => setNewContent({ ...newContent, content })} className="bg-white rounded-xl mb-4" />
                                         </div>
                                     )}
@@ -1371,7 +1371,7 @@ const AdminCMS = () => {
                             <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                                 <div>
                                     <h2 className="text-lg font-black tracking-tight text-gray-900">Notification Logs</h2>
-                                    <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Recent Automated & Broadcast Alerts</p>
+                                    <p className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest mt-1">Recent Automated & Broadcast Alerts</p>
                                 </div>
                                 <button onClick={() => setIsLogsModalOpen(false)} className="p-2 bg-white border border-gray-200 text-gray-400 hover:text-gray-900 rounded-full transition-colors shadow-sm">
                                     <X size={20} />
@@ -1392,7 +1392,7 @@ const AdminCMS = () => {
                                 ) : (
                                     <table className="w-full text-left whitespace-nowrap">
                                         <thead>
-                                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100 sticky top-0 backdrop-blur-md">
+                                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100 sticky top-0 backdrop-blur-md">
                                                 <th className="px-6 py-4">Date/Time</th>
                                                 <th className="px-6 py-4">Type</th>
                                                 <th className="px-6 py-4">Title & Message</th>
@@ -1404,22 +1404,22 @@ const AdminCMS = () => {
                                                 <tr key={i} className="hover:bg-primary/5 transition-colors group">
                                                     <td className="px-6 py-4">
                                                         <span className="text-xs font-bold text-gray-900 block">{new Date(log.createdAt).toLocaleDateString()}</span>
-                                                        <span className="text-[10px] font-medium text-gray-500">{new Date(log.createdAt).toLocaleTimeString()}</span>
+                                                        <span className="text-[11.5px] font-medium text-gray-500">{new Date(log.createdAt).toLocaleTimeString()}</span>
                                                     </td>
                                                     <td className="px-6 py-4">
-                                                        <span className="px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider bg-blue-50 text-blue-700 border-blue-200">
+                                                        <span className="px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider bg-blue-50 text-blue-700 border-blue-200">
                                                             {log.type}
                                                         </span>
                                                     </td>
                                                     <td className="px-6 py-4">
                                                         <span className="text-sm font-bold text-gray-900 block truncate max-w-sm">{log.title}</span>
-                                                        <span className="text-[10px] font-medium text-gray-500 block truncate max-w-sm">{log.message}</span>
+                                                        <span className="text-[11.5px] font-medium text-gray-500 block truncate max-w-sm">{log.message}</span>
                                                     </td>
                                                     <td className="px-6 py-4">
                                                         {log.recipient ? (
                                                             <div className="flex flex-col">
                                                                 <span className="text-xs font-bold text-gray-900">{log.recipient.name || 'Unknown'}</span>
-                                                                <span className="text-[9px] font-medium text-gray-400 uppercase tracking-widest">{log.recipient.role || 'User'}</span>
+                                                                <span className="text-[10.5px] font-medium text-gray-400 uppercase tracking-widest">{log.recipient.role || 'User'}</span>
                                                             </div>
                                                         ) : (
                                                             <span className="text-xs font-bold text-gray-400">System</span>
@@ -1459,7 +1459,7 @@ const AdminCMS = () => {
                                     <h2 className="text-lg font-black tracking-tight text-gray-900">
                                         {editingLandingIndex !== null ? 'Edit Landing Category' : 'Add Landing Category'}
                                     </h2>
-                                    <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">
+                                    <p className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest mt-1">
                                         Update Photo & Details for Homepage "Popular Categories"
                                     </p>
                                 </div>
@@ -1508,14 +1508,14 @@ const AdminCMS = () => {
                                             ) : (
                                                 <div className="text-center p-4">
                                                     <ImageIcon size={32} className="mx-auto text-gray-300 mb-2" />
-                                                    <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">No Photo Selected</p>
+                                                    <p className="text-[12.5px] text-gray-400 font-bold uppercase tracking-wider">No Photo Selected</p>
                                                 </div>
                                             )}
 
                                             {isUploadingLandingImg && (
                                                 <div className="absolute inset-0 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center gap-2">
                                                     <div className="w-6 h-6 border-2 border-primary border-t-transparent animate-spin rounded-full"></div>
-                                                    <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Uploading...</span>
+                                                    <span className="text-[11.5px] font-bold text-primary uppercase tracking-wider">Uploading...</span>
                                                 </div>
                                             )}
                                         </div>
@@ -1523,7 +1523,7 @@ const AdminCMS = () => {
                                         {/* Upload Controls */}
                                         <div className="space-y-3">
                                             <div>
-                                                <label className="block text-[11px] font-bold text-gray-500 mb-1">
+                                                <label className="block text-[12.5px] font-bold text-gray-500 mb-1">
                                                     Option A: Upload from Device
                                                 </label>
                                                 <label className="w-full px-4 py-2.5 bg-primary/10 hover:bg-primary/15 text-primary border border-primary/20 rounded-xl text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
@@ -1536,13 +1536,13 @@ const AdminCMS = () => {
                                                         disabled={isUploadingLandingImg}
                                                     />
                                                 </label>
-                                                <p className="text-[10px] text-gray-400 mt-1 leading-snug">
+                                                <p className="text-[11.5px] text-gray-400 mt-1 leading-snug">
                                                     JPG, PNG, or WebP. Optimal aspect ratio: 4:5 vertical portrait.
                                                 </p>
                                             </div>
 
                                             <div className="pt-2 border-t border-gray-100">
-                                                <label className="block text-[11px] font-bold text-gray-500 mb-1">
+                                                <label className="block text-[12.5px] font-bold text-gray-500 mb-1">
                                                     Option B: Image URL or Path
                                                 </label>
                                                 <input

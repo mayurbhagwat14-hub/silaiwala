@@ -480,7 +480,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                                 <h3 className="text-sm font-black text-white tracking-widest uppercase mb-0.5 animate-pulse">
                                     {newTask.assignedByAdmin ? 'Admin Assigned Order' : 'New Dispatch Request'}
                                 </h3>
-                                <p className="text-[10px] font-bold text-indigo-300/80 tracking-widest leading-none">
+                                <p className="text-[11.5px] font-bold text-indigo-300/80 tracking-widest leading-none">
                                     {isLoadingDetails ? 'CALCULATING EARNINGS...' : `EST. EARNINGS: ₹${newTask.deliveryEarnings || 20}.00`}
                                 </p>
                             </div>
@@ -505,7 +505,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                             </div>
                             <div className="flex-1 space-y-4">
                                 <div>
-                                    <p className="text-[9px] font-black text-white/40 uppercase tracking-[0.2em] mb-2">Route Context</p>
+                                    <p className="text-[10.5px] font-black text-white/40 uppercase tracking-[0.2em] mb-2">Route Context</p>
                                     <div className="flex flex-col gap-2">
                                         <div className="bg-white/5 p-2 rounded-lg border border-white/5">
                                             <p className="text-xs font-black text-emerald-400 mb-0.5">
@@ -514,9 +514,9 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                                                     : (newTask.vendorName || newTask.tailor?.shopName || 'Artisan')}
                                             </p>
                                             {isLoadingDetails ? (
-                                                <p className="text-[10px] font-medium text-white/40 leading-tight animate-pulse">Fetching address details...</p>
+                                                <p className="text-[11.5px] font-medium text-white/40 leading-tight animate-pulse">Fetching address details...</p>
                                             ) : (
-                                                <p className="text-[10px] font-medium text-white/70 leading-tight line-clamp-2">
+                                                <p className="text-[11.5px] font-medium text-white/70 leading-tight line-clamp-2">
                                                     {newTask.taskType === 'fabric-pickup' ? safeAddressString(newTask.address) : safeAddressString(newTask.vendorAddress)}
                                                 </p>
                                             )}
@@ -528,9 +528,9 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                                                     : (newTask.customer?.name || (typeof newTask.customer === 'string' ? newTask.customer : 'Requester'))}
                                             </p>
                                             {isLoadingDetails ? (
-                                                <p className="text-[10px] font-medium text-white/40 leading-tight animate-pulse">Fetching address details...</p>
+                                                <p className="text-[11.5px] font-medium text-white/40 leading-tight animate-pulse">Fetching address details...</p>
                                             ) : (
-                                                <p className="text-[10px] font-medium text-white/70 leading-tight line-clamp-2">
+                                                <p className="text-[11.5px] font-medium text-white/70 leading-tight line-clamp-2">
                                                     {newTask.taskType === 'fabric-pickup' ? safeAddressString(newTask.vendorAddress) : safeAddressString(newTask.address)}
                                                 </p>
                                             )}
@@ -539,7 +539,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                                 </div>
                                 <div className="flex items-center gap-2 text-white/60">
                                     <MapPin size={12} className="text-indigo-400" />
-                                    <p className="text-[11px] font-bold tracking-wide italic">Nearby your current location</p>
+                                    <p className="text-[12.5px] font-bold tracking-wide italic">Nearby your current location</p>
                                 </div>
                             </div>
                         </div>
@@ -550,7 +550,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                                 style={{ opacity: textOpacity }}
                                 className="absolute inset-0 flex items-center justify-center pointer-events-none"
                             >
-                                <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] flex items-center gap-2">
+                                <span className="text-[11.5px] font-black text-white/30 uppercase tracking-[0.3em] flex items-center gap-2">
                                     Swipe to Accept <ArrowRight size={12} />
                                 </span>
                             </motion.div>
@@ -576,7 +576,7 @@ const NewTaskAlert = ({ onTaskAccepted }) => {
                         <button
                             type="button"
                             onClick={handleReject}
-                            className="mx-auto block text-[11px] font-bold uppercase tracking-widest text-white/40 hover:text-rose-400"
+                            className="mx-auto block text-[12.5px] font-bold uppercase tracking-widest text-white/40 hover:text-rose-400"
                         >
                             Reject request
                         </button>

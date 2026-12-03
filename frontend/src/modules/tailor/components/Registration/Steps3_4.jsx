@@ -6,7 +6,7 @@ export const Step3Docs = ({ register, errors, setValue, watch, clearErrors }) =>
     return (
         <div className="space-y-6 animate-in slide-in-from-right duration-300">
             <div className="p-4 bg-orange-50 rounded-2xl border border-orange-100 mb-2">
-                <p className="text-[10px] font-black text-orange-700 uppercase tracking-widest mb-1">Important</p>
+                <p className="text-[11.5px] font-black text-orange-700 uppercase tracking-widest mb-1">Important</p>
                 <p className="text-xs text-orange-800 font-medium leading-relaxed">Please ensure all images are clear and text is readable for faster approval.</p>
             </div>
 
@@ -39,7 +39,7 @@ export const Step3Docs = ({ register, errors, setValue, watch, clearErrors }) =>
                         }}
                         error={errors.aadharFront?.message}
                     />
-                    {errors.aadharFront && <p className="text-[10px] text-red-500 font-bold pl-2 mt-1">{errors.aadharFront.message}</p>}
+                    {errors.aadharFront && <p className="text-[11.5px] text-red-500 font-bold pl-2 mt-1">{errors.aadharFront.message}</p>}
                 </div>
                 <div>
                     <ImageUploader
@@ -51,7 +51,7 @@ export const Step3Docs = ({ register, errors, setValue, watch, clearErrors }) =>
                         }}
                         error={errors.aadharBack?.message}
                     />
-                    {errors.aadharBack && <p className="text-[10px] text-red-500 font-bold pl-2 mt-1">{errors.aadharBack.message}</p>}
+                    {errors.aadharBack && <p className="text-[11.5px] text-red-500 font-bold pl-2 mt-1">{errors.aadharBack.message}</p>}
                 </div>
             </div>
 
@@ -83,7 +83,7 @@ export const Step3Docs = ({ register, errors, setValue, watch, clearErrors }) =>
                     }}
                     error={errors.panImage?.message}
                 />
-                {errors.panImage && <p className="text-[10px] text-red-500 font-bold pl-2 mt-1">{errors.panImage.message}</p>}
+                {errors.panImage && <p className="text-[11.5px] text-red-500 font-bold pl-2 mt-1">{errors.panImage.message}</p>}
             </div>
 
             <div>
@@ -96,7 +96,7 @@ export const Step3Docs = ({ register, errors, setValue, watch, clearErrors }) =>
                     }}
                     error={errors.licenseImage?.message}
                 />
-                {errors.licenseImage && <p className="text-[10px] text-red-500 font-bold pl-2 mt-1">{errors.licenseImage.message}</p>}
+                {errors.licenseImage && <p className="text-[11.5px] text-red-500 font-bold pl-2 mt-1">{errors.licenseImage.message}</p>}
             </div>
         </div>
     );
@@ -106,7 +106,7 @@ export const Step4Portfolio = ({ register, errors, setValue, watch, clearErrors 
     return (
         <div className="space-y-6 animate-in slide-in-from-right duration-300">
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 mb-2">
-                <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">Showcase Your Work</p>
+                <p className="text-[11.5px] font-black text-primary uppercase tracking-widest mb-1">Showcase Your Work</p>
                 <p className="text-xs text-gray-600 font-medium leading-relaxed">Upload clear photos of your best creations to attract more customers.</p>
             </div>
 
@@ -120,7 +120,7 @@ export const Step4Portfolio = ({ register, errors, setValue, watch, clearErrors 
                     }}
                     error={errors.portfolio1?.message}
                 />
-                {errors.portfolio1 && <p className="text-[10px] text-red-500 font-bold pl-2 mt-1">{errors.portfolio1.message}</p>}
+                {errors.portfolio1 && <p className="text-[11.5px] text-red-500 font-bold pl-2 mt-1">{errors.portfolio1.message}</p>}
             </div>
             
             <div>
@@ -133,15 +133,15 @@ export const Step4Portfolio = ({ register, errors, setValue, watch, clearErrors 
                     }}
                     error={errors.portfolio2?.message}
                 />
-                {errors.portfolio2 && <p className="text-[10px] text-red-500 font-bold pl-2 mt-1">{errors.portfolio2.message}</p>}
+                {errors.portfolio2 && <p className="text-[11.5px] text-red-500 font-bold pl-2 mt-1">{errors.portfolio2.message}</p>}
             </div>
 
             <div className="space-y-4 mt-6">
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest pl-1">Availability Schedule</p>
+                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest pl-1">Availability Schedule</p>
 
                 <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
-                        <label className="text-[10px] font-bold text-gray-400">Working Days</label>
+                        <label className="text-[11.5px] font-bold text-gray-400">Working Days</label>
                         <select
                             {...register('workingDays', { 
                                 required: 'Working days required',
@@ -157,10 +157,10 @@ export const Step4Portfolio = ({ register, errors, setValue, watch, clearErrors 
                             <option value="mon-sat">Mon - Sat</option>
                             <option value="everyday">Everyday (Mon-Sun)</option>
                         </select>
-                        {errors.workingDays && <p className="text-[10px] text-red-500 font-bold pl-1">{errors.workingDays.message}</p>}
+                        {errors.workingDays && <p className="text-[11.5px] text-red-500 font-bold pl-1">{errors.workingDays.message}</p>}
                     </div>
                     <div className="space-y-1">
-                        <label className="text-[10px] font-bold text-gray-400">Daily Hours</label>
+                        <label className="text-[11.5px] font-bold text-gray-400">Daily Hours</label>
                         <select
                             {...register('workingHours', { 
                                 required: 'Working hours required',
@@ -176,7 +176,7 @@ export const Step4Portfolio = ({ register, errors, setValue, watch, clearErrors 
                             <option value="10-7">10:00 AM - 7:00 PM</option>
                             <option value="10-8">10:00 AM - 8:00 PM</option>
                         </select>
-                        {errors.workingHours && <p className="text-[10px] text-red-500 font-bold pl-1">{errors.workingHours.message}</p>}
+                        {errors.workingHours && <p className="text-[11.5px] text-red-500 font-bold pl-1">{errors.workingHours.message}</p>}
                     </div>
                 </div>
             </div>

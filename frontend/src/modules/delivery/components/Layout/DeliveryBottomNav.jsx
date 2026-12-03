@@ -105,12 +105,12 @@ const DeliveryBottomNav = () => {
                   />
                 )}
                 {item.path === "/delivery/notifications" && unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1.5 h-[14px] min-w-[14px] px-1 bg-rose-500 rounded-full border-[1.5px] border-white flex items-center justify-center text-[7px] font-black text-white shadow-sm z-10">
+                  <span className="absolute -top-1 -right-1.5 h-[14px] min-w-[14px] px-1 bg-rose-500 rounded-full border-[1.5px] border-white flex items-center justify-center text-[8.5px] font-black text-white shadow-sm z-10">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
               </div>
-              <span className={`text-[10px] tracking-tight mt-0.5 transition-all whitespace-nowrap ${
+              <span className={`text-[11.5px] tracking-tight mt-0.5 transition-all whitespace-nowrap ${
                   active ? 'text-[#843D9B] font-bold' : 'text-gray-400 font-medium'
               }`}>
                 {item.label}

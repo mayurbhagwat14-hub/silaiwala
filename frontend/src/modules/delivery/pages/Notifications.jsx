@@ -85,7 +85,7 @@ const Notifications = () => {
                 <PageHeader
                     title="Notifications"
                     right={unread > 0 && (
-                        <button type="button" onClick={markAll} className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] font-semibold text-[#6A2A8C] hover:bg-[#F5EEF9]">
+                        <button type="button" onClick={markAll} className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[13.5px] font-semibold text-[#6A2A8C] hover:bg-[#F5EEF9]">
                             <CheckCheck size={15} /> Read all
                         </button>
                     )}
@@ -97,7 +97,7 @@ const Notifications = () => {
                                 key={t.id}
                                 type="button"
                                 onClick={() => setTab(t.id)}
-                                className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[12.5px] font-semibold ${tab === t.id ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
+                                className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[14px] font-semibold ${tab === t.id ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
                             >
                                 {t.label}
                             </button>
@@ -116,10 +116,10 @@ const Notifications = () => {
                                         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${cls}`}><Icon size={19} /></span>
                                         <div className="min-w-0 flex-1">
                                             <div className="flex items-start justify-between gap-2">
-                                                <p className="text-[13.5px] font-semibold leading-snug">{n.title}</p>
-                                                <span className="shrink-0 text-[10.5px] text-gray-400">{timeAgo(n.createdAt)}</span>
+                                                <p className="text-[15px] font-semibold leading-snug">{n.title}</p>
+                                                <span className="shrink-0 text-[12px] text-gray-400">{timeAgo(n.createdAt)}</span>
                                             </div>
-                                            <p className="mt-0.5 text-[12.5px] leading-snug text-gray-600">{n.message}</p>
+                                            <p className="mt-0.5 text-[14px] leading-snug text-gray-600">{n.message}</p>
                                         </div>
                                         {!n.isRead && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-rose-500" />}
                                     </Card>

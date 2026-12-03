@@ -47,19 +47,19 @@ const CancellationModal = ({ isOpen, onClose, onConfirm, isSubmitting }) => {
                                 <FiAlertTriangle size={24} />
                             </div>
                             <h2 className="text-lg font-black text-rose-900 uppercase tracking-tight">Serious Action Required</h2>
-                            <p className="text-[10px] font-bold text-rose-600/70 uppercase tracking-widest mt-1">Order Cancellation Protocol</p>
+                            <p className="text-[11.5px] font-bold text-rose-600/70 uppercase tracking-widest mt-1">Order Cancellation Protocol</p>
                         </div>
 
                         {/* Body */}
                         <div className="p-6">
-                            <p className="text-slate-500 text-[11px] font-bold uppercase tracking-wider mb-4 px-1">Choose a reason or type below:</p>
+                            <p className="text-slate-500 text-[12.5px] font-bold uppercase tracking-wider mb-4 px-1">Choose a reason or type below:</p>
                             
                             <div className="flex flex-wrap gap-2 mb-6">
                                 {commonReasons.map((r) => (
                                     <button
                                         key={r}
                                         onClick={() => { setReason(r); setError(''); }}
-                                        className={`px-3 py-1.5 rounded-full text-[10px] font-bold transition-all border ${
+                                        className={`px-3 py-1.5 rounded-full text-[11.5px] font-bold transition-all border ${
                                             reason === r 
                                             ? 'bg-rose-600 border-rose-600 text-white shadow-md' 
                                             : 'bg-slate-50 border-slate-100 text-slate-500 hover:bg-slate-100'
@@ -77,21 +77,21 @@ const CancellationModal = ({ isOpen, onClose, onConfirm, isSubmitting }) => {
                                     placeholder="Type details for cancellation..."
                                     className={`w-full h-24 bg-slate-50 border ${error ? 'border-rose-300' : 'border-slate-100'} rounded-2xl p-4 text-xs font-medium text-slate-800 outline-none focus:border-rose-400 focus:bg-white transition-all resize-none shadow-inner`}
                                 />
-                                {error && <p className="text-[9px] font-bold text-rose-500 mt-2 ml-1 uppercase">{error}</p>}
+                                {error && <p className="text-[10.5px] font-bold text-rose-500 mt-2 ml-1 uppercase">{error}</p>}
                             </div>
 
                             <div className="mt-8 flex gap-3">
                                 <button
                                     onClick={onClose}
                                     disabled={isSubmitting}
-                                    className="flex-1 h-12 bg-slate-100 text-slate-500 rounded-2xl font-black text-[10px] uppercase tracking-widest border border-slate-200 active:scale-95 transition-all"
+                                    className="flex-1 h-12 bg-slate-100 text-slate-500 rounded-2xl font-black text-[11.5px] uppercase tracking-widest border border-slate-200 active:scale-95 transition-all"
                                 >
                                     Go Back
                                 </button>
                                 <button
                                     onClick={handleSubmit}
                                     disabled={isSubmitting}
-                                    className="flex-1 h-12 bg-rose-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-rose-200 active:scale-95 transition-all flex items-center justify-center gap-2"
+                                    className="flex-1 h-12 bg-rose-600 text-white rounded-2xl font-black text-[11.5px] uppercase tracking-widest shadow-lg shadow-rose-200 active:scale-95 transition-all flex items-center justify-center gap-2"
                                 >
                                     {isSubmitting ? (
                                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -101,7 +101,7 @@ const CancellationModal = ({ isOpen, onClose, onConfirm, isSubmitting }) => {
                                 </button>
                             </div>
 
-                            <p className="text-center text-[8px] text-slate-400 font-bold uppercase tracking-widest mt-6 italic">
+                            <p className="text-center text-[9.5px] text-slate-400 font-bold uppercase tracking-widest mt-6 italic">
                                 Note: This action cannot be undone.
                             </p>
                         </div>

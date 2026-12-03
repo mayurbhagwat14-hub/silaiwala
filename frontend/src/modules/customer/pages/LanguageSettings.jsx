@@ -24,7 +24,7 @@ const LanguageSettings = () => {
                     <ArrowLeft size={20} />
                 </button>
                 <div className="flex-1">
-                    <h1 className="text-[17px] font-bold md:text-2xl md:tracking-tight">Language</h1>
+                    <h1 className="text-[18.5px] font-bold md:text-2xl md:tracking-tight">Language</h1>
                 </div>
             </div>
 

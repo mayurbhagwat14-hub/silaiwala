@@ -620,10 +620,10 @@ const Orders = () => {
                     {order.reportedIssue && !['resolved', 'rejected', 'closed'].includes(order.reportedIssue.status) && (
                         <div className="bg-red-50 rounded-xl p-4 border border-red-100 mb-4">
                             <div className="flex items-center justify-between mb-3">
-                                <p className="text-[11px] font-bold text-red-600 uppercase tracking-widest flex items-center gap-2">
+                                <p className="text-[12.5px] font-bold text-red-600 uppercase tracking-widest flex items-center gap-2">
                                     <XCircle size={14} /> Active Issue Reported
                                 </p>
-                                <span className="text-[9px] font-bold uppercase bg-red-100 text-red-700 px-2 py-1 rounded-md">
+                                <span className="text-[10.5px] font-bold uppercase bg-red-100 text-red-700 px-2 py-1 rounded-md">
                                     {order.reportedIssue.status.replace(/_/g, ' ')}
                                 </span>
                             </div>
@@ -637,8 +637,8 @@ const Orders = () => {
                                     {order.reportedIssue.reworkOrder.dropoffDeliveryOtp && ['pending', 'accepted', 'pickup_completed'].includes(order.reportedIssue.status) && (
                                         <div className="flex justify-between items-center bg-white p-3 rounded-xl border border-red-100">
                                             <div>
-                                                <p className="text-[10px] font-bold text-red-400 uppercase tracking-widest">Dropoff to Tailor OTP</p>
-                                                <p className="text-[11px] font-medium text-gray-600 mt-0.5">Give to rider when receiving garment</p>
+                                                <p className="text-[11.5px] font-bold text-red-400 uppercase tracking-widest">Dropoff to Tailor OTP</p>
+                                                <p className="text-[12.5px] font-medium text-gray-600 mt-0.5">Give to rider when receiving garment</p>
                                             </div>
                                             <p className="text-xl font-bold text-gray-900 tracking-widest bg-gray-50 px-3 py-1 rounded-lg border border-gray-100">
                                                 {order.reportedIssue.reworkOrder.dropoffDeliveryOtp}
@@ -648,8 +648,8 @@ const Orders = () => {
                                     {order.reportedIssue.reworkOrder.pickupDeliveryOtp && ['ready_for_delivery'].includes(order.reportedIssue.status) && (
                                         <div className="flex justify-between items-center bg-white p-3 rounded-xl border border-red-100">
                                             <div>
-                                                <p className="text-[10px] font-bold text-red-400 uppercase tracking-widest">Pickup from Tailor OTP</p>
-                                                <p className="text-[11px] font-medium text-gray-600 mt-0.5">Give to rider when returning fixed garment</p>
+                                                <p className="text-[11.5px] font-bold text-red-400 uppercase tracking-widest">Pickup from Tailor OTP</p>
+                                                <p className="text-[12.5px] font-medium text-gray-600 mt-0.5">Give to rider when returning fixed garment</p>
                                             </div>
                                             <p className="text-xl font-bold text-gray-900 tracking-widest bg-gray-50 px-3 py-1 rounded-lg border border-gray-100">
                                                 {order.reportedIssue.reworkOrder.pickupDeliveryOtp}
@@ -664,16 +664,16 @@ const Orders = () => {
                     {/* Order ID & Meta */}
                     <div className="bg-white rounded-xl p-4 border border-gray-100 flex justify-between items-center">
                         <div>
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Order ID</p>
+                            <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-1">Order ID</p>
                             <h3 className="text-lg font-bold text-gray-900 tracking-tight break-all leading-tight">#{order.orderId || 'ALT-8829-X'}</h3>
-                            <p className="text-[11px] text-gray-400 font-medium mt-1 flex items-center gap-1">
+                            <p className="text-[12.5px] text-gray-400 font-medium mt-1 flex items-center gap-1">
                                 <Clock size={12} /> {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                             </p>
                         </div>
                         {(() => {
                             const badge = getOrderStatusBadge(order.status);
                             return (
-                                <span className={`text-[10px] font-semibold uppercase px-2.5 py-1 rounded-full text-center shrink-0 max-w-[45%] ${badge.className}`}>
+                                <span className={`text-[11.5px] font-semibold uppercase px-2.5 py-1 rounded-full text-center shrink-0 max-w-[45%] ${badge.className}`}>
                                     {badge.label}
                                 </span>
                             );
@@ -689,23 +689,23 @@ const Orders = () => {
                                 </div>
                                 <div className="grid grid-cols-2 gap-4 mb-3">
                                     <div>
-                                        <p className="text-[10px] font-bold text-rose-400 uppercase tracking-widest">Preferred Date</p>
+                                        <p className="text-[11.5px] font-bold text-rose-400 uppercase tracking-widest">Preferred Date</p>
                                         <p className="text-sm font-bold text-rose-950">{order.bridalDate || 'N/A'}</p>
                                     </div>
                                     <div>
-                                        <p className="text-[10px] font-bold text-rose-400 uppercase tracking-widest">Preferred Time</p>
+                                        <p className="text-[11.5px] font-bold text-rose-400 uppercase tracking-widest">Preferred Time</p>
                                         <p className="text-sm font-bold text-rose-950">{order.bridalTime || 'N/A'}</p>
                                     </div>
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-bold text-rose-400 uppercase tracking-widest mb-1">Customer Notes</p>
+                                    <p className="text-[11.5px] font-bold text-rose-400 uppercase tracking-widest mb-1">Customer Notes</p>
                                     <p className="text-xs text-rose-900 leading-relaxed font-medium bg-white/50 p-3 rounded-xl border border-rose-100/50">
                                         {order.bridalNotes || 'No notes provided.'}
                                     </p>
                                 </div>
                             </div>
                         )}
-                        <p className="text-[11px] font-bold text-gray-900 uppercase tracking-widest">Order Items ({order.items?.length || 0})</p>
+                        <p className="text-[12.5px] font-bold text-gray-900 uppercase tracking-widest">Order Items ({order.items?.length || 0})</p>
                         {order.items?.map((item, idx) => (
                             <div key={idx} className="bg-white rounded-xl p-4 border border-gray-100 flex flex-col gap-3 shadow-2xs">
                                 <div className="flex items-center gap-3">
@@ -718,15 +718,15 @@ const Orders = () => {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex justify-between items-start gap-2">
-                                            <h4 className="text-[15px] font-bold text-gray-900 leading-snug truncate">{item.service?.title || item.product?.name || 'Custom Garment'}</h4>
-                                            <p className="text-[15px] font-bold text-gray-900 shrink-0">₹{Math.round(((Number(item.price) || 0) + (item.styleAddons || []).reduce((s, a) => s + (Number(a?.price) || 0), 0)) * (Number(item.quantity) || 1))}</p>
+                                            <h4 className="text-[16.5px] font-bold text-gray-900 leading-snug truncate">{item.service?.title || item.product?.name || 'Custom Garment'}</h4>
+                                            <p className="text-[16.5px] font-bold text-gray-900 shrink-0">₹{Math.round(((Number(item.price) || 0) + (item.styleAddons || []).reduce((s, a) => s + (Number(a?.price) || 0), 0)) * (Number(item.quantity) || 1))}</p>
                                         </div>
-                                        <p className="text-[11px] text-gray-400 mt-0.5 font-medium">{item.fabricSource === 'platform' ? 'Platform Fabric' : 'Customer Fabric'}</p>
+                                        <p className="text-[12.5px] text-gray-400 mt-0.5 font-medium">{item.fabricSource === 'platform' ? 'Platform Fabric' : 'Customer Fabric'}</p>
                                         <div className="flex gap-2 mt-2">
-                                            <span className="text-[9px] font-bold uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
+                                            <span className="text-[10.5px] font-bold uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
                                                 Size: {item.measurements?.type === 'slip' ? 'Slip' : 'Custom'}
                                             </span>
-                                            <span className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-md border ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
+                                            <span className={`text-[10.5px] font-bold uppercase px-2 py-0.5 rounded-md border ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
                                                 {item.deliveryType || 'Standard'}
                                             </span>
                                         </div>
@@ -736,10 +736,10 @@ const Orders = () => {
                                 {(item.selectedStyle || item.configuration?.selectedStyle) && (
                                     <div className="p-3 bg-purple-50/70 rounded-xl border border-purple-100 space-y-2">
                                         <div className="flex items-center justify-between">
-                                            <p className="text-[10px] font-bold uppercase text-[#843D9B] tracking-wider flex items-center gap-1.5">
+                                            <p className="text-[11.5px] font-bold uppercase text-[#843D9B] tracking-wider flex items-center gap-1.5">
                                                 <Scissors size={12} /> {(item.selectedStyle || item.configuration?.selectedStyle).isCustom ? '📸 Custom Reference Design Photo' : '✂️ Selected Style Variant'}
                                             </p>
-                                            <span className="text-[8px] font-bold uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
+                                            <span className="text-[9.5px] font-bold uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
                                                 {(item.selectedStyle || item.configuration?.selectedStyle).isCustom ? 'Custom Upload' : 'Variant'}
                                             </span>
                                         </div>
@@ -752,13 +752,13 @@ const Orders = () => {
                                                     className="w-full max-h-48 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
                                                     onClick={() => window.open((item.selectedStyle || item.configuration?.selectedStyle).image, '_blank')}
                                                 />
-                                                <div className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[9px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
+                                                <div className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[10.5px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
                                                     Click to expand 🔍
                                                 </div>
                                             </div>
                                         )}
                                         {(item.selectedStyle || item.configuration?.selectedStyle).description && (
-                                            <p className="text-[10px] text-gray-600 font-medium italic">"{(item.selectedStyle || item.configuration?.selectedStyle).description}"</p>
+                                            <p className="text-[11.5px] text-gray-600 font-medium italic">"{(item.selectedStyle || item.configuration?.selectedStyle).description}"</p>
                                         )}
                                     </div>
                                 )}
@@ -800,10 +800,10 @@ const Orders = () => {
                                     </div>
                                     <div>
                                         <h4 className="text-sm font-bold text-gray-900 leading-tight">Style Add-ons</h4>
-                                        <p className="text-[11px] text-gray-400 font-medium leading-tight mt-0.5">Add a little extra style to your outfit</p>
+                                        <p className="text-[12.5px] text-gray-400 font-medium leading-tight mt-0.5">Add a little extra style to your outfit</p>
                                     </div>
                                 </div>
-                                <span className="text-[10px] font-bold uppercase bg-purple-50 text-[#843D9B] px-3 py-1 rounded-full flex items-center gap-1 border border-purple-100/60">
+                                <span className="text-[11.5px] font-bold uppercase bg-purple-50 text-[#843D9B] px-3 py-1 rounded-full flex items-center gap-1 border border-purple-100/60">
                                     Extra Add-ons <ChevronRight size={12} />
                                 </span>
                             </div>
@@ -829,7 +829,7 @@ const Orders = () => {
                                                         ✨
                                                     </div>
                                                 )}
-                                                <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-xs">
+                                                <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[11.5px] font-bold shadow-xs">
                                                     +
                                                 </div>
                                             </div>
@@ -837,20 +837,20 @@ const Orders = () => {
                                             {/* Middle Details */}
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-1.5 mb-1">
-                                                    <span className="text-[9px] font-bold uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                                    <span className="text-[10.5px] font-bold uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md flex items-center gap-1">
                                                         ★ {addon.category || 'Premium'}
                                                     </span>
                                                     {order.items.length > 1 && (
-                                                        <span className="text-[8px] font-bold text-gray-400">
+                                                        <span className="text-[9.5px] font-bold text-gray-400">
                                                             (Item {itemIdx + 1})
                                                         </span>
                                                     )}
                                                 </div>
                                                 <h5 className="text-sm font-bold text-gray-900 leading-tight truncate">{addon.name}</h5>
                                                 {addon.description && (
-                                                    <p className="text-[11px] text-gray-400 font-medium line-clamp-1 mt-0.5">{addon.description}</p>
+                                                    <p className="text-[12.5px] text-gray-400 font-medium line-clamp-1 mt-0.5">{addon.description}</p>
                                                 )}
-                                                <p className="text-[10px] text-gray-600 font-bold flex items-center gap-1 mt-1">
+                                                <p className="text-[11.5px] text-gray-600 font-bold flex items-center gap-1 mt-1">
                                                     <span>👕</span> {addon.name}
                                                 </p>
                                             </div>
@@ -879,10 +879,10 @@ const Orders = () => {
                                     </div>
                                     <div>
                                         <h4 className="text-sm font-bold text-gray-900 leading-tight">Garment Customizations</h4>
-                                        <p className="text-[11px] text-gray-400 font-medium leading-tight mt-0.5">Make it uniquely yours</p>
+                                        <p className="text-[12.5px] text-gray-400 font-medium leading-tight mt-0.5">Make it uniquely yours</p>
                                     </div>
                                 </div>
-                                <span className="text-[10px] font-bold uppercase bg-purple-50 text-[#843D9B] px-3 py-1 rounded-full flex items-center gap-1 border border-purple-100/60">
+                                <span className="text-[11.5px] font-bold uppercase bg-purple-50 text-[#843D9B] px-3 py-1 rounded-full flex items-center gap-1 border border-purple-100/60">
                                     Tailor Specs <ChevronRight size={12} />
                                 </span>
                             </div>
@@ -908,7 +908,7 @@ const Orders = () => {
                                                         ✂️
                                                     </div>
                                                 )}
-                                                <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-xs">
+                                                <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[11.5px] font-bold shadow-xs">
                                                     +
                                                 </div>
                                             </div>
@@ -916,23 +916,23 @@ const Orders = () => {
                                             {/* Middle Details */}
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-1.5 mb-1">
-                                                    <span className="text-[9px] font-bold uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
+                                                    <span className="text-[10.5px] font-bold uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
                                                         {cust.label || 'CUSTOM FIT'}
                                                     </span>
                                                     {order.items.length > 1 && (
-                                                        <span className="text-[8px] font-bold text-gray-400">
+                                                        <span className="text-[9.5px] font-bold text-gray-400">
                                                             (Item {itemIdx + 1})
                                                         </span>
                                                     )}
                                                 </div>
                                                 <h5 className="text-sm font-bold text-gray-900 leading-tight truncate">{cust.name}</h5>
                                                 {cust.description && (
-                                                    <p className="text-[11px] text-gray-400 font-medium line-clamp-1 mt-0.5">
+                                                    <p className="text-[12.5px] text-gray-400 font-medium line-clamp-1 mt-0.5">
                                                         {cust.description}
                                                     </p>
                                                 )}
                                                 {cust.notes && (
-                                                    <div className="mt-1.5 px-2.5 py-1.5 bg-amber-50 border border-amber-200/70 rounded-xl text-amber-900 text-[11px] font-medium flex items-start gap-1.5">
+                                                    <div className="mt-1.5 px-2.5 py-1.5 bg-amber-50 border border-amber-200/70 rounded-xl text-amber-900 text-[12.5px] font-medium flex items-start gap-1.5">
                                                         <span className="font-bold text-amber-700 shrink-0">📌 Note:</span>
                                                         <span className="break-words">{cust.notes}</span>
                                                     </div>
@@ -973,8 +973,8 @@ const Orders = () => {
                     })) && (
                         <div className="bg-white rounded-xl p-4 border border-gray-100 space-y-4">
                             <div className="flex items-center justify-between">
-                                <p className="text-[11px] font-bold text-gray-900 uppercase tracking-widest">📐 Customer Measurements</p>
-                                <span className="text-[9px] font-bold uppercase bg-green-50 text-green-600 px-2 py-1 rounded-full border border-green-100">Provided</span>
+                                <p className="text-[12.5px] font-bold text-gray-900 uppercase tracking-widest">📐 Customer Measurements</p>
+                                <span className="text-[10.5px] font-bold uppercase bg-green-50 text-green-600 px-2 py-1 rounded-full border border-green-100">Provided</span>
                             </div>
                             
                             {(order.isMeasurementHome || order.measurementReport) && (
@@ -1043,7 +1043,7 @@ const Orders = () => {
                                         {(mObj.type || mObj.sampleGarment) && (
                                             <div className="flex items-center gap-2 mb-2 flex-wrap">
                                                 {mObj.type && (
-                                                    <span className="text-[9px] font-bold uppercase bg-indigo-50 text-[#843D9B] px-2.5 py-1 rounded-full border border-indigo-100">
+                                                    <span className="text-[10.5px] font-bold uppercase bg-indigo-50 text-[#843D9B] px-2.5 py-1 rounded-full border border-indigo-100">
                                                         {mObj.type === 'slip' ? '📎 Uploaded Slip' : 
                                                          mObj.type === 'saved' ? '💾 Saved Profile' : 
                                                          mObj.type === 'home' ? '🏠 Tailor at Home' : 
@@ -1052,7 +1052,7 @@ const Orders = () => {
                                                     </span>
                                                 )}
                                                 {mObj.sampleGarment && mObj.type !== 'sample' && (
-                                                    <span className="text-[9px] font-bold uppercase bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-100">
+                                                    <span className="text-[10.5px] font-bold uppercase bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-100">
                                                         👕 Sample garment also
                                                     </span>
                                                 )}
@@ -1062,7 +1062,7 @@ const Orders = () => {
                                         {/* Slip Image */}
                                         {slipSrc && (
                                             <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                                                <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Measurement Slip</p>
+                                                <p className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider mb-2">Measurement Slip</p>
                                                 <img 
                                                     src={slipSrc} 
                                                     alt="Measurement Slip" 
@@ -1074,8 +1074,8 @@ const Orders = () => {
 
                                         {mObj.type === 'sample' && (
                                             <div className="bg-amber-50 rounded-xl p-3 border border-amber-100">
-                                                <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wider mb-1">Sample Garment</p>
-                                                <p className="text-[12px] text-amber-900 font-medium">
+                                                <p className="text-[11.5px] font-bold text-amber-700 uppercase tracking-wider mb-1">Sample Garment</p>
+                                                <p className="text-[13.5px] text-amber-900 font-medium">
                                                     Customer will provide a sample garment for fitting reference at fabric pickup.
                                                 </p>
                                             </div>
@@ -1092,8 +1092,8 @@ const Orders = () => {
                                         {/* Customer Notes for this item */}
                                         {mObj.notes && (
                                             <div className="bg-amber-50 rounded-xl p-3 border border-amber-100 mt-2">
-                                                <p className="text-[9px] font-bold text-amber-600 uppercase tracking-wider mb-1">Customer Notes</p>
-                                                <p className="text-[12px] text-gray-700 font-medium italic">"{mObj.notes}"</p>
+                                                <p className="text-[10.5px] font-bold text-amber-600 uppercase tracking-wider mb-1">Customer Notes</p>
+                                                <p className="text-[13.5px] text-gray-700 font-medium italic">"{mObj.notes}"</p>
                                             </div>
                                         )}
                                     </div>
@@ -1104,10 +1104,10 @@ const Orders = () => {
 
                     {isPending && (
                         <div className="bg-amber-50 border border-amber-100 text-amber-900 rounded-xl p-4 space-y-2">
-                            <p className="text-[10px] font-bold text-amber-600 uppercase tracking-widest flex items-center gap-1.5">
+                            <p className="text-[11.5px] font-bold text-amber-600 uppercase tracking-widest flex items-center gap-1.5">
                                 <span className="text-amber-500">ℹ️</span> Special Instructions
                             </p>
-                            <p className="text-[12px] text-amber-800 leading-relaxed font-medium">
+                            <p className="text-[13.5px] text-amber-800 leading-relaxed font-medium">
                                 "Please ensure optimal fitting around the waist. Use premium thread. Customer has requested delivery before weekend."
                             </p>
                         </div>
@@ -1126,8 +1126,8 @@ const Orders = () => {
                     {order.pickupDeliveryOtp && order.pickupOtpVerified !== true && ['ready-for-pickup', 'ready-for-delivery', 'out-for-delivery'].includes(order.status) && (
                         <div className="mb-4 p-4 bg-indigo-50 rounded-xl border border-indigo-100 flex items-center justify-between">
                             <div>
-                                <p className="text-[11px] font-bold uppercase text-[#843D9B] tracking-wider">Pickup OTP</p>
-                                <p className="text-[12px] text-gray-600 font-medium">Share with delivery partner for final product pickup</p>
+                                <p className="text-[12.5px] font-bold uppercase text-[#843D9B] tracking-wider">Pickup OTP</p>
+                                <p className="text-[13.5px] text-gray-600 font-medium">Share with delivery partner for final product pickup</p>
                             </div>
                             <div className="text-2xl font-bold text-[#843D9B] tracking-widest bg-white px-4 py-2 rounded-xl border border-indigo-100">
                                 {order.pickupDeliveryOtp}
@@ -1140,8 +1140,8 @@ const Orders = () => {
                     ) && (
                         <div className="mb-4 p-4 bg-green-50 rounded-xl border border-green-100 flex items-center justify-between">
                             <div>
-                                <p className="text-[11px] font-bold uppercase text-green-700 tracking-wider">Fabric Receive OTP</p>
-                                <p className="text-[12px] text-gray-600 font-medium">Share this with the delivery partner to accept fabric</p>
+                                <p className="text-[12.5px] font-bold uppercase text-green-700 tracking-wider">Fabric Receive OTP</p>
+                                <p className="text-[13.5px] text-gray-600 font-medium">Share this with the delivery partner to accept fabric</p>
                             </div>
                             <div className="text-2xl font-bold text-green-700 tracking-widest bg-white px-4 py-2 rounded-xl border border-green-100">
                                 {order.dropoffDeliveryOtp}
@@ -1170,7 +1170,7 @@ const Orders = () => {
 
                         return (
                             <div className="bg-white rounded-xl p-4 border border-gray-100 space-y-4">
-                            <p className="text-[11px] font-bold text-gray-900 uppercase tracking-widest">Delivery Partner</p>
+                            <p className="text-[12.5px] font-bold text-gray-900 uppercase tracking-widest">Delivery Partner</p>
                             <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center border border-gray-100 overflow-hidden shrink-0">
                                     {partnerInfo.profileImage ? (
@@ -1180,8 +1180,8 @@ const Orders = () => {
                                     )}
                                 </div>
                                 <div className="flex-1">
-                                    <p className="text-[14px] font-bold text-gray-900 leading-none mb-1">{partnerInfo.name || 'Delivery Partner'}</p>
-                                    <p className="text-[11px] font-bold text-gray-400 mt-0.5 flex items-center gap-1">
+                                    <p className="text-[15.5px] font-bold text-gray-900 leading-none mb-1">{partnerInfo.name || 'Delivery Partner'}</p>
+                                    <p className="text-[12.5px] font-bold text-gray-400 mt-0.5 flex items-center gap-1">
                                         <Phone size={10} /> {partnerInfo.phoneNumber || 'Contact Unavailable'}
                                     </p>
                                 </div>
@@ -1236,7 +1236,7 @@ const Orders = () => {
                                         onClose();
                                     }}
                                     disabled={updatingOrders[order._id]}
-                                    className="flex-1 py-3 bg-white border border-gray-200 text-gray-700 text-[10px] font-bold uppercase rounded-xl active:scale-95 transition-all shadow-sm flex items-center justify-center gap-1.5 disabled:opacity-50"
+                                    className="flex-1 py-3 bg-white border border-gray-200 text-gray-700 text-[11.5px] font-bold uppercase rounded-xl active:scale-95 transition-all shadow-sm flex items-center justify-center gap-1.5 disabled:opacity-50"
                                 >
                                     {updatingOrders[order._id] ? <Loader2 className="w-3.5 h-3.5 animate-spin text-gray-700" /> : 'Reject'}
                                 </button>
@@ -1246,7 +1246,7 @@ const Orders = () => {
                                         onClose();
                                     }}
                                     disabled={updatingOrders[order._id]}
-                                    className="flex-[2] py-3 bg-[#843D9B] text-white text-[10px] font-bold uppercase rounded-xl shadow-lg shadow-[#843D9B]/25 active:scale-95 transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
+                                    className="flex-[2] py-3 bg-[#843D9B] text-white text-[11.5px] font-bold uppercase rounded-xl shadow-lg shadow-[#843D9B]/25 active:scale-95 transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
                                 >
                                     {updatingOrders[order._id] ? <Loader2 className="w-3.5 h-3.5 animate-spin text-white" /> : 'Accept Order'}
                                 </button>
@@ -1273,7 +1273,7 @@ const Orders = () => {
                             placeholder="Search Order ID or Customer..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-[#843D9B] focus:bg-white text-[13px] text-gray-900"
+                            className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-[#843D9B] focus:bg-white text-[14.5px] text-gray-900"
                         />
                     </div>
 
@@ -1308,7 +1308,7 @@ const Orders = () => {
                             placeholder="Search Order ID or Customer..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-[#843D9B] focus:bg-white text-[13px] text-gray-900"
+                            className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-[#843D9B] focus:bg-white text-[14.5px] text-gray-900"
                         />
                     </div>
 
@@ -1334,7 +1334,7 @@ const Orders = () => {
                 {isLoading ? (
                     <div className="flex flex-col items-center justify-center py-24 gap-3">
                         <div className="h-8 w-8 border-[3px] border-[#843D9B] border-t-transparent rounded-full animate-spin"></div>
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Synchronizing orders...</p>
+                        <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-[0.2em]">Synchronizing orders...</p>
                     </div>
                 ) : filteredOrders.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-20 mx-3 md:mx-0 bg-white rounded-2xl border border-gray-100 shadow-sm">
@@ -1364,18 +1364,18 @@ const Orders = () => {
                                                 <Scissors size={20} className="text-[#843D9B]" />
                                             )}
                                             {(order.items?.length || 0) > 1 && (
-                                                <span className="absolute bottom-0 right-0 bg-[#843D9B] text-white text-[9px] font-semibold px-1.5 rounded-tl-lg">
+                                                <span className="absolute bottom-0 right-0 bg-[#843D9B] text-white text-[10.5px] font-semibold px-1.5 rounded-tl-lg">
                                                     {order.items.length}
                                                 </span>
                                             )}
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <p className="text-[13px] font-bold text-[#843D9B] truncate">
+                                                <p className="text-[14.5px] font-bold text-[#843D9B] truncate">
                                                     #{order.orderId || 'ALT123456'}
                                                 </p>
                                                 {order.exchangeStatus && order.exchangeStatus !== 'none' && (
-                                                    <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-[#843D9B] animate-pulse">
+                                                    <span className="shrink-0 text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-[#843D9B] animate-pulse">
                                                         Exchange
                                                     </span>
                                                 )}
@@ -1384,7 +1384,7 @@ const Orders = () => {
                                                 {formatOrderItemsTitle(order.items, { fallback: 'Custom Design' })}
                                             </p>
                                             <p className="text-xs text-gray-500 truncate">{order.customer?.name}</p>
-                                            <div className="flex items-center gap-1 mt-1 text-[11px] text-gray-400 min-w-0">
+                                            <div className="flex items-center gap-1 mt-1 text-[12.5px] text-gray-400 min-w-0">
                                                 <Clock size={11} className="shrink-0" />
                                                 <span className="shrink-0">Received {new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                                 <span className="shrink-0">·</span>
@@ -1394,7 +1394,7 @@ const Orders = () => {
                                         </div>
                                         <div className="flex flex-col items-end justify-between self-stretch shrink-0 gap-2">
                                             <span className={cn(
-                                                "text-[10px] font-semibold capitalize px-2.5 py-0.5 rounded-full max-w-[110px] truncate",
+                                                "text-[11.5px] font-semibold capitalize px-2.5 py-0.5 rounded-full max-w-[110px] truncate",
                                                 ['delivered', 'product-delivered', 'order-completed'].includes(order.status) ? "bg-green-50 text-green-700" :
                                                 order.status === 'cancelled' ? "bg-red-50 text-red-600" :
                                                 order.status === 'pending' ? "bg-[#FFF3EA] text-[#D9822B]" :
@@ -1421,7 +1421,7 @@ const Orders = () => {
                                             >
                                                 <MessageSquare size={16} className="text-[#843D9B]" />
                                                 {unreadChats[order._id] > 0 && (
-                                                    <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 border-2 border-white text-[9px] font-black text-white flex items-center justify-center">
+                                                    <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 border-2 border-white text-[10.5px] font-black text-white flex items-center justify-center">
                                                         {unreadChats[order._id] > 9 ? '9+' : unreadChats[order._id]}
                                                     </span>
                                                 )}
@@ -1676,7 +1676,7 @@ const Orders = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-sm font-black text-blue-900 mb-0.5 group-hover:text-blue-700">Broadcast to Partners</h4>
-                                    <p className="text-[10px] font-bold text-blue-600/70">Send request to all available delivery agents.</p>
+                                    <p className="text-[11.5px] font-bold text-blue-600/70">Send request to all available delivery agents.</p>
                                 </div>
                             </button>
 
@@ -1690,7 +1690,7 @@ const Orders = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-sm font-black text-emerald-900 mb-0.5 group-hover:text-emerald-700">Deliver it myself</h4>
-                                    <p className="text-[10px] font-bold text-emerald-600/70">You take it to the customer. They show a code; you enter it to finish.</p>
+                                    <p className="text-[11.5px] font-bold text-emerald-600/70">You take it to the customer. They show a code; you enter it to finish.</p>
                                 </div>
                             </button>
 
@@ -1704,7 +1704,7 @@ const Orders = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-sm font-black text-amber-900 mb-0.5 group-hover:text-amber-700">Manual Assignment</h4>
-                                    <p className="text-[10px] font-bold text-amber-600/70">Admin will manually select a partner.</p>
+                                    <p className="text-[11.5px] font-bold text-amber-600/70">Admin will manually select a partner.</p>
                                 </div>
                             </button>
 
@@ -1719,7 +1719,7 @@ const Orders = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-sm font-black text-purple-900 mb-0.5 group-hover:text-primary">Shiprocket Delivery</h4>
-                                    <p className="text-[10px] font-bold text-primary/70">Courier pickup for garment orders (long distance).</p>
+                                    <p className="text-[11.5px] font-bold text-primary/70">Courier pickup for garment orders (long distance).</p>
                                 </div>
                             </button>
                             )}

@@ -57,13 +57,13 @@ const ProfileHeader = ({ user, stats }) => {
                     {/* Middle Info */}
                     <div className="flex-1 min-w-0 flex flex-col justify-center">
                         <h2 className="text-base font-bold text-[#1E1529] tracking-tight truncate">{user?.name || 'Customer'}</h2>
-                        <p className="text-[10px] md:text-[11px] font-medium text-gray-500 mb-1.5 truncate">{formattedPhone}</p>
+                        <p className="text-[11.5px] md:text-[12.5px] font-medium text-gray-500 mb-1.5 truncate">{formattedPhone}</p>
                         <div className="flex flex-wrap items-center gap-1">
-                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 bg-green-50 text-green-600 text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm ring-1 ring-green-100 whitespace-nowrap">
-                                <span className="w-2.5 h-2.5 rounded-full bg-green-500 text-white flex items-center justify-center text-[5px]">✓</span>
+                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 bg-green-50 text-green-600 text-[8.5px] md:text-[9.5px] font-bold uppercase tracking-wider rounded-sm ring-1 ring-green-100 whitespace-nowrap">
+                                <span className="w-2.5 h-2.5 rounded-full bg-green-500 text-white flex items-center justify-center text-[6.5px]">✓</span>
                                 VERIFIED ACCOUNT
                             </span>
-                            <span className="px-1.5 py-0.5 bg-[#F3E9F9] text-[#6A2A8C] text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm whitespace-nowrap">
+                            <span className="px-1.5 py-0.5 bg-[#F3E9F9] text-[#6A2A8C] text-[8.5px] md:text-[9.5px] font-bold uppercase tracking-wider rounded-sm whitespace-nowrap">
                                 ELITE MEMBER
                             </span>
                         </div>
@@ -72,15 +72,15 @@ const ProfileHeader = ({ user, stats }) => {
                     {/* Right Info (Profile Complete & Edit) */}
                     <div className="flex flex-col items-end justify-center shrink-0 w-[100px] md:w-[110px]">
                         <div className="w-full flex justify-between items-center mb-1">
-                            <span className="text-[8px] md:text-[9px] font-medium text-gray-500">Profile Complete</span>
-                            <span className="text-[9px] md:text-[10px] font-bold text-[#1E1529]">85%</span>
+                            <span className="text-[9.5px] md:text-[10.5px] font-medium text-gray-500">Profile Complete</span>
+                            <span className="text-[10.5px] md:text-[11.5px] font-bold text-[#1E1529]">85%</span>
                         </div>
                         <div className="w-full h-1.5 bg-[#EEE2F6] rounded-full mb-2.5 overflow-hidden">
                             <div className="h-full bg-[#6A2A8C] rounded-full w-[85%]"></div>
                         </div>
                         <Link to="/user/profile/edit" className="w-full py-1.5 px-2 flex items-center justify-center gap-1.5 border border-[#D9C4E6] rounded-lg text-[#6A2A8C] hover:bg-[#F5EEF9] active:scale-95 transition-all">
                             <Edit3 size={10} />
-                            <span className="text-[9px] font-bold">Edit Profile</span>
+                            <span className="text-[10.5px] font-bold">Edit Profile</span>
                         </Link>
                     </div>
                 </div>
@@ -94,28 +94,28 @@ const ProfileHeader = ({ user, stats }) => {
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#843D9B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                         </div>
                         <span className="text-sm font-black text-gray-900">{stats?.totalOrders || 0}</span>
-                        <span className="text-[8px] md:text-[9px] text-gray-500 font-medium">Total Orders</span>
+                        <span className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Total Orders</span>
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 border-r border-gray-100 last:border-0">
                         <div className="w-7 h-7 rounded-full bg-orange-50 flex items-center justify-center mb-1.5">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                         </div>
                         <span className="text-sm font-black text-gray-900">{stats?.reviewsGiven || 0}</span>
-                        <span className="text-[8px] md:text-[9px] text-gray-500 font-medium">Reviews Given</span>
+                        <span className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Reviews Given</span>
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 border-r border-gray-100 last:border-0">
                         <div className="w-7 h-7 rounded-full bg-rose-50 flex items-center justify-center mb-1.5">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e11d48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                         </div>
                         <span className="text-sm font-black text-gray-900">{stats?.savedDesigns || 0}</span>
-                        <span className="text-[8px] md:text-[9px] text-gray-500 font-medium">Saved Designs</span>
+                        <span className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Saved Designs</span>
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1">
                         <div className="w-7 h-7 rounded-full bg-green-50 flex items-center justify-center mb-1.5">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
                         </div>
                         <span className="text-sm font-black text-gray-900">{stats?.rewardPoints || 0}</span>
-                        <span className="text-[8px] md:text-[9px] text-gray-500 font-medium">Reward Points</span>
+                        <span className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Reward Points</span>
                     </div>
                 </div>
             </div>

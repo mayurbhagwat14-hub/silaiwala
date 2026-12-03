@@ -61,7 +61,7 @@ const ProductCard = ({ product, onAddClick }) => {
                         <div className="flex items-center gap-1 mb-1">
                             <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                             <span className="text-xs font-bold text-slate-800">{product.rating}</span>
-                            <span className="text-[10px] font-semibold text-slate-400">({product.ratingCount || 0})</span>
+                            <span className="text-[11.5px] font-semibold text-slate-400">({product.ratingCount || 0})</span>
                         </div>
                     )}
 
@@ -72,7 +72,7 @@ const ProductCard = ({ product, onAddClick }) => {
                     
                     {/* Width / Details Subtitle */}
                     {product.width && (
-                        <p className="text-[10px] font-semibold text-slate-400 tracking-tight mb-2">
+                        <p className="text-[11.5px] font-semibold text-slate-400 tracking-tight mb-2">
                             {product.width}
                         </p>
                     )}
@@ -82,7 +82,7 @@ const ProductCard = ({ product, onAddClick }) => {
                 <div className="flex items-center justify-between pt-1 border-t border-slate-100 mt-auto">
                     <div className="flex items-baseline gap-0.5">
                         <span className="text-sm sm:text-base font-black text-[#843D9B]">₹{currentPrice}</span>
-                        <span className="text-[10px] font-bold text-slate-400">/m</span>
+                        <span className="text-[11.5px] font-bold text-slate-400">/m</span>
                     </div>
                     
                     <button 

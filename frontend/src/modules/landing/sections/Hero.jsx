@@ -111,8 +111,8 @@ const HeroVisual = ({ sectionRef }) => {
                 <Scissors size={13} />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold leading-tight text-[#1A1523]">Stitching in progress</p>
-                <p className="text-[9.5px] leading-tight text-[#6B6575]">Live update from your tailor</p>
+                <p className="text-[12.5px] font-bold leading-tight text-[#1A1523]">Stitching in progress</p>
+                <p className="text-[11px] leading-tight text-[#6B6575]">Live update from your tailor</p>
               </div>
             </div>
             <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[#F3E9F8]">
@@ -137,8 +137,8 @@ const HeroVisual = ({ sectionRef }) => {
         >
           <img src="/landing/opt/tailor-partner.jpg" alt="" className="h-8 w-8 rounded-full object-cover" />
           <div className="leading-tight">
-            <p className="text-[11px] font-bold text-[#1A1523]">Verified tailor</p>
-            <p className="flex items-center gap-1 text-[9.5px] text-[#2E8B57]">
+            <p className="text-[12.5px] font-bold text-[#1A1523]">Verified tailor</p>
+            <p className="flex items-center gap-1 text-[11px] text-[#2E8B57]">
               <ShieldCheck size={10} /> Documents verified
             </p>
           </div>
@@ -165,7 +165,7 @@ const Hero = ({ appName }) => {
           </motion.div>
 
           <h1
-            className="mt-5 text-[42px] font-semibold leading-[1.02] tracking-[-0.025em] text-[#1A1523] sm:mt-6 sm:text-[60px] lg:text-[72px]"
+            className="mt-5 text-[44px] font-semibold leading-[1.02] tracking-[-0.025em] text-[#1A1523] sm:mt-6 sm:text-[62px] lg:text-[74px]"
             style={{ fontFamily: SERIF }}
           >
             <AnimatedWords text="Your perfect fit," inView={false} delay={0.15} step={0.08} />
@@ -178,7 +178,7 @@ const Hero = ({ appName }) => {
           <motion.p
             variants={fadeUp}
             custom={4}
-            className="mx-auto mt-5 max-w-[520px] text-[15.5px] leading-relaxed text-[#5E5768] sm:mx-0 sm:mt-6 sm:text-[17px]"
+            className="mx-auto mt-5 max-w-[520px] text-[17px] leading-relaxed text-[#5E5768] sm:mx-0 sm:mt-6 sm:text-[18.5px]"
           >
             Pick a style, share your measurements and let a verified tailor craft it for you.
             {' '}{appName} picks up your fabric, updates you at every stage and delivers to your door.
@@ -189,7 +189,7 @@ const Hero = ({ appName }) => {
           </motion.div>
 
           <motion.div variants={fadeUp} custom={6} className="mt-5">
-            <Link to="/user/services" className="group inline-flex items-center gap-2 text-[14px] font-semibold text-[#843D9B]">
+            <Link to="/user/services" className="group inline-flex items-center gap-2 text-[15.5px] font-semibold text-[#843D9B]">
               <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1.5px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_1.5px]">
                 Explore services on the web
               </span>
@@ -205,7 +205,7 @@ const Hero = ({ appName }) => {
             {TRUST.map(({ icon, label }) => (
               <li
                 key={label}
-                className="flex flex-col items-center gap-1.5 text-center text-[11.5px] font-medium leading-tight text-[#3A3343] sm:flex-row sm:gap-2 sm:text-left sm:text-[13px]"
+                className="flex flex-col items-center gap-1.5 text-center text-[13px] font-medium leading-tight text-[#3A3343] sm:flex-row sm:gap-2 sm:text-left sm:text-[14.5px]"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3E9F8] text-[#843D9B] sm:h-7 sm:w-7">
                   <Glyph icon={icon} size={15} strokeWidth={2} />
@@ -215,7 +215,7 @@ const Hero = ({ appName }) => {
             ))}
           </motion.ul>
 
-          <motion.p variants={fadeUp} custom={8} className="mt-6 hidden text-[18px] italic text-[#843D9B]/80 sm:block" style={{ fontFamily: SERIF }}>
+          <motion.p variants={fadeUp} custom={8} className="mt-6 hidden text-[19.5px] italic text-[#843D9B]/80 sm:block" style={{ fontFamily: SERIF }}>
             Fashion · Tailoring · Perfection
           </motion.p>
         </motion.div>

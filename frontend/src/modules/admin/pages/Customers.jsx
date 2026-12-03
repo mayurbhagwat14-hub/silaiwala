@@ -141,7 +141,7 @@ const AdminCustomers = () => {
                 <div className="overflow-x-auto flex-1">
                     <table className="w-full text-left whitespace-nowrap">
                         <thead>
-                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                 <th className="px-6 py-4">Customer Details</th>
                                 <th className="px-6 py-4">Contact</th>
                                 <th className="px-6 py-4">Orders</th>
@@ -170,14 +170,14 @@ const AdminCustomers = () => {
                                                 </div>
                                                 <div className="flex flex-col">
                                                     <span className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors">{customer.name}</span>
-                                                    <span className="text-[10px] text-gray-400 font-medium">Joined {customer.joined}</span>
+                                                    <span className="text-[11.5px] text-gray-400 font-medium">Joined {customer.joined}</span>
                                                 </div>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col">
                                                 <span className="text-xs font-bold text-gray-700">{customer.phone}</span>
-                                                <span className="text-[10px] text-gray-500 font-medium">{customer.email}</span>
+                                                <span className="text-[11.5px] text-gray-500 font-medium">{customer.email}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
@@ -187,7 +187,7 @@ const AdminCustomers = () => {
                                             <span className="text-sm font-black text-primary">{customer.totalSpent}</span>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(customer.status)}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(customer.status)}`}>
                                                 {customer.status}
                                             </span>
                                         </td>
@@ -210,7 +210,7 @@ const AdminCustomers = () => {
                                 of <strong className="text-gray-900">{filteredCustomers.length}</strong> customers
                             </span>
                             <div className="flex items-center gap-1.5 ml-2">
-                                <span className="text-[10px] text-gray-400 font-bold uppercase">Per page:</span>
+                                <span className="text-[11.5px] text-gray-400 font-bold uppercase">Per page:</span>
                                 <select
                                     value={itemsPerPage}
                                     onChange={(e) => {
@@ -281,7 +281,7 @@ const AdminCustomers = () => {
                                     <div>
                                         <h2 className="text-xl font-black tracking-tight text-gray-900">{selectedCustomer.name}</h2>
                                         <p className="text-xs text-gray-500 font-bold mt-1">ID: {selectedCustomer.id}</p>
-                                        <div className={`mt-2 inline-block px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-bold border ${getStatusStyle(selectedCustomer.status)}`}>
+                                        <div className={`mt-2 inline-block px-2 py-0.5 rounded text-[10.5px] uppercase tracking-wider font-bold border ${getStatusStyle(selectedCustomer.status)}`}>
                                             {selectedCustomer.status}
                                         </div>
                                     </div>
@@ -301,18 +301,18 @@ const AdminCustomers = () => {
                                     <div className="bg-gradient-to-br from-primary to-primary-dark border-none p-4 rounded-2xl shadow-sm text-center text-white">
                                         <div className="flex justify-center mb-1 text-green-400"><ShoppingBag size={20} /></div>
                                         <p className="text-2xl font-black">{selectedCustomer.orders}</p>
-                                        <p className="text-[10px] text-white/60 font-bold uppercase tracking-widest mt-1">Total Orders</p>
+                                        <p className="text-[11.5px] text-white/60 font-bold uppercase tracking-widest mt-1">Total Orders</p>
                                     </div>
                                     <div className="bg-white border border-gray-100 p-4 rounded-2xl shadow-sm text-center">
                                         <div className="flex justify-center mb-1 text-primary"><CheckCircle2 size={20} /></div>
                                         <p className="text-2xl font-black text-gray-900">{selectedCustomer.totalSpent}</p>
-                                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Lifetime Spent</p>
+                                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Lifetime Spent</p>
                                     </div>
                                 </div>
 
                                 {/* Contact Info */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                         <User size={12} /> Contact Information
                                     </h3>
                                     <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-4">
@@ -327,7 +327,7 @@ const AdminCustomers = () => {
 
                                 {/* Saved Addresses */}
                                 <div className="space-y-3">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                         <MapPin size={12} /> Saved Addresses
                                     </h3>
                                 {selectedCustomer.addresses && selectedCustomer.addresses.length > 0 ? (
@@ -341,7 +341,7 @@ const AdminCustomers = () => {
                                         </div>
                                     ))
                                 ) : (
-                                    <div className="bg-gray-50 border border-dashed border-gray-200 p-4 rounded-xl text-[10px] font-bold text-gray-400 text-center uppercase tracking-widest">
+                                    <div className="bg-gray-50 border border-dashed border-gray-200 p-4 rounded-xl text-[11.5px] font-bold text-gray-400 text-center uppercase tracking-widest">
                                         No addresses saved
                                     </div>
                                 )}

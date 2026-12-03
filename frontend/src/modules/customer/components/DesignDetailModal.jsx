@@ -84,7 +84,7 @@ const DesignDetailModal = ({ design, isSelected, onToggle, onClose }) => {
                     
                     {/* Image Counter */}
                     <div className="absolute bottom-4 right-4 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full pointer-events-none shadow-sm">
-                        <span className="text-[10px] font-black text-[#843D9B] tracking-widest">
+                        <span className="text-[11.5px] font-black text-[#843D9B] tracking-widest">
                             {activeImageIndex + 1} / {allImages.length}
                         </span>
                     </div>
@@ -117,7 +117,7 @@ const DesignDetailModal = ({ design, isSelected, onToggle, onClose }) => {
                             </div>
                             <div className="text-right shrink-0">
                                 <h2 className="text-2xl font-black text-[#843D9B]">₹{design.price}</h2>
-                                <p className="text-[10px] font-bold text-gray-400 uppercase">Tax included</p>
+                                <p className="text-[11.5px] font-bold text-gray-400 uppercase">Tax included</p>
                             </div>
                         </div>
 

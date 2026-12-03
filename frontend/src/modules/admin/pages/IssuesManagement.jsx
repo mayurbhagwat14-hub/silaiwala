@@ -76,13 +76,13 @@ const IssuesManagement = () => {
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="border-b border-gray-100">
-                                    <th className="pb-4 text-[10px] font-black text-gray-400 uppercase tracking-wider">Issue Date</th>
-                                    <th className="pb-4 text-[10px] font-black text-gray-400 uppercase tracking-wider">Issue ID</th>
-                                    <th className="pb-4 text-[10px] font-black text-gray-400 uppercase tracking-wider">Order ID</th>
-                                    <th className="pb-4 text-[10px] font-black text-gray-400 uppercase tracking-wider">Customer</th>
-                                    <th className="pb-4 text-[10px] font-black text-gray-400 uppercase tracking-wider">Tailor</th>
-                                    <th className="pb-4 text-[10px] font-black text-gray-400 uppercase tracking-wider">Status</th>
-                                    <th className="pb-4 text-[10px] font-black text-gray-400 uppercase tracking-wider text-right">Actions</th>
+                                    <th className="pb-4 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">Issue Date</th>
+                                    <th className="pb-4 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">Issue ID</th>
+                                    <th className="pb-4 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">Order ID</th>
+                                    <th className="pb-4 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">Customer</th>
+                                    <th className="pb-4 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">Tailor</th>
+                                    <th className="pb-4 text-[11.5px] font-black text-gray-400 uppercase tracking-wider">Status</th>
+                                    <th className="pb-4 text-[11.5px] font-black text-gray-400 uppercase tracking-wider text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -94,7 +94,7 @@ const IssuesManagement = () => {
                                         <td className="py-4 text-xs font-medium text-gray-700">{issue.customer?.name || 'N/A'}</td>
                                         <td className="py-4 text-xs font-medium text-gray-700">{issue.tailor?.shopName || issue.tailor?.name || 'N/A'}</td>
                                         <td className="py-4">
-                                            <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                                            <span className={`px-3 py-1 rounded-full text-[11.5px] font-black uppercase tracking-wider ${
                                                 issue.status === 'pending' ? 'bg-amber-100 text-amber-700' :
                                                 issue.status === 'resolved' ? 'bg-green-100 text-green-700' :
                                                 issue.status === 'rejected' ? 'bg-red-100 text-red-700' :

@@ -283,7 +283,7 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
                     >
                         <ArrowLeft size={20} />
                     </button>
-                    <h1 className="min-w-0 flex-1 truncate text-[16px] font-bold text-gray-900">Legal & Policies</h1>
+                    <h1 className="min-w-0 flex-1 truncate text-[17.5px] font-bold text-gray-900">Legal & Policies</h1>
                     <button
                         onClick={handleShare}
                         className="flex h-10 w-10 items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-gray-100"
@@ -297,7 +297,7 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
             {/* ═══ Title block ═══ */}
             <section className="bg-gradient-to-b from-[#843D9B] to-[#6A2C80] px-5 pb-14 pt-8 text-white sm:px-8">
                 <div className="mx-auto max-w-3xl text-center">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">{appName}</p>
+                    <p className="text-[12.5px] font-semibold uppercase tracking-[0.18em] text-white/70">{appName}</p>
                     <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{activeDoc.title}</h2>
                     <p className="mx-auto mt-2 max-w-md text-sm text-white/75">{activeDoc.subtitle}</p>
                     <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white/70">
@@ -351,10 +351,10 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
                                     <Icon size={18} />
                                 </div>
                                 <div>
-                                    <h4 className="text-xs sm:text-[13px] font-bold text-gray-900 tracking-tight">
+                                    <h4 className="text-xs sm:text-[14.5px] font-bold text-gray-900 tracking-tight">
                                         {chip.title}
                                     </h4>
-                                    <p className="text-[11px] text-gray-500 font-normal mt-1 leading-snug">
+                                    <p className="text-[12.5px] text-gray-500 font-normal mt-1 leading-snug">
                                         {chip.desc}
                                     </p>
                                 </div>
@@ -390,7 +390,7 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
                     <article className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-9 border border-purple-100/70 shadow-xs leading-relaxed w-full max-w-full overflow-hidden">
                         <div 
                             className="w-full max-w-full overflow-hidden break-words [overflow-wrap:anywhere] [word-break:break-word]
-                                       text-[13.5px] sm:text-[14.5px] leading-[1.75] text-slate-700
+                                       text-[15px] sm:text-[16px] leading-[1.75] text-slate-700
                                        [&_h1]:text-xl sm:[&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-slate-900 [&_h1]:tracking-tight [&_h1]:mb-3 [&_h1]:mt-6 [&_h1:first-child]:mt-0
                                        [&_h2]:text-base sm:[&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-[#843D9B] [&_h2]:tracking-tight [&_h2]:mt-6 [&_h2]:mb-2.5
                                        [&_h3]:text-sm sm:[&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-900 [&_h3]:mt-5 [&_h3]:mb-2
@@ -432,7 +432,7 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
                                             <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight group-hover:text-[#843D9B] transition-colors">
                                                 {sec.title}
                                             </h2>
-                                            <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                                            <span className="text-[11.5px] font-semibold text-slate-400 uppercase tracking-wider">
                                                 Clause Reference
                                             </span>
                                         </div>
@@ -440,7 +440,7 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
 
                                     <div 
                                         className="w-full max-w-full overflow-hidden break-words [overflow-wrap:anywhere] [word-break:break-word]
-                                                   text-[13px] sm:text-[14px] leading-relaxed text-slate-600 space-y-3 pl-0 sm:pl-11
+                                                   text-[14.5px] sm:text-[15.5px] leading-relaxed text-slate-600 space-y-3 pl-0 sm:pl-11
                                                    [&_p]:leading-relaxed
                                                    [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ul]:my-2.5 [&_ul]:marker:text-[#843D9B]
                                                    [&_li]:text-slate-700 [&_li]:leading-relaxed
@@ -458,13 +458,13 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
                 <div className="bg-gradient-to-br from-white via-purple-50/40 to-pink-50/30 rounded-3xl p-6 sm:p-8 border border-purple-200/80 shadow-md">
                     <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                         <div className="space-y-1.5 max-w-lg">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-[#843D9B] bg-purple-100/70 px-2.5 py-0.5 rounded-full inline-block">
+                            <span className="text-[11.5px] font-black uppercase tracking-widest text-[#843D9B] bg-purple-100/70 px-2.5 py-0.5 rounded-full inline-block">
                                 Official Grievance Officer
                             </span>
                             <h3 className="text-lg sm:text-xl font-black text-gray-900 font-['Outfit',sans-serif]">
                                 Have questions or need clarification?
                             </h3>
-                            <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed font-medium">
+                            <p className="text-xs sm:text-[14.5px] text-gray-600 leading-relaxed font-medium">
                                 In accordance with Information Technology & Consumer Protection Rules, our designated Grievance Officer responds to all inquiries within 24 to 48 hours.
                             </p>
                         </div>

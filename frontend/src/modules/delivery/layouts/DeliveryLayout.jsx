@@ -39,8 +39,8 @@ const SosItem = ({ href, label, value, tone = 'gray' }) => (
         className={`flex items-center justify-between rounded-2xl px-4 py-3.5 ${tone === 'red' ? 'bg-rose-50 text-rose-700' : 'bg-[#F6F2F9] text-[#1E1529]'}`}
     >
         <span>
-            <span className="block text-[12px] font-medium opacity-70">{label}</span>
-            <span className="block text-[17px] font-bold">{value}</span>
+            <span className="block text-[13.5px] font-medium opacity-70">{label}</span>
+            <span className="block text-[18.5px] font-bold">{value}</span>
         </span>
         <span className={`flex h-10 w-10 items-center justify-center rounded-full ${tone === 'red' ? 'bg-rose-600 text-white' : 'bg-white text-[#6A2A8C]'}`}>
             <Phone size={18} />
@@ -205,7 +205,7 @@ const DeliveryLayout = () => {
                                     <span className={`flex h-8 w-10 items-center justify-center rounded-xl transition-colors ${active ? 'bg-[#6A2A8C] text-white' : 'text-gray-500'}`}>
                                         <item.icon size={19} strokeWidth={active ? 2.3 : 1.9} />
                                     </span>
-                                    <span className={`text-[10.5px] font-semibold ${active ? 'text-[#6A2A8C]' : 'text-gray-500'}`}>{item.name}</span>
+                                    <span className={`text-[12px] font-semibold ${active ? 'text-[#6A2A8C]' : 'text-gray-500'}`}>{item.name}</span>
                                 </NavLink>
                             );
                         })}

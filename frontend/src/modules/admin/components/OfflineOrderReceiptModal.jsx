@@ -58,7 +58,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
                                     href={whatsAppHref}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="flex items-center gap-1.5 px-3 py-2 bg-green-600 text-white text-[10px] font-black rounded-xl uppercase tracking-wider hover:bg-green-700"
+                                    className="flex items-center gap-1.5 px-3 py-2 bg-green-600 text-white text-[11.5px] font-black rounded-xl uppercase tracking-wider hover:bg-green-700"
                                 >
                                     <MessageCircle size={14} /> WhatsApp
                                 </a>
@@ -66,7 +66,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
                             <button
                                 type="button"
                                 onClick={() => window.print()}
-                                className="flex items-center gap-1.5 px-3 py-2 bg-primary text-white text-[10px] font-black rounded-xl uppercase tracking-wider hover:bg-primary-dark"
+                                className="flex items-center gap-1.5 px-3 py-2 bg-primary text-white text-[11.5px] font-black rounded-xl uppercase tracking-wider hover:bg-primary-dark"
                             >
                                 <Printer size={14} /> Print
                             </button>
@@ -83,7 +83,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
                     <div className="flex-1 overflow-y-auto p-6">
                         <div className="offline-receipt-print space-y-5 text-gray-900">
                             <div className="text-center border-b border-gray-200 pb-4">
-                                <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">
+                                <p className="text-[11.5px] font-black uppercase tracking-[0.25em] text-primary">
                                     Offline Shop Receipt
                                 </p>
                                 <h1 className="text-2xl font-black mt-1">{order.orderId}</h1>
@@ -96,12 +96,12 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
 
                             <div className="grid grid-cols-2 gap-3 text-sm">
                                 <div>
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Customer</p>
+                                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Customer</p>
                                     <p className="font-bold">{order.offlineCustomer?.name || '—'}</p>
                                     <p className="text-xs text-gray-500">{order.offlineCustomer?.phone || ''}</p>
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Garment</p>
+                                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Garment</p>
                                     <p className="font-bold">{order.garmentType}</p>
                                     <p className="text-xs text-gray-500 capitalize">
                                         {order.stitchingPackage || 'basic'} · {order.fabricSource || 'customer'} fabric
@@ -111,7 +111,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
 
                             {order.expectedCompletionDate && (
                                 <div className="text-sm bg-primary/5 border border-primary/10 rounded-2xl p-3">
-                                    <p className="text-[10px] font-bold text-primary uppercase tracking-wider">Expected Completion Date</p>
+                                    <p className="text-[11.5px] font-bold text-primary uppercase tracking-wider">Expected Completion Date</p>
                                     <p className="font-bold text-gray-900 mt-0.5">
                                         {new Date(order.expectedCompletionDate).toLocaleDateString('en-IN', {
                                             weekday: 'short',
@@ -124,7 +124,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
                             )}
 
                             <div className="text-sm bg-gray-50 rounded-2xl p-3">
-                                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Handoff</p>
+                                <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Handoff</p>
                                 <p className="font-bold mt-0.5">
                                     {order.fulfillmentMethod === 'home_delivery'
                                         ? 'Home delivery'
@@ -146,7 +146,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
 
                             {order.measurements && Object.keys(order.measurements instanceof Map ? Object.fromEntries(order.measurements) : order.measurements).length > 0 && (
                                 <div className="bg-gray-50 rounded-2xl p-4 space-y-2">
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider mb-2">
                                         Garment Measurements ({order.measurementUnit || 'inches'})
                                     </p>
                                     <MeasurementDataDisplay measurements={order.measurements} />
@@ -202,7 +202,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
                                         className="h-[200px] w-[200px] rounded-xl border border-gray-100"
                                     />
                                     <div className="text-center sm:text-left flex-1">
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-gray-400">
+                                        <p className="text-[11.5px] font-black uppercase tracking-wider text-gray-400">
                                             Scan to track
                                         </p>
                                         <p className="text-xs text-gray-600 mt-2 break-all">{trackUrl}</p>
@@ -210,7 +210,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
                                             href={trackUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="inline-flex items-center gap-1 mt-3 text-[10px] font-black text-primary uppercase tracking-wider print-hide"
+                                            className="inline-flex items-center gap-1 mt-3 text-[11.5px] font-black text-primary uppercase tracking-wider print-hide"
                                         >
                                             Open track page <ExternalLink size={12} />
                                         </a>
@@ -224,7 +224,7 @@ const OfflineOrderReceiptModal = ({ order, onClose }) => {
                                 </p>
                             )}
 
-                            <p className="text-[10px] text-center text-gray-400 uppercase tracking-widest pt-2">
+                            <p className="text-[11.5px] text-center text-gray-400 uppercase tracking-widest pt-2">
                                 Thank you for visiting our shop
                             </p>
                         </div>

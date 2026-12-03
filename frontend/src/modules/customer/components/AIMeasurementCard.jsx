@@ -98,19 +98,19 @@ const AIMeasurementCard = () => {
                         {/* Left text content */}
                         <div className="flex-1 min-w-0 pr-1">
                             <div className="flex items-center gap-1.5 mb-0.5">
-                                <h3 className="text-gray-900 font-black text-[11px] sm:text-xs tracking-tight uppercase leading-none">
+                                <h3 className="text-gray-900 font-black text-[12.5px] sm:text-xs tracking-tight uppercase leading-none">
                                     {currentSlide.title}
                                 </h3>
-                                <span className={`${currentSlide.badgeClass} text-[7px] sm:text-[8px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0`}>
+                                <span className={`${currentSlide.badgeClass} text-[8.5px] sm:text-[9.5px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0`}>
                                     {currentSlide.badge}
                                 </span>
                             </div>
-                            <p className="text-gray-600 text-[9.5px] sm:text-[11px] font-medium leading-tight mt-0.5 max-w-[210px] sm:max-w-xs">
+                            <p className="text-gray-600 text-[11px] sm:text-[12.5px] font-medium leading-tight mt-0.5 max-w-[210px] sm:max-w-xs">
                                 {currentSlide.description}
                             </p>
                             <button 
                                 onClick={currentSlide.onAction}
-                                className="mt-1.5 bg-[#1A1523] hover:bg-black text-white px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-black flex items-center gap-1 shadow-sm active:scale-95 transition-all uppercase tracking-wide cursor-pointer"
+                                className="mt-1.5 bg-[#1A1523] hover:bg-black text-white px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11.5px] font-black flex items-center gap-1 shadow-sm active:scale-95 transition-all uppercase tracking-wide cursor-pointer"
                             >
                                 {currentSlide.buttonText} <ArrowRight size={10} />
                             </button>

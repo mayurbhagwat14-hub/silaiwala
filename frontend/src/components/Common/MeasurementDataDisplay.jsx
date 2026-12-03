@@ -13,7 +13,7 @@ const MeasurementDataDisplay = ({
 }) => {
     const rows = buildMeasurementDisplayRows(measurements, layoutFields);
     if (!rows.length) {
-        return <p className="text-[11px] text-gray-400 font-medium italic">{emptyText}</p>;
+        return <p className="text-[12.5px] text-gray-400 font-medium italic">{emptyText}</p>;
     }
 
     const sections = [];
@@ -33,7 +33,7 @@ const MeasurementDataDisplay = ({
             {sections.map((sec, sIdx) => (
                 <div key={`sec-${sIdx}-${sec.heading || 'values'}`} className="space-y-2">
                     {sec.heading && (
-                        <p className="text-[10px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
+                        <p className="text-[11.5px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
                             {sec.heading}
                         </p>
                     )}
@@ -48,7 +48,7 @@ const MeasurementDataDisplay = ({
                                     key={row.key}
                                     className={`bg-gray-50 rounded-xl p-3 border border-gray-100 ${isImage ? 'col-span-2' : ''}`}
                                 >
-                                    <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                                    <p className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider mb-1">
                                         {row.label}
                                     </p>
                                     {isImage ? (
@@ -58,7 +58,7 @@ const MeasurementDataDisplay = ({
                                             className="w-full max-h-60 object-contain rounded-xl border border-gray-200 bg-white"
                                         />
                                     ) : (
-                                        <p className="text-[14px] font-black text-gray-900">
+                                        <p className="text-[15.5px] font-black text-gray-900">
                                             {typeof row.value === 'number'
                                                 ? `${row.value}"`
                                                 : String(row.value)}

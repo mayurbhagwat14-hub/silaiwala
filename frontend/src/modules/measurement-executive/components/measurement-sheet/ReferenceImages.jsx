@@ -57,7 +57,7 @@ const ReferenceImages = ({ images = [], onAddPhotos, onRemovePhoto }) => {
                     <div className="w-9 h-9 rounded-xl bg-purple-50 flex items-center justify-center text-[#6C2E9C]">
                         <Camera size={19} strokeWidth={2} />
                     </div>
-                    <span className="text-[10px] font-bold text-[#6C2E9C] tracking-tight">
+                    <span className="text-[11.5px] font-bold text-[#6C2E9C] tracking-tight">
                         Add Photo
                     </span>
                     <input

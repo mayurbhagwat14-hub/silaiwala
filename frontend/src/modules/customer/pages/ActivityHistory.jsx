@@ -44,7 +44,7 @@ const ActivityHistory = () => {
                 </button>
                 <div>
                     <h1 className="text-lg font-black tracking-tight">Activity History</h1>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">All Notifications</p>
+                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">All Notifications</p>
                 </div>
             </div>
 
@@ -69,7 +69,7 @@ const ActivityHistory = () => {
                                         <h3 className={`text-sm font-black truncate ${!item.isRead ? 'text-gray-900' : 'text-gray-600'}`}>
                                             {item.title}
                                         </h3>
-                                        <span className="text-[10px] font-bold text-gray-400 whitespace-nowrap ml-2">
+                                        <span className="text-[11.5px] font-bold text-gray-400 whitespace-nowrap ml-2">
                                             {new Date(item.createdAt).toLocaleDateString()}
                                         </span>
                                     </div>

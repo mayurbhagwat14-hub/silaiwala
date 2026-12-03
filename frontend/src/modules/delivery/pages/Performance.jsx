@@ -25,10 +25,10 @@ const RatingGauge = ({ rating }) => {
                 <path d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="#6A2A8C" strokeWidth="14" strokeLinecap="round" strokeDasharray={half} strokeDashoffset={half * (1 - value / 5)} />
             </svg>
             <div className="absolute inset-x-0 bottom-0 text-center">
-                <p className="flex items-center justify-center gap-1 text-[30px] font-bold leading-none">
+                <p className="flex items-center justify-center gap-1 text-[32px] font-bold leading-none">
                     {value ? value.toFixed(1) : '—'} <Star size={22} className="fill-amber-400 text-amber-400" />
                 </p>
-                <p className="mt-1 text-[12px] text-gray-500">Your Rating</p>
+                <p className="mt-1 text-[13.5px] text-gray-500">Your Rating</p>
             </div>
         </div>
     );
@@ -62,12 +62,12 @@ const Performance = () => {
                     <div className="mt-5 grid grid-cols-3 divide-x divide-[#F3ECF7] text-center">
                         {stats.map((s) => (
                             <div key={s.label}>
-                                <p className="text-[20px] font-bold">{s.value}</p>
-                                <p className="text-[11.5px] text-gray-500">{s.label}</p>
+                                <p className="text-[22px] font-bold">{s.value}</p>
+                                <p className="text-[13px] text-gray-500">{s.label}</p>
                             </div>
                         ))}
                     </div>
-                    <p className="mt-4 rounded-xl bg-[#F6F2F9] px-3 py-2.5 text-center text-[12px] text-[#4B3A57]">
+                    <p className="mt-4 rounded-xl bg-[#F6F2F9] px-3 py-2.5 text-center text-[13.5px] text-[#4B3A57]">
                         {perf.monthDeliveries ?? 0} deliveries completed this month
                     </p>
                 </Card>
@@ -81,7 +81,7 @@ const Performance = () => {
             <Sheet open={tipsOpen} onClose={() => setTipsOpen(false)} icon={Lightbulb} title="Performance Tips" subtitle="Small habits, better ratings">
                 <ul className="space-y-3">
                     {TIPS.map((t) => (
-                        <li key={t} className="flex gap-2.5 text-[13.5px] leading-snug text-[#2E2238]">
+                        <li key={t} className="flex gap-2.5 text-[15px] leading-snug text-[#2E2238]">
                             <CheckCircle2 size={18} className="mt-px shrink-0 text-emerald-500" /> {t}
                         </li>
                     ))}

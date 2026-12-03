@@ -26,7 +26,7 @@ const DesignUpload = () => {
                         <UploadCloud size={24} />
                     </div>
                     <p className="text-sm font-medium text-gray-900">Click to upload image</p>
-                    <p className="text-[10px] text-gray-400 mt-1">Supports JPG, PNG (Max 5MB)</p>
+                    <p className="text-[11.5px] text-gray-400 mt-1">Supports JPG, PNG (Max 5MB)</p>
                 </div>
             ) : (
                 <div className="relative rounded-xl overflow-hidden border border-gray-200 group">

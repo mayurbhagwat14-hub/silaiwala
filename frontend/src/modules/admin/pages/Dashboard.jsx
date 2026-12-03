@@ -245,7 +245,7 @@ const AdminDashboard = () => {
             {/* Online marketplace stats */}
             <div>
                 <div className="flex items-center gap-2 mb-3">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Online Marketplace</span>
+                    <span className="text-[11.5px] font-black uppercase tracking-[0.2em] text-gray-400">Online Marketplace</span>
                     <span className="h-px flex-1 bg-gray-100" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
@@ -264,14 +264,14 @@ const AdminDashboard = () => {
                                     {stat.icon}
                                 </div>
                                 {stat.change && (
-                                    <div className={`flex items-center gap-1 text-[10px] lg:text-xs font-bold px-2 py-1 rounded-lg ${stat.positive ? 'text-green-600 bg-green-50' : 'text-red-600 bg-red-50'}`}>
+                                    <div className={`flex items-center gap-1 text-[11.5px] lg:text-xs font-bold px-2 py-1 rounded-lg ${stat.positive ? 'text-green-600 bg-green-50' : 'text-red-600 bg-red-50'}`}>
                                         {stat.positive ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
                                         {stat.change}
                                     </div>
                                 )}
                             </div>
                             <div className="mt-4 lg:mt-5 relative z-10">
-                                <h3 className="text-gray-400 font-bold text-[10px] uppercase tracking-widest">{stat.label}</h3>
+                                <h3 className="text-gray-400 font-bold text-[11.5px] uppercase tracking-widest">{stat.label}</h3>
                                 <p className="text-xl lg:text-2xl font-black text-gray-900 mt-1">{stat.value}</p>
                             </div>
                         </motion.div>
@@ -294,26 +294,26 @@ const AdminDashboard = () => {
                                 Offline Shop Revenue
                             </h2>
                         </div>
-                        <p className="text-[10px] lg:text-xs text-gray-500 font-medium mt-1">
+                        <p className="text-[11.5px] lg:text-xs text-gray-500 font-medium mt-1">
                             Walk-in customers &amp; in-store orders only — not mixed with online marketplace totals
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                         <button
                             onClick={() => navigate('/admin/offline-customers')}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-200 text-gray-700 text-[10px] font-black uppercase tracking-wider rounded-xl hover:border-primary hover:text-primary transition-all"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-200 text-gray-700 text-[11.5px] font-black uppercase tracking-wider rounded-xl hover:border-primary hover:text-primary transition-all"
                         >
                             <UserPlus size={14} /> Customers
                         </button>
                         <button
                             onClick={() => navigate('/admin/offline-orders')}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-primary text-white text-[10px] font-black uppercase tracking-wider rounded-xl hover:bg-primary-dark transition-all"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-primary text-white text-[11.5px] font-black uppercase tracking-wider rounded-xl hover:bg-primary-dark transition-all"
                         >
                             <ClipboardList size={14} /> Orders
                         </button>
                         <button
                             onClick={() => navigate('/admin/offline-reports')}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-200 text-gray-700 text-[10px] font-black uppercase tracking-wider rounded-xl hover:border-primary hover:text-primary transition-all"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-gray-200 text-gray-700 text-[11.5px] font-black uppercase tracking-wider rounded-xl hover:border-primary hover:text-primary transition-all"
                         >
                             Reports
                         </button>
@@ -333,11 +333,11 @@ const AdminDashboard = () => {
                                     {card.icon}
                                 </div>
                             </div>
-                            <h3 className="text-gray-400 font-bold text-[10px] uppercase tracking-widest mt-3">
+                            <h3 className="text-gray-400 font-bold text-[11.5px] uppercase tracking-widest mt-3">
                                 {card.label}
                             </h3>
                             <p className="text-xl font-black text-gray-900 mt-1">{card.value}</p>
-                            <p className="text-[10px] text-gray-400 font-medium mt-1">{card.hint}</p>
+                            <p className="text-[11.5px] text-gray-400 font-medium mt-1">{card.hint}</p>
                         </button>
                     ))}
                 </div>
@@ -346,7 +346,7 @@ const AdminDashboard = () => {
                     {offlineStatusEntries.map((s) => (
                         <span
                             key={s.key}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-100 rounded-full text-[10px] font-bold text-gray-600"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-100 rounded-full text-[11.5px] font-bold text-gray-600"
                         >
                             <span className="text-gray-400 uppercase tracking-wider">{s.label}</span>
                             <span className="text-primary font-black">
@@ -354,7 +354,7 @@ const AdminDashboard = () => {
                             </span>
                         </span>
                     ))}
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-100 rounded-full text-[10px] font-bold text-gray-600">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-100 rounded-full text-[11.5px] font-bold text-gray-600">
                         <span className="text-gray-400 uppercase tracking-wider">Delivered ₹</span>
                         <span className="text-primary font-black">
                             {(offlineStats.deliveredRevenue || 0).toLocaleString()}
@@ -378,7 +378,7 @@ const AdminDashboard = () => {
                         <div className="flex justify-between items-center mb-6">
                             <div>
                                 <h3 className="text-lg lg:text-xl font-black text-gray-900 tracking-tight">Revenue Overview</h3>
-                                <p className="text-[10px] lg:text-xs text-gray-400 mt-1 font-medium">
+                                <p className="text-[11.5px] lg:text-xs text-gray-400 mt-1 font-medium">
                                     {chartTimeframe === 'this-month' 
                                         ? 'Monthly transaction volume & revenue across marketplace'
                                         : chartTimeframe === 'last-week'
@@ -403,7 +403,7 @@ const AdminDashboard = () => {
                             <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
                                 {[...Array(4)].map((_, i) => (
                                     <div key={i} className="w-full border-b border-gray-100 flex items-end pb-1">
-                                        <span className="text-[8px] lg:text-[10px] text-gray-400 font-bold -translate-y-2">₹{(maxRevenue - (maxRevenue / 3) * i).toFixed(0)}</span>
+                                        <span className="text-[9.5px] lg:text-[11.5px] text-gray-400 font-bold -translate-y-2">₹{(maxRevenue - (maxRevenue / 3) * i).toFixed(0)}</span>
                                     </div>
                                 ))}
                             </div>
@@ -422,13 +422,13 @@ const AdminDashboard = () => {
                                                 }}
                                             >
                                                 {/* Tooltip on Hover */}
-                                                <div className="opacity-0 group-hover:opacity-100 absolute -top-11 left-1/2 -translate-x-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[10px] font-black px-3 py-1.5 rounded-xl shadow-xl pointer-events-none whitespace-nowrap transition-all z-30 border border-white/10">
+                                                <div className="opacity-0 group-hover:opacity-100 absolute -top-11 left-1/2 -translate-x-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[11.5px] font-black px-3 py-1.5 rounded-xl shadow-xl pointer-events-none whitespace-nowrap transition-all z-30 border border-white/10">
                                                     <span className="text-[#E2D9F3] mr-1">{data.name}:</span> ₹{data.revenue.toLocaleString()}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <span className="text-[10px] lg:text-[11px] font-bold text-gray-500 mt-2.5 uppercase tracking-wider group-hover:text-[#843D9B] transition-colors">{data.name}</span>
+                                    <span className="text-[11.5px] lg:text-[12.5px] font-bold text-gray-500 mt-2.5 uppercase tracking-wider group-hover:text-[#843D9B] transition-colors">{data.name}</span>
                                 </div>
                             ))}
                             {revenueChartData.length === 0 && (
@@ -444,7 +444,7 @@ const AdminDashboard = () => {
                         <div className="p-5 lg:p-8 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                             <div>
                                 <h3 className="text-lg lg:text-xl font-black text-gray-900 tracking-tight">Recent Orders</h3>
-                                <p className="text-[10px] lg:text-xs text-gray-400 mt-1 font-medium">Live marketplace activity</p>
+                                <p className="text-[11.5px] lg:text-xs text-gray-400 mt-1 font-medium">Live marketplace activity</p>
                             </div>
                             <div className="flex gap-2 items-center">
                                 <div className="relative">
@@ -454,13 +454,13 @@ const AdminDashboard = () => {
                                         placeholder="Search orders..." 
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
-                                        className="pl-9 pr-3 py-1.5 lg:py-2 text-[10px] lg:text-xs border border-gray-100 rounded-xl focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-24 lg:w-32 focus:w-36 lg:focus:w-48 transition-all bg-gray-50 focus:bg-white"
+                                        className="pl-9 pr-3 py-1.5 lg:py-2 text-[11.5px] lg:text-xs border border-gray-100 rounded-xl focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-24 lg:w-32 focus:w-36 lg:focus:w-48 transition-all bg-gray-50 focus:bg-white"
                                     />
                                 </div>
                                 <select 
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className="px-3 py-1.5 lg:py-2 text-[10px] lg:text-xs border border-gray-100 rounded-xl focus:outline-none focus:border-primary text-gray-600 bg-gray-50 hover:bg-gray-100 transition-all cursor-pointer outline-none"
+                                    className="px-3 py-1.5 lg:py-2 text-[11.5px] lg:text-xs border border-gray-100 rounded-xl focus:outline-none focus:border-primary text-gray-600 bg-gray-50 hover:bg-gray-100 transition-all cursor-pointer outline-none"
                                 >
                                     <option value="All">All Status</option>
                                     <option value="pending">Pending</option>
@@ -474,7 +474,7 @@ const AdminDashboard = () => {
                         <div className="overflow-x-auto">
                             <table className="w-full text-left whitespace-nowrap">
                                 <thead>
-                                    <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em]">
+                                    <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em]">
                                         <th className="px-5 lg:px-8 py-4">Order Details</th>
                                         <th className="px-5 lg:px-8 py-4">Assigned Tailor</th>
                                         <th className="px-5 lg:px-8 py-4">Amount</th>
@@ -486,26 +486,26 @@ const AdminDashboard = () => {
                                         <tr key={order.id} className="hover:bg-gray-50/50 transition-colors group">
                                             <td className="px-5 lg:px-8 py-4 lg:py-5">
                                                 <div className="flex flex-col">
-                                                    <span className="text-[10px] lg:text-xs font-black text-primary uppercase">{order.id}</span>
+                                                    <span className="text-[11.5px] lg:text-xs font-black text-primary uppercase">{order.id}</span>
                                                     <span className="text-xs lg:text-sm font-bold text-gray-900 mt-0.5">{order.service}</span>
-                                                    <span className="text-[9px] lg:text-[10px] text-gray-400 font-medium">
+                                                    <span className="text-[10.5px] lg:text-[11.5px] text-gray-400 font-medium">
                                                         Customer: {typeof order.customer === 'object' ? (order.customer?.name || order.customer?.email || 'Customer') : String(order.customer || '')}
                                                     </span>
                                                 </div>
                                             </td>
                                             <td className="px-5 lg:px-8 py-4 lg:py-5">
                                                 <div className="flex items-center gap-2">
-                                                    <div className="h-6 w-6 lg:h-7 lg:w-7 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-500">
+                                                    <div className="h-6 w-6 lg:h-7 lg:w-7 rounded-full bg-gray-100 flex items-center justify-center text-[11.5px] font-bold text-gray-500">
                                                         {(typeof order.tailor === 'object' ? (order.tailor?.shopName || order.tailor?.name || 'T') : String(order.tailor || 'T')).charAt(0)}
                                                     </div>
-                                                    <span className="text-[10px] lg:text-xs font-bold text-gray-700">
+                                                    <span className="text-[11.5px] lg:text-xs font-bold text-gray-700">
                                                         {typeof order.tailor === 'object' ? (order.tailor?.shopName || order.tailor?.name || 'Tailor') : String(order.tailor || '')}
                                                     </span>
                                                 </div>
                                             </td>
                                             <td className="px-5 lg:px-8 py-4 lg:py-5 text-xs lg:text-sm font-black text-gray-900">{order.amount}</td>
                                             <td className="px-5 lg:px-8 py-4 lg:py-5">
-                                                <span className={`px-2 py-1 lg:px-3 lg:py-1.5 rounded-lg text-[9px] lg:text-[10px] font-black border uppercase tracking-wider ${getStatusStyle(order.status)}`}>
+                                                <span className={`px-2 py-1 lg:px-3 lg:py-1.5 rounded-lg text-[10.5px] lg:text-[11.5px] font-black border uppercase tracking-wider ${getStatusStyle(order.status)}`}>
                                                     {order.status.replace(/-/g, ' ')}
                                                 </span>
                                             </td>
@@ -522,7 +522,7 @@ const AdminDashboard = () => {
                             </table>
                         </div>
                         <div className="p-4 lg:p-6 border-t border-gray-50 bg-gray-50/50 text-center">
-                            <button className="text-[10px] lg:text-xs font-black text-primary uppercase tracking-[0.1em] hover:underline">
+                            <button className="text-[11.5px] lg:text-xs font-black text-primary uppercase tracking-[0.1em] hover:underline">
                                 View Full Marketplace Ledger
                             </button>
                         </div>
@@ -544,11 +544,11 @@ const AdminDashboard = () => {
                         <h4 className="text-lg lg:text-xl font-black tracking-tight relative z-10">Tailor Applications</h4>
                         <div className="mt-3 space-y-1 relative z-10">
                             <p className="text-white font-bold text-xs">Verification Needed</p>
-                            <p className="text-indigo-100/80 text-[11px] font-medium leading-relaxed max-w-[200px]">
+                            <p className="text-indigo-100/80 text-[12.5px] font-medium leading-relaxed max-w-[200px]">
                                 You have <span className="text-white font-black underline decoration-white/30 underline-offset-4">{statsData.pendingTailorsCount || 0} applications</span> waiting for document KYC verification.
                             </p>
                         </div>
-                        <Link to="/admin/tailors" className="mt-8 w-full py-4 bg-white text-[#843D9B] font-black rounded-2xl text-[11px] uppercase tracking-widest hover:bg-indigo-50 hover:shadow-xl transition-all active:scale-95 relative z-10 flex items-center justify-center shadow-lg shadow-indigo-900/10">
+                        <Link to="/admin/tailors" className="mt-8 w-full py-4 bg-white text-[#843D9B] font-black rounded-2xl text-[12.5px] uppercase tracking-widest hover:bg-indigo-50 hover:shadow-xl transition-all active:scale-95 relative z-10 flex items-center justify-center shadow-lg shadow-indigo-900/10">
                             Review Applications
                         </Link>
                     </motion.div>
@@ -557,7 +557,7 @@ const AdminDashboard = () => {
                     <div className="bg-white border border-gray-100 p-6 lg:p-8 rounded-[2rem] shadow-sm">
                         <h4 className="text-base lg:text-lg font-black text-gray-900 tracking-tight flex items-center justify-between">
                             Top Tailors
-                            <span onClick={() => navigate('/admin/tailors')} className="text-[10px] text-gray-400 font-bold uppercase tracking-widest cursor-pointer hover:text-primary">View All</span>
+                            <span onClick={() => navigate('/admin/tailors')} className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest cursor-pointer hover:text-primary">View All</span>
                         </h4>
                         <div className="mt-6 space-y-4">
                             {topTailorsData.map((tailor, idx) => (
@@ -568,16 +568,16 @@ const AdminDashboard = () => {
                                         </div>
                                         <div>
                                             <p className="text-xs lg:text-sm font-bold text-gray-900">{tailor.name}</p>
-                                            <p className="text-[9px] lg:text-[10px] text-gray-400 font-medium">{tailor.completedOrders} Orders</p>
+                                            <p className="text-[10.5px] lg:text-[11.5px] text-gray-400 font-medium">{tailor.completedOrders} Orders</p>
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-1 bg-orange-50 px-2 py-1 rounded text-orange-600 font-bold text-[10px]">
+                                    <div className="flex items-center gap-1 bg-orange-50 px-2 py-1 rounded text-orange-600 font-bold text-[11.5px]">
                                         ★ {tailor.rating}
                                     </div>
                                 </div>
                             ))}
                             {topTailorsData.length === 0 && !isLoading && (
-                                <p className="text-center text-[10px] font-bold text-gray-400 py-4 uppercase tracking-widest">No top performers yet</p>
+                                <p className="text-center text-[11.5px] font-bold text-gray-400 py-4 uppercase tracking-widest">No top performers yet</p>
                             )}
                         </div>
                     </div>
@@ -588,17 +588,17 @@ const AdminDashboard = () => {
                         <div className="mt-6 space-y-3 lg:space-y-4">
                             {systemHealthData.length > 0 ? systemHealthData.map((item, idx) => (
                                 <div key={idx} className="flex items-center justify-between p-3 lg:p-4 bg-gray-50 rounded-xl lg:rounded-2xl border border-gray-100/50">
-                                    <span className="text-[10px] lg:text-xs font-bold text-gray-600 flex items-center gap-2">
+                                    <span className="text-[11.5px] lg:text-xs font-bold text-gray-600 flex items-center gap-2">
                                         <CheckCircle2 size={14} className="text-gray-400" />
                                         {item.label}
                                     </span>
                                     <div className="flex items-center gap-2">
                                         <span className={`h-1.5 w-1.5 rounded-full ${item.color} shadow-sm`}></span>
-                                        <span className="text-[9px] lg:text-[10px] font-black uppercase tracking-widest text-gray-400">{item.status}</span>
+                                        <span className="text-[10.5px] lg:text-[11.5px] font-black uppercase tracking-widest text-gray-400">{item.status}</span>
                                     </div>
                                 </div>
                             )) : (
-                                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Loading system health...</p>
+                                <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">Loading system health...</p>
                             )}
                         </div>
                     </div>

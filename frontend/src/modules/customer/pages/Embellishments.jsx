@@ -89,12 +89,12 @@ const Embellishments = () => {
                             {selectedCategory ? (
                                 <>
                                     <h1 className="text-lg font-black text-[#3c1e2f] leading-none">{selectedCategory.name}</h1>
-                                    <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1">Premium Customization</p>
+                                    <p className="text-[10.5px] text-gray-500 font-bold uppercase tracking-widest mt-1">Premium Customization</p>
                                 </>
                             ) : (
                                 <>
                                     <h1 className="text-lg font-black text-[#3c1e2f] leading-none">Select Category</h1>
-                                    <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 opacity-0">Hidden</p>
+                                    <p className="text-[10.5px] text-gray-500 font-bold uppercase tracking-widest mt-1 opacity-0">Hidden</p>
                                 </>
                             )}
                         </div>
@@ -128,8 +128,8 @@ const Embellishments = () => {
                             >
                                 {/* Hero Title */}
                                 <div className="text-center mb-6 mt-2">
-                                    <p className="text-[8px] font-black text-[#CEAA69] uppercase tracking-[0.2em] mb-2">Tailoring Studio</p>
-                                    <h2 className="text-2xl sm:text-[32px] font-black text-[#3c1e2f] leading-[1.1] tracking-tight">Design Your<br />Masterpiece</h2>
+                                    <p className="text-[9.5px] font-black text-[#CEAA69] uppercase tracking-[0.2em] mb-2">Tailoring Studio</p>
+                                    <h2 className="text-2xl sm:text-[34px] font-black text-[#3c1e2f] leading-[1.1] tracking-tight">Design Your<br />Masterpiece</h2>
                                     <div className="w-10 h-[2px] bg-[#CEAA69]/30 mx-auto mt-4 rounded-full"></div>
                                 </div>
 
@@ -152,10 +152,10 @@ const Embellishments = () => {
                                             <div className="absolute inset-0 bg-gradient-to-t from-[#2a1320]/90 via-[#2a1320]/20 to-transparent" />
                                             
                                             <div className="absolute bottom-4 left-4 right-4 flex flex-col justify-end">
-                                                <p className="text-[8px] font-black text-[#CEAA69] uppercase tracking-widest mb-1 shadow-sm line-clamp-1">Embellishments</p>
+                                                <p className="text-[9.5px] font-black text-[#CEAA69] uppercase tracking-widest mb-1 shadow-sm line-clamp-1">Embellishments</p>
                                                 <h3 className="text-sm sm:text-lg font-black text-white tracking-tight leading-none mb-1 line-clamp-2">{category.name}</h3>
                                                 <div className="flex items-center justify-between">
-                                                    <p className="text-[9px] sm:text-[11px] font-bold text-white/70 italic">{category.designs.length}+ Styles</p>
+                                                    <p className="text-[10.5px] sm:text-[12.5px] font-bold text-white/70 italic">{category.designs.length}+ Styles</p>
                                                     <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#CEAA69]/30 flex items-center justify-center text-[#CEAA69] group-hover:bg-[#CEAA69] group-hover:text-[#2a1320] transition-colors">
                                                         <ChevronRight size={12} />
                                                     </div>
@@ -177,7 +177,7 @@ const Embellishments = () => {
                                 {/* Subcategory Header */}
                                 <div className="mb-2 px-1 text-center sm:text-left">
                                     <h2 className="text-xl sm:text-2xl font-black text-[#3c1e2f] tracking-tight mb-2">Curate Your Silhouette</h2>
-                                    <p className="text-[10px] sm:text-xs text-gray-500 leading-relaxed font-medium">Select from our signature atelier {selectedCategory.name.toLowerCase()}. Each design is meticulously measured and drafted to enhance the shape of your garment.</p>
+                                    <p className="text-[11.5px] sm:text-xs text-gray-500 leading-relaxed font-medium">Select from our signature atelier {selectedCategory.name.toLowerCase()}. Each design is meticulously measured and drafted to enhance the shape of your garment.</p>
                                 </div>
 
                                 {/* Design Cards */}
@@ -206,7 +206,7 @@ const Embellishments = () => {
                                                     
                                                     <div className="absolute bottom-4 left-4 right-4">
                                                         <h3 className="text-sm sm:text-base font-black text-white tracking-tight mb-0.5 line-clamp-2">{design.name}</h3>
-                                                        <p className="text-[8px] sm:text-[9px] font-bold text-white/70 tracking-wide line-clamp-1">
+                                                        <p className="text-[9.5px] sm:text-[10.5px] font-bold text-white/70 tracking-wide line-clamp-1">
                                                             {design.description || 'Timeless & Classic'}
                                                         </p>
                                                     </div>
@@ -224,7 +224,7 @@ const Embellishments = () => {
                                                         <span className="text-[#CEAA69] font-serif text-sm sm:text-base leading-none">₹</span>
                                                         <span className="text-sm sm:text-lg font-black text-[#CEAA69] leading-none tracking-tight">{design.price}</span>
                                                     </div>
-                                                    <p className="text-[7px] sm:text-[8px] font-black text-gray-400 uppercase tracking-widest">
+                                                    <p className="text-[8.5px] sm:text-[9.5px] font-black text-gray-400 uppercase tracking-widest">
                                                         {design.price === 0 ? 'Complimentary' : 'Bespoke Finish'}
                                                     </p>
                                                 </div>
@@ -239,7 +239,7 @@ const Embellishments = () => {
                     <div className="bg-white rounded-[2rem] p-10 text-center border border-dashed border-gray-200">
                         <Sparkles className="w-10 h-10 text-gray-200 mx-auto mb-4" />
                         <h3 className="text-sm font-black text-gray-900 uppercase">No Designs Available</h3>
-                        <p className="text-[10px] text-gray-400 mt-2">Come back later for new premium embellishments.</p>
+                        <p className="text-[11.5px] text-gray-400 mt-2">Come back later for new premium embellishments.</p>
                     </div>
                 )}
             </div>

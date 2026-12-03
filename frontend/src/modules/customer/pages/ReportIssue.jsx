@@ -99,7 +99,7 @@ const ReportIssue = () => {
                     </button>
                     <div>
                         <h1 className="text-lg font-black tracking-tight text-gray-900">Report Issue</h1>
-                        <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Order #{orderId.substring(orderId.length - 8).toUpperCase()}</p>
+                        <p className="text-[11.5px] text-gray-500 font-bold uppercase tracking-wider">Order #{orderId.substring(orderId.length - 8).toUpperCase()}</p>
                     </div>
                 </div>
             </div>
@@ -145,7 +145,7 @@ const ReportIssue = () => {
                                     className="aspect-square rounded-2xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center text-gray-400 active:scale-95 transition-transform bg-gray-50 hover:bg-gray-100"
                                 >
                                     {isUploading ? <Loader2 size={24} className="animate-spin mb-1" /> : <Camera size={24} className="mb-1" />}
-                                    <span className="text-[10px] font-bold uppercase tracking-wider">
+                                    <span className="text-[11.5px] font-bold uppercase tracking-wider">
                                         {isUploading ? 'Uploading...' : 'Add Photo'}
                                     </span>
                                 </button>

@@ -281,7 +281,7 @@ const LocationModal = ({ isOpen, onClose }) => {
                                 </div>
 
                                 <div className="pt-4 border-t border-gray-200">
-                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4 px-2">Saved Addresses</h4>
+                                    <h4 className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-4 px-2">Saved Addresses</h4>
                                     
                                     {/* Placeholder for saved addresses */}
                                     <div className="space-y-3">
@@ -292,7 +292,7 @@ const LocationModal = ({ isOpen, onClose }) => {
                                             <div className="flex-1 pr-4">
                                                 <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
                                                     Home
-                                                    {storeAddress === 'Srinagar, Kashmir - 190001' && <span className="bg-[#843D9B]/10 text-[#843D9B] text-[9px] px-1.5 py-0.5 rounded font-black tracking-widest uppercase">Active</span>}
+                                                    {storeAddress === 'Srinagar, Kashmir - 190001' && <span className="bg-[#843D9B]/10 text-[#843D9B] text-[10.5px] px-1.5 py-0.5 rounded font-black tracking-widest uppercase">Active</span>}
                                                 </h3>
                                                 <p className="text-xs text-gray-500 font-medium leading-relaxed mt-1 line-clamp-2">
                                                     {storeAddress || 'Srinagar, Kashmir - 190001'}
@@ -400,7 +400,7 @@ const LocationModal = ({ isOpen, onClose }) => {
                                             <MapPin size={20} className="fill-[#843D9B]/20" />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <h3 className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Selected Location</h3>
+                                            <h3 className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-1">Selected Location</h3>
                                             {isGeocoding ? (
                                                 <div className="h-5 bg-gray-100 rounded animate-pulse w-3/4 mb-1"></div>
                                             ) : (
@@ -444,14 +444,14 @@ const LocationModal = ({ isOpen, onClose }) => {
                                     <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/50 to-transparent flex items-end p-3">
                                         <p className="text-xs font-bold text-gray-900 truncate pr-8">{formattedAddress}</p>
                                     </div>
-                                    <button onClick={() => setView('map')} className="absolute top-2 right-2 px-3 py-1 bg-white text-[9px] font-black text-[#843D9B] uppercase tracking-widest rounded-lg shadow-sm border border-gray-100">
+                                    <button onClick={() => setView('map')} className="absolute top-2 right-2 px-3 py-1 bg-white text-[10.5px] font-black text-[#843D9B] uppercase tracking-widest rounded-lg shadow-sm border border-gray-100">
                                         Change
                                     </button>
                                 </div>
 
                                 <div className="space-y-4">
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">House / Flat / Block No. *</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">House / Flat / Block No. *</label>
                                         <input 
                                             type="text" 
                                             value={addressDetails.flat}
@@ -461,7 +461,7 @@ const LocationModal = ({ isOpen, onClose }) => {
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Apartment / Road / Area</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-1.5">Apartment / Road / Area</label>
                                         <input 
                                             type="text" 
                                             value={addressDetails.area}
@@ -472,7 +472,7 @@ const LocationModal = ({ isOpen, onClose }) => {
                                     </div>
 
                                     <div className="pt-2">
-                                        <label className="block text-[10px] font-black uppercase text-gray-500 tracking-widest mb-2.5">Save As</label>
+                                        <label className="block text-[11.5px] font-black uppercase text-gray-500 tracking-widest mb-2.5">Save As</label>
                                         <div className="flex gap-3">
                                             <button 
                                                 onClick={() => setAddressDetails({...addressDetails, type: 'home'})}

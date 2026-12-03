@@ -71,7 +71,7 @@ const TailorCard = ({ tailor, index, onOpen }) => {
                         alt={name}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-white/95 px-2 py-[3px] text-[10.5px] font-bold text-[#1A1523] shadow-sm">
+                    <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-white/95 px-2 py-[3px] text-[12px] font-bold text-[#1A1523] shadow-sm">
                         {hasReviews ? (
                             <>
                                 <Star size={10} className="fill-[#F5A623] text-[#F5A623]" />
@@ -88,12 +88,12 @@ const TailorCard = ({ tailor, index, onOpen }) => {
 
                 {/* Details */}
                 <div className="flex min-w-0 flex-1 flex-col py-0.5 pr-0.5">
-                    <h3 className="flex min-w-0 items-center gap-1 text-[15px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>
+                    <h3 className="flex min-w-0 items-center gap-1 text-[16.5px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>
                         <span className="truncate">{name}</span>
                         <BadgeCheck size={16} className="shrink-0 fill-[#6A2385] text-white" />
                     </h3>
 
-                    <p className="mt-1 flex min-w-0 items-center gap-1 text-[11.5px] text-gray-500">
+                    <p className="mt-1 flex min-w-0 items-center gap-1 text-[13px] text-gray-500">
                         <MapPin size={11.5} className="shrink-0" />
                         <span className="truncate">{[distance || 'Near you', city].filter(Boolean).join(' · ')}</span>
                         {tailor.isAvailable && (
@@ -104,17 +104,17 @@ const TailorCard = ({ tailor, index, onOpen }) => {
                         )}
                     </p>
 
-                    <p className="mt-1 truncate text-[12px] text-[#4B4453]">{about}</p>
+                    <p className="mt-1 truncate text-[13.5px] text-[#4B4453]">{about}</p>
 
                     <div className="mt-auto flex items-end justify-between gap-2 pt-2">
                         <div className="flex min-w-0 flex-1 flex-wrap gap-1 overflow-hidden" style={{ maxHeight: 44 }}>
                             {tags.map((tag) => (
-                                <span key={tag} className="truncate rounded-full bg-[#F3E9F8] px-2 py-[3px] text-[10.5px] font-semibold text-[#5A1A78]">
+                                <span key={tag} className="truncate rounded-full bg-[#F3E9F8] px-2 py-[3px] text-[12px] font-semibold text-[#5A1A78]">
                                     {titleCase(tag)}
                                 </span>
                             ))}
                         </div>
-                        <span className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5 text-[11.5px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
+                        <span className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5 text-[13px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
                             View Shop <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                         </span>
                     </div>
@@ -244,10 +244,10 @@ const TailorListing = () => {
                             <ArrowLeft size={23} strokeWidth={2.2} />
                         </button>
                         <div className="min-w-0 flex-1">
-                            <h1 className="text-[21px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>
+                            <h1 className="text-[23px] font-bold leading-tight text-[#1A1523]" style={{ fontFamily: SANS }}>
                                 Find Tailors
                             </h1>
-                            <p className="truncate text-[11.5px] text-gray-500">Discover verified tailors &amp; boutiques near you</p>
+                            <p className="truncate text-[13px] text-gray-500">Discover verified tailors &amp; boutiques near you</p>
                         </div>
                         <button
                             type="button"
@@ -287,7 +287,7 @@ const TailorListing = () => {
                             placeholder={listening ? 'Listening…' : 'Search by shop name, specialty, or service…'}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="h-full min-w-0 flex-1 bg-transparent text-[13.5px] text-[#1A1523] placeholder:text-gray-500 focus:outline-none"
+                            className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-[#1A1523] placeholder:text-gray-500 focus:outline-none"
                         />
                         {search && (
                             <button type="button" onClick={() => setSearch('')} aria-label="Clear search" className="text-gray-400">
@@ -319,7 +319,7 @@ const TailorListing = () => {
                                         setFilters({ ...filters, sortBy: chip.value });
                                         e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
                                     }}
-                                    className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-colors ${
+                                    className={`flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors ${
                                         active
                                             ? 'border-transparent bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] text-white'
                                             : 'border-[#E4D6EC] bg-white text-[#2A1F33] hover:border-[#B98FCF]'
@@ -342,7 +342,7 @@ const TailorListing = () => {
 
             <div className="mx-auto max-w-5xl px-4 md:px-6">
                 {/* Count */}
-                <p className="mb-3 mt-2 text-[12.5px] text-gray-500">
+                <p className="mb-3 mt-2 text-[14px] text-gray-500">
                     {showSkeleton ? 'Finding tailors near you…' : (
                         <>
                             <span className="font-semibold text-[#1A1523]">{filteredTailors.length}</span>{' '}
@@ -369,8 +369,8 @@ const TailorListing = () => {
                         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3E9F8] text-[#6A2385]">
                             {searchTerm ? <Search size={24} /> : <Store size={24} />}
                         </span>
-                        <h3 className="mt-3 text-[15px] font-semibold text-[#1A1523]">No tailors found</h3>
-                        <p className="mt-1 max-w-xs text-[12.5px] leading-relaxed text-gray-500">
+                        <h3 className="mt-3 text-[16.5px] font-semibold text-[#1A1523]">No tailors found</h3>
+                        <p className="mt-1 max-w-xs text-[14px] leading-relaxed text-gray-500">
                             {searchTerm
                                 ? `Nothing matches "${search.trim()}". Try "Bridal", "Suits" or "Blouse".`
                                 : 'Try removing a filter or changing your location.'}
@@ -382,7 +382,7 @@ const TailorListing = () => {
                                     setSearch('');
                                     setFilters({ ...filters, rating: '', maxPrice: 10000 });
                                 }}
-                                className="mt-4 rounded-full bg-[#5A1A78] px-5 py-2 text-[12.5px] font-semibold text-white"
+                                className="mt-4 rounded-full bg-[#5A1A78] px-5 py-2 text-[14px] font-semibold text-white"
                             >
                                 Clear search &amp; filters
                             </button>

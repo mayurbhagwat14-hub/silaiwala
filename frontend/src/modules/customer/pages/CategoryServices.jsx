@@ -77,7 +77,7 @@ const CategoryServices = () => {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-white">
                 <Loader2 size={40} className="text-primary animate-spin mb-4" />
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Loading tailors for this service...</p>
+                <p className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Loading tailors for this service...</p>
             </div>
         );
     }
@@ -97,7 +97,7 @@ const CategoryServices = () => {
                         <h1 className="text-base font-black text-gray-900 truncate">
                             {category?.name || 'Service'}
                         </h1>
-                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+                        <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider">
                             Compare {sortedServices.length} tailor{sortedServices.length !== 1 ? 's' : ''}
                         </p>
                     </div>
@@ -105,7 +105,7 @@ const CategoryServices = () => {
                     <div className="relative">
                         <button
                             onClick={() => setShowSortMenu(!showSortMenu)}
-                            className="flex items-center gap-1.5 px-3 py-2 bg-gray-50 rounded-xl text-[10px] font-bold text-gray-600 hover:bg-gray-100 transition-colors border border-gray-100"
+                            className="flex items-center gap-1.5 px-3 py-2 bg-gray-50 rounded-xl text-[11.5px] font-bold text-gray-600 hover:bg-gray-100 transition-colors border border-gray-100"
                         >
                             <Filter size={13} />
                             Sort
@@ -154,16 +154,16 @@ const CategoryServices = () => {
                             </div>
                         )}
                         <div className="flex-1 min-w-0">
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Admin-set price range</p>
+                            <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Admin-set price range</p>
                             <p className="text-lg font-black text-primary">
                                 ₹{category.minPrice} – ₹{category.maxPrice}
                             </p>
                             {category.description && (
-                                <p className="text-[11px] text-gray-500 font-medium line-clamp-1 mt-0.5">{category.description}</p>
+                                <p className="text-[12.5px] text-gray-500 font-medium line-clamp-1 mt-0.5">{category.description}</p>
                             )}
                         </div>
                         {category.deliveryTime && (
-                            <div className="flex items-center gap-1 text-[10px] font-bold text-gray-500 bg-gray-50 px-2.5 py-1.5 rounded-lg shrink-0">
+                            <div className="flex items-center gap-1 text-[11.5px] font-bold text-gray-500 bg-gray-50 px-2.5 py-1.5 rounded-lg shrink-0">
                                 <Clock size={12} />
                                 {category.deliveryTime}
                             </div>
@@ -210,12 +210,12 @@ const CategoryServices = () => {
                                             onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800'; }}
                                         />
                                         {index === 0 && sortBy === 'price_low' && (
-                                            <div className="absolute top-2 left-2 bg-primary text-white text-[8px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
+                                            <div className="absolute top-2 left-2 bg-primary text-white text-[9.5px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
                                                 Best Price
                                             </div>
                                         )}
                                         {index === 0 && sortBy === 'rating' && (
-                                            <div className="absolute top-2 left-2 bg-yellow-500 text-white text-[8px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
+                                            <div className="absolute top-2 left-2 bg-yellow-500 text-white text-[9.5px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
                                                 Top Rated
                                             </div>
                                         )}
@@ -244,12 +244,12 @@ const CategoryServices = () => {
                                                                 className="w-full h-full object-cover"
                                                             />
                                                         ) : (
-                                                            <span className="text-[8px] font-bold text-gray-500">
+                                                            <span className="text-[9.5px] font-bold text-gray-500">
                                                                 {service.tailor.shopName?.[0] || '?'}
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <span className="text-[11px] font-bold text-gray-600 truncate">
+                                                    <span className="text-[12.5px] font-bold text-gray-600 truncate">
                                                         {service.tailor.shopName || 'Tailor Partner'}
                                                     </span>
                                                     <ShieldCheck size={12} className="text-blue-500 shrink-0" />
@@ -257,22 +257,22 @@ const CategoryServices = () => {
                                             )}
 
                                             {service.description && (
-                                                <p className="text-[11px] text-gray-400 line-clamp-1 mt-1">{service.description}</p>
+                                                <p className="text-[12.5px] text-gray-400 line-clamp-1 mt-1">{service.description}</p>
                                             )}
                                         </div>
 
                                         {/* Meta Row */}
                                         <div className="flex items-center gap-3 mt-3 flex-wrap">
-                                            <div className="flex items-center gap-1 text-[10px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded-lg">
+                                            <div className="flex items-center gap-1 text-[11.5px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded-lg">
                                                 <Star size={11} className="fill-yellow-400 text-yellow-400" />
                                                 {service.rating || '4.5'}
                                             </div>
-                                            <div className="flex items-center gap-1 text-[10px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded-lg">
+                                            <div className="flex items-center gap-1 text-[11.5px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded-lg">
                                                 <Clock size={11} />
                                                 {service.deliveryTime || '5-7 days'}
                                             </div>
                                             {service.isPickupAvailable && (
-                                                <div className="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded-lg">
+                                                <div className="text-[11.5px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded-lg">
                                                     Pickup Available
                                                 </div>
                                             )}

@@ -27,7 +27,7 @@ const AddressCard = ({ address, isSelected, onSelect, onEdit }) => {
                     </div>
                     <div>
                         <h4 className="text-sm font-bold text-gray-900">{address.receiverName}</h4>
-                        <span className="text-[10px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">{address.type}</span>
+                        <span className="text-[11.5px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">{address.type}</span>
                     </div>
                 </div>
 

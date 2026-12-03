@@ -297,7 +297,7 @@ const AdminStore = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     {selectedTab === 'Products' && (
                                         <>
                                             <th className="px-6 py-4">Product Info</th>
@@ -348,18 +348,18 @@ const AdminStore = () => {
                                                         </div>
                                                         <div className="flex flex-col min-w-0">
                                                             <span className="text-sm font-bold text-gray-900 truncate max-w-[200px]">{item.name}</span>
-                                                            <span className="text-[10px] text-gray-400 font-medium">#{item._id.slice(-6)}</span>
+                                                            <span className="text-[11.5px] text-gray-400 font-medium">#{item._id.slice(-6)}</span>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <span className="text-[10px] font-black uppercase text-gray-500 bg-gray-50 px-2 py-1 rounded border">{item.category?.name || 'Uncategorized'}</span>
+                                                    <span className="text-[11.5px] font-black uppercase text-gray-500 bg-gray-50 px-2 py-1 rounded border">{item.category?.name || 'Uncategorized'}</span>
                                                 </td>
                                                 <td className="px-6 py-4">
                                                     <span className="text-sm font-black text-primary">₹{item.price}</span>
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(item.stock)}`}>
+                                                    <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(item.stock)}`}>
                                                         {item.stock > 10 ? 'In Stock' : item.stock > 0 ? 'Low Stock' : 'Out of Stock'} ({item.stock})
                                                     </span>
                                                 </td>
@@ -373,7 +373,7 @@ const AdminStore = () => {
                                                 <td className="px-6 py-4 text-xs font-medium text-gray-500 capitalize">{({ product: 'Fabric', fabric: 'Fabric', store_item: 'Readymade', garment: 'Garment' })[item.type] || item.type}</td>
                                                 <td className="px-6 py-4 text-xs font-bold text-gray-700">{item.productCount || 0} Products</td>
                                                 <td className="px-6 py-4">
-                                                    <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase ${item.isActive ? 'bg-green-50 text-green-700 border-green-100' : 'bg-red-50 text-red-700 border-red-100'}`}>
+                                                    <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase ${item.isActive ? 'bg-green-50 text-green-700 border-green-100' : 'bg-red-50 text-red-700 border-red-100'}`}>
                                                         {item.isActive ? 'Active' : 'Inactive'}
                                                     </span>
                                                 </td>
@@ -421,7 +421,7 @@ const AdminStore = () => {
                                                         <div>
                                                             <span className="text-sm font-black text-gray-900 uppercase tracking-wider block">{item.code}</span>
                                                             {item.description && (
-                                                                <span className="text-[10px] text-gray-400 font-medium line-clamp-1 max-w-[180px]">{item.description}</span>
+                                                                <span className="text-[11.5px] text-gray-400 font-medium line-clamp-1 max-w-[180px]">{item.description}</span>
                                                             )}
                                                         </div>
                                                     </div>
@@ -429,7 +429,7 @@ const AdminStore = () => {
                                                 <td className="px-6 py-4 text-sm font-bold text-green-600">
                                                     {item.discountType === 'percentage' ? `${item.discountValue}% Off` : `₹${item.discountValue} Off`}
                                                     {item.discountType === 'percentage' && item.maxDiscountAmount ? (
-                                                        <span className="block text-[10px] text-gray-400 font-medium">Max ₹{item.maxDiscountAmount}</span>
+                                                        <span className="block text-[11.5px] text-gray-400 font-medium">Max ₹{item.maxDiscountAmount}</span>
                                                     ) : null}
                                                 </td>
                                                 <td className="px-6 py-4 text-xs font-bold text-gray-600 capitalize">
@@ -442,10 +442,10 @@ const AdminStore = () => {
                                                         const now = new Date();
                                                         const expired = item.endDate && new Date(item.endDate) < now;
                                                         const exhausted = (item.usedCount || 0) >= (item.usageLimit || 1000);
-                                                        if (!item.isActive) return <span className="text-[10px] font-black uppercase text-red-600 bg-red-50 px-2 py-1 rounded-lg">Inactive</span>;
-                                                        if (expired) return <span className="text-[10px] font-black uppercase text-amber-600 bg-amber-50 px-2 py-1 rounded-lg">Expired</span>;
-                                                        if (exhausted) return <span className="text-[10px] font-black uppercase text-gray-500 bg-gray-100 px-2 py-1 rounded-lg">Limit Reached</span>;
-                                                        return <span className="text-[10px] font-black uppercase text-green-600 bg-green-50 px-2 py-1 rounded-lg">Active</span>;
+                                                        if (!item.isActive) return <span className="text-[11.5px] font-black uppercase text-red-600 bg-red-50 px-2 py-1 rounded-lg">Inactive</span>;
+                                                        if (expired) return <span className="text-[11.5px] font-black uppercase text-amber-600 bg-amber-50 px-2 py-1 rounded-lg">Expired</span>;
+                                                        if (exhausted) return <span className="text-[11.5px] font-black uppercase text-gray-500 bg-gray-100 px-2 py-1 rounded-lg">Limit Reached</span>;
+                                                        return <span className="text-[11.5px] font-black uppercase text-green-600 bg-green-50 px-2 py-1 rounded-lg">Active</span>;
                                                     })()}
                                                 </td>
                                             </>
@@ -516,7 +516,7 @@ const AdminStore = () => {
                                                                 setSelectedTab('Categories'); 
                                                                 setTimeout(() => { resetForm(); setIsAddModalOpen(true); }, 150); 
                                                             }} 
-                                                            className="text-primary hover:text-primary-dark text-[10px] font-black uppercase tracking-widest bg-primary/10 hover:bg-primary/20 transition-colors px-2 py-0.5 rounded-lg"
+                                                            className="text-primary hover:text-primary-dark text-[11.5px] font-black uppercase tracking-widest bg-primary/10 hover:bg-primary/20 transition-colors px-2 py-0.5 rounded-lg"
                                                         >
                                                             + New Category
                                                         </button>

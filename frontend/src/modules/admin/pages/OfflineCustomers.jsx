@@ -296,7 +296,7 @@ const AdminOfflineCustomers = () => {
             <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
                 <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
                     <div className="flex-1">
-                        <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
+                        <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
                             Quick Phone Lookup
                         </label>
                         <div className="relative">
@@ -376,7 +376,7 @@ const AdminOfflineCustomers = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left whitespace-nowrap">
                             <thead>
-                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                                <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                     <th className="px-6 py-4">Customer</th>
                                     <th className="px-6 py-4">Phone</th>
                                     <th className="px-6 py-4">Orders</th>
@@ -401,7 +401,7 @@ const AdminOfflineCustomers = () => {
                                                     <span className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors truncate">
                                                         {customer.name}
                                                     </span>
-                                                    <span className="text-[10px] text-gray-400 font-medium">
+                                                    <span className="text-[11.5px] text-gray-400 font-medium">
                                                         Added {customer.createdAt ? new Date(customer.createdAt).toLocaleDateString() : '—'}
                                                     </span>
                                                 </div>
@@ -419,7 +419,7 @@ const AdminOfflineCustomers = () => {
                                             </span>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${getStatusStyle(customer.isActive)}`}>
+                                            <span className={`px-2 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${getStatusStyle(customer.isActive)}`}>
                                                 {customer.isActive ? 'Active' : 'Inactive'}
                                             </span>
                                         </td>
@@ -477,10 +477,10 @@ const AdminOfflineCustomers = () => {
                                         <h2 className="text-xl font-black tracking-tight text-gray-900 truncate">
                                             {selectedCustomer.name}
                                         </h2>
-                                        <p className="text-[10px] text-primary font-bold mt-1 uppercase tracking-wider">
+                                        <p className="text-[11.5px] text-primary font-bold mt-1 uppercase tracking-wider">
                                             Offline · Walk-in
                                         </p>
-                                        <div className={`mt-2 inline-block px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-bold border ${getStatusStyle(selectedCustomer.isActive)}`}>
+                                        <div className={`mt-2 inline-block px-2 py-0.5 rounded text-[10.5px] uppercase tracking-wider font-bold border ${getStatusStyle(selectedCustomer.isActive)}`}>
                                             {selectedCustomer.isActive ? 'Active' : 'Inactive'}
                                         </div>
                                     </div>
@@ -506,7 +506,7 @@ const AdminOfflineCustomers = () => {
                                                     <ShoppingBag size={20} />
                                                 </div>
                                                 <p className="text-2xl font-black">{detailStats?.orderCount ?? 0}</p>
-                                                <p className="text-[10px] text-white/60 font-bold uppercase tracking-widest mt-1">
+                                                <p className="text-[11.5px] text-white/60 font-bold uppercase tracking-widest mt-1">
                                                     Offline Orders
                                                 </p>
                                             </div>
@@ -517,7 +517,7 @@ const AdminOfflineCustomers = () => {
                                                 <p className="text-2xl font-black text-gray-900">
                                                     ₹{(detailStats?.totalSpent || 0).toLocaleString()}
                                                 </p>
-                                                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">
+                                                <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">
                                                     Total Spent
                                                 </p>
                                             </div>
@@ -531,7 +531,7 @@ const AdminOfflineCustomers = () => {
                                         )}
 
                                         <div className="space-y-3">
-                                            <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                            <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                                 <User size={12} /> Contact
                                             </h3>
                                             <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3">
@@ -555,11 +555,11 @@ const AdminOfflineCustomers = () => {
                                         </div>
 
                                         <div className="space-y-3">
-                                            <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                            <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                                 <FileText size={12} /> Offline Order History
                                             </h3>
                                             {detailOrders.length === 0 ? (
-                                                <div className="bg-gray-50 border border-dashed border-gray-200 p-4 rounded-xl text-[10px] font-bold text-gray-400 text-center uppercase tracking-widest">
+                                                <div className="bg-gray-50 border border-dashed border-gray-200 p-4 rounded-xl text-[11.5px] font-bold text-gray-400 text-center uppercase tracking-widest">
                                                     No offline orders yet
                                                 </div>
                                             ) : (
@@ -574,14 +574,14 @@ const AdminOfflineCustomers = () => {
                                                                     <p className="text-xs font-black text-gray-900 truncate">
                                                                         {order.garmentType}
                                                                     </p>
-                                                                    <p className="text-[10px] text-gray-400 font-medium mt-0.5">
+                                                                    <p className="text-[11.5px] text-gray-400 font-medium mt-0.5">
                                                                         {order.orderId} ·{' '}
                                                                         {order.createdAt
                                                                             ? new Date(order.createdAt).toLocaleDateString()
                                                                             : ''}
                                                                     </p>
                                                                 </div>
-                                                                <span className={`shrink-0 px-2 py-0.5 rounded text-[9px] font-black border uppercase tracking-wider ${offlineStatusStyle(order.status)}`}>
+                                                                <span className={`shrink-0 px-2 py-0.5 rounded text-[10.5px] font-black border uppercase tracking-wider ${offlineStatusStyle(order.status)}`}>
                                                                     {getOfflineStatusLabel(order.status)}
                                                                 </span>
                                                             </div>
@@ -589,7 +589,7 @@ const AdminOfflineCustomers = () => {
                                                                 <span className="text-sm font-black text-primary">
                                                                     ₹{(order.totalAmount || 0).toLocaleString()}
                                                                 </span>
-                                                                <span className="text-[10px] font-bold text-gray-500 capitalize">
+                                                                <span className="text-[11.5px] font-bold text-gray-500 capitalize">
                                                                     {order.paymentStatus}
                                                                     {order.advancePaid > 0
                                                                         ? ` · Adv ₹${order.advancePaid.toLocaleString()}`
@@ -603,11 +603,11 @@ const AdminOfflineCustomers = () => {
                                         </div>
 
                                         <div className="space-y-3">
-                                            <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                            <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                                 <Ruler size={12} /> Saved Measurements
                                             </h3>
                                             {(selectedCustomer.savedMeasurements || []).length === 0 ? (
-                                                <div className="bg-gray-50 border border-dashed border-gray-200 p-4 rounded-xl text-[10px] font-bold text-gray-400 text-center uppercase tracking-widest">
+                                                <div className="bg-gray-50 border border-dashed border-gray-200 p-4 rounded-xl text-[11.5px] font-bold text-gray-400 text-center uppercase tracking-widest">
                                                     No saved measurements yet
                                                 </div>
                                             ) : (
@@ -619,7 +619,7 @@ const AdminOfflineCustomers = () => {
                                                                     <p className="text-xs font-black text-gray-900">
                                                                         {profile.label || profile.garmentType}
                                                                     </p>
-                                                                    <p className="text-[10px] text-gray-400 font-medium">
+                                                                    <p className="text-[11.5px] text-gray-400 font-medium">
                                                                         {profile.garmentType} · {profile.unit || 'inches'}
                                                                     </p>
                                                                 </div>
@@ -628,14 +628,14 @@ const AdminOfflineCustomers = () => {
                                                                 {Object.entries(profile.measurements || {}).map(([key, value]) => (
                                                                     <span
                                                                         key={key}
-                                                                        className="px-2 py-1 rounded-lg bg-white border border-gray-200 text-[10px] font-bold text-gray-600"
+                                                                        className="px-2 py-1 rounded-lg bg-white border border-gray-200 text-[11.5px] font-bold text-gray-600"
                                                                     >
                                                                         {key}: {value}
                                                                     </span>
                                                                 ))}
                                                             </div>
                                                             {profile.notes ? (
-                                                                <p className="mt-2 text-[10px] text-gray-500 font-medium">{profile.notes}</p>
+                                                                <p className="mt-2 text-[11.5px] text-gray-500 font-medium">{profile.notes}</p>
                                                             ) : null}
                                                         </div>
                                                     ))}
@@ -727,7 +727,7 @@ const AdminOfflineCustomers = () => {
 
                             <form onSubmit={handleSave} className="p-6 flex-1 overflow-y-auto space-y-5">
                                 <div>
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
                                         Name *
                                     </label>
                                     <input
@@ -741,7 +741,7 @@ const AdminOfflineCustomers = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
                                         Phone *
                                     </label>
                                     <input
@@ -756,7 +756,7 @@ const AdminOfflineCustomers = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
                                         Address (optional)
                                     </label>
                                     <textarea
@@ -769,7 +769,7 @@ const AdminOfflineCustomers = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">
                                         Notes (optional)
                                     </label>
                                     <textarea
@@ -783,10 +783,10 @@ const AdminOfflineCustomers = () => {
 
                                 <div className="border border-gray-100 rounded-2xl p-4 space-y-4">
                                     <div className="flex items-center justify-between">
-                                        <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
+                                        <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest flex items-center gap-2">
                                             <Ruler size={12} /> Saved Measurements
                                         </h3>
-                                        <span className="text-[10px] font-bold text-primary">
+                                        <span className="text-[11.5px] font-bold text-primary">
                                             {savedMeasurements.length} profile{savedMeasurements.length === 1 ? '' : 's'}
                                         </span>
                                     </div>
@@ -800,14 +800,14 @@ const AdminOfflineCustomers = () => {
                                                             <p className="text-xs font-bold text-gray-900">
                                                                 {profile.label || profile.garmentType}
                                                             </p>
-                                                            <p className="text-[10px] text-gray-400 font-medium">
+                                                            <p className="text-[11.5px] text-gray-400 font-medium">
                                                                 {profile.garmentType} · {profile.unit}
                                                             </p>
                                                         </div>
                                                         <button
                                                             type="button"
                                                             onClick={() => removeMeasurementProfile(index)}
-                                                            className="text-[10px] font-bold text-red-500 hover:text-red-600"
+                                                            className="text-[11.5px] font-bold text-red-500 hover:text-red-600"
                                                         >
                                                             Remove
                                                         </button>

@@ -54,16 +54,16 @@ const Notifications = () => {
                                 </span>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-start justify-between gap-2">
-                                        <p className="text-[13.5px] font-semibold">{n.title}</p>
-                                        <span className="shrink-0 text-[10.5px] text-gray-400">{timeAgo(n.createdAt)}</span>
+                                        <p className="text-[15px] font-semibold">{n.title}</p>
+                                        <span className="shrink-0 text-[12px] text-gray-400">{timeAgo(n.createdAt)}</span>
                                     </div>
-                                    <p className="mt-0.5 text-[12.5px] leading-snug text-gray-600">{n.message}</p>
+                                    <p className="mt-0.5 text-[14px] leading-snug text-gray-600">{n.message}</p>
                                 </div>
                             </Card>
                         ))
                     )}
 
-                    <button type="button" onClick={sendTest} className="mx-auto flex items-center gap-1.5 pt-3 text-[12px] font-semibold text-[#6A2A8C]">
+                    <button type="button" onClick={sendTest} className="mx-auto flex items-center gap-1.5 pt-3 text-[13.5px] font-semibold text-[#6A2A8C]">
                         <BellRing size={14} /> Send a test notification to this device
                     </button>
                 </div>

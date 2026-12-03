@@ -298,14 +298,14 @@ const LiveTracking = () => {
               {nearTarget ? <Flag size={28} /> : <ManeuverIcon size={30} strokeWidth={2.4} />}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[22px] font-bold leading-tight">{nearTarget ? 'Arriving' : fmtDistance(toManeuver)}</p>
-              <p className="line-clamp-2 text-[13.5px] leading-snug text-white/85">
+              <p className="text-[24px] font-bold leading-tight">{nearTarget ? 'Arriving' : fmtDistance(toManeuver)}</p>
+              <p className="line-clamp-2 text-[15px] leading-snug text-white/85">
                 {nearTarget ? target?.name : current ? stripHtml(current.instructions) : 'Calculating route…'}
               </p>
             </div>
           </div>
           {next && !nearTarget && (
-            <div className="flex items-center gap-2 bg-black/25 px-4 py-2 text-[12.5px] text-white/80">
+            <div className="flex items-center gap-2 bg-black/25 px-4 py-2 text-[14px] text-white/80">
               Then <NextIcon size={15} /> <span className="truncate">{stripHtml(next.instructions)}</span>
             </div>
           )}
@@ -316,8 +316,8 @@ const LiveTracking = () => {
             <ArrowLeft size={21} />
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-[17px] font-bold">{targetIsCustomer ? 'Navigate to Customer' : 'Navigate to Tailor'}</h1>
-            {!!shortId && <p className="truncate text-[11.5px] text-gray-500">Order #{shortId} · {isPickup ? 'Pickup' : 'Drop'}</p>}
+            <h1 className="truncate text-[18.5px] font-bold">{targetIsCustomer ? 'Navigate to Customer' : 'Navigate to Tailor'}</h1>
+            {!!shortId && <p className="truncate text-[13px] text-gray-500">Order #{shortId} · {isPickup ? 'Pickup' : 'Drop'}</p>}
           </div>
           <button type="button" onClick={openGoogleMaps} aria-label="Open in Google Maps" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5EEF9] text-[#6A2A8C]">
             <ExternalLink size={16} />
@@ -412,7 +412,7 @@ const LiveTracking = () => {
           <button
             type="button"
             onClick={() => { setFollowing(true); if (rider) mapRef.current?.panTo(rider); }}
-            className="absolute bottom-[200px] left-1/2 z-10 -translate-x-1/2 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#6A2A8C] shadow-lg"
+            className="absolute bottom-[200px] left-1/2 z-10 -translate-x-1/2 rounded-full bg-white px-4 py-2 text-[14.5px] font-semibold text-[#6A2A8C] shadow-lg"
           >
             Re-center
           </button>
@@ -420,7 +420,7 @@ const LiveTracking = () => {
         {!rider && order && (
           <div className="absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-md">
             <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
-            <span className="text-[11px] font-bold text-slate-700">Finding your location…</span>
+            <span className="text-[12.5px] font-bold text-slate-700">Finding your location…</span>
           </div>
         )}
       </div>
@@ -434,8 +434,8 @@ const LiveTracking = () => {
             <>
               <div className="flex items-center gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[22px] font-bold leading-tight text-emerald-600">{fmtDuration(remainingS)}</p>
-                  <p className="text-[12.5px] text-gray-500">{fmtDistance(remainingM)} · Arrive {arrivalClock}</p>
+                  <p className="text-[24px] font-bold leading-tight text-emerald-600">{fmtDuration(remainingS)}</p>
+                  <p className="text-[14px] text-gray-500">{fmtDistance(remainingM)} · Arrive {arrivalClock}</p>
                 </div>
                 {target.phone && (
                   <a href={`tel:${target.phone}`} aria-label="Call" className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white">
@@ -450,7 +450,7 @@ const LiveTracking = () => {
                 type="button"
                 onClick={handleArrived}
                 disabled={arriving}
-                className={`mt-3 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-colors disabled:opacity-60 ${nearTarget ? 'bg-[#6A2A8C] text-white' : 'bg-[#F5EEF9] text-[#6A2A8C]'}`}
+                className={`mt-3 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl text-[16.5px] font-semibold transition-colors disabled:opacity-60 ${nearTarget ? 'bg-[#6A2A8C] text-white' : 'bg-[#F5EEF9] text-[#6A2A8C]'}`}
               >
                 {arriving ? <Loader2 size={18} className="animate-spin" /> : <MapPin size={18} />}
                 {isPickup ? "I've Arrived at Pickup" : "I've Arrived at Drop"}
@@ -462,15 +462,15 @@ const LiveTracking = () => {
                 <div className="flex flex-1 items-center gap-2 rounded-2xl bg-[#F6EEFA] px-3 py-2.5">
                   <Route size={18} className="text-[#6A2A8C]" />
                   <div>
-                    <p className="text-[15px] font-bold leading-tight">{fmtDistance(remainingM)}</p>
-                    <p className="text-[10.5px] text-slate-500">Distance</p>
+                    <p className="text-[16.5px] font-bold leading-tight">{fmtDistance(remainingM)}</p>
+                    <p className="text-[12px] text-slate-500">Distance</p>
                   </div>
                 </div>
                 <div className="flex flex-1 items-center gap-2 rounded-2xl bg-[#F6EEFA] px-3 py-2.5">
                   <Clock size={18} className="text-[#6A2A8C]" />
                   <div>
-                    <p className="text-[15px] font-bold leading-tight">{fmtDuration(remainingS)}</p>
-                    <p className="text-[10.5px] text-slate-500">Est. time</p>
+                    <p className="text-[16.5px] font-bold leading-tight">{fmtDuration(remainingS)}</p>
+                    <p className="text-[12px] text-slate-500">Est. time</p>
                   </div>
                 </div>
               </div>
@@ -480,9 +480,9 @@ const LiveTracking = () => {
                   {targetIsCustomer ? <User size={20} /> : <Store size={20} />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10.5px] font-bold tracking-wider text-[#6A2A8C]">{isPickup ? 'PICKUP FROM' : 'DELIVER TO'}</p>
-                  <p className="truncate text-[15px] font-bold">{target.name}</p>
-                  <p className="line-clamp-1 text-[12px] text-slate-500">{target.address || 'Address not provided'}</p>
+                  <p className="text-[12px] font-bold tracking-wider text-[#6A2A8C]">{isPickup ? 'PICKUP FROM' : 'DELIVER TO'}</p>
+                  <p className="truncate text-[16.5px] font-bold">{target.name}</p>
+                  <p className="line-clamp-1 text-[13.5px] text-slate-500">{target.address || 'Address not provided'}</p>
                 </div>
                 {target.phone && (
                   <a href={`tel:${target.phone}`} aria-label="Call" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
@@ -494,15 +494,15 @@ const LiveTracking = () => {
               <button
                 type="button"
                 onClick={startNavigation}
-                className="mt-4 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[15px] font-semibold text-white shadow-md active:scale-[0.98]"
+                className="mt-4 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[16.5px] font-semibold text-white shadow-md active:scale-[0.98]"
               >
                 <Navigation size={18} fill="currentColor" /> Start Navigation
               </button>
               <div className="mt-2 flex items-center justify-center gap-4">
-                <button type="button" onClick={openGoogleMaps} className="flex items-center gap-1 py-1.5 text-[12.5px] font-semibold text-gray-500">
+                <button type="button" onClick={openGoogleMaps} className="flex items-center gap-1 py-1.5 text-[14px] font-semibold text-gray-500">
                   <ExternalLink size={13} /> Google Maps
                 </button>
-                <button type="button" onClick={() => navigate(`/delivery/orders/${orderId}`)} className="flex items-center gap-1 py-1.5 text-[12.5px] font-semibold text-[#6A2A8C]">
+                <button type="button" onClick={() => navigate(`/delivery/orders/${orderId}`)} className="flex items-center gap-1 py-1.5 text-[14px] font-semibold text-[#6A2A8C]">
                   Order details <ChevronRight size={14} />
                 </button>
               </div>

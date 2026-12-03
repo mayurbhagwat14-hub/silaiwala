@@ -402,11 +402,11 @@ const DeliveryBoyLiveMap = ({
           <div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-wider text-gray-800">
+              <span className="text-[11.5px] font-black uppercase tracking-wider text-gray-800">
                 {trackingType === 'measurement' ? 'Executive Driving Route' : 'Live Delivery Route'}
               </span>
             </div>
-            <p className="text-[11px] font-semibold text-gray-500 leading-tight">
+            <p className="text-[12.5px] font-semibold text-gray-500 leading-tight">
               {isCalculatingRoute
                 ? 'Routing via road...'
                 : routeInfo

@@ -95,7 +95,7 @@ const Withdraw = () => {
                 <button onClick={() => navigate(-1)} className="p-1.5 -ml-2 text-gray-400 hover:text-[#843D9B] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
-                <h1 className="text-[17px] font-black text-[#843D9B] tracking-tight uppercase">Withdrawal</h1>
+                <h1 className="text-[18.5px] font-black text-[#843D9B] tracking-tight uppercase">Withdrawal</h1>
                 <div className="w-10" />
             </div>
 
@@ -117,7 +117,7 @@ const Withdraw = () => {
                         
                         {/* Balance Badge */}
                         <div className="bg-white/10 backdrop-blur-md border border-white/10 px-6 py-2 rounded-xl mb-10 relative z-10">
-                            <p className="text-white/40 font-black uppercase tracking-[0.2em] text-[10px]">
+                            <p className="text-white/40 font-black uppercase tracking-[0.2em] text-[11.5px]">
                                 Available: <span className="text-[#FDE5D2] ml-1">₹{availableBalance.toLocaleString('en-IN')}</span>
                             </p>
                         </div>
@@ -130,11 +130,11 @@ const Withdraw = () => {
                             </div>
                             
                             {numAmount > availableBalance ? (
-                                <div className="bg-rose-500/20 border border-rose-500/20 text-rose-400 px-4 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest mt-4">
+                                <div className="bg-rose-500/20 border border-rose-500/20 text-rose-400 px-4 py-1.5 rounded-lg text-[10.5px] font-black uppercase tracking-widest mt-4">
                                     ⚠ Insufficient Funds
                                 </div>
                             ) : (
-                                <p className="text-white/20 text-[9px] font-black uppercase tracking-[0.3em] mt-4 italic">Specify Payout Amount</p>
+                                <p className="text-white/20 text-[10.5px] font-black uppercase tracking-[0.3em] mt-4 italic">Specify Payout Amount</p>
                             )}
                         </div>
                     </div>
@@ -170,14 +170,14 @@ const Withdraw = () => {
                             <button
                                 onClick={handleWithdrawRequest}
                                 disabled={numAmount === 0 || numAmount > availableBalance || isSubmitting}
-                                className="w-full bg-[#843D9B] text-white py-5 rounded-[2rem] font-black uppercase tracking-widest text-[11px] shadow-2xl shadow-[#843D9B]/30 active:scale-95 transition-all disabled:opacity-20 disabled:grayscale flex items-center justify-center gap-4 hover:bg-[#4E2460]"
+                                className="w-full bg-[#843D9B] text-white py-5 rounded-[2rem] font-black uppercase tracking-widest text-[12.5px] shadow-2xl shadow-[#843D9B]/30 active:scale-95 transition-all disabled:opacity-20 disabled:grayscale flex items-center justify-center gap-4 hover:bg-[#4E2460]"
                             >
                                 {isSubmitting ? <Loader2 size={20} className="animate-spin" /> : <ArrowUpRight size={20} strokeWidth={3} />}
                                 {isSubmitting ? 'Processing Request...' : 'Confirm Withdrawal'}
                             </button>
                             
                             <div className="flex flex-col items-center gap-2">
-                                <p className="text-center text-[9px] font-black text-gray-300 uppercase tracking-widest leading-relaxed">
+                                <p className="text-center text-[10.5px] font-black text-gray-300 uppercase tracking-widest leading-relaxed">
                                     Bank transfer normally takes 60-120 minutes.<br />
                                     Security verification may apply to large amounts.
                                 </p>

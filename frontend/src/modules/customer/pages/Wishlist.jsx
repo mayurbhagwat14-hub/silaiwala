@@ -40,12 +40,12 @@ const WishlistPage = () => {
                     </button>
                     <div>
                         <h1 className="text-sm font-bold text-gray-900">My Wishlist</h1>
-                        <p className="text-[10px] text-gray-500">{items.length} Items saved</p>
+                        <p className="text-[11.5px] text-gray-500">{items.length} Items saved</p>
                     </div>
                 </div>
                 <button
                     onClick={clearWishlist}
-                    className="text-[10px] font-bold text-error uppercase tracking-wider px-3 py-1 hover:bg-indigo-50 rounded-full transition-colors"
+                    className="text-[11.5px] font-bold text-error uppercase tracking-wider px-3 py-1 hover:bg-indigo-50 rounded-full transition-colors"
                 >
                     Clear All
                 </button>

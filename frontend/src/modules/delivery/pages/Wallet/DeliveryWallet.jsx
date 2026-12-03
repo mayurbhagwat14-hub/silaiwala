@@ -28,12 +28,12 @@ const TxnRow = ({ txn }) => {
                 {credit ? <ArrowDownLeft size={17} /> : <ArrowUpRight size={17} />}
             </span>
             <div className="min-w-0 flex-1">
-                <p className="truncate text-[13.5px] font-semibold">
+                <p className="truncate text-[15px] font-semibold">
                     {txn.order?.orderId ? `Order #${txn.order.orderId}` : txn.category === 'withdrawal' ? 'Payout' : txn.description || 'Transaction'}
                 </p>
-                <p className="text-[11.5px] text-gray-500">{formatDate(txn.createdAt)}</p>
+                <p className="text-[13px] text-gray-500">{formatDate(txn.createdAt)}</p>
             </div>
-            <p className={`text-[14px] font-bold ${credit ? 'text-emerald-600' : ''}`}>{credit ? '+' : '−'}{money(txn.amount)}</p>
+            <p className={`text-[15.5px] font-bold ${credit ? 'text-emerald-600' : ''}`}>{credit ? '+' : '−'}{money(txn.amount)}</p>
         </div>
     );
 };
@@ -41,8 +41,8 @@ const TxnRow = ({ txn }) => {
 const Row = ({ icon: Icon, label, value, onClick }) => (
     <button type="button" onClick={onClick} className="flex w-full items-center gap-3 py-3.5 text-left">
         <Icon size={18} className="shrink-0 text-[#6A2A8C]" />
-        <span className="flex-1 text-[13.5px]">{label}</span>
-        {value !== undefined && <span className="text-[14px] font-bold">{value}</span>}
+        <span className="flex-1 text-[15px]">{label}</span>
+        {value !== undefined && <span className="text-[15.5px] font-bold">{value}</span>}
         <ChevronRight size={17} className="shrink-0 text-gray-400" />
     </button>
 );
@@ -202,13 +202,13 @@ const DeliveryWallet = () => {
                         <div className="flex items-center gap-3">
                             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15"><Wallet size={22} /></span>
                             <div>
-                                <p className="text-[12.5px] text-white/80">Available Balance</p>
-                                <p className="text-[28px] font-bold leading-none tracking-tight">{money(balance)}</p>
+                                <p className="text-[14px] text-white/80">Available Balance</p>
+                                <p className="text-[30px] font-bold leading-none tracking-tight">{money(balance)}</p>
                             </div>
                         </div>
                         <div className="mt-4 grid grid-cols-2 gap-2">
-                            <button type="button" onClick={openWithdraw} className="rounded-xl bg-white py-2.5 text-[13.5px] font-semibold text-[#6A2A8C] active:scale-[0.98]">Withdraw</button>
-                            <button type="button" onClick={() => setSheet('bank')} className="rounded-xl bg-white/15 py-2.5 text-[13.5px] font-semibold text-white ring-1 ring-white/30 active:scale-[0.98]">
+                            <button type="button" onClick={openWithdraw} className="rounded-xl bg-white py-2.5 text-[15px] font-semibold text-[#6A2A8C] active:scale-[0.98]">Withdraw</button>
+                            <button type="button" onClick={() => setSheet('bank')} className="rounded-xl bg-white/15 py-2.5 text-[15px] font-semibold text-white ring-1 ring-white/30 active:scale-[0.98]">
                                 {bankSaved ? 'Edit Bank' : 'Add Bank'}
                             </button>
                         </div>
@@ -229,24 +229,24 @@ const DeliveryWallet = () => {
                     {/* COD cash */}
                     <Card className="p-4">
                         <div className="flex items-center justify-between">
-                            <p className="flex items-center gap-2 text-[14px] font-bold"><Coins size={18} className="text-[#6A2A8C]" /> Cash Collected (COD)</p>
+                            <p className="flex items-center gap-2 text-[15.5px] font-bold"><Coins size={18} className="text-[#6A2A8C]" /> Cash Collected (COD)</p>
                             {wallet.cashBlocked && <Pill tone="red"><AlertCircle size={12} /> Limit reached</Pill>}
                         </div>
                         {wallet.cashBlocked && (
-                            <p className="mt-2 rounded-xl bg-rose-50 px-3 py-2.5 text-[12px] text-rose-700">
+                            <p className="mt-2 rounded-xl bg-rose-50 px-3 py-2.5 text-[13.5px] text-rose-700">
                                 You've reached your cash limit. Deposit the collected cash to keep receiving tasks.
                             </p>
                         )}
                         <div className="mt-3 flex items-end justify-between rounded-xl bg-[#F6F2F9] px-3.5 py-3">
                             <div>
-                                <p className="text-[11.5px] text-gray-500">To deposit</p>
-                                <p className="text-[22px] font-bold">{money(wallet.codWalletBalance)}</p>
+                                <p className="text-[13px] text-gray-500">To deposit</p>
+                                <p className="text-[24px] font-bold">{money(wallet.codWalletBalance)}</p>
                             </div>
                             <button
                                 type="button"
                                 disabled={!wallet.codWalletBalance}
                                 onClick={() => setSheet('deposit')}
-                                className="rounded-xl bg-[#6A2A8C] px-4 py-2.5 text-[13px] font-semibold text-white disabled:opacity-40"
+                                className="rounded-xl bg-[#6A2A8C] px-4 py-2.5 text-[14.5px] font-semibold text-white disabled:opacity-40"
                             >
                                 Deposit Cash
                             </button>
@@ -254,7 +254,7 @@ const DeliveryWallet = () => {
                         {deposits.length > 0 && (
                             <div className="mt-3 divide-y divide-[#F3ECF7]">
                                 {deposits.slice(0, 3).map((d) => (
-                                    <div key={d._id || d.createdAt} className="flex items-center justify-between py-2.5 text-[13px]">
+                                    <div key={d._id || d.createdAt} className="flex items-center justify-between py-2.5 text-[14.5px]">
                                         <span>{money(d.amount)} <span className="text-gray-400">· {formatDate(d.createdAt)}</span></span>
                                         <Pill tone={d.status === 'approved' ? 'green' : d.status === 'rejected' ? 'red' : 'amber'}>{d.status}</Pill>
                                     </div>
@@ -276,9 +276,9 @@ const DeliveryWallet = () => {
             >
                 <div className="space-y-5">
                     <div className="rounded-3xl bg-[#F6F2F9] px-4 pb-4 pt-5 text-center">
-                        <p className="text-[12px] font-semibold text-[#8A7B97]">Enter amount</p>
+                        <p className="text-[13.5px] font-semibold text-[#8A7B97]">Enter amount</p>
                         <div className="mt-1 flex items-center justify-center gap-1">
-                            <span className="text-[30px] font-bold text-[#A79BB2]">₹</span>
+                            <span className="text-[32px] font-bold text-[#A79BB2]">₹</span>
                             <input
                                 type="number"
                                 inputMode="decimal"
@@ -287,22 +287,22 @@ const DeliveryWallet = () => {
                                 placeholder="0"
                                 aria-label="Withdrawal amount"
                                 style={{ width: `${Math.max(String(amount || '0').length, 1) + 1}ch` }}
-                                className="min-w-[2ch] max-w-[9ch] bg-transparent text-center text-[36px] font-bold outline-none placeholder:text-[#CFC4D8] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                                className="min-w-[2ch] max-w-[9ch] bg-transparent text-center text-[38px] font-bold outline-none placeholder:text-[#CFC4D8] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
                             />
                         </div>
                         <div className="mt-3 flex justify-center gap-2">
                             {[500, 1000].filter((v) => v <= balance).map((v) => (
-                                <button key={v} type="button" onClick={() => setAmount(String(v))} className={`rounded-full px-3 py-1.5 text-[12px] font-semibold ${Number(amount) === v ? 'bg-[#6A2A8C] text-white' : 'bg-white ring-1 ring-[#E6DAEE]'}`}>{money(v)}</button>
+                                <button key={v} type="button" onClick={() => setAmount(String(v))} className={`rounded-full px-3 py-1.5 text-[13.5px] font-semibold ${Number(amount) === v ? 'bg-[#6A2A8C] text-white' : 'bg-white ring-1 ring-[#E6DAEE]'}`}>{money(v)}</button>
                             ))}
-                            <button type="button" onClick={() => setAmount(String(balance))} className="rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#6A2A8C] ring-1 ring-[#E6DAEE]">Max</button>
+                            <button type="button" onClick={() => setAmount(String(balance))} className="rounded-full bg-white px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#E6DAEE]">Max</button>
                         </div>
-                        <p className="mt-2.5 text-[11px] text-[#A79BB2]">Minimum withdrawal ₹50</p>
+                        <p className="mt-2.5 text-[12.5px] text-[#A79BB2]">Minimum withdrawal ₹50</p>
                     </div>
                     <div>
-                        <span className="mb-2 block text-[13px] font-semibold">Send to</span>
+                        <span className="mb-2 block text-[14.5px] font-semibold">Send to</span>
                         <div className="grid grid-cols-3 gap-2">
                             {[{ id: 'upi', label: 'UPI ID', icon: Smartphone }, { id: 'bank_transfer', label: 'Bank A/C', icon: Building2 }, { id: 'qr_code', label: 'QR Image', icon: QrCode }].map((m) => (
-                                <button key={m.id} type="button" onClick={() => setMethod(m.id)} className={`flex flex-col items-center gap-1.5 rounded-2xl py-3.5 text-[12px] font-semibold ${method === m.id ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#6F6279]'}`}>
+                                <button key={m.id} type="button" onClick={() => setMethod(m.id)} className={`flex flex-col items-center gap-1.5 rounded-2xl py-3.5 text-[13.5px] font-semibold ${method === m.id ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#6F6279]'}`}>
                                     <m.icon size={19} /> {m.label}
                                 </button>
                             ))}
@@ -323,7 +323,7 @@ const DeliveryWallet = () => {
                         <label className="relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-[#D9C4E6] bg-[#F6F2F9] py-7">
                             <input type="file" accept="image/*" onChange={(e) => setQrFile(e.target.files?.[0] || null)} className="absolute inset-0 opacity-0" />
                             {qrFile ? <img src={URL.createObjectURL(qrFile)} alt="QR preview" className="h-32 w-32 rounded-lg object-cover" /> : (
-                                <><UploadCloud size={26} className="text-[#6A2A8C]" /><span className="text-[12px] font-semibold text-gray-500">Tap to upload QR image</span></>
+                                <><UploadCloud size={26} className="text-[#6A2A8C]" /><span className="text-[13.5px] font-semibold text-gray-500">Tap to upload QR image</span></>
                             )}
                         </label>
                     )}
@@ -343,7 +343,7 @@ const DeliveryWallet = () => {
                     <Field label="Amount (₹)" hint="Pay online with UPI / card — it clears your cash dues instantly">
                         <div className="flex gap-2">
                             <input type="number" inputMode="decimal" value={depositAmount} onChange={(e) => setDepositAmount(e.target.value)} placeholder="0" className={inputClass} />
-                            <button type="button" onClick={() => setDepositAmount(String(wallet.codWalletBalance || 0))} className="shrink-0 rounded-2xl bg-[#F6F2F9] px-4 text-[13px] font-semibold text-[#6A2A8C]">Full</button>
+                            <button type="button" onClick={() => setDepositAmount(String(wallet.codWalletBalance || 0))} className="shrink-0 rounded-2xl bg-[#F6F2F9] px-4 text-[14.5px] font-semibold text-[#6A2A8C]">Full</button>
                         </div>
                     </Field>
                     <Field label="Remarks" optional>
@@ -371,8 +371,8 @@ const DeliveryWallet = () => {
                             const meta = payoutMeta(t.withdrawalRequest?.status);
                             return (
                                 <div key={t._id} className="flex items-center gap-4 py-3">
-                                    <span className="w-20 text-[14px] font-bold">{money(t.amount)}</span>
-                                    <span className="flex-1 text-[12.5px] text-gray-500">{formatDate(t.createdAt)}</span>
+                                    <span className="w-20 text-[15.5px] font-bold">{money(t.amount)}</span>
+                                    <span className="flex-1 text-[14px] text-gray-500">{formatDate(t.createdAt)}</span>
                                     <Pill tone={meta.tone}>{meta.label}</Pill>
                                 </div>
                             );

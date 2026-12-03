@@ -11,7 +11,7 @@ const GOOGLE_MAPS_LIBRARIES = ['places', 'geometry', 'drawing'];
 
 const InputField = ({ label, name, placeholder, type = "text", required, form, errors, setForm, setErrors, maxLength, prefix }) => (
     <div className="mb-3">
-        <label className="text-[10px] uppercase font-bold text-gray-400 mb-1 block">{label} {required && "*"}</label>
+        <label className="text-[11.5px] uppercase font-bold text-gray-400 mb-1 block">{label} {required && "*"}</label>
         <div className="relative flex items-center">
             {prefix && (
                 <span className="absolute left-3 text-xs font-bold text-gray-800">
@@ -36,7 +36,7 @@ const InputField = ({ label, name, placeholder, type = "text", required, form, e
                 }`}
             />
         </div>
-        {errors[name] && <span className="text-[9px] text-error font-medium ml-1">{errors[name]}</span>}
+        {errors[name] && <span className="text-[10.5px] text-error font-medium ml-1">{errors[name]}</span>}
     </div>
 );
 
@@ -202,7 +202,7 @@ const AddressForm = ({ onCancel, onSuccess, initialData = null }) => {
                     type="button"
                     onClick={handleAutoLocation}
                     disabled={isLocating}
-                    className="flex items-center justify-center gap-2 px-4 py-3 bg-indigo-50 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-indigo-100 transition-all active:scale-[0.98] disabled:opacity-50"
+                    className="flex items-center justify-center gap-2 px-4 py-3 bg-indigo-50 border border-primary/20 text-primary text-[11.5px] font-black uppercase tracking-widest rounded-xl hover:bg-indigo-100 transition-all active:scale-[0.98] disabled:opacity-50"
                 >
                     {isLocating ? (
                         <div className="w-3.5 h-3.5 border-2 border-primary border-t-transparent animate-spin rounded-full" />
@@ -249,7 +249,7 @@ const AddressForm = ({ onCancel, onSuccess, initialData = null }) => {
                 {/* Show coordinates badge if location is set */}
                 {form.location?.coordinates?.[0] && form.location?.coordinates?.[1] && (
                     <div className="mb-3 flex items-center gap-2">
-                        <span className="text-[9px] font-mono text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100 flex items-center gap-1.5">
+                        <span className="text-[10.5px] font-mono text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100 flex items-center gap-1.5">
                             <MapPin size={10} className="text-emerald-500" />
                             GPS: {Number(form.location.coordinates[1]).toFixed(5)}, {Number(form.location.coordinates[0]).toFixed(5)}
                         </span>
@@ -260,7 +260,7 @@ const AddressForm = ({ onCancel, onSuccess, initialData = null }) => {
 
                 {/* Type Selection */}
                 <div className="mb-6">
-                    <label className="text-[10px] uppercase font-bold text-gray-400 mb-1.5 block">Address Type</label>
+                    <label className="text-[11.5px] uppercase font-bold text-gray-400 mb-1.5 block">Address Type</label>
                     <div className="flex gap-2">
                         {['Home', 'Work', 'Other'].map((type) => (
                             <button

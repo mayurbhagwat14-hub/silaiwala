@@ -112,7 +112,7 @@ const AdminIssueDetails = () => {
                     <h1 className="text-sm font-black text-gray-900 uppercase tracking-tight truncate">
                         {issue?.issueId ? `${issue.issueId} - ` : ''}{issue?.customer?.name || 'Customer'}
                     </h1>
-                    <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">
+                    <p className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider">
                         Status: <span className="text-primary">{issue?.status?.replace(/_/g, ' ') || 'Unknown'}</span>
                     </p>
                 </div>
@@ -122,7 +122,7 @@ const AdminIssueDetails = () => {
                 <div className="bg-white rounded-3xl border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-5">
                     {issue.status !== 'resolved' && issue.status !== 'closed' && (
                         <div className="flex gap-2 mb-5">
-                            <button onClick={handleForceResolve} className="w-full bg-green-100 text-green-700 py-3.5 rounded-2xl text-[11px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 active:scale-95 transition-transform border border-green-200">
+                            <button onClick={handleForceResolve} className="w-full bg-green-100 text-green-700 py-3.5 rounded-2xl text-[12.5px] font-black uppercase tracking-wide flex items-center justify-center gap-1.5 active:scale-95 transition-transform border border-green-200">
                                 <CheckCircle size={16} /> Force Resolve Issue
                             </button>
                         </div>
@@ -141,7 +141,7 @@ const AdminIssueDetails = () => {
 
                 <div className="flex items-center gap-3 py-2 opacity-50">
                     <div className="h-px bg-gray-200 flex-1"></div>
-                    <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Conversation</span>
+                    <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-widest">Conversation</span>
                     <div className="h-px bg-gray-200 flex-1"></div>
                 </div>
 
@@ -159,8 +159,8 @@ const AdminIssueDetails = () => {
                                     {msg.imageUrl && (
                                         <img src={msg.imageUrl} alt="attachment" className="w-full h-auto rounded-xl mb-3" />
                                     )}
-                                    {msg.message && <p className="text-[13px] font-medium leading-relaxed">{msg.message}</p>}
-                                    <p className={`text-[9px] font-bold mt-2 tracking-wider uppercase ${isAdmin ? 'text-white/70' : 'text-gray-400'}`}>
+                                    {msg.message && <p className="text-[14.5px] font-medium leading-relaxed">{msg.message}</p>}
+                                    <p className={`text-[10.5px] font-bold mt-2 tracking-wider uppercase ${isAdmin ? 'text-white/70' : 'text-gray-400'}`}>
                                         {!isAdmin && <span className="mr-1 opacity-75">{msg.sender?.name || msg.senderRole} • </span>}
                                         {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                     </p>

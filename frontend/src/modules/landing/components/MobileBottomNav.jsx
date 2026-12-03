@@ -72,7 +72,7 @@ const MobileBottomNav = () => {
                 <Icon size={20} strokeWidth={isActive ? 2.3 : 1.8} />
               </span>
               <span
-                className={`max-w-full truncate px-0.5 text-[10px] transition-colors duration-300 ${
+                className={`max-w-full truncate px-0.5 text-[11.5px] transition-colors duration-300 ${
                   isActive ? 'font-bold text-[#843D9B]' : 'font-medium text-[#8E8699]'
                 }`}
               >

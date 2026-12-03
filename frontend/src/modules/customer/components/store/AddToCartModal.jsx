@@ -248,8 +248,8 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                 badge={
                                     <div className="bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
                                     <Star size={11} className="fill-amber-400 text-amber-400" />
-                                    <span className="text-[11px] font-black text-gray-900">{rating.toFixed(1)}</span>
-                                    <span className="text-[9px] font-semibold text-gray-400">
+                                    <span className="text-[12.5px] font-black text-gray-900">{rating.toFixed(1)}</span>
+                                    <span className="text-[10.5px] font-semibold text-gray-400">
                                         · {reviewCount}
                                     </span>
                                 </div>
@@ -262,17 +262,17 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                 <div className="bg-white rounded-2xl border border-gray-100/80 shadow-sm p-4">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">
+                                            <p className="text-[10.5px] font-black uppercase tracking-[0.2em] text-primary">
                                                 {brandLabel}
                                             </p>
                                             <h1 className="mt-1 text-xl font-black text-gray-900 tracking-tight leading-snug">
                                                 {productTitle}
                                             </h1>
                                             <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/5 border border-primary/10 px-2.5 py-1">
-                                                <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                                                <span className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider">
                                                     Store
                                                 </span>
-                                                <span className="text-[10px] font-black text-primary uppercase tracking-wide truncate max-w-[160px]">
+                                                <span className="text-[11.5px] font-black text-primary uppercase tracking-wide truncate max-w-[160px]">
                                                     {storeName}
                                                 </span>
                                             </div>
@@ -283,7 +283,7 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                         <div className="flex items-end justify-between gap-3">
                                             <div>
                                                 <div className="flex items-baseline gap-2 flex-wrap">
-                                                    <span className="text-[26px] font-black text-gray-900 tracking-tight leading-none">
+                                                    <span className="text-[28px] font-black text-gray-900 tracking-tight leading-none">
                                                         ₹{price.toLocaleString('en-IN')}
                                                     </span>
                                                     {originalPrice > price && (
@@ -291,13 +291,13 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                                             <span className="text-sm text-gray-400 line-through font-semibold">
                                                                 ₹{originalPrice.toLocaleString('en-IN')}
                                                             </span>
-                                                            <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
+                                                            <span className="text-[11.5px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
                                                                 {discount}% OFF
                                                             </span>
                                                         </>
                                                     )}
                                                 </div>
-                                                <p className="mt-2 text-[10px] font-semibold text-gray-500 leading-relaxed">
+                                                <p className="mt-2 text-[11.5px] font-semibold text-gray-500 leading-relaxed">
                                                     Fabric ₹{price.toLocaleString('en-IN')}
                                                     <span className="text-gray-300 mx-1">·</span>
                                                     Stitch ₹{estStitching.toLocaleString('en-IN')}
@@ -316,7 +316,7 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                     <div className="bg-white rounded-2xl border border-gray-100/80 shadow-sm p-4 space-y-4">
                                         {colors.length > 0 && (
                                             <div>
-                                                <p className="text-[10px] font-black text-gray-900 uppercase tracking-wider mb-2">
+                                                <p className="text-[11.5px] font-black text-gray-900 uppercase tracking-wider mb-2">
                                                     Color
                                                     {selectedColor && (
                                                         <span className="text-gray-400 font-semibold normal-case tracking-normal">
@@ -332,7 +332,7 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                                             type="button"
                                                             onClick={() => setSelectedColor(color)}
                                                             className={cn(
-                                                                'px-3.5 py-2 rounded-xl border text-[11px] font-bold capitalize transition-all',
+                                                                'px-3.5 py-2 rounded-xl border text-[12.5px] font-bold capitalize transition-all',
                                                                 selectedColor === color
                                                                     ? 'border-primary bg-primary/5 text-primary'
                                                                     : 'border-gray-200 text-gray-600 bg-gray-50'
@@ -346,7 +346,7 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                         )}
                                         {sizes.length > 0 && (
                                             <div>
-                                                <p className="text-[10px] font-black text-gray-900 uppercase tracking-wider mb-2">
+                                                <p className="text-[11.5px] font-black text-gray-900 uppercase tracking-wider mb-2">
                                                     Size
                                                 </p>
                                                 <div className="flex flex-wrap gap-2">
@@ -384,10 +384,10 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                                     <Shirt size={15} />
                                                 </div>
                                                 <div>
-                                                    <p className="text-[12px] font-black text-gray-900">
+                                                    <p className="text-[13.5px] font-black text-gray-900">
                                                         Product Specifications
                                                     </p>
-                                                    <p className="text-[10px] text-gray-400 font-medium">
+                                                    <p className="text-[11.5px] text-gray-400 font-medium">
                                                         Fabric, fit & care details
                                                     </p>
                                                 </div>
@@ -421,11 +421,11 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                                                     >
                                                                         <div className="flex items-center gap-1 text-primary mb-0.5">
                                                                             <Icon size={11} />
-                                                                            <span className="text-[8px] font-black uppercase tracking-wider text-gray-400">
+                                                                            <span className="text-[9.5px] font-black uppercase tracking-wider text-gray-400">
                                                                                 {spec.label}
                                                                             </span>
                                                                         </div>
-                                                                        <p className="text-[12px] font-bold text-gray-900 leading-snug">
+                                                                        <p className="text-[13.5px] font-bold text-gray-900 leading-snug">
                                                                             {spec.value}
                                                                         </p>
                                                                     </div>
@@ -433,7 +433,7 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                                             })}
                                                         </div>
                                                         {product.description && (
-                                                            <p className="mt-3 text-[12px] text-gray-500 leading-relaxed font-medium">
+                                                            <p className="mt-3 text-[13.5px] text-gray-500 leading-relaxed font-medium">
                                                                 {product.description}
                                                             </p>
                                                         )}
@@ -458,10 +458,10 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                             <div className="mx-auto w-8 h-8 rounded-full bg-primary/8 text-primary flex items-center justify-center mb-1.5">
                                                 <item.icon size={14} strokeWidth={2} />
                                             </div>
-                                            <p className="text-[9px] font-black text-gray-900 leading-tight">
+                                            <p className="text-[10.5px] font-black text-gray-900 leading-tight">
                                                 {item.title}
                                             </p>
-                                            <p className="text-[8px] text-gray-400 font-medium mt-0.5">
+                                            <p className="text-[9.5px] text-gray-400 font-medium mt-0.5">
                                                 {item.sub}
                                             </p>
                                         </div>
@@ -477,7 +477,7 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                     type="button"
                                     onClick={handleAddToCart}
                                     disabled={isAdding}
-                                    className="flex-1 h-[48px] rounded-2xl border-2 border-primary text-primary bg-white font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-50"
+                                    className="flex-1 h-[48px] rounded-2xl border-2 border-primary text-primary bg-white font-black text-[12.5px] uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-50"
                                 >
                                     <ShoppingBag size={15} />
                                     Add to Cart
@@ -486,13 +486,13 @@ const AddToCartModal = ({ isOpen, onClose, product }) => {
                                     type="button"
                                     onClick={handleBuyNow}
                                     disabled={isAdding}
-                                    className="flex-[1.15] h-[48px] rounded-2xl bg-primary text-white font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/30 active:scale-[0.98] transition disabled:opacity-50"
+                                    className="flex-[1.15] h-[48px] rounded-2xl bg-primary text-white font-black text-[12.5px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/30 active:scale-[0.98] transition disabled:opacity-50"
                                 >
                                     <Zap size={15} fill="currentColor" />
                                     Buy · ₹{price.toLocaleString('en-IN')}
                                 </button>
                             </div>
-                            <div className="mt-2 mb-1.5 flex items-center justify-center gap-3.5 text-[8px] font-bold text-gray-400 uppercase tracking-wider">
+                            <div className="mt-2 mb-1.5 flex items-center justify-center gap-3.5 text-[9.5px] font-bold text-gray-400 uppercase tracking-wider">
                                 <span className="flex items-center gap-1">
                                     <ShieldCheck size={10} className="text-primary" /> Secure
                                 </span>

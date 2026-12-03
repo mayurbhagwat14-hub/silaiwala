@@ -21,10 +21,10 @@ const MenuOption = ({ icon: Icon, label, subLabel, to, onClick, isDanger, color,
                 <div className={`w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center mb-2 group-hover:bg-[#843D9B]/5 transition-colors ${getIconColor()}`}>
                     <Icon size={20} strokeWidth={2} />
                 </div>
-                <h4 className="text-[10px] md:text-[11px] font-bold text-gray-900 tracking-tight leading-none text-center whitespace-nowrap">
+                <h4 className="text-[11.5px] md:text-[12.5px] font-bold text-gray-900 tracking-tight leading-none text-center whitespace-nowrap">
                     {label}
                 </h4>
-                {subLabel && <p className="text-[9px] text-gray-500 mt-1 whitespace-nowrap text-center">{subLabel}</p>}
+                {subLabel && <p className="text-[10.5px] text-gray-500 mt-1 whitespace-nowrap text-center">{subLabel}</p>}
                 {extra && <div className="mt-2">{extra}</div>}
             </Component>
         );
@@ -42,8 +42,8 @@ const MenuOption = ({ icon: Icon, label, subLabel, to, onClick, isDanger, color,
                     <Icon size={20} strokeWidth={2} />
                 </div>
                 <div className="text-left py-0.5">
-                    <h4 className={`text-[13px] font-bold tracking-tight leading-none mb-1 ${isDanger ? 'text-red-600' : 'text-gray-900 group-hover:text-[#843D9B] transition-colors'}`}>{label}</h4>
-                    {subLabel && <p className="text-[10px] font-medium text-gray-500 leading-none">{subLabel}</p>}
+                    <h4 className={`text-[14.5px] font-bold tracking-tight leading-none mb-1 ${isDanger ? 'text-red-600' : 'text-gray-900 group-hover:text-[#843D9B] transition-colors'}`}>{label}</h4>
+                    {subLabel && <p className="text-[11.5px] font-medium text-gray-500 leading-none">{subLabel}</p>}
                 </div>
             </div>
 

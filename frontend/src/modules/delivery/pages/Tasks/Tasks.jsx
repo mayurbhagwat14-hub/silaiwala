@@ -12,10 +12,10 @@ import { shortOrderId, area, dayTime, taskKind, money, earningOf } from '../../u
 import { PageHeader, Card, Loading, EmptyState } from '../../components/ui';
 
 const KindPill = ({ kind, done }) => {
-    if (done) return <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-600">Delivered</span>;
+    if (done) return <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[12.5px] font-semibold text-emerald-600">Delivered</span>;
     return kind === 'deliver'
-        ? <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-600">Deliver</span>
-        : <span className="rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[11px] font-semibold text-[#6A2A8C]">Pickup</span>;
+        ? <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[12.5px] font-semibold text-emerald-600">Deliver</span>
+        : <span className="rounded-full bg-[#EEE2F6] px-2.5 py-1 text-[12.5px] font-semibold text-[#6A2A8C]">Pickup</span>;
 };
 
 const TaskCard = ({ task, mode, onOpen, onAccept, onReject, busy }) => {
@@ -34,12 +34,12 @@ const TaskCard = ({ task, mode, onOpen, onAccept, onReject, busy }) => {
                 </span>
                 <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                        <p className="text-[13.5px] font-bold text-[#6A2A8C]">#{shortOrderId(task)}</p>
+                        <p className="text-[15px] font-bold text-[#6A2A8C]">#{shortOrderId(task)}</p>
                         <KindPill kind={kind} done={done} />
                     </div>
-                    <p className="mt-0.5 truncate text-[14px] font-semibold">{stop?.name || '—'}</p>
-                    <p className="truncate text-[12px] text-gray-500">{area(stop?.address)}</p>
-                    <div className="mt-1.5 flex items-center justify-between text-[11.5px] text-gray-500">
+                    <p className="mt-0.5 truncate text-[15.5px] font-semibold">{stop?.name || '—'}</p>
+                    <p className="truncate text-[13.5px] text-gray-500">{area(stop?.address)}</p>
+                    <div className="mt-1.5 flex items-center justify-between text-[13px] text-gray-500">
                         <span className="flex items-center gap-1"><Clock size={12} /> {dayTime(task.updatedAt || task.createdAt)}</span>
                         {isRequest ? (
                             <span className="font-semibold text-emerald-600">Earn {money(earningOf(task))}</span>
@@ -57,7 +57,7 @@ const TaskCard = ({ task, mode, onOpen, onAccept, onReject, busy }) => {
                             type="button"
                             disabled={busy}
                             onClick={onReject}
-                            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-gray-200 py-2.5 text-[13px] font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-gray-200 py-2.5 text-[14.5px] font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
                         >
                             <X size={15} /> Reject
                         </button>
@@ -66,7 +66,7 @@ const TaskCard = ({ task, mode, onOpen, onAccept, onReject, busy }) => {
                         type="button"
                         disabled={busy}
                         onClick={onAccept}
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] py-2.5 text-[13px] font-semibold text-white hover:bg-[#55206F] disabled:opacity-50"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] py-2.5 text-[14.5px] font-semibold text-white hover:bg-[#55206F] disabled:opacity-50"
                     >
                         <Check size={15} strokeWidth={2.6} /> Accept
                     </button>
@@ -196,7 +196,7 @@ const Tasks = () => {
                                 key={t.id}
                                 type="button"
                                 onClick={() => setTab(t.id)}
-                                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[12.5px] font-semibold ${tab === t.id ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
+                                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[14px] font-semibold ${tab === t.id ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}
                             >
                                 {t.label}
                             </button>

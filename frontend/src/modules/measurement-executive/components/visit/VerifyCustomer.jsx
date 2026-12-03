@@ -58,8 +58,8 @@ const VerifyCustomer = ({ request, onVerify, verifying, onResend, resending, onC
     return (
         <div className="px-4 pb-4 pt-2 text-center">
             <OtpIllustration />
-            <h2 className="mt-2 text-[20px] font-bold">{alreadyVerified ? 'Customer Verified' : 'Verify Customer'}</h2>
-            <p className="mx-auto mt-1 max-w-[290px] text-[13px] text-gray-500">
+            <h2 className="mt-2 text-[22px] font-bold">{alreadyVerified ? 'Customer Verified' : 'Verify Customer'}</h2>
+            <p className="mx-auto mt-1 max-w-[290px] text-[14.5px] text-gray-500">
                 {alreadyVerified
                     ? 'The customer has confirmed the measurements. Submit to finish this visit.'
                     : `Enter the OTP sent to ${request.customer?.name || "the customer"}'s mobile number`}
@@ -79,7 +79,7 @@ const VerifyCustomer = ({ request, onVerify, verifying, onResend, resending, onC
                                 autoComplete={i === 0 ? 'one-time-code' : 'off'}
                                 maxLength={OTP_LENGTH}
                                 aria-label={`OTP digit ${i + 1}`}
-                                className="h-12 w-11 rounded-xl border border-[#E0D0EA] bg-white text-center text-[19px] font-bold outline-none transition-all focus:border-[#6A2A8C] focus:ring-2 focus:ring-[#6A2A8C]/20"
+                                className="h-12 w-11 rounded-xl border border-[#E0D0EA] bg-white text-center text-[21px] font-bold outline-none transition-all focus:border-[#6A2A8C] focus:ring-2 focus:ring-[#6A2A8C]/20"
                             />
                         ))}
                     </div>
@@ -87,7 +87,7 @@ const VerifyCustomer = ({ request, onVerify, verifying, onResend, resending, onC
                         type="button"
                         onClick={onResend}
                         disabled={resending}
-                        className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#6A2A8C] disabled:opacity-50"
+                        className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#6A2A8C] disabled:opacity-50"
                     >
                         <RotateCw size={13} className={resending ? 'animate-spin' : ''} /> Resend OTP
                     </button>
@@ -107,12 +107,12 @@ const VerifyCustomer = ({ request, onVerify, verifying, onResend, resending, onC
                                     <span className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full transition-colors ${on ? 'bg-[#22A55A] text-white' : 'ring-2 ring-[#D9C4E6]'}`}>
                                         {on && <Check size={14} strokeWidth={3} />}
                                     </span>
-                                    <span className="text-[13.5px] text-[#1E1529]">{c.label}</span>
+                                    <span className="text-[15px] text-[#1E1529]">{c.label}</span>
                                 </button>
                             );
                         })}
                     </div>
-                    {!allConsented && <p className="mt-2 text-[11.5px] text-gray-500">Confirm all three with the customer to continue.</p>}
+                    {!allConsented && <p className="mt-2 text-[13px] text-gray-500">Confirm all three with the customer to continue.</p>}
                 </>
             )}
 

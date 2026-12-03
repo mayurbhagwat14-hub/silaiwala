@@ -38,8 +38,8 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                     <Layers size={18} />
                 </span>
                 <div className="min-w-0">
-                    <h3 className="text-[15px] font-bold leading-tight text-[#1A1523]">Fabric Source</h3>
-                    <p className="text-[11.5px] text-gray-500">Use your own fabric or buy from the tailor</p>
+                    <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Fabric Source</h3>
+                    <p className="text-[13px] text-gray-500">Use your own fabric or buy from the tailor</p>
                 </div>
             </div>
 
@@ -72,8 +72,8 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                                 <Icon size={17} />
                             </span>
                             <span className="min-w-0">
-                                <span className="block text-[12.5px] font-bold leading-tight text-[#1A1523]">{opt.title}</span>
-                                <span className="mt-0.5 block text-[10.5px] leading-snug text-gray-500">{opt.sub}</span>
+                                <span className="block text-[14px] font-bold leading-tight text-[#1A1523]">{opt.title}</span>
+                                <span className="mt-0.5 block text-[12px] leading-snug text-gray-500">{opt.sub}</span>
                             </span>
                         </button>
                     );
@@ -87,14 +87,14 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                         <img src={selectedFabric.image} alt={selectedFabric.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1">
-                        <p className="text-[10px] text-gray-500 uppercase font-bold tracking-tight">Selected Fabric</p>
+                        <p className="text-[11.5px] text-gray-500 uppercase font-bold tracking-tight">Selected Fabric</p>
                         <h4 className="text-xs font-bold text-gray-900">{selectedFabric.name}</h4>
                     </div>
                     <div className="text-right flex flex-col items-end">
                         <p className="text-xs font-bold text-primary">₹{selectedFabric.price}</p>
                         <button
                             onClick={() => setShowFabricPicker(true)}
-                            className="text-[9px] text-primary font-bold underline mt-1"
+                            className="text-[10.5px] text-primary font-bold underline mt-1"
                         >
                             Change
                         </button>
@@ -104,12 +104,12 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                 <div className="mt-3">
                     {!tailor ? (
                         <div className="p-3 bg-amber-50 rounded-xl border border-amber-100 text-center">
-                            <p className="text-[10px] text-amber-700 font-medium">Please select a tailor first to see their available fabrics.</p>
+                            <p className="text-[11.5px] text-amber-700 font-medium">Please select a tailor first to see their available fabrics.</p>
                         </div>
                     ) : (
                         <button
                             onClick={() => setShowFabricPicker(true)}
-                            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] p-3 text-[12.5px] font-semibold text-white shadow-md transition-transform active:scale-95"
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] p-3 text-[14px] font-semibold text-white shadow-md transition-transform active:scale-95"
                         >
                             Select Fabric from {tailor.shopName || 'Tailor Partner'} <ChevronRight size={14} />
                         </button>
@@ -135,14 +135,14 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                             {isLoading ? (
                                 <div className="flex flex-col items-center justify-center py-12 gap-3">
                                     <Loader2 className="animate-spin text-primary" size={32} />
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Fetching Fabrics...</p>
+                                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">Fetching Fabrics...</p>
                                 </div>
                             ) : error ? (
                                 <div className="text-center py-8">
                                     <p className="text-xs text-error font-medium">{error}</p>
                                     <button 
                                         onClick={() => setShowFabricPicker(false)}
-                                        className="mt-4 text-[10px] font-black uppercase text-primary underline"
+                                        className="mt-4 text-[11.5px] font-black uppercase text-primary underline"
                                     >
                                         Go Back
                                     </button>
@@ -171,8 +171,8 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                                             <div className="aspect-square rounded-xl overflow-hidden mb-2 border border-gray-50">
                                                 <img src={fabric.image || fabric.images?.[0]} alt={fabric.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                             </div>
-                                            <h4 className="text-[11px] font-bold text-gray-800 truncate">{fabric.name}</h4>
-                                            <p className="text-[10px] font-bold text-primary">₹{fabric.price}</p>
+                                            <h4 className="text-[12.5px] font-bold text-gray-800 truncate">{fabric.name}</h4>
+                                            <p className="text-[11.5px] font-bold text-primary">₹{fabric.price}</p>
                                         </div>
                                     ))}
                                 </div>

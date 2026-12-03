@@ -63,7 +63,7 @@ const PlacesAutocompleteField = ({
     return (
         <div className="mb-3 relative z-[100]">
             {label && (
-                <label className="text-[10px] uppercase font-bold text-gray-400 mb-1 block">
+                <label className="text-[11.5px] uppercase font-bold text-gray-400 mb-1 block">
                     {label} {required && "*"}
                 </label>
             )}
@@ -108,7 +108,7 @@ const PlacesAutocompleteField = ({
                     </button>
                 )}
             </div>
-            {error && <span className="text-[9px] text-error font-medium ml-1">{error}</span>}
+            {error && <span className="text-[10.5px] text-error font-medium ml-1">{error}</span>}
         </div>
     );
 };

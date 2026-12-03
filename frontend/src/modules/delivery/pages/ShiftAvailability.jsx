@@ -23,11 +23,11 @@ const timeLabel = (v) => TIMES.find((t) => t.value === v)?.label || v;
 
 const TimeSelect = ({ label, value, onChange }) => (
     <label className="relative block">
-        <span className="mb-1.5 block text-[12px] text-gray-500">{label}</span>
+        <span className="mb-1.5 block text-[13.5px] text-gray-500">{label}</span>
         <select
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className="h-[50px] w-full appearance-none rounded-2xl bg-[#F6F2F9] px-4 pr-9 text-[15px] font-medium outline-none focus:ring-4 focus:ring-[#6A2A8C]/10"
+            className="h-[50px] w-full appearance-none rounded-2xl bg-[#F6F2F9] px-4 pr-9 text-[16.5px] font-medium outline-none focus:ring-4 focus:ring-[#6A2A8C]/10"
         >
             {TIMES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
         </select>
@@ -79,23 +79,23 @@ const ShiftAvailability = () => {
             <div className="space-y-5 px-4">
                 <Card className="flex items-center justify-between px-4 py-3.5">
                     <div>
-                        <p className="text-[14.5px] font-semibold">Online Status</p>
-                        <p className="text-[12px] text-gray-500">{isOnline ? 'You are receiving delivery requests' : 'Turn on to receive requests'}</p>
+                        <p className="text-[16px] font-semibold">Online Status</p>
+                        <p className="text-[13.5px] text-gray-500">{isOnline ? 'You are receiving delivery requests' : 'Turn on to receive requests'}</p>
                     </div>
                     <Toggle checked={Boolean(isOnline)} onChange={() => toggleAvailability?.()} label="Online status" />
                 </Card>
 
                 <div>
-                    <h3 className="mb-2 flex items-center gap-2 text-[14px] font-bold"><Clock size={16} className="text-[#6A2A8C]" /> Working Hours</h3>
+                    <h3 className="mb-2 flex items-center gap-2 text-[15.5px] font-bold"><Clock size={16} className="text-[#6A2A8C]" /> Working Hours</h3>
                     <div className="grid grid-cols-2 gap-3">
                         <TimeSelect label="From" value={from} onChange={setFrom} />
                         <TimeSelect label="To" value={to} onChange={setTo} />
                     </div>
-                    <p className="mt-2 text-[12px] text-gray-500">{timeLabel(from)} – {timeLabel(to)}</p>
+                    <p className="mt-2 text-[13.5px] text-gray-500">{timeLabel(from)} – {timeLabel(to)}</p>
                 </div>
 
                 <div>
-                    <h3 className="mb-2 text-[14px] font-bold">Available Days</h3>
+                    <h3 className="mb-2 text-[15.5px] font-bold">Available Days</h3>
                     <Card className="grid grid-cols-2 gap-x-4 gap-y-1 p-3">
                         {DAYS.map((d) => {
                             const on = days.includes(d.id);
@@ -104,7 +104,7 @@ const ShiftAvailability = () => {
                                     <span className={`flex h-6 w-6 items-center justify-center rounded-md ${on ? 'bg-[#6A2A8C] text-white' : 'ring-2 ring-[#D9C4E6]'}`}>
                                         {on && <Check size={15} strokeWidth={3} />}
                                     </span>
-                                    <span className="text-[14px]">{d.label}</span>
+                                    <span className="text-[15.5px]">{d.label}</span>
                                 </button>
                             );
                         })}

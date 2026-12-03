@@ -164,8 +164,8 @@ const DeliveryDashboard = () => {
                 className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 shadow-lg relative group overflow-hidden cursor-pointer hover:bg-white active:scale-95 transition-all select-none"
               >
                 <div className="relative z-10">
-                  <h1 className="text-[14px] font-black text-slate-800 leading-none">Hi, {deliveryBoy?.name?.split(' ')[0] || 'Partner'}</h1>
-                  <p className={`text-[10px] font-bold uppercase tracking-widest mt-1 flex items-center gap-1 ${isOnline ? 'text-emerald-600' : 'text-slate-500'}`}>
+                  <h1 className="text-[15.5px] font-black text-slate-800 leading-none">Hi, {deliveryBoy?.name?.split(' ')[0] || 'Partner'}</h1>
+                  <p className={`text-[11.5px] font-bold uppercase tracking-widest mt-1 flex items-center gap-1 ${isOnline ? 'text-emerald-600' : 'text-slate-500'}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
                     {isOnline ? 'System Online' : 'Currently Offline'}
                   </p>
@@ -211,22 +211,22 @@ const DeliveryDashboard = () => {
               className="bg-white/95 backdrop-blur-md rounded-2xl border border-white/20 shadow-xl p-4 flex items-center justify-between"
             >
               <div className="flex flex-col">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Today's Earnings</span>
+                <span className="text-[11.5px] font-bold uppercase tracking-widest text-slate-500">Today's Earnings</span>
                 <span className="text-2xl font-black text-slate-800">{formatPrice(dashboardStats.todayEarnings || 0)}</span>
               </div>
               <div className="h-10 w-[1px] bg-slate-200 mx-4"></div>
               <div className="flex flex-col flex-1 gap-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Today's Orders</span>
-                  <span className="text-[12px] font-black text-slate-800">{dashboardStats.todayCount || 0}</span>
+                  <span className="text-[11.5px] font-bold text-slate-500 uppercase">Today's Orders</span>
+                  <span className="text-[13.5px] font-black text-slate-800">{dashboardStats.todayCount || 0}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Wallet Balance</span>
-                  <span className="text-[12px] font-black text-emerald-600">{formatPrice(dashboardStats.walletBalance || 0)}</span>
+                  <span className="text-[11.5px] font-bold text-slate-500 uppercase">Wallet Balance</span>
+                  <span className="text-[13.5px] font-black text-emerald-600">{formatPrice(dashboardStats.walletBalance || 0)}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase">Total Deliveries</span>
-                  <span className="text-[12px] font-black text-slate-800">{dashboardStats.totalDeliveries || 0}</span>
+                  <span className="text-[11.5px] font-bold text-slate-500 uppercase">Total Deliveries</span>
+                  <span className="text-[13.5px] font-black text-slate-800">{dashboardStats.totalDeliveries || 0}</span>
                 </div>
               </div>
             </motion.div>
@@ -248,7 +248,7 @@ const DeliveryDashboard = () => {
                 <div className="flex items-center justify-between mb-1.5 px-2 pt-1">
                   <div className="flex items-center gap-1.5">
                     <div className="w-0.5 h-3 bg-indigo-600 rounded-full" />
-                    <h2 className="text-[9px] font-bold text-slate-800 uppercase tracking-wider leading-none">Active Mission</h2>
+                    <h2 className="text-[10.5px] font-bold text-slate-800 uppercase tracking-wider leading-none">Active Mission</h2>
                   </div>
                   <button 
                     onClick={() => navigate('/delivery/orders')}
@@ -269,7 +269,7 @@ const DeliveryDashboard = () => {
                     <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-lg shadow-indigo-500/10 relative">
                       <FiTruck size={16} />
                       {order.items?.length > 0 && (
-                        <div className="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[7px] font-black min-w-[14px] h-[14px] rounded-full flex items-center justify-center px-0.5 border border-white">
+                        <div className="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[8.5px] font-black min-w-[14px] h-[14px] rounded-full flex items-center justify-center px-0.5 border border-white">
                           {order.items.length}
                         </div>
                       )}
@@ -277,22 +277,22 @@ const DeliveryDashboard = () => {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-0.5">
-                        <h3 className="font-bold text-white text-[11px] tracking-tight truncate mr-2">#{String(order.id).slice(-6)}</h3>
-                        <div className={`px-1 py-0.5 bg-indigo-400 text-white rounded-[3px] text-[6px] font-bold uppercase tracking-tight`}>
+                        <h3 className="font-bold text-white text-[12.5px] tracking-tight truncate mr-2">#{String(order.id).slice(-6)}</h3>
+                        <div className={`px-1 py-0.5 bg-indigo-400 text-white rounded-[3px] text-[7.5px] font-bold uppercase tracking-tight`}>
                           {order.status.replace(/_/g, ' ')}
                         </div>
                       </div>
                       
-                      <p className="text-[8px] text-slate-400 font-medium leading-none truncate mb-1 opacity-70">{order.address}</p>
+                      <p className="text-[9.5px] text-slate-400 font-medium leading-none truncate mb-1 opacity-70">{order.address}</p>
                       
                       <div className="flex items-center gap-2.5">
                         <div className="flex items-center gap-1">
                           <FiTrendingUp size={9} className="text-emerald-500" />
-                          <span className="text-[8px] font-bold text-emerald-400">{formatPrice(order.deliveryEarnings || 0)}</span>
+                          <span className="text-[9.5px] font-bold text-emerald-400">{formatPrice(order.deliveryEarnings || 0)}</span>
                         </div>
                         <div className="flex items-center gap-1 text-indigo-400">
                           <FiNavigation size={9} />
-                          <span className="text-[8px] font-bold">
+                          <span className="text-[9.5px] font-bold">
                             {order.distance || 'MAP'}
                           </span>
                         </div>
@@ -308,7 +308,7 @@ const DeliveryDashboard = () => {
                 className="flex items-center justify-center py-4 px-8 text-center bg-white/95 backdrop-blur-md rounded-full shadow-2xl border border-white/20 max-w-[280px] mx-auto pointer-events-auto"
               >
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse mr-3 shadow-lg shadow-emerald-200" />
-                <p className="text-slate-800 font-black text-[11px] uppercase tracking-widest leading-none">Scanning for Deliveries...</p>
+                <p className="text-slate-800 font-black text-[12.5px] uppercase tracking-widest leading-none">Scanning for Deliveries...</p>
               </motion.div>
             ) : null}
           </AnimatePresence>

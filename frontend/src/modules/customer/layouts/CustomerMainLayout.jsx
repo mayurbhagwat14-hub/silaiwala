@@ -47,7 +47,7 @@ const CustomerMainLayout = () => {
                             <h1 className="text-xl lg:text-2xl font-black text-primary leading-none tracking-tight truncate">
                                 {appName}
                             </h1>
-                            <p className="text-[10px] text-slate-500 font-semibold tracking-tight mt-1 truncate">
+                            <p className="text-[11.5px] text-slate-500 font-semibold tracking-tight mt-1 truncate">
                                 The Future of Tailoring
                             </p>
                         </div>
@@ -59,7 +59,7 @@ const CustomerMainLayout = () => {
                             <MapPin size={16} />
                         </div>
                         <div className="flex flex-col">
-                            <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-0.5">Delivering To</span>
+                            <span className="text-[10.5px] font-black text-gray-400 uppercase tracking-widest leading-none mb-0.5">Delivering To</span>
                             <div className="flex items-center gap-1">
                                 <span className="text-xs font-bold text-gray-900 truncate max-w-[120px]">{deliveryAddress || 'Select Area'}</span>
                                 <ChevronDown size={12} className="text-[#843D9B]" />
@@ -95,7 +95,7 @@ const CustomerMainLayout = () => {
                         <Link to="/user/cart" className="p-2.5 bg-gray-50 rounded-2xl text-gray-400 border border-gray-100 hover:bg-[#843D9B]/10 hover:text-[#843D9B] transition-all relative">
                             <ShoppingBag size={20} />
                             {cartCount > 0 && (
-                                <span className="absolute -top-1 -right-1 h-5 w-5 bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-md">
+                                <span className="absolute -top-1 -right-1 h-5 w-5 bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-md">
                                     {cartCount}
                                 </span>
                             )}
@@ -110,7 +110,7 @@ const CustomerMainLayout = () => {
                             </div>
                             <div className="hidden lg:block">
                                 <p className="text-xs font-black text-gray-900 leading-none">{user?.name || 'Guest'}</p>
-                                <p className="text-[10px] text-gray-400 font-bold mt-1 uppercase">Account</p>
+                                <p className="text-[11.5px] text-gray-400 font-bold mt-1 uppercase">Account</p>
                             </div>
                         </Link>
                     </div>

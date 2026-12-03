@@ -206,7 +206,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                             <h2 className="text-base sm:text-lg font-extrabold text-[#1E1B4B] tracking-tight leading-snug">
                                 Body Measurement Guide
                             </h2>
-                            <p className="text-[11px] sm:text-xs text-slate-500 font-medium leading-none">
+                            <p className="text-[12.5px] sm:text-xs text-slate-500 font-medium leading-none">
                                 Accurate measurements for the perfect fit
                             </p>
                         </div>
@@ -281,7 +281,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                             <h3 className="font-extrabold text-[#1E1B4B] text-sm sm:text-base">
                                                 Muslim Women's Body Measurements
                                             </h3>
-                                            <p className="text-[11px] text-slate-400 font-medium">
+                                            <p className="text-[12.5px] text-slate-400 font-medium">
                                                 All measurements are in inches
                                             </p>
                                         </div>
@@ -331,47 +331,47 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                                 <div className="absolute inset-0 pointer-events-none">
                                                     {/* Line 1 Bust (Horizontal) */}
                                                     <div className="absolute top-[33%] left-[16%] right-[16%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <div className="absolute top-[33%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">1</div>
+                                                    <div className="absolute top-[33%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">1</div>
 
                                                     {/* Line 2 Waist (Horizontal) */}
                                                     <div className="absolute top-[44%] left-[20%] right-[20%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <div className="absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">2</div>
+                                                    <div className="absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">2</div>
 
                                                     {/* Line 3 Hip (Horizontal) */}
                                                     <div className="absolute top-[55%] left-[18%] right-[18%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <div className="absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">3</div>
+                                                    <div className="absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">3</div>
 
                                                     {/* Line 4 Shoulder Width (Horizontal across top shoulders with end ticks) */}
                                                     <div className="absolute top-[22%] left-[20%] right-[20%] border-t-2 border-dashed border-amber-500">
                                                         <div className="absolute -top-1 left-0 w-0.5 h-2.5 bg-amber-500" />
                                                         <div className="absolute -top-1 right-0 w-0.5 h-2.5 bg-amber-500" />
                                                     </div>
-                                                    <div className="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">4</div>
+                                                    <div className="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">4</div>
 
                                                     {/* Line 5 Sleeve Length (Vertical along sleeve from shoulder to wrist) */}
                                                     <div className="absolute top-[22%] bottom-[50%] right-[16%] border-r-2 border-dashed border-primary">
                                                         <div className="absolute top-0 -right-1 w-2.5 h-0.5 bg-primary" />
                                                         <div className="absolute bottom-0 -right-1 w-2.5 h-0.5 bg-primary" />
                                                     </div>
-                                                    <div className="absolute top-[36%] right-[8%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">5</div>
+                                                    <div className="absolute top-[36%] right-[8%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">5</div>
 
                                                     {/* Line 6 Bicep / Upper Arm (Short horizontal line across bicep) */}
                                                     <div className="absolute top-[33%] left-[10%] w-[18%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <div className="absolute top-[33%] left-[2%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">6</div>
+                                                    <div className="absolute top-[33%] left-[2%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">6</div>
 
                                                     {/* Line 7 Wrist (Short horizontal line across wrist) */}
                                                     <div className="absolute top-[50%] left-[8%] w-[16%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <div className="absolute top-[50%] left-[1%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">7</div>
+                                                    <div className="absolute top-[50%] left-[1%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">7</div>
 
                                                     {/* Line 9 Kameez / Shirt Length (VERTICAL line from shoulder down to hem) */}
                                                     <div className="absolute top-[22%] bottom-[26%] left-[36%] border-l-2 border-dashed border-emerald-600">
                                                         <div className="absolute top-0 -left-1 w-2.5 h-0.5 bg-emerald-600" />
                                                         <div className="absolute bottom-0 -left-1 w-2.5 h-0.5 bg-emerald-600" />
                                                     </div>
-                                                    <div className="absolute top-[74%] left-[36%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">9</div>
+                                                    <div className="absolute top-[74%] left-[36%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">9</div>
                                                 </div>
                                             </div>
-                                            <span className="text-[11px] font-bold text-purple-900 mt-2">Front View</span>
+                                            <span className="text-[12.5px] font-bold text-purple-900 mt-2">Front View</span>
                                         </div>
 
                                         {/* Right: Back View Model */}
@@ -390,28 +390,28 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                                         <div className="absolute -top-1 left-0 w-0.5 h-2.5 bg-amber-500" />
                                                         <div className="absolute -top-1 right-0 w-0.5 h-2.5 bg-amber-500" />
                                                     </div>
-                                                    <div className="absolute top-[28%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">10</div>
+                                                    <div className="absolute top-[28%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">10</div>
 
                                                     {/* Line 11 Armhole Depth (Vertical/curved line around armhole) */}
                                                     <div className="absolute top-[28%] bottom-[63%] right-[20%] border-r-2 border-dashed border-primary rounded-r-md">
                                                         <div className="absolute top-0 -right-1 w-2 h-0.5 bg-primary" />
                                                         <div className="absolute bottom-0 -right-1 w-2 h-0.5 bg-primary" />
                                                     </div>
-                                                    <div className="absolute top-[35%] right-[10%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">11</div>
+                                                    <div className="absolute top-[35%] right-[10%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">11</div>
 
                                                     {/* Line 12 Back Waist (Horizontal) */}
                                                     <div className="absolute top-[46%] left-[18%] right-[18%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <div className="absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">12</div>
+                                                    <div className="absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">12</div>
 
                                                     {/* Line 13 Salwar / Bottom Length (VERTICAL line along leg) */}
                                                     <div className="absolute top-[52%] bottom-[16%] right-[28%] border-r-2 border-dashed border-emerald-600">
                                                         <div className="absolute top-0 -right-1 w-2.5 h-0.5 bg-emerald-600" />
                                                         <div className="absolute bottom-0 -right-1 w-2.5 h-0.5 bg-emerald-600" />
                                                     </div>
-                                                    <div className="absolute top-[80%] right-[18%] -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">13</div>
+                                                    <div className="absolute top-[80%] right-[18%] -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">13</div>
                                                 </div>
                                             </div>
-                                            <span className="text-[11px] font-bold text-purple-900 mt-2">Back View</span>
+                                            <span className="text-[12.5px] font-bold text-purple-900 mt-2">Back View</span>
                                         </div>
 
                                     </div>
@@ -449,7 +449,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                                 <div className="absolute inset-0 bg-purple-950/10 pointer-events-none flex items-center justify-center">
                                                     {item.lineType === 'vertical' ? (
                                                         <div className="h-full border-l-2 border-dashed border-emerald-500 relative flex items-center justify-center">
-                                                            <div className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <div className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </div>
                                                         </div>
@@ -457,25 +457,25 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                                         <div className="w-[85%] border-t-2 border-dashed border-amber-500 relative flex items-center justify-center my-auto">
                                                             <div className="absolute -top-1 left-0 w-0.5 h-2 bg-amber-500" />
                                                             <div className="absolute -top-1 right-0 w-0.5 h-2 bg-amber-500" />
-                                                            <div className="w-4 h-4 rounded-full bg-amber-600 text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <div className="w-4 h-4 rounded-full bg-amber-600 text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </div>
                                                         </div>
                                                     ) : item.lineType === 'sleeve' ? (
                                                         <div className="h-full border-r-2 border-dashed border-primary relative flex items-center justify-center mr-2">
-                                                            <div className="w-4 h-4 rounded-full bg-primary-dark text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <div className="w-4 h-4 rounded-full bg-primary-dark text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </div>
                                                         </div>
                                                     ) : item.lineType === 'armhole' ? (
                                                         <div className="h-[80%] border-r-2 border-dashed border-primary rounded-r-md relative flex items-center justify-center mr-2">
-                                                            <div className="w-4 h-4 rounded-full bg-primary-dark text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <div className="w-4 h-4 rounded-full bg-primary-dark text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </div>
                                                         </div>
                                                     ) : (
                                                         <div className="w-full border-t-2 border-dashed border-[#843D9B] relative flex items-center justify-center">
-                                                            <div className="w-4 h-4 rounded-full bg-[#843D9B] text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <div className="w-4 h-4 rounded-full bg-[#843D9B] text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </div>
                                                         </div>
@@ -517,7 +517,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                             <ShieldCheck size={18} />
                                         </div>
                                         <h4 className="text-xs font-extrabold text-slate-900 leading-tight">100% Private</h4>
-                                        <p className="text-[10px] text-slate-500 mt-1 leading-tight font-medium">Your data is secure and confidential.</p>
+                                        <p className="text-[11.5px] text-slate-500 mt-1 leading-tight font-medium">Your data is secure and confidential.</p>
                                     </div>
 
                                     <div className="bg-purple-50/40 rounded-2xl p-3 flex flex-col items-center text-center border border-purple-100/60">
@@ -525,7 +525,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                             <RotateCcw size={18} />
                                         </div>
                                         <h4 className="text-xs font-extrabold text-slate-900 leading-tight">Reusable</h4>
-                                        <p className="text-[10px] text-slate-500 mt-1 leading-tight font-medium">Use these measurements for future orders.</p>
+                                        <p className="text-[11.5px] text-slate-500 mt-1 leading-tight font-medium">Use these measurements for future orders.</p>
                                     </div>
 
                                     <div className="bg-purple-50/40 rounded-2xl p-3 flex flex-col items-center text-center border border-purple-100/60">
@@ -533,7 +533,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                             <Sparkles size={18} />
                                         </div>
                                         <h4 className="text-xs font-extrabold text-slate-900 leading-tight">Accurate Fit</h4>
-                                        <p className="text-[10px] text-slate-500 mt-1 leading-tight font-medium">Tailors will stitch with perfect fit.</p>
+                                        <p className="text-[11.5px] text-slate-500 mt-1 leading-tight font-medium">Tailors will stitch with perfect fit.</p>
                                     </div>
                                 </div>
                             </div>
@@ -559,7 +559,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                         </div>
                                         <div>
                                             <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#843D9B] transition-colors">Video Guide</h4>
-                                            <p className="text-[10px] text-slate-500 leading-snug font-medium">Watch measurement video</p>
+                                            <p className="text-[11.5px] text-slate-500 leading-snug font-medium">Watch measurement video</p>
                                         </div>
                                     </button>
 
@@ -574,7 +574,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                         </div>
                                         <div>
                                             <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#843D9B] transition-colors">Chat with Expert</h4>
-                                            <p className="text-[10px] text-slate-500 leading-snug font-medium">Get help from our experts</p>
+                                            <p className="text-[11.5px] text-slate-500 leading-snug font-medium">Get help from our experts</p>
                                         </div>
                                     </button>
 
@@ -590,7 +590,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                         </div>
                                         <div>
                                             <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#843D9B] transition-colors">Book Home Measurement</h4>
-                                            <p className="text-[10px] text-slate-500 leading-snug font-medium">Our expert will visit your home</p>
+                                            <p className="text-[11.5px] text-slate-500 leading-snug font-medium">Our expert will visit your home</p>
                                         </div>
                                     </button>
                                 </div>
@@ -616,7 +616,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                     <Check className="text-emerald-600 stroke-[3] mt-0.5 shrink-0" size={16} />
                                     <div>
                                         <h4 className="text-xs font-bold text-slate-900">Full Body Posture</h4>
-                                        <p className="text-[11px] text-slate-600 mt-0.5">Stand straight against a plain background in fitted clothing.</p>
+                                        <p className="text-[12.5px] text-slate-600 mt-0.5">Stand straight against a plain background in fitted clothing.</p>
                                     </div>
                                 </div>
 
@@ -624,7 +624,7 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
                                     <Check className="text-emerald-600 stroke-[3] mt-0.5 shrink-0" size={16} />
                                     <div>
                                         <h4 className="text-xs font-bold text-slate-900">Good Lighting</h4>
-                                        <p className="text-[11px] text-slate-600 mt-0.5">Ensure the room is well-lit so body contours are clear.</p>
+                                        <p className="text-[12.5px] text-slate-600 mt-0.5">Ensure the room is well-lit so body contours are clear.</p>
                                     </div>
                                 </div>
                             </div>

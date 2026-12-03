@@ -388,7 +388,7 @@ const AdminBulkOrders = () => {
                 </div>
 
                 {filteredOrders.length > 0 && (
-                    <span className="text-[11px] font-bold text-gray-400 self-center">
+                    <span className="text-[12.5px] font-bold text-gray-400 self-center">
                         Showing {filteredOrders.length} of {orders.length} orders
                     </span>
                 )}
@@ -399,7 +399,7 @@ const AdminBulkOrders = () => {
                 <div className="overflow-x-auto">
                     <table className="w-full text-left whitespace-nowrap">
                         <thead>
-                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[10px] uppercase tracking-[0.2em] border-b border-gray-100">
+                            <tr className="bg-gray-50/50 text-gray-400 font-bold text-[11.5px] uppercase tracking-[0.2em] border-b border-gray-100">
                                 <th className="px-6 py-4">Inquiry Details</th>
                                 <th className="px-6 py-4">Organization / Client</th>
                                 <th className="px-6 py-4">Quantity & Sizes</th>
@@ -437,26 +437,26 @@ const AdminBulkOrders = () => {
                                                 <div className="flex items-center gap-1.5">
                                                     <span className="text-xs font-black text-primary uppercase">{order.orderId}</span>
                                                     {order.createdByAdmin && (
-                                                        <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 bg-amber-50 text-amber-600 rounded border border-amber-200">
+                                                        <span className="inline-flex items-center gap-0.5 text-[9.5px] font-black uppercase tracking-wider px-1.5 py-0.5 bg-amber-50 text-amber-600 rounded border border-amber-200">
                                                             <Sparkles size={9} /> Admin
                                                         </span>
                                                     )}
                                                 </div>
-                                                <span className="text-[11px] text-gray-900 font-bold mt-0.5">{order.serviceType}</span>
-                                                <span className="text-[10px] text-gray-400 capitalize">{order.orderType} • {order.fabricPreference?.replace('-', ' ')}</span>
+                                                <span className="text-[12.5px] text-gray-900 font-bold mt-0.5">{order.serviceType}</span>
+                                                <span className="text-[11.5px] text-gray-400 capitalize">{order.orderType} • {order.fabricPreference?.replace('-', ' ')}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col">
                                                 <span className="text-xs font-bold text-gray-900">{order.organizationName || 'Direct Client'}</span>
-                                                <span className="text-[11px] text-gray-600 font-medium">{order.contactPerson}</span>
-                                                <span className="text-[10px] text-gray-400">{order.phoneNumber}</span>
+                                                <span className="text-[12.5px] text-gray-600 font-medium">{order.contactPerson}</span>
+                                                <span className="text-[11.5px] text-gray-400">{order.phoneNumber}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col">
                                                 <span className="text-xs font-black text-gray-900">{order.estimatedQuantity} Units</span>
-                                                <span className="text-[10px] text-gray-400 capitalize">{order.measurementMethod?.replace('-', ' ')}</span>
+                                                <span className="text-[11.5px] text-gray-400 capitalize">{order.measurementMethod?.replace('-', ' ')}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4 text-xs font-bold text-gray-600">
@@ -470,11 +470,11 @@ const AdminBulkOrders = () => {
                                             )}
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2.5 py-1 rounded-lg text-[9px] font-black border uppercase tracking-wider ${config.bg} ${config.color}`}>
+                                            <span className={`px-2.5 py-1 rounded-lg text-[10.5px] font-black border uppercase tracking-wider ${config.bg} ${config.color}`}>
                                                 {config.label}
                                             </span>
                                             {order.quote?.totalAmount && (
-                                                <p className="text-[10px] font-black text-purple-700 mt-1">₹{order.quote.totalAmount.toLocaleString()}</p>
+                                                <p className="text-[11.5px] font-black text-purple-700 mt-1">₹{order.quote.totalAmount.toLocaleString()}</p>
                                             )}
                                         </td>
                                         <td className="px-6 py-4">
@@ -484,7 +484,7 @@ const AdminBulkOrders = () => {
                                                     <span>{order.tailor.shopName || order.tailor.name || 'Assigned'}</span>
                                                 </div>
                                             ) : (
-                                                <span className="text-[10px] font-semibold text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
+                                                <span className="text-[11.5px] font-semibold text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
                                                     Unassigned
                                                 </span>
                                             )}
@@ -527,7 +527,7 @@ const AdminBulkOrders = () => {
                                         <div>
                                             <div className="flex items-center gap-2">
                                                 <h2 className="text-lg font-black text-gray-900">Create Bulk Order</h2>
-                                                <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 bg-primary/10 text-primary rounded-full">
+                                                <span className="text-[10.5px] font-black uppercase tracking-wider px-2 py-0.5 bg-primary/10 text-primary rounded-full">
                                                     Admin Portal
                                                 </span>
                                             </div>
@@ -551,7 +551,7 @@ const AdminBulkOrders = () => {
                                             createStep === 1 ? 'border-primary text-primary bg-white' : 'border-transparent text-gray-400 hover:text-gray-700'
                                         }`}
                                     >
-                                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
+                                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[11.5px] ${
                                             createStep === 1 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'
                                         }`}>1</span>
                                         Client Info
@@ -563,7 +563,7 @@ const AdminBulkOrders = () => {
                                             createStep === 2 ? 'border-primary text-primary bg-white' : 'border-transparent text-gray-400 hover:text-gray-700'
                                         }`}
                                     >
-                                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
+                                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[11.5px] ${
                                             createStep === 2 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'
                                         }`}>2</span>
                                         Garment & Sizes
@@ -575,7 +575,7 @@ const AdminBulkOrders = () => {
                                             createStep === 3 ? 'border-primary text-primary bg-white' : 'border-transparent text-gray-400 hover:text-gray-700'
                                         }`}
                                     >
-                                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
+                                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[11.5px] ${
                                             createStep === 3 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'
                                         }`}>3</span>
                                         Pricing & Assignment
@@ -589,7 +589,7 @@ const AdminBulkOrders = () => {
                                             <div className="space-y-4">
                                                 {/* Search Registered Customer */}
                                                 <div>
-                                                    <label className="text-[10px] font-black text-gray-500 uppercase block mb-1.5">
+                                                    <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1.5">
                                                         Select Registered Customer (Optional)
                                                     </label>
                                                     {selectedCustomer ? (
@@ -600,7 +600,7 @@ const AdminBulkOrders = () => {
                                                                 </div>
                                                                 <div>
                                                                     <p className="text-xs font-bold text-gray-900">{selectedCustomer.name}</p>
-                                                                    <p className="text-[10px] text-gray-500">{selectedCustomer.phoneNumber} • {selectedCustomer.email}</p>
+                                                                    <p className="text-[11.5px] text-gray-500">{selectedCustomer.phoneNumber} • {selectedCustomer.email}</p>
                                                                 </div>
                                                             </div>
                                                             <button
@@ -637,9 +637,9 @@ const AdminBulkOrders = () => {
                                                                         >
                                                                             <div>
                                                                                 <p className="text-xs font-bold text-gray-800">{cust.name}</p>
-                                                                                <p className="text-[10px] text-gray-400">{cust.phoneNumber} • {cust.email}</p>
+                                                                                <p className="text-[11.5px] text-gray-400">{cust.phoneNumber} • {cust.email}</p>
                                                                             </div>
-                                                                            <span className="text-[9px] font-black uppercase text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                                                                            <span className="text-[10.5px] font-black uppercase text-primary bg-primary/10 px-2 py-0.5 rounded-full">
                                                                                 Select
                                                                             </span>
                                                                         </div>
@@ -652,7 +652,7 @@ const AdminBulkOrders = () => {
 
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Organization / Company Name <span className="text-gray-400">(Optional)</span>
                                                         </label>
                                                         <input
@@ -665,7 +665,7 @@ const AdminBulkOrders = () => {
                                                     </div>
 
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Contact Person Name *
                                                         </label>
                                                         <input
@@ -679,7 +679,7 @@ const AdminBulkOrders = () => {
                                                     </div>
 
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Phone Number *
                                                         </label>
                                                         <input
@@ -693,7 +693,7 @@ const AdminBulkOrders = () => {
                                                     </div>
 
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Email Address
                                                         </label>
                                                         <input
@@ -749,7 +749,7 @@ const AdminBulkOrders = () => {
                                             <div className="space-y-4">
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Order Category / Type *
                                                         </label>
                                                         <select
@@ -766,7 +766,7 @@ const AdminBulkOrders = () => {
                                                     </div>
 
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Garment / Service Description *
                                                         </label>
                                                         <input
@@ -780,7 +780,7 @@ const AdminBulkOrders = () => {
                                                     </div>
 
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Fabric Preference
                                                         </label>
                                                         <select
@@ -795,7 +795,7 @@ const AdminBulkOrders = () => {
                                                     </div>
 
                                                     <div>
-                                                        <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                        <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                             Target Delivery Date
                                                         </label>
                                                         <input
@@ -814,10 +814,10 @@ const AdminBulkOrders = () => {
                                                             <label className="text-xs font-black uppercase text-gray-700 tracking-wider">
                                                                 Standard Size Distribution
                                                             </label>
-                                                            <p className="text-[10px] text-gray-400">Total units calculated from sizes: <span className="font-bold text-primary">{totalSizesCount}</span></p>
+                                                            <p className="text-[11.5px] text-gray-400">Total units calculated from sizes: <span className="font-bold text-primary">{totalSizesCount}</span></p>
                                                         </div>
                                                         <div className="flex items-center gap-2">
-                                                            <label className="text-[10px] font-bold text-gray-400 uppercase">Total Quantity:</label>
+                                                            <label className="text-[11.5px] font-bold text-gray-400 uppercase">Total Quantity:</label>
                                                             <input
                                                                 type="number"
                                                                 min="10"
@@ -837,7 +837,7 @@ const AdminBulkOrders = () => {
                                                     <div className="grid grid-cols-5 gap-2 pt-1">
                                                         {['S', 'M', 'L', 'XL', 'XXL'].map(size => (
                                                             <div key={size} className="bg-white p-2.5 rounded-xl border border-gray-200 text-center">
-                                                                <span className="text-[10px] font-black text-gray-400 uppercase block mb-1">Size {size}</span>
+                                                                <span className="text-[11.5px] font-black text-gray-400 uppercase block mb-1">Size {size}</span>
                                                                 <input
                                                                     type="number"
                                                                     min="0"
@@ -851,7 +851,7 @@ const AdminBulkOrders = () => {
                                                 </div>
 
                                                 <div>
-                                                    <label className="text-[10px] font-black text-gray-500 uppercase block mb-1">
+                                                    <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1">
                                                         Production Notes & Fitting Instructions
                                                     </label>
                                                     <textarea
@@ -875,7 +875,7 @@ const AdminBulkOrders = () => {
                                                             <DollarSign size={18} className="text-primary" />
                                                             <div>
                                                                 <h4 className="text-xs font-black text-gray-900 uppercase tracking-wider">Include Direct Quotation</h4>
-                                                                <p className="text-[10px] text-gray-500 font-medium">Set the agreed rate and required advance deposit immediately</p>
+                                                                <p className="text-[11.5px] text-gray-500 font-medium">Set the agreed rate and required advance deposit immediately</p>
                                                             </div>
                                                         </div>
                                                         <label className="relative inline-flex items-center cursor-pointer">
@@ -899,7 +899,7 @@ const AdminBulkOrders = () => {
                                                     {formData.includeQuote && (
                                                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-purple-100">
                                                             <div>
-                                                                <label className="text-[9px] font-black text-gray-500 uppercase block mb-1">
+                                                                <label className="text-[10.5px] font-black text-gray-500 uppercase block mb-1">
                                                                     Price Per Unit (₹)
                                                                 </label>
                                                                 <input
@@ -912,7 +912,7 @@ const AdminBulkOrders = () => {
                                                             </div>
 
                                                             <div>
-                                                                <label className="text-[9px] font-black text-gray-500 uppercase block mb-1">
+                                                                <label className="text-[10.5px] font-black text-gray-500 uppercase block mb-1">
                                                                     Total Quote (₹)
                                                                 </label>
                                                                 <input
@@ -933,7 +933,7 @@ const AdminBulkOrders = () => {
                                                             </div>
 
                                                             <div>
-                                                                <label className="text-[9px] font-black text-gray-500 uppercase block mb-1">
+                                                                <label className="text-[10.5px] font-black text-gray-500 uppercase block mb-1">
                                                                     Advance Deposit (₹)
                                                                 </label>
                                                                 <input
@@ -950,7 +950,7 @@ const AdminBulkOrders = () => {
 
                                                 {/* Direct Master Tailor Assignment */}
                                                 <div>
-                                                    <label className="text-[10px] font-black text-gray-500 uppercase block mb-1.5 flex items-center gap-1.5">
+                                                    <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1.5 flex items-center gap-1.5">
                                                         <Scissors size={14} className="text-indigo-600" />
                                                         Assign Master Craftsman / Tailor (Optional)
                                                     </label>
@@ -977,7 +977,7 @@ const AdminBulkOrders = () => {
 
                                                 {/* Initial Status Selection */}
                                                 <div>
-                                                    <label className="text-[10px] font-black text-gray-500 uppercase block mb-1.5">
+                                                    <label className="text-[11.5px] font-black text-gray-500 uppercase block mb-1.5">
                                                         Initial Order Status
                                                     </label>
                                                     <select
@@ -1083,7 +1083,7 @@ const AdminBulkOrders = () => {
                                     <div className="flex items-center gap-2">
                                         <h2 className="text-lg font-black text-gray-900 tracking-tight">{selectedOrder.orderId}</h2>
                                         {selectedOrder.createdByAdmin && (
-                                            <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 bg-amber-50 text-amber-600 rounded-full border border-amber-200">
+                                            <span className="text-[10.5px] font-black uppercase tracking-wider px-2 py-0.5 bg-amber-50 text-amber-600 rounded-full border border-amber-200">
                                                 Admin Created
                                             </span>
                                         )}
@@ -1110,7 +1110,7 @@ const AdminBulkOrders = () => {
                                         </div>
                                         <div>
                                             <h3 className="text-xs font-black text-gray-900">{selectedOrder.contactPerson}</h3>
-                                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{selectedOrder.orderType} Category</span>
+                                            <span className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">{selectedOrder.orderType} Category</span>
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gray-200/60">
@@ -1127,22 +1127,22 @@ const AdminBulkOrders = () => {
 
                                 {/* Order Requirements Card */}
                                 <div className="space-y-4">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest px-1">Order Requirements</h3>
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest px-1">Order Requirements</h3>
                                     <div className="grid grid-cols-2 gap-3">
                                         <div className="p-3 border border-gray-100 rounded-xl">
-                                            <p className="text-[9px] font-bold text-gray-400 uppercase">Garment Type</p>
+                                            <p className="text-[10.5px] font-bold text-gray-400 uppercase">Garment Type</p>
                                             <p className="text-xs font-black text-gray-800 mt-0.5">{selectedOrder.serviceType}</p>
                                         </div>
                                         <div className="p-3 border border-gray-100 rounded-xl">
-                                            <p className="text-[9px] font-bold text-gray-400 uppercase">Estimated Quantity</p>
+                                            <p className="text-[10.5px] font-bold text-gray-400 uppercase">Estimated Quantity</p>
                                             <p className="text-xs font-black text-primary mt-0.5">{selectedOrder.estimatedQuantity} Units</p>
                                         </div>
                                         <div className="p-3 border border-gray-100 rounded-xl">
-                                            <p className="text-[9px] font-bold text-gray-400 uppercase">Fabric Source</p>
+                                            <p className="text-[10.5px] font-bold text-gray-400 uppercase">Fabric Source</p>
                                             <p className="text-xs font-black text-gray-800 mt-0.5 capitalize">{selectedOrder.fabricPreference?.replace('-', ' ')}</p>
                                         </div>
                                         <div className="p-3 border border-gray-100 rounded-xl">
-                                            <p className="text-[9px] font-bold text-gray-400 uppercase">Delivery Target</p>
+                                            <p className="text-[10.5px] font-bold text-gray-400 uppercase">Delivery Target</p>
                                             <p className="text-xs font-black text-gray-800 mt-0.5">
                                                 {selectedOrder.expectedDeliveryDate ? new Date(selectedOrder.expectedDeliveryDate).toLocaleDateString() : 'Immediate'}
                                             </p>
@@ -1155,7 +1155,7 @@ const AdminBulkOrders = () => {
                                             <MapPin size={16} className="text-primary shrink-0 mt-0.5" />
                                             <div>
                                                 <p className="font-bold text-gray-800">Delivery Address</p>
-                                                <p className="text-[11px] text-gray-500 mt-0.5">
+                                                <p className="text-[12.5px] text-gray-500 mt-0.5">
                                                     {selectedOrder.location.address}, {selectedOrder.location.city} - {selectedOrder.location.pincode}
                                                 </p>
                                             </div>
@@ -1165,11 +1165,11 @@ const AdminBulkOrders = () => {
                                     {/* Size Matrix */}
                                     {selectedOrder.sizeDistribution && (
                                         <div className="p-4 bg-gray-50/50 rounded-2xl border border-gray-100 space-y-2">
-                                            <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Standard Sizes Distribution</p>
+                                            <p className="text-[10.5px] font-black text-gray-400 uppercase tracking-widest">Standard Sizes Distribution</p>
                                             <div className="flex gap-2">
                                                 {Object.entries(selectedOrder.sizeDistribution).map(([size, count]) => (
                                                     <div key={size} className="flex-1 bg-white p-2 rounded-xl border border-gray-100 text-center">
-                                                        <span className="text-[9px] font-bold text-gray-400 block">{size}</span>
+                                                        <span className="text-[10.5px] font-bold text-gray-400 block">{size}</span>
                                                         <span className="text-xs font-black text-gray-800">{count || 0}</span>
                                                     </div>
                                                 ))}
@@ -1179,7 +1179,7 @@ const AdminBulkOrders = () => {
 
                                     {selectedOrder.notes && (
                                         <div className="p-4 bg-amber-50/40 border border-amber-100 rounded-2xl space-y-1">
-                                            <p className="text-[9px] font-black text-amber-600 uppercase tracking-widest">Client Instructions</p>
+                                            <p className="text-[10.5px] font-black text-amber-600 uppercase tracking-widest">Client Instructions</p>
                                             <p className="text-xs text-gray-700 font-medium">{selectedOrder.notes}</p>
                                         </div>
                                     )}
@@ -1201,7 +1201,7 @@ const AdminBulkOrders = () => {
                                             </div>
                                             <div className="grid grid-cols-2 gap-3">
                                                 <div>
-                                                    <label className="text-[9px] font-black text-gray-400 uppercase block mb-1">Unit Price (₹)</label>
+                                                    <label className="text-[10.5px] font-black text-gray-400 uppercase block mb-1">Unit Price (₹)</label>
                                                     <input
                                                         type="number"
                                                         required
@@ -1222,7 +1222,7 @@ const AdminBulkOrders = () => {
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="text-[9px] font-black text-gray-400 uppercase block mb-1">Total Quote (₹)</label>
+                                                    <label className="text-[10.5px] font-black text-gray-400 uppercase block mb-1">Total Quote (₹)</label>
                                                     <input
                                                         type="number"
                                                         required
@@ -1243,7 +1243,7 @@ const AdminBulkOrders = () => {
                                             </div>
                                             <div className="grid grid-cols-2 gap-3">
                                                 <div>
-                                                    <label className="text-[9px] font-black text-gray-400 uppercase block mb-1">Deposit %</label>
+                                                    <label className="text-[10.5px] font-black text-gray-400 uppercase block mb-1">Deposit %</label>
                                                     <input
                                                         type="number"
                                                         placeholder="20"
@@ -1262,7 +1262,7 @@ const AdminBulkOrders = () => {
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="text-[9px] font-black text-gray-400 uppercase block mb-1">Security Deposit (₹)</label>
+                                                    <label className="text-[10.5px] font-black text-gray-400 uppercase block mb-1">Security Deposit (₹)</label>
                                                     <input
                                                         type="number"
                                                         required
@@ -1274,7 +1274,7 @@ const AdminBulkOrders = () => {
                                                 </div>
                                             </div>
                                             <div>
-                                                <label className="text-[9px] font-black text-gray-400 uppercase block mb-1">Admin Remarks</label>
+                                                <label className="text-[10.5px] font-black text-gray-400 uppercase block mb-1">Admin Remarks</label>
                                                 <textarea
                                                     rows={2}
                                                     placeholder="Terms: Fabric verification, lead time 15 days..."
@@ -1284,10 +1284,10 @@ const AdminBulkOrders = () => {
                                                 />
                                             </div>
                                             <div className="flex gap-2">
-                                                <button type="submit" className="flex-1 py-3 bg-primary text-white rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-primary/20">
+                                                <button type="submit" className="flex-1 py-3 bg-primary text-white rounded-xl text-[11.5px] font-black uppercase tracking-widest shadow-lg shadow-primary/20">
                                                     Send Quote
                                                 </button>
-                                                <button type="button" onClick={() => setIsQuoting(false)} className="px-4 py-3 bg-white border border-gray-100 rounded-xl text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                                                <button type="button" onClick={() => setIsQuoting(false)} className="px-4 py-3 bg-white border border-gray-100 rounded-xl text-[11.5px] font-black text-gray-400 uppercase tracking-widest">
                                                     Cancel
                                                 </button>
                                             </div>
@@ -1309,26 +1309,26 @@ const AdminBulkOrders = () => {
                                                             <DollarSign size={18} strokeWidth={3} />
                                                             <h3 className="text-sm font-black uppercase tracking-widest">Active Quote</h3>
                                                         </div>
-                                                        <span className="text-[10px] font-black text-purple-600 uppercase bg-white px-3 py-1 rounded-full border border-purple-100">
+                                                        <span className="text-[11.5px] font-black text-purple-600 uppercase bg-white px-3 py-1 rounded-full border border-purple-100">
                                                             {selectedOrder.status}
                                                         </span>
                                                     </div>
                                                     <div className="grid grid-cols-2 gap-4">
                                                         <div>
-                                                            <p className="text-[8px] text-purple-400 font-bold uppercase">Unit Price</p>
+                                                            <p className="text-[9.5px] text-purple-400 font-bold uppercase">Unit Price</p>
                                                             <p className="text-sm font-black text-primary">₹{selectedOrder.quote.pricePerUnit}</p>
                                                         </div>
                                                         <div>
-                                                            <p className="text-[8px] text-purple-400 font-bold uppercase">Total Quote</p>
+                                                            <p className="text-[9.5px] text-purple-400 font-bold uppercase">Total Quote</p>
                                                             <p className="text-sm font-black text-primary">₹{selectedOrder.quote.totalAmount?.toLocaleString()}</p>
                                                         </div>
                                                         <div>
-                                                            <p className="text-[8px] text-purple-400 font-bold uppercase">Deposit Required</p>
+                                                            <p className="text-[9.5px] text-purple-400 font-bold uppercase">Deposit Required</p>
                                                             <p className="text-xs font-bold text-gray-800">₹{selectedOrder.quote.depositRequired?.toLocaleString()}</p>
                                                         </div>
                                                         <div>
-                                                            <p className="text-[8px] text-purple-400 font-bold uppercase">Payment Status</p>
-                                                            <span className="text-[9px] font-black uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                                                            <p className="text-[9.5px] text-purple-400 font-bold uppercase">Payment Status</p>
+                                                            <span className="text-[10.5px] font-black uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
                                                                 {selectedOrder.paymentStatus || 'pending'}
                                                             </span>
                                                         </div>
@@ -1347,7 +1347,7 @@ const AdminBulkOrders = () => {
                                     </div>
                                     <div className="space-y-4">
                                         <div>
-                                            <label className="text-[9px] font-black text-gray-500 uppercase block mb-1.5">Master Tailor / Workshop</label>
+                                            <label className="text-[10.5px] font-black text-gray-500 uppercase block mb-1.5">Master Tailor / Workshop</label>
                                             <div className="relative">
                                                 <Scissors size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                                                 <select
@@ -1378,7 +1378,7 @@ const AdminBulkOrders = () => {
                                         </div>
 
                                         <div>
-                                            <label className="text-[9px] font-black text-gray-500 uppercase block mb-1.5">Logistics & Delivery Partner</label>
+                                            <label className="text-[10.5px] font-black text-gray-500 uppercase block mb-1.5">Logistics & Delivery Partner</label>
                                             <div className="relative">
                                                 <Package size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                                                 <select
@@ -1412,16 +1412,16 @@ const AdminBulkOrders = () => {
 
                                 {/* Timeline */}
                                 <div className="space-y-4 px-2">
-                                    <h3 className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Inquiry Timeline</h3>
+                                    <h3 className="text-[11.5px] font-black uppercase text-gray-400 tracking-widest">Inquiry Timeline</h3>
                                     <div className="space-y-4 relative before:absolute before:left-2 before:top-2 before:bottom-2 before:w-px before:bg-gray-100">
                                         {[...(selectedOrder.history || [])].reverse().map((h, i) => (
                                             <div key={i} className="pl-6 relative">
                                                 <div className="absolute left-[5px] top-2 h-2 w-2 rounded-full bg-gray-200 border-2 border-white" />
                                                 <div className="flex justify-between items-start">
-                                                    <p className="text-[10px] font-black text-gray-700 uppercase tracking-tight">{h.status}</p>
-                                                    <p className="text-[9px] text-gray-300 font-bold">{new Date(h.timestamp).toLocaleDateString()}</p>
+                                                    <p className="text-[11.5px] font-black text-gray-700 uppercase tracking-tight">{h.status}</p>
+                                                    <p className="text-[10.5px] text-gray-300 font-bold">{new Date(h.timestamp).toLocaleDateString()}</p>
                                                 </div>
-                                                <p className="text-[10px] text-gray-400 font-medium mt-0.5">{h.message}</p>
+                                                <p className="text-[11.5px] text-gray-400 font-medium mt-0.5">{h.message}</p>
                                             </div>
                                         ))}
                                     </div>
@@ -1432,13 +1432,13 @@ const AdminBulkOrders = () => {
                             <div className="p-6 border-t border-gray-100 bg-gray-50/50 grid grid-cols-2 gap-3">
                                 <button
                                     onClick={() => handleUpdateStatus(selectedOrder._id, 'reviewing')}
-                                    className="py-3 px-4 border border-blue-100 text-blue-600 bg-blue-50/30 font-black text-[10px] uppercase tracking-widest rounded-xl hover:bg-blue-600 hover:text-white transition-all"
+                                    className="py-3 px-4 border border-blue-100 text-blue-600 bg-blue-50/30 font-black text-[11.5px] uppercase tracking-widest rounded-xl hover:bg-blue-600 hover:text-white transition-all"
                                 >
                                     Mark as Reviewing
                                 </button>
                                 <button
                                     onClick={() => handleUpdateStatus(selectedOrder._id, 'cancelled')}
-                                    className="py-3 px-4 border border-gray-100 text-gray-400 bg-white font-black text-[10px] uppercase tracking-widest rounded-xl hover:bg-red-50 hover:text-red-600 hover:border-red-100 transition-all"
+                                    className="py-3 px-4 border border-gray-100 text-gray-400 bg-white font-black text-[11.5px] uppercase tracking-widest rounded-xl hover:bg-red-50 hover:text-red-600 hover:border-red-100 transition-all"
                                 >
                                     Reject Inquiry
                                 </button>

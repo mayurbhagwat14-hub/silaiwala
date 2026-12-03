@@ -27,7 +27,7 @@ const TrendingCategories = () => {
                 </h2>
                 <button 
                     onClick={() => navigate('/user/services')}
-                    className="text-[10px] sm:text-xs font-black text-[#843D9B] hover:underline flex items-center gap-0.5 uppercase tracking-wider cursor-pointer"
+                    className="text-[11.5px] sm:text-xs font-black text-[#843D9B] hover:underline flex items-center gap-0.5 uppercase tracking-wider cursor-pointer"
                 >
                     See All <ArrowRight size={12} />
                 </button>
@@ -54,7 +54,7 @@ const TrendingCategories = () => {
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end justify-center pb-2.5 px-1">
-                            <span className="text-white text-[11px] sm:text-xs font-black tracking-wider text-center drop-shadow-md">
+                            <span className="text-white text-[12.5px] sm:text-xs font-black tracking-wider text-center drop-shadow-md">
                                 {item.name}
                             </span>
                         </div>

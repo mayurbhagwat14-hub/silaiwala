@@ -178,10 +178,10 @@ const Login = () => {
 
             {/* Title & Subtitle matching image */}
             <div className="text-center mb-6 w-full">
-                <h1 className="text-2xl sm:text-[26px] font-bold text-white tracking-tight mb-1">
+                <h1 className="text-2xl sm:text-[28px] font-bold text-white tracking-tight mb-1">
                     Sign In
                 </h1>
-                <p className="text-xs sm:text-[13px] font-medium text-white/80 max-w-[250px] mx-auto leading-relaxed">
+                <p className="text-xs sm:text-[14.5px] font-medium text-white/80 max-w-[250px] mx-auto leading-relaxed">
                     Welcome back! Please sign in to your account
                 </p>
             </div>
@@ -379,7 +379,7 @@ const Login = () => {
                         Sign Up
                     </button>
                 </p>
-                <p className="mt-3 text-[10px] text-white/75 font-medium max-w-[280px] mx-auto leading-relaxed">
+                <p className="mt-3 text-[11.5px] text-white/75 font-medium max-w-[280px] mx-auto leading-relaxed">
                     By logging in, you agree to our{' '}
                     <button onClick={() => navigate('/user/legal/terms-and-conditions')} className="text-white font-semibold underline">Terms & Conditions</button>{' '}
                     and{' '}

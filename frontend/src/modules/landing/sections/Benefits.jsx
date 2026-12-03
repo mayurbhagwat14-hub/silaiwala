@@ -33,13 +33,13 @@ const Benefits = () => (
               <Glyph icon={icon} size={20} strokeWidth={1.7} />
             </span>
             <div className="min-w-0">
-              <h3 className="text-[13px] font-bold leading-snug text-[#1A1523] sm:text-[14px]">{title}</h3>
+              <h3 className="text-[14.5px] font-bold leading-snug text-[#1A1523] sm:text-[15.5px]">{title}</h3>
               {soon && (
-                <span className="mt-1 inline-block rounded-full bg-[#843D9B]/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#843D9B]">
+                <span className="mt-1 inline-block rounded-full bg-[#843D9B]/10 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-[#843D9B]">
                   Coming soon
                 </span>
               )}
-              <p className="mt-1 text-[11.5px] leading-relaxed text-[#6B6575] sm:text-[12.5px]">{desc}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-[#6B6575] sm:text-[14px]">{desc}</p>
             </div>
           </motion.li>
         ))}
