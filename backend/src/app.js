@@ -142,6 +142,7 @@ app.use("/api/v1/measurement-executive", require("./modules/measurement-executiv
 app.use("/api/v1/alterations", require("./modules/alterations/routes/alteration.routes.js"));
 app.use("/api/v1/custom-designs", require("./modules/customDesigns/routes/customDesign.routes.js"));
 app.use("/api/v1/bridal", require("./modules/bridal/routes/bridal.routes.js"));
+app.use("/api/v1/executive-visits", require("./modules/executive-visits/routes/executiveVisit.routes.js"));
 app.use("/api/v1/issues", require("./modules/issues/routes/issue.routes.js"));
 app.use("/api/v1/shiprocket", require("./modules/shiprocket/routes/shiprocket.routes.js"));
 

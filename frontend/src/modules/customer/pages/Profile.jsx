@@ -231,6 +231,12 @@ const ProfilePage = () => {
                             to="/user/bridal/bookings"
                         />
                         <MenuOption
+                            icon={Ruler}
+                            label="Executive Home Visits"
+                            subLabel="Call a measurement expert home"
+                            to="/user/executive-visit"
+                        />
+                        <MenuOption
                             icon={Package}
                             label="Bulk Inquiries"
                             subLabel="Wholesale & corporate"

@@ -2092,6 +2092,12 @@ exports.updateSettings = async (req, res) => {
       };
     }
     if (updateData.loyaltyConfig) settings.loyaltyConfig = updateData.loyaltyConfig;
+    if (updateData.executiveVisitConfig) {
+      const charge = Number(updateData.executiveVisitConfig.visitCharge);
+      settings.executiveVisitConfig = {
+        visitCharge: Number.isFinite(charge) && charge >= 0 ? Math.round(charge) : (settings.executiveVisitConfig?.visitCharge ?? 0),
+      };
+    }
     if (updateData.referralConfig) settings.referralConfig = updateData.referralConfig;
     if (updateData.tailorSearch) settings.tailorSearch = updateData.tailorSearch;
     if (updateData.assignmentConfig) {

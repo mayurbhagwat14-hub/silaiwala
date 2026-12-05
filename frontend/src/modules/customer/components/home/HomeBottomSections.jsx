@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-    ArrowRight, ShieldCheck, Lock, Truck, Award, Home as HomeIcon, Star, Heart, Store, MapPin, X, Loader2, Send, Scissors,
+    ArrowRight, ShieldCheck, Lock, Truck, Award, Home as HomeIcon, Star, Heart, MapPin, X, Loader2, Send, Scissors,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../../../utils/api';
@@ -59,10 +59,10 @@ const TrustStrip = () => {
     );
 };
 
-/** 2. Doorstep tailoring promo — home measurement is chosen while booking a service. */
+/** 2. Doorstep tailoring promo — opens "Call a Measurement Expert" (executive visits and books orders at home). */
 const DoorstepPromo = () => (
     <section className="px-4 md:px-6">
-        <Link to="/user/services" className={`relative flex h-[112px] items-center overflow-hidden bg-gradient-to-r from-[#F8F1FB] to-[#EFE2F7] ${CARD}`}>
+        <Link to="/user/executive-visit" className={`relative flex h-[112px] items-center overflow-hidden bg-gradient-to-r from-[#F8F1FB] to-[#EFE2F7] ${CARD}`}>
             <img
                 src="/images/home/banner-perfect-fit.jpg"
                 alt=""
@@ -74,9 +74,9 @@ const DoorstepPromo = () => (
                 <p className="flex items-center gap-1.5 text-[17.5px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>
                     <HomeIcon size={17} /> Doorstep Tailoring
                 </p>
-                <p className="mt-0.5 text-[12.5px] leading-snug text-[#4B4453]">Home Measurement • Fabric Pickup • Stitching • Doorstep Delivery</p>
+                <p className="mt-0.5 text-[12.5px] leading-snug text-[#4B4453]">Expert visits you • Measurements • Stitching &amp; Bridal orders booked at home</p>
                 <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-3.5 py-1.5 text-[13px] font-semibold text-white">
-                    Book Home Visit <ArrowRight size={13} />
+                    Call Expert Home <ArrowRight size={13} />
                 </span>
             </div>
         </Link>
@@ -171,21 +171,21 @@ const CustomerLove = () => {
     );
 };
 
-/** 5. Become a partner — opens the tailor registration. */
-const PartnerPromo = () => (
+/** 5. Call a tailor home — opens the measurement executive home-visit request. */
+const TailorAtHomePromo = () => (
     <section className="px-4 md:px-6">
-        <div className={`flex items-center gap-3 bg-gradient-to-r from-[#F8F1FB] to-[#F1E4F7] p-3.5 ${CARD}`}>
+        <Link to="/user/executive-visit" className={`flex items-center gap-3 bg-gradient-to-r from-[#F8F1FB] to-[#F1E4F7] p-3.5 ${CARD}`}>
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#6A2385] shadow-sm">
-                <Store size={24} strokeWidth={1.7} />
+                <HomeIcon size={24} strokeWidth={1.7} />
             </span>
             <div className="min-w-0 flex-1">
-                <p className="text-[16px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>Become a Sewzella Partner</p>
-                <p className="text-[13px] leading-snug text-[#4B4453]">Join our network of verified tailors &amp; boutiques and grow your business online.</p>
+                <p className="text-[16px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>Call Tailor at Home</p>
+                <p className="text-[13px] leading-snug text-[#4B4453]">Our expert visits you, takes measurements and books stitching &amp; bridal orders at home.</p>
             </div>
-            <Link to="/partner/signup" className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-3 py-2 text-[13px] font-semibold text-white">
-                Register as Tailor <ArrowRight size={13} />
-            </Link>
-        </div>
+            <span className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] px-3 py-2 text-[13px] font-semibold text-white">
+                Book Visit <ArrowRight size={13} />
+            </span>
+        </Link>
     </section>
 );
 
@@ -302,7 +302,7 @@ const HomeBottomSections = () => (
         <DoorstepPromo />
         <TrendingDesigns />
         <CustomerLove />
-        <PartnerPromo />
+        <TailorAtHomePromo />
         <SuggestTailor />
     </div>
 );

@@ -172,6 +172,7 @@ const bridalBookingSchema = new mongoose.Schema(
     // Team (admin assigns manually)
     executive: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
     deliveryPartner: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
+    executiveVisit: { type: mongoose.Schema.Types.ObjectId, ref: "ExecutiveVisit", default: null },
 
     timeline: [
       {

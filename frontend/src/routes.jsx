@@ -94,6 +94,11 @@ import { NotificationProvider as CustomerNotificationProvider } from './modules/
 const DeliveryDashboard = React.lazy(() => import('./modules/delivery/pages/Dashboard/DeliveryDashboard'));
 const DeliveryBridalJobs = React.lazy(() => import('./modules/delivery/pages/BridalJobs'));
 const MEBridalVisits = React.lazy(() => import('./modules/measurement-executive/pages/BridalVisits'));
+const MEHomeVisits = React.lazy(() => import('./modules/measurement-executive/pages/HomeVisits'));
+const MEHomeVisitDetail = React.lazy(() => import('./modules/measurement-executive/pages/HomeVisitDetail'));
+const ExecutiveVisitRequest = React.lazy(() => import('./modules/customer/pages/ExecutiveVisitRequest'));
+const ExecutiveVisitDetail = React.lazy(() => import('./modules/customer/pages/ExecutiveVisitDetail'));
+const AdminExecutiveVisits = React.lazy(() => import('./modules/admin/pages/ExecutiveVisits'));
 const DeliveryTasks = React.lazy(() => import('./modules/delivery/pages/Tasks/Tasks'));
 const DeliveryRoutes = React.lazy(() => import('./modules/delivery/pages/MyRoutes'));
 const DeliveryEarnings = React.lazy(() => import('./modules/delivery/pages/EarningsHistory'));
@@ -289,6 +294,8 @@ const AppRoutes = () => {
                         <Route path="bridal" element={<BridalBooking />} />
                         <Route path="bridal/bookings" element={<MyBridalBookings />} />
                         <Route path="bridal/bookings/:id" element={<BridalBookingDetail />} />
+                        <Route path="executive-visit" element={<ExecutiveVisitRequest />} />
+                        <Route path="executive-visit/:id" element={<ExecutiveVisitDetail />} />
                         <Route path="issues/report/:orderId" element={<ReportIssue />} />
                         <Route path="issues/:issueId" element={<IssueDetails />} />
                     </Route>
@@ -395,6 +402,8 @@ const AppRoutes = () => {
                         <Route path="/executive/requests" element={<MERequests />} />
                         <Route path="/executive/requests/:id" element={<MERequestDetail />} />
                         <Route path="/executive/bridal-visits" element={<MEBridalVisits />} />
+                        <Route path="/executive/visits" element={<MEHomeVisits />} />
+                        <Route path="/executive/visits/:id" element={<MEHomeVisitDetail />} />
                         <Route path="/executive/wallet" element={<MEWallet />} />
                         <Route path="/executive/profile" element={<MEProfile />} />
                         <Route path="/executive/history" element={<MEHistory />} />
@@ -432,6 +441,7 @@ const AppRoutes = () => {
                     <Route path="/admin/style-addons" element={<AdminStyleAddons />} />
                     <Route path="/admin/bridal-outfits" element={<AdminBridalOutfits />} />
                     <Route path="/admin/bridal-bookings" element={<AdminBridalBookings />} />
+                    <Route path="/admin/executive-visits" element={<AdminExecutiveVisits />} />
                     <Route path="/admin/customizations" element={<AdminCustomizations />} />
                     <Route path="/admin/embroidery-addons" element={<AdminEmbroideryAddons />} />
                     <Route path="/admin/bulk-orders" element={<AdminBulkOrders />} />

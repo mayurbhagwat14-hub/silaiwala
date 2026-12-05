@@ -11,8 +11,9 @@ import api from '../../utils/api';
  * @param {(job) => boolean} isActive  which jobs still need action
  * @param {string} to  page to open
  * @param {string} label  e.g. "Bridal home visits"
+ * @param {Component} [icon]  lucide icon (default Crown)
  */
-const BridalJobsCard = ({ endpoint, isActive, to, label, className = '' }) => {
+const BridalJobsCard = ({ endpoint, isActive, to, label, className = '', icon: Icon = Crown }) => {
     const [count, setCount] = useState(0);
 
     useEffect(() => {
@@ -28,7 +29,7 @@ const BridalJobsCard = ({ endpoint, isActive, to, label, className = '' }) => {
 
     return (
         <Link to={to} className={`flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[#6A2A8C] to-[#8E44AD] p-4 text-white shadow-[0_10px_24px_-12px_rgba(106,42,140,0.8)] ${className}`}>
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15"><Crown size={22} /></span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15"><Icon size={22} /></span>
             <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-bold">{label}</span>
                 <span className="block text-[13px] text-white/80">{count} active {count === 1 ? 'job' : 'jobs'} — tap to open</span>

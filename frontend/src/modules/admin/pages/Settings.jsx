@@ -508,6 +508,17 @@ const AdminSettings = () => {
                                         />
                                         <p className="text-[11.5px] text-gray-400 font-medium mt-1">Flat fee added once per bridal booking.</p>
                                     </div>
+                                    <div>
+                                        <label className="block text-xs font-bold text-gray-700 mb-1.5">Executive Home Visit Charge (₹)</label>
+                                        <input
+                                            type="number"
+                                            min={0}
+                                            value={settings.executiveVisitConfig?.visitCharge ?? 0}
+                                            onChange={(e) => updateNestedSetting('executiveVisitConfig', 'visitCharge', Number(e.target.value))}
+                                            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900 outline-none focus:border-primary transition-colors shadow-sm"
+                                        />
+                                        <p className="text-[11.5px] text-gray-400 font-medium mt-1">When a customer calls a measurement executive home. Collected by the executive at the visit. 0 = free.</p>
+                                    </div>
                                 </div>
                             </div>
 

@@ -238,6 +238,33 @@ const initSocket = (httpServer) => {
       console.log(`🚪 Socket ${socket.id} left room: issue_${issueId}`);
     });
 
+    // ── Executive home-visit room: customer, assigned executive, admins ─────
+    socket.on("join_visit_room", async (visitId) => {
+      try {
+        const mongoose = require("mongoose");
+        if (!mongoose.Types.ObjectId.isValid(String(visitId || ""))) return;
+        const ExecutiveVisit = require("../models/ExecutiveVisit.js");
+        const visit = await ExecutiveVisit.findById(visitId).select("customer executive").lean();
+        if (!visit) return;
+        const uid = String(socket.user?.id || "");
+        const allowed =
+          ["admin", "super_admin", "support_agent"].includes(socket.user?.role) ||
+          String(visit.customer) === uid ||
+          (visit.executive && String(visit.executive) === uid);
+        if (!allowed) {
+          console.warn(`⚠️ Socket ${socket.id} (User: ${uid}) unauthorized attempt to join visit_${visitId}`);
+          return;
+        }
+        socket.join(`visit_${visitId}`);
+      } catch (err) {
+        console.error("join_visit_room error:", err.message);
+      }
+    });
+
+    socket.on("leave_visit_room", (visitId) => {
+      socket.leave(`visit_${visitId}`);
+    });
+
     // ── Admin joins a global admin room ──────────────────────────────────────
     socket.on("join_admin_room", () => {
       if (socket.user?.role !== "admin") {

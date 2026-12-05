@@ -434,6 +434,9 @@ const orderSchema = new mongoose.Schema(
       default: false,
       index: true,
     },
+    // Placed by a measurement executive during a customer-requested home visit
+    executiveVisit: { type: mongoose.Schema.Types.ObjectId, ref: "ExecutiveVisit", default: null },
+    placedByExecutive: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
     adminCreator: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

@@ -4,7 +4,7 @@ import PullToRefresh from 'react-simple-pull-to-refresh';
 import toast from 'react-hot-toast';
 import {
     Bell, Clock3, CalendarDays, ArrowRight, CalendarCheck, Ruler, Presentation,
-    Headset, LayoutGrid, AlertCircle, ChevronRight, MapPin,
+    Headset, LayoutGrid, AlertCircle, ChevronRight, MapPin, Home,
 } from 'lucide-react';
 import useMeasurementStore from '../store/measurementExecutiveStore';
 import api from '../../../shared/utils/api';
@@ -148,6 +148,15 @@ const Dashboard = () => {
                     isActive={(v) => v.visit?.status !== 'completed'}
                     to="/executive/bridal-visits"
                     label="Bridal home visits"
+                />
+
+                <BridalJobsCard
+                    className="mt-3"
+                    endpoint="/executive-visits/partner/list"
+                    isActive={(v) => ['assigned', 'on_the_way', 'arrived'].includes(v.status)}
+                    to="/executive/visits"
+                    label="Customer home visits"
+                    icon={Home}
                 />
 
                 {/* Stats */}

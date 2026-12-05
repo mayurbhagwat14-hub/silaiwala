@@ -88,6 +88,10 @@ const settingsSchema = new mongoose.Schema(
       advancePercentage: { type: Number, default: 30, min: 0, max: 100 },
       platformFee: { type: Number, default: 0, min: 0 },
     },
+    // Home visit by a measurement executive (customer-requested): flat charge set by admin
+    executiveVisitConfig: {
+      visitCharge: { type: Number, default: 0, min: 0 },
+    },
     codWalletConfig: {
       maxCashLimit: { type: Number, default: 5000 },
       maxDepositTimeHours: { type: Number, default: 48 },

@@ -43,7 +43,7 @@ import api from '../utils/api';
 // Sidebar sections (by menu item key). Items keep their order inside each section.
 const MENU_SECTIONS = [
     { title: null, keys: ['dashboard'] },
-    { title: 'Order Management', keys: ['orders', 'admin-orders', 'create-order', 'bridal-bookings', 'bulk-orders'] },
+    { title: 'Order Management', keys: ['orders', 'admin-orders', 'create-order', 'bridal-bookings', 'executive-visits', 'bulk-orders'] },
     { title: 'Offline Shop', keys: ['offline-orders', 'offline-reports', 'offline-customers'] },
     { title: 'Partners', keys: ['tailors', 'measurement-executives', 'delivery', 'shiprocket'] },
     { title: 'Customers', keys: ['crm', 'customers'] },
@@ -98,6 +98,9 @@ const AdminLayout = () => {
         const title = (data.title || '').toLowerCase();
         const message = (data.message || '').toLowerCase();
 
+        if (type.includes('EXECUTIVE_VISIT') || url.includes('executive-visits')) {
+            return 'executive-visits';
+        }
         if (type.includes('OFFLINE') || url.includes('offline-orders') || title.includes('offline') || message.includes('offline')) {
             return 'offline-orders';
         }
@@ -214,7 +217,7 @@ const AdminLayout = () => {
         super_admin: ['*'],
         admin: ['*'],
         support_agent: [
-            'dashboard', 'orders', 'admin-orders', 'create-order', 'offline-orders', 'bridal-bookings', 'bulk-orders', 'tailors',
+            'dashboard', 'orders', 'admin-orders', 'create-order', 'offline-orders', 'bridal-bookings', 'executive-visits', 'bulk-orders', 'tailors',
             'delivery', 'crm', 'customers', 'offline-customers', 'issues', 'support'
         ],
         finance_manager: [
@@ -235,6 +238,7 @@ const AdminLayout = () => {
         { icon: <ClipboardList size={20} />, label: 'Offline Orders', path: '/admin/offline-orders', key: 'offline-orders' },
         { icon: <BarChart3 size={20} />, label: 'Offline Reports', path: '/admin/offline-reports', key: 'offline-reports' },
         { icon: <Crown size={20} />, label: 'Bridal Bookings', path: '/admin/bridal-bookings', key: 'bridal-bookings' },
+        { icon: <Ruler size={20} />, label: 'Executive Requests', path: '/admin/executive-visits', key: 'executive-visits' },
         { icon: <Package size={20} />, label: 'Bulk Orders', path: '/admin/bulk-orders', key: 'bulk-orders' },
         { icon: <Scissors size={20} />, label: 'Tailors', path: '/admin/tailors', key: 'tailors' },
         { icon: <Ruler size={20} />, label: 'Measurement Execs', path: '/admin/measurement-executives', key: 'measurement-executives' },
