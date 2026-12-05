@@ -211,7 +211,12 @@ const AdminDashboard = () => {
     };
 
     const actualMax = revenueChartData.length > 0 ? Math.max(...revenueChartData.map(d => d.revenue)) : 0;
-    const maxRevenue = actualMax > 0 ? actualMax : 1000;
+    const maxRevenue = (() => {
+        if (actualMax <= 0) return 1500;
+        const mag = Math.pow(10, Math.floor(Math.log10(actualMax)));
+        const step = mag >= 100 ? mag / 2 : mag;
+        return Math.max(Math.ceil(actualMax / (step * 3)) * (step * 3), 300);
+    })();
 
     const filteredOrders = liveOrders.filter(order => {
         const matchesSearch = order.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -398,44 +403,83 @@ const AdminDashboard = () => {
                         </div>
 
                         {/* Custom Bar Chart built with Tailwind */}
-                        <div className="h-48 lg:h-64 flex items-end justify-between gap-2 lg:gap-4 mt-8 pb-4 border-b border-gray-100 relative">
-                            {/* Grid lines */}
-                            <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
-                                {[...Array(4)].map((_, i) => (
-                                    <div key={i} className="w-full border-b border-gray-100 flex items-end pb-1">
-                                        <span className="text-[9.5px] lg:text-[11.5px] text-gray-400 font-bold -translate-y-2">₹{(maxRevenue - (maxRevenue / 3) * i).toFixed(0)}</span>
-                                    </div>
-                                ))}
+                        <div className="mt-6 flex items-stretch">
+                            {/* Y-Axis Labels */}
+                            <div className="w-14 sm:w-16 shrink-0 flex flex-col justify-between h-48 lg:h-60 pr-3 text-right select-none">
+                                {[0, 1, 2, 3].map((i) => {
+                                    const tickVal = Math.round(maxRevenue - (maxRevenue / 3) * i);
+                                    return (
+                                        <span
+                                            key={i}
+                                            className="text-[10px] lg:text-[11px] text-gray-400 font-bold leading-none -translate-y-1/2 first:translate-y-0 last:translate-y-1/2"
+                                        >
+                                            ₹{tickVal.toLocaleString('en-IN')}
+                                        </span>
+                                    );
+                                })}
                             </div>
 
-                            {revenueChartData.map((data, idx) => (
-                                <div key={idx} className="flex flex-col items-center flex-1 h-full z-10 group">
-                                    <div className="relative w-full max-w-[44px] h-full flex flex-col justify-end items-center">
-                                        {/* Background Track Column */}
-                                        <div className="w-full h-full bg-[#843D9B]/5 hover:bg-[#843D9B]/10 rounded-t-xl flex items-end justify-center p-1 transition-colors relative">
-                                            {/* Filled Bar in Theme Color */}
+                            {/* Plot Area + X-Axis */}
+                            <div className="flex-1 min-w-0 flex flex-col">
+                                <div className="relative h-48 lg:h-60">
+                                    {/* Horizontal Gridlines */}
+                                    <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                                        {[0, 1, 2, 3].map((i) => (
                                             <div
-                                                className="w-full bg-gradient-to-t from-[#843D9B] via-[#9B4DB5] to-[#B868D2] rounded-t-lg transition-all duration-500 shadow-sm shadow-[#843D9B]/30 group-hover:from-[#6B2F7E] group-hover:to-[#843D9B] relative flex justify-center cursor-pointer"
-                                                style={{ 
-                                                    height: `${Math.max(data.revenue > 0 ? (data.revenue / maxRevenue) * 100 : 8, 8)}%`,
-                                                    minHeight: '12px' 
-                                                }}
-                                            >
-                                                {/* Tooltip on Hover */}
-                                                <div className="opacity-0 group-hover:opacity-100 absolute -top-11 left-1/2 -translate-x-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[11.5px] font-black px-3 py-1.5 rounded-xl shadow-xl pointer-events-none whitespace-nowrap transition-all z-30 border border-white/10">
-                                                    <span className="text-[#E2D9F3] mr-1">{data.name}:</span> ₹{data.revenue.toLocaleString()}
-                                                </div>
-                                            </div>
-                                        </div>
+                                                key={i}
+                                                className={`w-full ${i === 3 ? 'border-b border-gray-200' : 'border-b border-dashed border-gray-100'}`}
+                                            />
+                                        ))}
                                     </div>
-                                    <span className="text-[11.5px] lg:text-[12.5px] font-bold text-gray-500 mt-2.5 uppercase tracking-wider group-hover:text-[#843D9B] transition-colors">{data.name}</span>
+
+                                    {/* Bars */}
+                                    <div className="relative z-10 h-full flex items-end justify-between gap-2 sm:gap-4 px-1 sm:px-3">
+                                        {revenueChartData.map((data, idx) => {
+                                            const pct = data.revenue > 0 ? Math.max((data.revenue / maxRevenue) * 100, 3) : 0;
+                                            return (
+                                                <div key={idx} className="flex-1 h-full flex justify-center items-end group">
+                                                    <div className="relative w-full max-w-[40px] h-full bg-[#843D9B]/[0.04] group-hover:bg-[#843D9B]/[0.09] rounded-t-xl flex items-end justify-center px-1 pt-1 transition-colors">
+                                                        {data.revenue > 0 ? (
+                                                            <div
+                                                                className="w-full bg-gradient-to-t from-[#843D9B] via-[#9B4DB5] to-[#B868D2] rounded-t-lg transition-all duration-500 shadow-sm shadow-[#843D9B]/25 group-hover:from-[#6B2F7E] group-hover:to-[#843D9B] relative flex justify-center cursor-pointer"
+                                                                style={{ height: `${pct}%`, minHeight: '6px' }}
+                                                            >
+                                                                <div className="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[11px] font-black px-2.5 py-1.5 rounded-xl shadow-xl pointer-events-none whitespace-nowrap transition-all z-30 border border-white/10">
+                                                                    <span className="text-[#E2D9F3] mr-1">{data.name}:</span>₹{data.revenue.toLocaleString('en-IN')}
+                                                                </div>
+                                                            </div>
+                                                        ) : (
+                                                            <div className="w-full h-[3px] bg-[#843D9B]/20 rounded-full relative flex justify-center cursor-pointer">
+                                                                <div className="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-gray-900/95 backdrop-blur-sm text-white text-[11px] font-black px-2.5 py-1.5 rounded-xl shadow-xl pointer-events-none whitespace-nowrap transition-all z-30 border border-white/10">
+                                                                    <span className="text-[#E2D9F3] mr-1">{data.name}:</span>₹0
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+
+                                    {revenueChartData.length === 0 && (
+                                        <div className="absolute inset-0 flex items-center justify-center">
+                                            <p className="text-xs font-black text-gray-400 uppercase tracking-widest">No Revenue Data Yet</p>
+                                        </div>
+                                    )}
                                 </div>
-                            ))}
-                            {revenueChartData.length === 0 && (
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <p className="text-xs font-black text-gray-400 uppercase tracking-widest">No Revenue Data Yet</p>
+
+                                {/* X-Axis Labels */}
+                                <div className="flex items-center justify-between gap-2 sm:gap-4 px-1 sm:px-3 pt-3">
+                                    {revenueChartData.map((data, idx) => (
+                                        <span
+                                            key={idx}
+                                            className="flex-1 text-center text-[10.5px] lg:text-[11.5px] font-bold text-gray-500 uppercase tracking-wider"
+                                        >
+                                            {data.name}
+                                        </span>
+                                    ))}
                                 </div>
-                            )}
+                            </div>
                         </div>
                     </motion.div>
 

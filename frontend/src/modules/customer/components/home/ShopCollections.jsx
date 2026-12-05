@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Layers } from 'lucide-react';
 import api from '../../../../utils/api';
 import { getImageUrl } from '../../../../utils/imageUrl';
 import { SectionHeader } from './PopularServices';
@@ -52,7 +51,7 @@ export const ReadymadeCollections = () => {
     if (!tiles.length) return null;
     return (
         <section className="mt-6">
-            <SectionHeader title="Readymade Collections" subtitle="Shop ready-to-wear suits, kurtis, co-ord sets & more" to="/user/store" icon={ShoppingBag} />
+            <SectionHeader title="Readymade Collections" subtitle="Shop ready-to-wear suits, kurtis, co-ord sets & more" to="/user/store" />
             <div className="no-scrollbar flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-2 md:px-6">
                 {tiles.map((t) => (
                     <Link
@@ -76,7 +75,7 @@ export const FabricStore = () => {
     if (!tiles.length) return null;
     return (
         <section className="mt-6">
-            <SectionHeader title="Fabric Store" subtitle="Explore premium fabrics for your custom designs" to="/user/store?type=fabric" icon={Layers} />
+            <SectionHeader title="Fabric Store" subtitle="Explore premium fabrics for your custom designs" to="/user/store?type=fabric" />
             <div className="no-scrollbar flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-2 md:px-6">
                 {tiles.map((t) => (
                     <Link

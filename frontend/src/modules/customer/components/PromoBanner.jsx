@@ -28,7 +28,7 @@ const SLIDES = [
         title: ['Your bridal look,', 'made to measure'],
         sub: 'Lehenga · Blouse · Sherwani',
         cta: 'Explore bridal',
-        to: '/user/tailors?service=bridal',
+        to: '/user/bridal',
         image: '/landing/opt/bridal-wear.jpg',
         bg: '#5E1620',
         glow: 'rgba(245,190,120,0.30)',

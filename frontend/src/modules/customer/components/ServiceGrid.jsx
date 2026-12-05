@@ -10,7 +10,7 @@ const ServiceGrid = () => {
         { title: 'Tailors', subtitle: 'Expert pros', imgSrc: '/icons/service_icon_0.png', path: '/user/tailors' },
         { title: 'Stitching', subtitle: 'Perfectly crafted', imgSrc: '/icons/service_icon_1.png', path: '/user/services' },
         { title: 'Add-ons', subtitle: 'Elevate your look', imgSrc: '/icons/service_icon_2.png', path: '/user/embellishments' },
-        { title: 'Bridal', subtitle: 'For your big day', imgSrc: '/icons/service_icon_3.png', path: '/user/tailors?service=bridal' },
+        { title: 'Bridal', subtitle: 'For your big day', imgSrc: '/icons/service_icon_3.png', path: '/user/bridal' },
     ];
 
     return (

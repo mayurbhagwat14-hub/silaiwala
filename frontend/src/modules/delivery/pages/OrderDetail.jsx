@@ -116,6 +116,8 @@ const DeliveryOrderDetail = () => {
   const [view, setView] = useState('verify'); // sub-step after arrival: verify | otp | proof
   const [isResending, setIsResending] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
+  const [showCashModal, setShowCashModal] = useState(false);
+  const [paymentConfirmed, setPaymentConfirmed] = useState(false);
   const [isCancellationModalOpen, setIsCancellationModalOpen] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
   const [totalTripDistanceKm, setTotalTripDistanceKm] = useState(null);
@@ -236,7 +238,6 @@ const DeliveryOrderDetail = () => {
         ? [response?.deliveryStatus, response?.dropoffDeliveryStatus, response?.pickupDeliveryStatus].includes('reached-dropoff')
         : [response?.deliveryStatus, response?.pickupDeliveryStatus].includes('reached-pickup');
       setHasArrived(Boolean(arrived || (!isDeliveryPhase && (response?.arrivedAt || response?.deliveryFlow?.arrivedAt))));
-      if (arrived) setPaymentSelection((p) => p || response?.paymentMethod || null);
       setIsInitialLoading(false);
     } catch (err) {
       if (err?.name === 'CanceledError' || err?.message === 'Cancelled by a new request') return;
@@ -368,7 +369,7 @@ const DeliveryOrderDetail = () => {
 
   const handleFinalize = async () => {
     if (!/^\d{6}$/.test(otpValue.trim())) return toast.error('Enter the 6-digit OTP');
-    if (needsPayment && !paymentSelection) return toast.error('Select how the customer paid');
+    if (needsPayment && (!paymentSelection || !paymentConfirmed)) return toast.error('Confirm the full payment was received');
     if (!deliveryPhoto) return toast.error('Delivery photo is required');
 
     const isFabricJourney = orderBackendStatus === 'fabric-picked-up';
@@ -423,9 +424,18 @@ const DeliveryOrderDetail = () => {
     }
   };
 
+  // Picking a method only opens its sheet — payment counts only after the
+  // partner confirms the full amount was received in that sheet.
   const openPayment = (method) => {
-    setPaymentSelection(method);
     if (method === 'qr') setShowQRModal(true);
+    else setShowCashModal(true);
+  };
+
+  const confirmPaymentReceived = (method) => {
+    setPaymentSelection(method);
+    setPaymentConfirmed(true);
+    setShowQRModal(false);
+    setShowCashModal(false);
   };
 
   // ── Render ──
@@ -584,12 +594,17 @@ const DeliveryOrderDetail = () => {
                       key={m.id}
                       type="button"
                       onClick={() => openPayment(m.id)}
-                      className={`flex items-center justify-center gap-2 rounded-xl py-3 text-[14.5px] font-semibold ${paymentSelection === m.id ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#4B3A57]'}`}
+                      className={`flex items-center justify-center gap-2 rounded-xl py-3 text-[14.5px] font-semibold ${paymentConfirmed && paymentSelection === m.id ? 'bg-[#6A2A8C] text-white' : 'bg-[#F6F2F9] text-[#4B3A57]'}`}
                     >
                       <m.icon size={17} /> {m.label}
                     </button>
                   ))}
                 </div>
+                <p className={`mt-3 text-center text-[13px] font-medium ${paymentConfirmed ? 'text-emerald-600' : 'text-amber-600'}`}>
+                  {paymentConfirmed
+                    ? `✓ ${formatPrice(amountDue)} received via ${paymentSelection === 'qr' ? 'UPI' : 'Cash'}`
+                    : 'Collect the full amount and confirm to continue'}
+                </p>
               </Card>
             )}
           </CenterScreen>
@@ -599,7 +614,7 @@ const DeliveryOrderDetail = () => {
                 Verify &amp; Continue
               </PrimaryButton>
             ) : (
-              <PrimaryButton onClick={() => setView('proof')} disabled={otpValue.length < 6 || (needsPayment && !paymentSelection)}>
+              <PrimaryButton onClick={() => setView('proof')} disabled={otpValue.length < 6 || (needsPayment && (!paymentSelection || !paymentConfirmed))}>
                 Continue
               </PrimaryButton>
             )}
@@ -614,7 +629,12 @@ const DeliveryOrderDetail = () => {
               />
             </div>
             <p className="mt-3 text-center text-[13.5px] text-gray-500">Scan with any UPI app. Continue once the payment shows as received.</p>
-            <PrimaryButton className="mt-4" onClick={() => setShowQRModal(false)}>Payment Received</PrimaryButton>
+            <PrimaryButton className="mt-4" onClick={() => confirmPaymentReceived('qr')}>Payment Received</PrimaryButton>
+          </Sheet>
+          <Sheet open={showCashModal} onClose={() => setShowCashModal(false)} icon={Banknote} title="Cash Payment" subtitle={`Collect ${formatPrice(amountDue)} in cash from the customer`}>
+            <p className="text-center text-[24px] font-bold">{formatPrice(amountDue)}</p>
+            <p className="mt-2 text-center text-[13.5px] text-gray-500">Count the cash and confirm only after the full amount is received.</p>
+            <PrimaryButton className="mt-4" onClick={() => confirmPaymentReceived('cash')}>Full Cash Received</PrimaryButton>
           </Sheet>
         </div>
       );

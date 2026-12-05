@@ -11,7 +11,7 @@ const MoreIcon = ({ size }) => <LayoutGrid size={size} strokeWidth={1.4} />;
 const ITEMS = [
     { label: 'Stitching', icon: DressFormIcon, to: '/user/services' },
     { label: 'Alteration', icon: AlterationIcon, to: '/user/alteration' },
-    { label: 'Bridal\nWear', icon: LehengaIcon, to: '/user/tailors?service=bridal' },
+    { label: 'Bridal\nWear', icon: LehengaIcon, to: '/user/bridal' },
     { label: 'Embroidery', icon: FlowerIcon, to: '/user/embroidery' },
     { label: 'Shop', icon: BagIcon, to: '/user/store', badge: 'New' },
     { label: 'More', icon: MoreIcon, to: '/user/what-we-offer' },

@@ -56,6 +56,7 @@ const MeasurementDetail = React.lazy(() => import('./modules/tailor/pages/Measur
 const PartnerLanding = React.lazy(() => import('./modules/tailor/pages/PartnerLanding'));
 const TailorAlterations = React.lazy(() => import('./modules/tailor/pages/TailorAlterations'));
 const TailorCustomDesigns = React.lazy(() => import('./modules/tailor/pages/TailorCustomDesigns')); // NEW
+const TailorBridalOrders = React.lazy(() => import('./modules/tailor/pages/TailorBridalOrders'));
 const TailorReportedIssues = React.lazy(() => import('./modules/tailor/pages/ReportedIssues')); // NEW
 const TailorIssueDetails = React.lazy(() => import('./modules/tailor/pages/TailorIssueDetails')); // NEW
 
@@ -91,6 +92,8 @@ import { NotificationProvider as CustomerNotificationProvider } from './modules/
 
 // Delivery Pages
 const DeliveryDashboard = React.lazy(() => import('./modules/delivery/pages/Dashboard/DeliveryDashboard'));
+const DeliveryBridalJobs = React.lazy(() => import('./modules/delivery/pages/BridalJobs'));
+const MEBridalVisits = React.lazy(() => import('./modules/measurement-executive/pages/BridalVisits'));
 const DeliveryTasks = React.lazy(() => import('./modules/delivery/pages/Tasks/Tasks'));
 const DeliveryRoutes = React.lazy(() => import('./modules/delivery/pages/MyRoutes'));
 const DeliveryEarnings = React.lazy(() => import('./modules/delivery/pages/EarningsHistory'));
@@ -154,6 +157,8 @@ const AdminReports = React.lazy(() => import('./modules/admin/pages/Reports'));
 const AdminSettings = React.lazy(() => import('./modules/admin/pages/Settings'));
 const AdminCRM = React.lazy(() => import('./modules/admin/pages/CRM'));
 const AdminStyleAddons = React.lazy(() => import('./modules/admin/pages/StyleAddons'));
+const AdminBridalOutfits = React.lazy(() => import('./modules/admin/pages/BridalOutfits'));
+const AdminBridalBookings = React.lazy(() => import('./modules/admin/pages/BridalBookings'));
 const AdminCustomizations = React.lazy(() => import('./modules/admin/pages/Customizations'));
 const AdminEmbroideryAddons = React.lazy(() => import('./modules/admin/pages/EmbroideryAddons'));
 const AdminBulkOrders = React.lazy(() => import('./modules/admin/pages/BulkOrders'));
@@ -175,6 +180,9 @@ const Embellishments = React.lazy(() => import('./modules/customer/pages/Embelli
 const MyReviews = React.lazy(() => import('./modules/customer/pages/MyReviews')); // NEW
 const BulkOrderRequest = React.lazy(() => import('./modules/customer/pages/BulkOrderRequest')); // NEW
 const MyBulkOrders = React.lazy(() => import('./modules/customer/pages/MyBulkOrders')); // NEW
+const BridalBooking = React.lazy(() => import('./modules/customer/pages/BridalBooking'));
+const MyBridalBookings = React.lazy(() => import('./modules/customer/pages/MyBridalBookings'));
+const BridalBookingDetail = React.lazy(() => import('./modules/customer/pages/BridalBookingDetail'));
 const EmbroideryPage = React.lazy(() => import('./modules/customer/pages/Embroidery')); // NEW
 const AlterationForm = React.lazy(() => import('./modules/customer/pages/AlterationForm')); // NEW
 const CustomDesignForm = React.lazy(() => import('./modules/customer/pages/CustomDesignForm')); // NEW
@@ -278,6 +286,9 @@ const AppRoutes = () => {
                         <Route path="custom-design" element={<CustomDesignForm />} />
                         <Route path="bulk-order" element={<BulkOrderRequest />} />
                         <Route path="bulk-orders" element={<MyBulkOrders />} />
+                        <Route path="bridal" element={<BridalBooking />} />
+                        <Route path="bridal/bookings" element={<MyBridalBookings />} />
+                        <Route path="bridal/bookings/:id" element={<BridalBookingDetail />} />
                         <Route path="issues/report/:orderId" element={<ReportIssue />} />
                         <Route path="issues/:issueId" element={<IssueDetails />} />
                     </Route>
@@ -332,6 +343,7 @@ const AppRoutes = () => {
                         <Route path="/partner/measurements/:id" element={<MeasurementDetail />} />
                         <Route path="/partner/alterations" element={<TailorAlterations />} />
                         <Route path="/partner/custom-designs" element={<TailorCustomDesigns />} />
+                        <Route path="/partner/bridal-orders" element={<TailorBridalOrders />} />
                         <Route path="/partner/issues" element={<TailorReportedIssues />} />
                         <Route path="/partner/issues/:issueId" element={<TailorIssueDetails />} />
                     </Route>
@@ -347,6 +359,7 @@ const AppRoutes = () => {
                     <Route path="/delivery" element={<Navigate to="/delivery/dashboard" replace />} />
                     <Route path="/delivery/dashboard" element={<DeliveryDashboard />} />
                     <Route path="/delivery/tasks" element={<DeliveryTasks />} />
+                    <Route path="/delivery/bridal" element={<DeliveryBridalJobs />} />
                     <Route path="/delivery/history" element={<Navigate to="/delivery/tasks?tab=completed" replace />} />
                     <Route path="/delivery/wallet" element={<DeliveryWallet />} />
                     <Route path="/delivery/profile" element={<DeliveryProfile />} />
@@ -381,6 +394,7 @@ const AppRoutes = () => {
                         <Route path="/executive/dashboard" element={<MEDashboard />} />
                         <Route path="/executive/requests" element={<MERequests />} />
                         <Route path="/executive/requests/:id" element={<MERequestDetail />} />
+                        <Route path="/executive/bridal-visits" element={<MEBridalVisits />} />
                         <Route path="/executive/wallet" element={<MEWallet />} />
                         <Route path="/executive/profile" element={<MEProfile />} />
                         <Route path="/executive/history" element={<MEHistory />} />
@@ -416,6 +430,8 @@ const AppRoutes = () => {
                     <Route path="/admin/subscriptions" element={<AdminSubscriptions />} />
                     <Route path="/admin/reports" element={<AdminReports />} />
                     <Route path="/admin/style-addons" element={<AdminStyleAddons />} />
+                    <Route path="/admin/bridal-outfits" element={<AdminBridalOutfits />} />
+                    <Route path="/admin/bridal-bookings" element={<AdminBridalBookings />} />
                     <Route path="/admin/customizations" element={<AdminCustomizations />} />
                     <Route path="/admin/embroidery-addons" element={<AdminEmbroideryAddons />} />
                     <Route path="/admin/bulk-orders" element={<AdminBulkOrders />} />

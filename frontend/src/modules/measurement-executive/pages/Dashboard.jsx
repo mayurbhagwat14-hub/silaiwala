@@ -10,6 +10,7 @@ import useMeasurementStore from '../store/measurementExecutiveStore';
 import api from '../../../shared/utils/api';
 import { openAdminWhatsApp } from '../../../utils/whatsapp';
 import { Card, Loading, Avatar, PrimaryButton } from '../components/ui';
+import BridalJobsCard from '../../../shared/components/BridalJobsCard';
 import {
     ACTIVE_STATUSES, isForToday, timeLabel, formatShortAddress, imageUrl, orderNo,
 } from '../utils/format';
@@ -140,6 +141,14 @@ const Dashboard = () => {
                         )}
                     </button>
                 </div>
+
+                <BridalJobsCard
+                    className="mt-4"
+                    endpoint="/bridal/partner/executive/visits"
+                    isActive={(v) => v.visit?.status !== 'completed'}
+                    to="/executive/bridal-visits"
+                    label="Bridal home visits"
+                />
 
                 {/* Stats */}
                 <div className="mt-5 grid grid-cols-3 gap-2.5">

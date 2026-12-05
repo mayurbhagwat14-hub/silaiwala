@@ -81,7 +81,7 @@ const ExploreBento = () => {
           accent="studio"
           image="/landing/opt/bridal-wear.jpg"
           imagePos="50% 20%"
-          onClick={go('/user/tailors?service=bridal')}
+          onClick={go('/user/bridal')}
         />
       </motion.div>
     </HomeSection>

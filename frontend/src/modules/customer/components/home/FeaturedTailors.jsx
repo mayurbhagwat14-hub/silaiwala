@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Heart, MapPin, Star, Store, Crown } from 'lucide-react';
+import { Heart, MapPin, Star, Store } from 'lucide-react';
 import useTailorStore from '../../../../store/tailorStore';
 import useLocationStore from '../../../../store/locationStore';
 import { useRequireAuth } from '../../../../hooks/useRequireAuth';
@@ -134,7 +134,7 @@ const FeaturedTailors = () => {
 
     return (
         <section className="mt-6">
-            <SectionHeader title="Featured Tailors Near You" to="/user/tailors" icon={Crown} />
+            <SectionHeader title="Featured Tailors Near You" to="/user/tailors" />
             {loading ? (
                 <div className="no-scrollbar flex gap-3 overflow-x-auto px-4 pb-2 md:px-6">
                     {[0, 1, 2].map((i) => <CardSkeleton key={i} />)}

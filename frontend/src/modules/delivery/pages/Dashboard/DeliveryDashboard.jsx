@@ -14,6 +14,7 @@ import { isPendingAcceptanceTask, isAcceptedActiveTask } from '../../utils/taskS
 import { getTaskStops } from '../../utils/taskStops';
 import { money, shortOrderId, area } from '../../utils/format';
 import { Card, Loading, Toggle } from '../../components/ui';
+import BridalJobsCard from '../../../../shared/components/BridalJobsCard';
 
 const greeting = () => {
     const h = new Date().getHours();
@@ -168,6 +169,14 @@ const DeliveryDashboard = () => {
                         <span className={`text-[12.5px] font-semibold ${isOnline ? 'text-emerald-600' : 'text-gray-400'}`}>{isOnline ? 'Online' : 'Offline'}</span>
                     </div>
                 </Card>
+
+                <BridalJobsCard
+                    className="mt-3"
+                    endpoint="/bridal/partner/delivery/jobs"
+                    isActive={(j) => j.status !== 'delivered'}
+                    to="/delivery/bridal"
+                    label="Bridal pickups & deliveries"
+                />
 
                 {/* Stats */}
                 <div className="mt-3 grid grid-cols-3 gap-2">

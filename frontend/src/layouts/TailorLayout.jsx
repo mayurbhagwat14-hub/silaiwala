@@ -344,11 +344,12 @@ const TailorLayout = () => {
                 }`}>
                     <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col relative min-h-0">
                         {/* ── SUB-NAVIGATION FOR ORDERS SECTION ── */}
-                        {['/partner/orders', '/partner/shop-orders', '/partner/alterations', '/partner/custom-designs', '/partner/issues'].includes(location.pathname) && (
+                        {['/partner/orders', '/partner/shop-orders', '/partner/bridal-orders', '/partner/alterations', '/partner/custom-designs', '/partner/issues'].includes(location.pathname) && (
                             <div className="bg-white/95 backdrop-blur-xl border-b border-gray-100 px-4 py-2.5 flex gap-2 overflow-x-auto scrollbar-hide shrink-0 sticky top-0 z-30">
                                 {[
                                     { path: '/partner/orders', label: 'Stitching' },
                                     { path: '/partner/shop-orders', label: 'Shop' },
+                                    { path: '/partner/bridal-orders', label: 'Bridal' },
                                     { path: '/partner/alterations', label: 'Alterations' },
                                     { path: '/partner/custom-designs', label: 'Custom' },
                                     { path: '/partner/issues', label: 'Issues' },
@@ -368,7 +369,7 @@ const TailorLayout = () => {
                             </div>
                         )}
                         
-                        <div className={`flex-1 pb-24 md:pb-12 ${location.pathname === '/partner/orders' ? 'md:p-4' : ['/partner/shop-orders', '/partner/alterations', '/partner/custom-designs', '/partner/issues'].includes(location.pathname) ? 'p-4' : ''}`}>
+                        <div className={`flex-1 pb-24 md:pb-12 ${location.pathname === '/partner/orders' ? 'md:p-4' : ['/partner/shop-orders', '/partner/bridal-orders', '/partner/alterations', '/partner/custom-designs', '/partner/issues'].includes(location.pathname) ? 'p-4' : ''}`}>
                             {/* Page-level boundary: a loading page never blanks the header / bottom nav */}
                             <React.Suspense fallback={
                                 <div className="flex-1 flex items-center justify-center py-24">

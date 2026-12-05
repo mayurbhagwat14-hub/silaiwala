@@ -23,6 +23,7 @@ import {
     Ruler,
     AlertTriangle,
     Feather,
+    Crown,
     UserPlus,
     PlusCircle,
     ClipboardList,
@@ -42,11 +43,11 @@ import api from '../utils/api';
 // Sidebar sections (by menu item key). Items keep their order inside each section.
 const MENU_SECTIONS = [
     { title: null, keys: ['dashboard'] },
-    { title: 'Order Management', keys: ['orders', 'admin-orders', 'create-order', 'bulk-orders'] },
+    { title: 'Order Management', keys: ['orders', 'admin-orders', 'create-order', 'bridal-bookings', 'bulk-orders'] },
     { title: 'Offline Shop', keys: ['offline-orders', 'offline-reports', 'offline-customers'] },
     { title: 'Partners', keys: ['tailors', 'measurement-executives', 'delivery', 'shiprocket'] },
     { title: 'Customers', keys: ['crm', 'customers'] },
-    { title: 'Catalog', keys: ['services', 'store', 'customizations', 'style-addons', 'embroidery-addons'] },
+    { title: 'Catalog', keys: ['services', 'bridal-outfits', 'store', 'customizations', 'style-addons', 'embroidery-addons'] },
     { title: 'Finance', keys: ['finance', 'subscriptions', 'reports'] },
     { title: 'Content & Support', keys: ['cms', 'issues', 'support'] },
     { title: 'System', keys: ['settings'] },
@@ -99,6 +100,9 @@ const AdminLayout = () => {
 
         if (type.includes('OFFLINE') || url.includes('offline-orders') || title.includes('offline') || message.includes('offline')) {
             return 'offline-orders';
+        }
+        if (type.includes('BRIDAL') || url.includes('bridal')) {
+            return 'bridal-bookings';
         }
         if (type.includes('BULK') || url.includes('bulk') || title.includes('bulk') || message.includes('bulk')) {
             return 'bulk-orders';
@@ -210,7 +214,7 @@ const AdminLayout = () => {
         super_admin: ['*'],
         admin: ['*'],
         support_agent: [
-            'dashboard', 'orders', 'admin-orders', 'create-order', 'offline-orders', 'bulk-orders', 'tailors', 
+            'dashboard', 'orders', 'admin-orders', 'create-order', 'offline-orders', 'bridal-bookings', 'bulk-orders', 'tailors',
             'delivery', 'crm', 'customers', 'offline-customers', 'issues', 'support'
         ],
         finance_manager: [
@@ -218,7 +222,7 @@ const AdminLayout = () => {
             'subscriptions', 'reports', 'delivery'
         ],
         content_manager: [
-            'dashboard', 'services', 'store', 'cms', 'customizations', 
+            'dashboard', 'services', 'bridal-outfits', 'store', 'cms', 'customizations',
             'style-addons', 'embroidery-addons'
         ]
     }), []);
@@ -230,6 +234,7 @@ const AdminLayout = () => {
         { icon: <PlusCircle size={20} />, label: 'Create Order', path: '/admin/orders/create', key: 'create-order' },
         { icon: <ClipboardList size={20} />, label: 'Offline Orders', path: '/admin/offline-orders', key: 'offline-orders' },
         { icon: <BarChart3 size={20} />, label: 'Offline Reports', path: '/admin/offline-reports', key: 'offline-reports' },
+        { icon: <Crown size={20} />, label: 'Bridal Bookings', path: '/admin/bridal-bookings', key: 'bridal-bookings' },
         { icon: <Package size={20} />, label: 'Bulk Orders', path: '/admin/bulk-orders', key: 'bulk-orders' },
         { icon: <Scissors size={20} />, label: 'Tailors', path: '/admin/tailors', key: 'tailors' },
         { icon: <Ruler size={20} />, label: 'Measurement Execs', path: '/admin/measurement-executives', key: 'measurement-executives' },
@@ -239,6 +244,7 @@ const AdminLayout = () => {
         { icon: <Users size={20} />, label: 'Customers', path: '/admin/customers', key: 'customers' },
         { icon: <UserPlus size={20} />, label: 'Offline Customers', path: '/admin/offline-customers', key: 'offline-customers' },
         { icon: <Layers size={20} />, label: 'Services', path: '/admin/services', key: 'services' },
+        { icon: <Crown size={20} />, label: 'Bridal Outfits', path: '/admin/bridal-outfits', key: 'bridal-outfits' },
         { icon: <Store size={20} />, label: 'Store', path: '/admin/store', key: 'store' },
         { icon: <AlertTriangle size={20} />, label: 'Issues', path: '/admin/issues', key: 'issues' },
         { icon: <Wallet size={20} />, label: 'Finance', path: '/admin/finance', key: 'finance' },

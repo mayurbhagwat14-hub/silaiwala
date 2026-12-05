@@ -83,6 +83,11 @@ const settingsSchema = new mongoose.Schema(
       minDeliveryFee: { type: Number, default: 20 },
       withdrawalApprovalRequired: { type: Boolean, default: true },
     },
+    // Bridal booking: advance paid online once admin accepts; rest collected at delivery
+    bridalConfig: {
+      advancePercentage: { type: Number, default: 30, min: 0, max: 100 },
+      platformFee: { type: Number, default: 0, min: 0 },
+    },
     codWalletConfig: {
       maxCashLimit: { type: Number, default: 5000 },
       maxDepositTimeHours: { type: Number, default: 48 },

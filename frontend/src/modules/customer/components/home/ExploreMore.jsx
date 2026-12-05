@@ -6,7 +6,7 @@ const TILES = [
     { label: 'Tailors', image: '/icons/explore/tailors.png', to: '/user/tailors' },
     { label: 'Stitching', image: '/icons/explore/stitching.png', to: '/user/services' },
     { label: 'Add-ons', image: '/icons/explore/addons.png', to: '/user/embellishments' },
-    { label: 'Bridal', image: '/icons/explore/bridal.png', to: '/user/tailors?service=bridal' },
+    { label: 'Bridal', image: '/icons/explore/bridal.png', to: '/user/bridal' },
     { label: 'Alterations', image: '/icons/explore/alterations.png', to: '/user/alteration' },
     { label: 'Custom Design', image: '/icons/explore/custom-design.png', to: '/user/custom-design' },
     { label: 'Bulk Orders', image: '/icons/explore/bulk-orders.png', to: '/user/bulk-order' },

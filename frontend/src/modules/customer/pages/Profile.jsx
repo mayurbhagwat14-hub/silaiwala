@@ -225,6 +225,12 @@ const ProfilePage = () => {
                             to="/user/profile/measurements"
                         />
                         <MenuOption
+                            icon={Crown}
+                            label="Bridal Bookings"
+                            subLabel="Wedding outfit requests"
+                            to="/user/bridal/bookings"
+                        />
+                        <MenuOption
                             icon={Package}
                             label="Bulk Inquiries"
                             subLabel="Wholesale & corporate"

@@ -2081,6 +2081,16 @@ exports.updateSettings = async (req, res) => {
     if (updateData.codWalletConfig) settings.codWalletConfig = updateData.codWalletConfig;
     if (updateData.deliveryRates) settings.deliveryRates = { ...settings.deliveryRates, ...updateData.deliveryRates };
     if (updateData.executiveRates) settings.executiveRates = updateData.executiveRates;
+    if (updateData.bridalConfig) {
+      const bc = updateData.bridalConfig;
+      const cur = settings.bridalConfig?.toObject?.() ?? settings.bridalConfig ?? {};
+      const pct = Number(bc.advancePercentage);
+      const fee = Number(bc.platformFee);
+      settings.bridalConfig = {
+        advancePercentage: Number.isFinite(pct) ? Math.min(Math.max(pct, 0), 100) : (cur.advancePercentage ?? 30),
+        platformFee: Number.isFinite(fee) && fee >= 0 ? fee : (cur.platformFee ?? 0),
+      };
+    }
     if (updateData.loyaltyConfig) settings.loyaltyConfig = updateData.loyaltyConfig;
     if (updateData.referralConfig) settings.referralConfig = updateData.referralConfig;
     if (updateData.tailorSearch) settings.tailorSearch = updateData.tailorSearch;
