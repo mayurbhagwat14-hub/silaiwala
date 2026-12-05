@@ -88,8 +88,14 @@ const getNormalizedAddons = (item) => {
     }));
 };
 
-const getOrderStatusBadge = (status) => {
+const isReadyMadeOrder = (order) =>
+    Boolean(order?.items?.length && order.items.some((item) => item?.product) && !order.items.some((item) => item?.service));
+
+const getOrderStatusBadge = (status, isReadyMade = false) => {
     const s = String(status || '').toLowerCase().replace(/_/g, '-');
+    if (isReadyMade && s === 'in-progress') {
+        return { label: 'Packing', className: 'bg-purple-50 text-[#843D9B] border border-purple-200' };
+    }
     if (!s || s === 'pending') {
         return { label: 'Pending Accept', className: 'bg-amber-50 text-amber-700 border border-amber-200' };
     }
@@ -591,9 +597,10 @@ const Orders = () => {
 
         // Status is the workflow source of truth. Missing legacy acceptedAt must not
         // rewind an in-progress order back to the Accept Order screen.
+        const isReadyMade = isReadyMadeOrder(order);
         const isPending = order.status === 'pending';
-        const hasGarmentDetails = order.items?.some((item) => getNormalizedAddons(item).length > 0 || getNormalizedCustomizations(item).length > 0);
-        const hasMeasurementDetails = Boolean(order.isMeasurementHome || order.measurementReport || order.items?.some(item => {
+        const hasGarmentDetails = !isReadyMade && order.items?.some((item) => getNormalizedAddons(item).length > 0 || getNormalizedCustomizations(item).length > 0);
+        const hasMeasurementDetails = !isReadyMade && Boolean(order.isMeasurementHome || order.measurementReport || order.items?.some(item => {
                         const m = item.measurements;
                         if (!m) return false;
                         if (m instanceof Map) return m.size > 0;
@@ -671,7 +678,7 @@ const Orders = () => {
                             </p>
                         </div>
                         {(() => {
-                            const badge = getOrderStatusBadge(order.status);
+                            const badge = getOrderStatusBadge(order.status, isReadyMade);
                             return (
                                 <span className={`text-[11.5px] font-semibold uppercase px-2.5 py-1 rounded-full text-center shrink-0 max-w-[45%] ${badge.className}`}>
                                     {badge.label}
@@ -721,14 +728,38 @@ const Orders = () => {
                                             <h4 className="text-[16.5px] font-bold text-gray-900 leading-snug truncate">{item.service?.title || item.product?.name || 'Custom Garment'}</h4>
                                             <p className="text-[16.5px] font-bold text-gray-900 shrink-0">₹{Math.round(((Number(item.price) || 0) + (item.styleAddons || []).reduce((s, a) => s + (Number(a?.price) || 0), 0)) * (Number(item.quantity) || 1))}</p>
                                         </div>
-                                        <p className="text-[12.5px] text-gray-400 mt-0.5 font-medium">{item.fabricSource === 'platform' ? 'Platform Fabric' : 'Customer Fabric'}</p>
-                                        <div className="flex gap-2 mt-2">
-                                            <span className="text-[10.5px] font-bold uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
-                                                Size: {item.measurements?.type === 'slip' ? 'Slip' : 'Custom'}
-                                            </span>
-                                            <span className={`text-[10.5px] font-bold uppercase px-2 py-0.5 rounded-md border ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
-                                                {item.deliveryType || 'Standard'}
-                                            </span>
+                                        <p className="text-[12.5px] text-gray-400 mt-0.5 font-medium">
+                                            {item.product && !item.service
+                                                ? 'Store / Shop Product'
+                                                : (item.fabricSource === 'platform' ? 'Platform Fabric' : 'Customer Fabric')}
+                                        </p>
+                                        <div className="flex flex-wrap gap-2 mt-2">
+                                            {item.product && !item.service ? (
+                                                <>
+                                                    <span className="text-[10.5px] font-bold uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
+                                                        Qty: {item.quantity || 1}
+                                                    </span>
+                                                    {item.selectedSize && (
+                                                        <span className="text-[10.5px] font-bold uppercase bg-purple-50 text-[#843D9B] px-2 py-0.5 rounded-md border border-purple-100">
+                                                            Size: {item.selectedSize}
+                                                        </span>
+                                                    )}
+                                                    {item.selectedColor && (
+                                                        <span className="text-[10.5px] font-bold uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
+                                                            {item.selectedColor}
+                                                        </span>
+                                                    )}
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <span className="text-[10.5px] font-bold uppercase bg-gray-50 text-gray-600 px-2 py-0.5 rounded-md border border-gray-100">
+                                                        Size: {item.measurements?.type === 'slip' ? 'Slip' : 'Custom'}
+                                                    </span>
+                                                    <span className={`text-[10.5px] font-bold uppercase px-2 py-0.5 rounded-md border ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
+                                                        {item.deliveryType || 'Standard'}
+                                                    </span>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -766,7 +797,9 @@ const Orders = () => {
                         ))}
                     </div>
 
-                    {/* Garment / Measurements toggle */}
+                    {/* Garment / Measurements toggle (only for stitching orders, not shop products) */}
+                    {!isReadyMade && (
+                        <>
                     <div className="bg-white rounded-xl p-1 border border-gray-100 grid grid-cols-2 gap-1" role="tablist" aria-label="Order details">
                         {[
                             { key: 'garment', label: 'Garment', Icon: Scissors },
@@ -1121,6 +1154,8 @@ const Orders = () => {
                     )}
                         </>
                     )}
+                        </>
+                    )}
 
                     {/* OTP Display for Tailor */}
                     {order.pickupDeliveryOtp && order.pickupOtpVerified !== true && ['ready-for-pickup', 'ready-for-delivery', 'out-for-delivery'].includes(order.status) && (
@@ -1374,6 +1409,11 @@ const Orders = () => {
                                                 <p className="text-[14.5px] font-bold text-[#843D9B] truncate">
                                                     #{order.orderId || 'ALT123456'}
                                                 </p>
+                                                {isReadyMadeOrder(order) && (
+                                                    <span className="shrink-0 text-[10.5px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+                                                        Shop
+                                                    </span>
+                                                )}
                                                 {order.exchangeStatus && order.exchangeStatus !== 'none' && (
                                                     <span className="shrink-0 text-[11.5px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-[#843D9B] animate-pulse">
                                                         Exchange
@@ -1400,7 +1440,9 @@ const Orders = () => {
                                                 order.status === 'pending' ? "bg-[#FFF3EA] text-[#D9822B]" :
                                                 "bg-[#F5EDFA] text-[#843D9B]"
                                             )}>
-                                                {order.status?.replace(/-/g, ' ')}
+                                                {isReadyMadeOrder(order) && order.status === 'in-progress'
+                                                    ? 'Packing'
+                                                    : order.status?.replace(/-/g, ' ')}
                                             </span>
                                             <ChevronRight size={18} className="text-gray-400" />
                                         </div>
@@ -1470,7 +1512,18 @@ const Orders = () => {
                                                     );
                                                 }
 
-                                                const flow = order.fabricPickupRequired 
+                                                const isReadyMade = isReadyMadeOrder(order);
+                                                const flow = isReadyMade
+                                                    ? [
+                                                        { current: 'accepted', next: 'in-progress', label: 'Start Packing' },
+                                                        { current: 'order-received', next: 'in-progress', label: 'Start Packing' },
+                                                        { current: 'in-progress', next: 'ready-for-delivery', label: 'Ready & Dispatch' },
+                                                        { current: 'ready', next: 'ready-for-delivery', label: 'Ready & Dispatch' },
+                                                        { current: 'ready-for-pickup', next: 'out-for-delivery', label: 'Dispatch' },
+                                                        { current: 'ready-for-delivery', next: 'out-for-delivery', label: 'Dispatch' },
+                                                        { current: 'out-for-delivery', next: 'delivered', label: 'Mark Delivered' }
+                                                    ]
+                                                    : order.fabricPickupRequired 
                                                     ? [
                                                         // Only after fabric has actually arrived (partner drop-off or customer self-dropoff)
                                                         { current: 'fabric-delivered', next: 'fabric-received', label: 'Receive Fabric' },
@@ -1511,6 +1564,7 @@ const Orders = () => {
 
                                                 // Customer→tailor fabric must physically arrive before tailor can mark received
                                                 const awaitingCustomerFabric =
+                                                    !isReadyMade &&
                                                     order.fabricPickupRequired &&
                                                     ['accepted', 'measurements-approved', 'order-received', 'fabric-ready-for-pickup', 'fabric-picked-up'].includes(order.status);
 
@@ -1565,7 +1619,12 @@ const Orders = () => {
                                                                 setFabricCodeOrder(order);
                                                                 return;
                                                             }
-                                                            if (nextStep.current === 'quality-check' || (order.status === 'ready-for-pickup' && order.deliveryMethod !== 'self') || (order.status === 'ready-for-delivery' && order.deliveryMethod !== 'self')) {
+                                                            if (
+                                                                nextStep.current === 'quality-check' ||
+                                                                (isReadyMade && (nextStep.current === 'in-progress' || nextStep.current === 'ready')) ||
+                                                                (order.status === 'ready-for-pickup' && order.deliveryMethod !== 'self') ||
+                                                                (order.status === 'ready-for-delivery' && order.deliveryMethod !== 'self')
+                                                            ) {
                                                                 setDispatchOrder({ order, targetStatus: nextStep.next });
                                                             } else {
                                                                 handleStatusUpdate(order._id, nextStep.next);

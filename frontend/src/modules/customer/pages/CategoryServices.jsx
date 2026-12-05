@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../../utils/api';
 import SafeImage from '../../../components/Common/SafeImage';
 import BottomNav from '../components/BottomNav';
+import { isBridalCategory } from '../utils/bridal';
 
 const SORT_OPTIONS = [
     { value: 'price_low', label: 'Price: Low to High' },
@@ -38,6 +39,11 @@ const CategoryServices = () => {
                 // Find the matching category
                 if (categoriesRes.data.success) {
                     const match = categoriesRes.data.data.find(c => c._id === categoryId);
+                    // Bridal is booked through the bridal flow, not per-tailor services
+                    if (match && isBridalCategory(match.name)) {
+                        navigate('/user/bridal', { replace: true });
+                        return;
+                    }
                     if (match) setCategory(match);
                 }
             } catch (error) {

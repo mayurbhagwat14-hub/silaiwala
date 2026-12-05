@@ -54,6 +54,9 @@ export const dateFromToday = (n = 0) => {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
-export const apiError = (e, fallback) => e?.response?.data?.message || e?.response?.data?.error || fallback;
+/** Service categories that should open the bridal booking flow instead of the tailor list */
+export const isBridalCategory = (name) => /bridal/i.test(String(name || ''));
+
+export const apiError =(e, fallback) => e?.response?.data?.message || e?.response?.data?.error || fallback;
 
 export const isCancelError = (e) => e?.name === 'CanceledError' || String(e?.message || '').toLowerCase().includes('cancel');

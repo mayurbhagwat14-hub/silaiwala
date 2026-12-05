@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import api from '../../../../utils/api';
 import { getImageUrl } from '../../../../utils/imageUrl';
+import { isBridalCategory } from '../../utils/bridal';
 
 // Admin names arrive as "blouse" or "SUIT WITH SALWAR" — show them in Title Case.
 const titleCase = (str) => String(str).toLowerCase().replace(/(^|[\s/&(-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
@@ -69,7 +70,7 @@ const PopularServices = () => {
         _id: c._id,
         name: titleCase(c.name.trim()),
         image: c.image ? getImageUrl(c.image) : '',
-        to: `/user/services/category/${c._id}`,
+        to: isBridalCategory(c.name) ? '/user/bridal' : `/user/services/category/${c._id}`,
     }));
 
     return (

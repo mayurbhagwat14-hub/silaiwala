@@ -5,6 +5,7 @@ import api from '../../../../utils/api';
 import useUnifiedLocation from '../../../../shared/hooks/useUnifiedLocation';
 import useCheckoutStore, { resolveTailorId, resolveTailorName } from '../../../../store/checkoutStore';
 import ServiceDetailsModal from './ServiceDetailsModal';
+import { isBridalCategory } from '../../utils/bridal';
 import SelectTailorModal from './SelectTailorModal';
 
 const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
@@ -184,7 +185,7 @@ const CategoryCompareSection = ({ categories }) => {
                 {comparableCategories.map(cat => (
                     <button
                         key={cat._id}
-                        onClick={() => navigate(`/user/services/category/${cat._id}`)}
+                        onClick={() => navigate(isBridalCategory(cat.name) ? '/user/bridal' : `/user/services/category/${cat._id}`)}
                         className={`bg-white rounded-2xl border border-gray-100 shadow-sm p-3 text-center hover:shadow-md transition-all flex flex-col items-center cursor-pointer group ${isExpanded ? 'w-full' : 'flex-shrink-0 w-24 sm:w-28 snap-start'}`}
                     >
                         <div className="h-14 w-14 sm:h-16 sm:w-16 mb-2 overflow-hidden shrink-0 rounded bg-gray-50">
