@@ -64,7 +64,7 @@ const DeliveryLayout = () => {
     const navigate = useNavigate();
     const { user } = useAuthStore();
     const { socket } = useSocketStore();
-    useApplyPartnerTheme();
+    useApplyPartnerTheme('delivery');
 
     const [isOnline, setIsOnline] = useState(false);
     const [platformSettings, setPlatformSettings] = useState(null);

@@ -7,7 +7,8 @@ import useAuthStore from '../../../store/authStore';
 import useBrandingStore from '../../../store/brandingStore';
 import { isNotificationSoundMuted, setNotificationSoundMuted } from '../../../utils/audio';
 import { PageHeader, Card, MenuRow, Sheet, Toggle, Field, inputClass } from '../components/ui';
-import { THEME_OPTIONS, setPartnerTheme, usePartnerTheme } from '../../../shared/utils/partnerTheme';
+import { THEME_OPTIONS, usePartnerTheme } from '../../../shared/utils/partnerTheme';
+import PartnerThemePicker from '../../../shared/components/PartnerThemePicker';
 
 const APP_VERSION = import.meta.env.VITE_APP_VERSION || '1.2.0';
 
@@ -40,7 +41,7 @@ const Settings = () => {
     const logout = useAuthStore((s) => s.logout);
     const appName = useBrandingStore((s) => s.appName) || 'Sewzella';
     const [sheet, setSheet] = useState(null); // language | theme | notifications | about | delete
-    const theme = usePartnerTheme();
+    const theme = usePartnerTheme('delivery');
     const [soundOn, setSoundOn] = useState(() => !isNotificationSoundMuted('delivery'));
     const [deleteText, setDeleteText] = useState('');
     const [deleting, setDeleting] = useState(false);
@@ -110,7 +111,7 @@ const Settings = () => {
             </Sheet>
 
             <Sheet open={sheet === 'theme'} onClose={() => setSheet(null)} icon={SunMedium} title="App Theme" subtitle="Saved on this device">
-                <OptionList value={theme} options={THEME_OPTIONS} onChange={setPartnerTheme} />
+                <PartnerThemePicker app="delivery" />
             </Sheet>
 
             <Sheet open={sheet === 'notifications'} onClose={() => setSheet(null)} icon={Bell} title="Notification Settings">

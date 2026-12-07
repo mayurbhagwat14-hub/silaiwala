@@ -1,5 +1,5 @@
 /*
- * Partner app dark theme (delivery app). Generated: maps the light colour
+ * Partner app dark theme (delivery + measurement executive apps). Generated: maps the light colour
  * utilities used by the partner screens to dark equivalents. Active only while
  * <html> has the "partner-dark" class (see shared/utils/partnerTheme.js).
  */
@@ -46,7 +46,11 @@ html.partner-dark .active\:bg-\[\#F6F6F8\]:active,
 html.partner-dark .bg-gray-50,
 html.partner-dark .hover\:bg-gray-50:hover,
 html.partner-dark .focus\:bg-gray-50:focus,
-html.partner-dark .active\:bg-gray-50:active {
+html.partner-dark .active\:bg-gray-50:active,
+html.partner-dark .bg-white\/80,
+html.partner-dark .hover\:bg-white\/80:hover,
+html.partner-dark .focus\:bg-white\/80:focus,
+html.partner-dark .active\:bg-white\/80:active {
   background-color: #1C1822;
 }
 
@@ -136,7 +140,23 @@ html.partner-dark .active\:bg-\[\#E3D6EC\]:active,
 html.partner-dark .bg-\[\#D9C4E6\],
 html.partner-dark .hover\:bg-\[\#D9C4E6\]:hover,
 html.partner-dark .focus\:bg-\[\#D9C4E6\]:focus,
-html.partner-dark .active\:bg-\[\#D9C4E6\]:active {
+html.partner-dark .active\:bg-\[\#D9C4E6\]:active,
+html.partner-dark .bg-\[\#ebdcfb\],
+html.partner-dark .hover\:bg-\[\#ebdcfb\]:hover,
+html.partner-dark .focus\:bg-\[\#ebdcfb\]:focus,
+html.partner-dark .active\:bg-\[\#ebdcfb\]:active,
+html.partner-dark .bg-purple-100,
+html.partner-dark .hover\:bg-purple-100:hover,
+html.partner-dark .focus\:bg-purple-100:focus,
+html.partner-dark .active\:bg-purple-100:active,
+html.partner-dark .bg-purple-50\/30,
+html.partner-dark .hover\:bg-purple-50\/30:hover,
+html.partner-dark .focus\:bg-purple-50\/30:focus,
+html.partner-dark .active\:bg-purple-50\/30:active,
+html.partner-dark .bg-purple-50,
+html.partner-dark .hover\:bg-purple-50:hover,
+html.partner-dark .focus\:bg-purple-50:focus,
+html.partner-dark .active\:bg-purple-50:active {
   background-color: #2E2338;
 }
 
@@ -268,7 +288,19 @@ html.partner-dark .active\:text-\[\#843D9B\]:active,
 html.partner-dark .text-\[\#5A1A78\],
 html.partner-dark .hover\:text-\[\#5A1A78\]:hover,
 html.partner-dark .focus\:text-\[\#5A1A78\]:focus,
-html.partner-dark .active\:text-\[\#5A1A78\]:active {
+html.partner-dark .active\:text-\[\#5A1A78\]:active,
+html.partner-dark .text-\[\#6C2E9C\],
+html.partner-dark .hover\:text-\[\#6C2E9C\]:hover,
+html.partner-dark .focus\:text-\[\#6C2E9C\]:focus,
+html.partner-dark .active\:text-\[\#6C2E9C\]:active,
+html.partner-dark .text-purple-600,
+html.partner-dark .hover\:text-purple-600:hover,
+html.partner-dark .focus\:text-purple-600:focus,
+html.partner-dark .active\:text-purple-600:active,
+html.partner-dark .text-purple-700,
+html.partner-dark .hover\:text-purple-700:hover,
+html.partner-dark .focus\:text-purple-700:focus,
+html.partner-dark .active\:text-purple-700:active {
   color: #C792E0;
 }
 
@@ -439,7 +471,47 @@ html.partner-dark .active\:border-\[\#843D9B\]\/20:active,
 html.partner-dark .divide-\[\#843D9B\]\/20,
 html.partner-dark .hover\:divide-\[\#843D9B\]\/20:hover,
 html.partner-dark .focus\:divide-\[\#843D9B\]\/20:focus,
-html.partner-dark .active\:divide-\[\#843D9B\]\/20:active {
+html.partner-dark .active\:divide-\[\#843D9B\]\/20:active,
+html.partner-dark .border-\[\#EFE6F4\],
+html.partner-dark .hover\:border-\[\#EFE6F4\]:hover,
+html.partner-dark .focus\:border-\[\#EFE6F4\]:focus,
+html.partner-dark .active\:border-\[\#EFE6F4\]:active,
+html.partner-dark .divide-\[\#EFE6F4\],
+html.partner-dark .hover\:divide-\[\#EFE6F4\]:hover,
+html.partner-dark .focus\:divide-\[\#EFE6F4\]:focus,
+html.partner-dark .active\:divide-\[\#EFE6F4\]:active,
+html.partner-dark .border-gray-200\/90,
+html.partner-dark .hover\:border-gray-200\/90:hover,
+html.partner-dark .focus\:border-gray-200\/90:focus,
+html.partner-dark .active\:border-gray-200\/90:active,
+html.partner-dark .divide-gray-200\/90,
+html.partner-dark .hover\:divide-gray-200\/90:hover,
+html.partner-dark .focus\:divide-gray-200\/90:focus,
+html.partner-dark .active\:divide-gray-200\/90:active,
+html.partner-dark .border-purple-100,
+html.partner-dark .hover\:border-purple-100:hover,
+html.partner-dark .focus\:border-purple-100:focus,
+html.partner-dark .active\:border-purple-100:active,
+html.partner-dark .divide-purple-100,
+html.partner-dark .hover\:divide-purple-100:hover,
+html.partner-dark .focus\:divide-purple-100:focus,
+html.partner-dark .active\:divide-purple-100:active,
+html.partner-dark .border-purple-200,
+html.partner-dark .hover\:border-purple-200:hover,
+html.partner-dark .focus\:border-purple-200:focus,
+html.partner-dark .active\:border-purple-200:active,
+html.partner-dark .divide-purple-200,
+html.partner-dark .hover\:divide-purple-200:hover,
+html.partner-dark .focus\:divide-purple-200:focus,
+html.partner-dark .active\:divide-purple-200:active,
+html.partner-dark .border-\[\#E8DCEF\],
+html.partner-dark .hover\:border-\[\#E8DCEF\]:hover,
+html.partner-dark .focus\:border-\[\#E8DCEF\]:focus,
+html.partner-dark .active\:border-\[\#E8DCEF\]:active,
+html.partner-dark .divide-\[\#E8DCEF\],
+html.partner-dark .hover\:divide-\[\#E8DCEF\]:hover,
+html.partner-dark .focus\:divide-\[\#E8DCEF\]:focus,
+html.partner-dark .active\:divide-\[\#E8DCEF\]:active {
   border-color: #2F2838;
 }
 
@@ -526,7 +598,27 @@ html.partner-dark .active\:ring-\[\#843D9B\]\/30:active,
 html.partner-dark .ring-\[\#843D9B\]\/20,
 html.partner-dark .hover\:ring-\[\#843D9B\]\/20:hover,
 html.partner-dark .focus\:ring-\[\#843D9B\]\/20:focus,
-html.partner-dark .active\:ring-\[\#843D9B\]\/20:active {
+html.partner-dark .active\:ring-\[\#843D9B\]\/20:active,
+html.partner-dark .ring-\[\#EFE6F4\],
+html.partner-dark .hover\:ring-\[\#EFE6F4\]:hover,
+html.partner-dark .focus\:ring-\[\#EFE6F4\]:focus,
+html.partner-dark .active\:ring-\[\#EFE6F4\]:active,
+html.partner-dark .ring-gray-200\/90,
+html.partner-dark .hover\:ring-gray-200\/90:hover,
+html.partner-dark .focus\:ring-gray-200\/90:focus,
+html.partner-dark .active\:ring-gray-200\/90:active,
+html.partner-dark .ring-purple-100,
+html.partner-dark .hover\:ring-purple-100:hover,
+html.partner-dark .focus\:ring-purple-100:focus,
+html.partner-dark .active\:ring-purple-100:active,
+html.partner-dark .ring-purple-200,
+html.partner-dark .hover\:ring-purple-200:hover,
+html.partner-dark .focus\:ring-purple-200:focus,
+html.partner-dark .active\:ring-purple-200:active,
+html.partner-dark .ring-\[\#E8DCEF\],
+html.partner-dark .hover\:ring-\[\#E8DCEF\]:hover,
+html.partner-dark .focus\:ring-\[\#E8DCEF\]:focus,
+html.partner-dark .active\:ring-\[\#E8DCEF\]:active {
   --tw-ring-color: #2F2838;
 }
 
@@ -591,6 +683,20 @@ html.partner-dark .hover\:bg-\[\#FFF4E5\]:hover,
 html.partner-dark .focus\:bg-\[\#FFF4E5\]:focus,
 html.partner-dark .active\:bg-\[\#FFF4E5\]:active {
   background-color: rgba(249,115,22,.14);
+}
+
+html.partner-dark .bg-\[\#FFF1E8\],
+html.partner-dark .hover\:bg-\[\#FFF1E8\]:hover,
+html.partner-dark .focus\:bg-\[\#FFF1E8\]:focus,
+html.partner-dark .active\:bg-\[\#FFF1E8\]:active {
+  background-color: rgba(249,115,22,.14);
+}
+
+html.partner-dark .bg-amber-50\/80,
+html.partner-dark .hover\:bg-amber-50\/80:hover,
+html.partner-dark .focus\:bg-amber-50\/80:focus,
+html.partner-dark .active\:bg-amber-50\/80:active {
+  background-color: rgba(245,158,11,.15);
 }
 
 html.partner-dark .bg-red-50,
@@ -862,7 +968,23 @@ html.partner-dark .active\:border-\[\#D3F0DD\]:active,
 html.partner-dark .divide-\[\#D3F0DD\],
 html.partner-dark .hover\:divide-\[\#D3F0DD\]:hover,
 html.partner-dark .focus\:divide-\[\#D3F0DD\]:focus,
-html.partner-dark .active\:divide-\[\#D3F0DD\]:active {
+html.partner-dark .active\:divide-\[\#D3F0DD\]:active,
+html.partner-dark .border-emerald-50,
+html.partner-dark .hover\:border-emerald-50:hover,
+html.partner-dark .focus\:border-emerald-50:focus,
+html.partner-dark .active\:border-emerald-50:active,
+html.partner-dark .divide-emerald-50,
+html.partner-dark .hover\:divide-emerald-50:hover,
+html.partner-dark .focus\:divide-emerald-50:focus,
+html.partner-dark .active\:divide-emerald-50:active,
+html.partner-dark .border-\[\#FBE3D3\],
+html.partner-dark .hover\:border-\[\#FBE3D3\]:hover,
+html.partner-dark .focus\:border-\[\#FBE3D3\]:focus,
+html.partner-dark .active\:border-\[\#FBE3D3\]:active,
+html.partner-dark .divide-\[\#FBE3D3\],
+html.partner-dark .hover\:divide-\[\#FBE3D3\]:hover,
+html.partner-dark .focus\:divide-\[\#FBE3D3\]:focus,
+html.partner-dark .active\:divide-\[\#FBE3D3\]:active {
   border-color: rgba(255,255,255,.08);
 }
 
@@ -929,6 +1051,14 @@ html.partner-dark .active\:ring-\[\#E3F6EA\]:active,
 html.partner-dark .ring-\[\#D3F0DD\],
 html.partner-dark .hover\:ring-\[\#D3F0DD\]:hover,
 html.partner-dark .focus\:ring-\[\#D3F0DD\]:focus,
-html.partner-dark .active\:ring-\[\#D3F0DD\]:active {
+html.partner-dark .active\:ring-\[\#D3F0DD\]:active,
+html.partner-dark .ring-emerald-50,
+html.partner-dark .hover\:ring-emerald-50:hover,
+html.partner-dark .focus\:ring-emerald-50:focus,
+html.partner-dark .active\:ring-emerald-50:active,
+html.partner-dark .ring-\[\#FBE3D3\],
+html.partner-dark .hover\:ring-\[\#FBE3D3\]:hover,
+html.partner-dark .focus\:ring-\[\#FBE3D3\]:focus,
+html.partner-dark .active\:ring-\[\#FBE3D3\]:active {
   --tw-ring-color: rgba(255,255,255,.08);
 }

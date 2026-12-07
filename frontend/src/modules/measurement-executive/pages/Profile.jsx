@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
-    User, Landmark, MapPin, Bell, Headphones, ShieldCheck, ChevronRight, LogOut, Trash2, AlertTriangle, BadgeCheck,
+    User, Landmark, MapPin, Bell, Headphones, ShieldCheck, ChevronRight, LogOut, Trash2, AlertTriangle, BadgeCheck, SunMedium,
 } from 'lucide-react';
+import PartnerThemePicker from '../../../shared/components/PartnerThemePicker';
+import { THEME_OPTIONS, usePartnerTheme } from '../../../shared/utils/partnerTheme';
 import useMeasurementStore from '../store/measurementExecutiveStore';
 import api from '../../../utils/api';
 import { removeToken } from '../../../utils/auth';
@@ -179,7 +181,8 @@ const Profile = () => {
     const navigate = useNavigate();
     const { profile, fetchDashboard, updateProfile } = useMeasurementStore();
     const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || '{}'));
-    const [sheet, setSheet] = useState(null); // 'personal' | 'bank' | 'delete'
+    const [sheet, setSheet] = useState(null); // 'personal' | 'bank' | 'theme' | 'delete'
+    const theme = usePartnerTheme('executive');
     const [deleteText, setDeleteText] = useState('');
     const [deleting, setDeleting] = useState(false);
 
@@ -259,6 +262,7 @@ const Profile = () => {
                     <Row icon={Landmark} title="Bank Account Details" subtitle={bankSub} onClick={() => setSheet('bank')} />
                     <Row icon={MapPin} title="Assigned Service Area" subtitle="View your zones & working hours" onClick={() => navigate('/executive/availability')} />
                     <Row icon={Bell} title="Notifications" subtitle="Manage alerts & updates" onClick={() => navigate('/executive/notifications')} />
+                    <Row icon={SunMedium} title="App Theme" subtitle={THEME_OPTIONS.find((o) => o.value === theme)?.label || 'Light'} onClick={() => setSheet('theme')} />
                     <Row icon={Headphones} title="Help & Support" subtitle="Raise a ticket or get help" onClick={() => navigate('/executive/support')} />
                     <Row icon={ShieldCheck} title="Privacy & Terms" subtitle="Legal policies" onClick={() => navigate('/executive/legal/privacy-policy')} />
                 </Card>
@@ -276,6 +280,9 @@ const Profile = () => {
                 profile={profile}
                 onSave={(p) => save(p, 'Profile updated')}
             />
+            <Sheet open={sheet === 'theme'} onClose={() => setSheet(null)} icon={SunMedium} title="App Theme" subtitle="Saved on this device">
+                <PartnerThemePicker app="executive" />
+            </Sheet>
             <BankSheet open={sheet === 'bank'} onClose={() => setSheet(null)} profile={profile} onSave={(p) => save(p, 'Bank details saved')} />
 
             <Sheet

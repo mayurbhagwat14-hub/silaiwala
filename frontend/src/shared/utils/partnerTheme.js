@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import '../styles/partnerDark.css';
 
 /**
- * Light / dark / system theme for the delivery partner app.
- * The choice is saved per device; dark is applied with the "partner-dark"
+ * Light / dark / system theme for the partner apps ("delivery", "executive").
+ * The choice is saved per app on the device; dark is applied with the "partner-dark"
  * class on <html> (so sheets rendered in portals are themed too) and only
  * while a partner layout is mounted.
  */
-const KEY = 'delivery_app_theme';
+const keyFor = (app) => `${app}_app_theme`;
 const EVENT = 'partner-theme-change';
 export const THEME_OPTIONS = [
     { value: 'light', label: 'Light' },
@@ -15,40 +15,40 @@ export const THEME_OPTIONS = [
     { value: 'system', label: 'System default', note: 'Follows your phone setting' },
 ];
 
-export const getPartnerTheme = () => {
+export const getPartnerTheme = (app) => {
     try {
-        const v = localStorage.getItem(KEY);
+        const v = localStorage.getItem(keyFor(app));
         return THEME_OPTIONS.some((o) => o.value === v) ? v : 'light';
     } catch {
         return 'light';
     }
 };
 
-export const setPartnerTheme = (value) => {
-    try { localStorage.setItem(KEY, value); } catch { /* private mode */ }
+export const setPartnerTheme = (app, value) => {
+    try { localStorage.setItem(keyFor(app), value); } catch { /* private mode */ }
     window.dispatchEvent(new CustomEvent(EVENT, { detail: value }));
 };
 
 const systemPrefersDark = () => window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 
 /** Current saved choice; re-renders when it changes */
-export const usePartnerTheme = () => {
-    const [theme, setTheme] = useState(getPartnerTheme);
+export const usePartnerTheme = (app) => {
+    const [theme, setTheme] = useState(() => getPartnerTheme(app));
     useEffect(() => {
-        const onChange = () => setTheme(getPartnerTheme());
+        const onChange = () => setTheme(getPartnerTheme(app));
         window.addEventListener(EVENT, onChange);
         window.addEventListener('storage', onChange);
         return () => {
             window.removeEventListener(EVENT, onChange);
             window.removeEventListener('storage', onChange);
         };
-    }, []);
+    }, [app]);
     return theme;
 };
 
 /** Call in the partner layout: applies dark mode while mounted, removes it on leave */
-export const useApplyPartnerTheme = () => {
-    const theme = usePartnerTheme();
+export const useApplyPartnerTheme = (app) => {
+    const theme = usePartnerTheme(app);
     const [systemDark, setSystemDark] = useState(systemPrefersDark);
 
     useEffect(() => {

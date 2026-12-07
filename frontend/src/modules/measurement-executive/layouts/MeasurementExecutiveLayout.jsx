@@ -4,6 +4,7 @@ import { Home, CalendarDays, Ruler, Wallet, User, LogOut } from 'lucide-react';
 import { MeasurementAuthProvider } from '../context/MeasurementAuthContext';
 import { removeToken } from '../../../utils/auth';
 import NewMeasurementRequestAlert from '../components/NewMeasurementRequestAlert';
+import { useApplyPartnerTheme } from '../../../shared/utils/partnerTheme';
 
 const NAVIGATION = [
     { name: 'Home', href: '/executive/dashboard', icon: Home },
@@ -19,6 +20,7 @@ const TAB_PATHS = NAVIGATION.map((n) => n.href);
 const LayoutContent = () => {
     const location = useLocation();
     const navigate = useNavigate();
+    useApplyPartnerTheme('executive');
     const isTab = TAB_PATHS.includes(location.pathname.replace(/\/$/, ''));
     const isActive = (href) =>
         location.pathname === href || (href !== '/executive/dashboard' && location.pathname.startsWith(`${href}/`));
