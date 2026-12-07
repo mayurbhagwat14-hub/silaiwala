@@ -622,6 +622,63 @@ html.partner-dark .active\:ring-\[\#E8DCEF\]:active {
   --tw-ring-color: #2F2838;
 }
 
+html.partner-dark .from-\[\#E9D9F4\],
+html.partner-dark .hover\:from-\[\#E9D9F4\]:hover,
+html.partner-dark .focus\:from-\[\#E9D9F4\]:focus,
+html.partner-dark .active\:from-\[\#E9D9F4\]:active,
+html.partner-dark .from-\[\#EEE2F6\],
+html.partner-dark .hover\:from-\[\#EEE2F6\]:hover,
+html.partner-dark .focus\:from-\[\#EEE2F6\]:focus,
+html.partner-dark .active\:from-\[\#EEE2F6\]:active,
+html.partner-dark .from-white,
+html.partner-dark .hover\:from-white:hover,
+html.partner-dark .focus\:from-white:focus,
+html.partner-dark .active\:from-white:active,
+html.partner-dark .from-purple-50,
+html.partner-dark .hover\:from-purple-50:hover,
+html.partner-dark .focus\:from-purple-50:focus,
+html.partner-dark .active\:from-purple-50:active,
+html.partner-dark .from-\[\#F3E9F9\],
+html.partner-dark .hover\:from-\[\#F3E9F9\]:hover,
+html.partner-dark .focus\:from-\[\#F3E9F9\]:focus,
+html.partner-dark .active\:from-\[\#F3E9F9\]:active {
+  --tw-gradient-from: #35273F;
+}
+
+html.partner-dark .via-white,
+html.partner-dark .hover\:via-white:hover,
+html.partner-dark .focus\:via-white:focus,
+html.partner-dark .active\:via-white:active,
+html.partner-dark .via-\[\#F3EAF9\],
+html.partner-dark .hover\:via-\[\#F3EAF9\]:hover,
+html.partner-dark .focus\:via-\[\#F3EAF9\]:focus,
+html.partner-dark .active\:via-\[\#F3EAF9\]:active {
+  --tw-gradient-via: #2C2236;
+}
+
+html.partner-dark .to-\[\#F3EAF9\],
+html.partner-dark .hover\:to-\[\#F3EAF9\]:hover,
+html.partner-dark .focus\:to-\[\#F3EAF9\]:focus,
+html.partner-dark .active\:to-\[\#F3EAF9\]:active,
+html.partner-dark .to-\[\#F8F2FB\],
+html.partner-dark .hover\:to-\[\#F8F2FB\]:hover,
+html.partner-dark .focus\:to-\[\#F8F2FB\]:focus,
+html.partner-dark .active\:to-\[\#F8F2FB\]:active,
+html.partner-dark .to-white,
+html.partner-dark .hover\:to-white:hover,
+html.partner-dark .focus\:to-white:focus,
+html.partner-dark .active\:to-white:active,
+html.partner-dark .to-purple-50,
+html.partner-dark .hover\:to-purple-50:hover,
+html.partner-dark .focus\:to-purple-50:focus,
+html.partner-dark .active\:to-purple-50:active,
+html.partner-dark .to-\[\#FBF7FD\],
+html.partner-dark .hover\:to-\[\#FBF7FD\]:hover,
+html.partner-dark .focus\:to-\[\#FBF7FD\]:focus,
+html.partner-dark .active\:to-\[\#FBF7FD\]:active {
+  --tw-gradient-to: #241D2B;
+}
+
 html.partner-dark .bg-emerald-50,
 html.partner-dark .hover\:bg-emerald-50:hover,
 html.partner-dark .focus\:bg-emerald-50:focus,
