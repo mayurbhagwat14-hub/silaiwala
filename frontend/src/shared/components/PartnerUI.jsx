@@ -158,7 +158,11 @@ export const EmptyState = ({ icon: Icon, title, subtitle }) => (
  * @param {Component} [icon]      lucide icon shown in a tinted circle next to the title
  * @param {ReactNode} [footer]    sticky action area (primary button)
  */
-export const Sheet = ({ open, onClose, title, subtitle, icon: Icon, children, footer }) => {
+/**
+ * Bottom sheet. With `fullScreen` it opens as a full page instead (slides in from the
+ * right with a back-arrow header) — use that for forms like profile or bank details.
+ */
+export const Sheet = ({ open, onClose, title, subtitle, icon: Icon, children, footer, fullScreen = false }) => {
     const dragControls = useDragControls();
 
     useEffect(() => {
@@ -172,6 +176,51 @@ export const Sheet = ({ open, onClose, title, subtitle, icon: Icon, children, fo
             window.removeEventListener('keydown', onKey);
         };
     }, [open, onClose]);
+
+    if (fullScreen) {
+        return createPortal(
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={title}
+                        initial={{ x: '100%' }}
+                        animate={{ x: 0 }}
+                        exit={{ x: '100%' }}
+                        transition={{ type: 'tween', ease: 'easeOut', duration: 0.25 }}
+                        className="fixed inset-0 z-[300] flex flex-col bg-white"
+                    >
+                        <header className="flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white px-4 pb-3.5 pt-[max(env(safe-area-inset-top),14px)]">
+                            <button
+                                type="button"
+                                onClick={onClose}
+                                aria-label="Go back"
+                                className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#1E1529] transition-colors hover:bg-[#F5EEF9]"
+                            >
+                                <ArrowLeft size={21} strokeWidth={2.2} />
+                            </button>
+                            <div className="min-w-0 flex-1">
+                                <h1 className="truncate text-[18.5px] font-bold leading-tight tracking-tight text-[#1E1529]">{title}</h1>
+                                {subtitle && <p className="mt-0.5 truncate text-[13.5px] text-gray-500">{subtitle}</p>}
+                            </div>
+                        </header>
+
+                        <div className="flex-1 overflow-y-auto overscroll-contain">
+                            <div className="mx-auto w-full max-w-md px-5 pb-6 pt-5 md:max-w-2xl">{children}</div>
+                        </div>
+
+                        {footer && (
+                            <div className="shrink-0 border-t border-[#F3ECF7] bg-white pt-3 pb-[max(env(safe-area-inset-bottom),16px)]">
+                                <div className="mx-auto w-full max-w-md px-5 md:max-w-2xl">{footer}</div>
+                            </div>
+                        )}
+                    </motion.div>
+                )}
+            </AnimatePresence>,
+            document.body
+        );
+    }
 
     return createPortal(
         <AnimatePresence>

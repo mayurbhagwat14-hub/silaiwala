@@ -7,17 +7,31 @@ import useAuthStore from '../../../store/authStore';
 import useBrandingStore from '../../../store/brandingStore';
 import { isNotificationSoundMuted, setNotificationSoundMuted } from '../../../utils/audio';
 import { PageHeader, Card, MenuRow, Sheet, Toggle, Field, inputClass } from '../components/ui';
+import { THEME_OPTIONS, setPartnerTheme, usePartnerTheme } from '../../../shared/utils/partnerTheme';
 
 const APP_VERSION = import.meta.env.VITE_APP_VERSION || '1.2.0';
 
-const OptionList = ({ options, value }) => (
+/** Options list; pass onChange to make rows selectable (rows without it are shown as unavailable) */
+const OptionList = ({ options, value, onChange }) => (
     <div className="space-y-2">
-        {options.map((o) => (
-            <div key={o.label} className={`flex items-center justify-between rounded-2xl px-4 py-3.5 ${o.label === value ? 'bg-[#F3E9F9] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] opacity-60'}`}>
-                <span className="text-[15.5px] font-semibold">{o.label}</span>
-                {o.label === value ? <Check size={18} className="text-[#6A2A8C]" /> : <span className="text-[13px] text-gray-500">{o.note}</span>}
-            </div>
-        ))}
+        {options.map((o) => {
+            const key = o.value ?? o.label;
+            const selected = key === value;
+            const Row = onChange ? 'button' : 'div';
+            return (
+                <Row
+                    key={key}
+                    {...(onChange && { type: 'button', onClick: () => onChange(key) })}
+                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-left transition-colors ${selected ? 'bg-[#F3E9F9] ring-2 ring-[#6A2A8C]' : onChange ? 'bg-[#F6F2F9] hover:bg-[#EEE2F6]' : 'bg-[#F6F2F9] opacity-60'}`}
+                >
+                    <span className="min-w-0">
+                        <span className="block text-[15.5px] font-semibold">{o.label}</span>
+                        {onChange && o.note && <span className="block text-[13px] text-gray-500">{o.note}</span>}
+                    </span>
+                    {selected ? <Check size={18} className="shrink-0 text-[#6A2A8C]" /> : !onChange && <span className="text-[13px] text-gray-500">{o.note}</span>}
+                </Row>
+            );
+        })}
     </div>
 );
 
@@ -26,6 +40,7 @@ const Settings = () => {
     const logout = useAuthStore((s) => s.logout);
     const appName = useBrandingStore((s) => s.appName) || 'Sewzella';
     const [sheet, setSheet] = useState(null); // language | theme | notifications | about | delete
+    const theme = usePartnerTheme();
     const [soundOn, setSoundOn] = useState(() => !isNotificationSoundMuted('delivery'));
     const [deleteText, setDeleteText] = useState('');
     const [deleting, setDeleting] = useState(false);
@@ -64,6 +79,7 @@ const Settings = () => {
         }
     };
 
+    const themeLabel = THEME_OPTIONS.find((o) => o.value === theme)?.label || 'Light';
     const value = (text) => <span className="mr-1 text-[14px] text-gray-500">{text}</span>;
 
     return (
@@ -73,7 +89,7 @@ const Settings = () => {
                 <p className="px-1 text-[13.5px] font-bold uppercase tracking-wider text-[#A79BB2]">App Settings</p>
                 <Card className="divide-y divide-[#F3ECF7] overflow-hidden">
                     <MenuRow icon={Globe} title="Language" right={value('English')} onClick={() => setSheet('language')} />
-                    <MenuRow icon={SunMedium} title="App Theme" right={value('Light')} onClick={() => setSheet('theme')} />
+                    <MenuRow icon={SunMedium} title="App Theme" right={value(themeLabel)} onClick={() => setSheet('theme')} />
                     <MenuRow icon={Bell} title="Notification Settings" right={value(soundOn ? 'Sound on' : 'Muted')} onClick={() => setSheet('notifications')} />
                 </Card>
 
@@ -93,8 +109,8 @@ const Settings = () => {
                 <OptionList value="English" options={[{ label: 'English' }, { label: 'हिन्दी (Hindi)', note: 'Coming soon' }]} />
             </Sheet>
 
-            <Sheet open={sheet === 'theme'} onClose={() => setSheet(null)} icon={SunMedium} title="App Theme" subtitle="Dark mode is on the way">
-                <OptionList value="Light" options={[{ label: 'Light' }, { label: 'Dark', note: 'Coming soon' }]} />
+            <Sheet open={sheet === 'theme'} onClose={() => setSheet(null)} icon={SunMedium} title="App Theme" subtitle="Saved on this device">
+                <OptionList value={theme} options={THEME_OPTIONS} onChange={setPartnerTheme} />
             </Sheet>
 
             <Sheet open={sheet === 'notifications'} onClose={() => setSheet(null)} icon={Bell} title="Notification Settings">

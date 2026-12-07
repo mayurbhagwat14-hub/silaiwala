@@ -415,9 +415,10 @@ const CustomerMembership = () => {
                                     )}
 
                                     {/* Action Buttons */}
-                                    {isCurrent ? (
+                                    {/* Membership does not auto-renew; in the last 7 days it can be renewed (days are added on top) */}
+                                    {isCurrent && daysRemaining > 7 ? (
                                         <div className="w-full py-2.5 text-center text-xs font-black text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-xl">
-                                            Active · Renews on {new Date(membership.planExpiryDate).toLocaleDateString()}
+                                            Active · Valid till {new Date(membership.planExpiryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                                         </div>
                                     ) : (
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">

@@ -40,7 +40,18 @@ const initCronJobs = () => {
         }
     });
 
-    console.log("⏰ Cron jobs initialized (delivery search expansion + admin escalation: every minute; unpaid ready-made cleanup: every 5 min).");
+    // Hourly: drop tailor plans / customer memberships whose time is up
+    cron.schedule("7 * * * *", async () => {
+        try {
+            const { expireEndedPlans } = require("../modules/subscriptions/controllers/subscription.controller.js");
+            const n = await expireEndedPlans();
+            if (n) console.log(`⏰ [cron] Expired ${n} plan(s)`);
+        } catch (err) {
+            console.error("⏰ [cron] Plan expiry failed:", err.message);
+        }
+    });
+
+    console.log("⏰ Cron jobs initialized (delivery search expansion + admin escalation: every minute; unpaid ready-made cleanup: every 5 min; plan expiry: hourly).");
 };
 
 module.exports = { initCronJobs };

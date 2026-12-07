@@ -67,7 +67,7 @@ const PersonalInfoSheet = ({ open, onClose, user, profile, onSave }) => {
     };
 
     return (
-        <Sheet
+        <Sheet fullScreen
             open={open}
             onClose={onClose}
             icon={User}
@@ -133,7 +133,7 @@ const BankSheet = ({ open, onClose, profile, onSave }) => {
     const set = (k, fn = (v) => v) => (e) => setForm((f) => ({ ...f, [k]: fn(e.target.value) }));
 
     return (
-        <Sheet
+        <Sheet fullScreen
             open={open}
             onClose={onClose}
             icon={Landmark}

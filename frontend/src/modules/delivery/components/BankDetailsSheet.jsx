@@ -39,7 +39,7 @@ const BankDetailsSheet = ({ open, onClose, bankDetails, onSaved }) => {
     };
 
     return (
-        <Sheet
+        <Sheet fullScreen
             open={open}
             onClose={onClose}
             icon={Landmark}

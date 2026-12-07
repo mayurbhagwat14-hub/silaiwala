@@ -13,6 +13,7 @@ import useUnifiedLocation from '../../../shared/hooks/useUnifiedLocation';
 import useSocketStore from '../../../store/socketStore';
 import { GOOGLE_MAPS_LIBRARIES, GOOGLE_MAPS_API_KEY } from '../../../config/maps';
 import { Sheet } from '../components/ui';
+import { useApplyPartnerTheme } from '../../../shared/utils/partnerTheme';
 
 const NAV_ITEMS = [
     { name: 'Home', icon: Home, path: '/delivery/dashboard' },
@@ -63,6 +64,7 @@ const DeliveryLayout = () => {
     const navigate = useNavigate();
     const { user } = useAuthStore();
     const { socket } = useSocketStore();
+    useApplyPartnerTheme();
 
     const [isOnline, setIsOnline] = useState(false);
     const [platformSettings, setPlatformSettings] = useState(null);

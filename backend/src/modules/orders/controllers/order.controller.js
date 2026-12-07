@@ -887,6 +887,20 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       }
     }
 
+    // Tailor subscription / customer membership bought from the app
+    if (notes.subscriptionPayment) {
+      try {
+        await require("../../subscriptions/controllers/subscription.controller.js").applySubscriptionPayment({
+          razorpayOrderId: razorpay_order_id,
+          razorpayPaymentId: razorpay_payment_id,
+        });
+      } catch (err) {
+        console.error("[webhook] Failed to apply membership payment:", err.message);
+        if (!(err instanceof ErrorResponse)) return res.status(500).send("Retry");
+      }
+      return res.status(200).send("OK");
+    }
+
     // Store checkout paid as one group
     if (notes.checkoutGroup) {
       const anyOrder = await Order.findOne({ checkoutGroup: String(notes.checkoutGroup) }).select("customer").lean();

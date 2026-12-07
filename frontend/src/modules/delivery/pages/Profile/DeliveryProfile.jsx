@@ -19,7 +19,7 @@ const kycSummary = (docs = []) => {
 };
 
 const PersonalSheet = ({ open, onClose, profile, onSaved }) => {
-    const { updateUser } = useAuthStore();
+    const { user, updateUser } = useAuthStore();
     const fileRef = useRef(null);
     const [form, setForm] = useState({ name: '', phone: '', emergency: '' });
     const [photo, setPhoto] = useState(null);
@@ -29,13 +29,14 @@ const PersonalSheet = ({ open, onClose, profile, onSaved }) => {
     useEffect(() => {
         if (!open) return;
         setForm({
-            name: profile?.user?.name || '',
-            phone: profile?.user?.phoneNumber || '',
+            // Fall back to the logged-in account if the profile did not load
+            name: profile?.user?.name || user?.name || '',
+            phone: profile?.user?.phoneNumber || user?.phoneNumber || '',
             emergency: profile?.emergencyContact || '',
         });
         setPhoto(null);
-        setPreview(profile?.user?.profileImage || null);
-    }, [open, profile]);
+        setPreview(profile?.user?.profileImage || user?.profileImage || null);
+    }, [open, profile, user]);
 
     const save = async () => {
         if (!form.name.trim()) return toast.error('Full name is required');
@@ -67,7 +68,7 @@ const PersonalSheet = ({ open, onClose, profile, onSaved }) => {
     };
 
     return (
-        <Sheet open={open} onClose={onClose} icon={User} title="Personal Information" subtitle="Keep your details up to date" footer={<PrimaryButton loading={saving} onClick={save}>Save Changes</PrimaryButton>}>
+        <Sheet fullScreen open={open} onClose={onClose} icon={User} title="Personal Information" subtitle="Keep your details up to date" footer={<PrimaryButton loading={saving} onClick={save}>Save Changes</PrimaryButton>}>
             <button type="button" onClick={() => fileRef.current?.click()} className="relative mx-auto mb-5 block h-20 w-20">
                 {preview ? (
                     <img src={preview} alt="Profile" className="h-20 w-20 rounded-full object-cover" />

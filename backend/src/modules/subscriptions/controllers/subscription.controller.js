@@ -17,6 +17,120 @@ async function getSubConfig() {
   };
 }
 
+const SubscriptionPayment = require("../../../models/SubscriptionPayment.js");
+
+/** Razorpay checkout signature check (constant-time) */
+const signatureValid = (orderId, paymentId, signature) => {
+  if (!orderId || !paymentId || !signature) return false;
+  const expected = crypto
+    .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+    .update(`${orderId}|${paymentId}`)
+    .digest("hex");
+  const a = Buffer.from(expected);
+  const b = Buffer.from(String(signature));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+
+/** Renewing the same plan before it ends adds to the days left; anything else starts today */
+const nextExpiry = (currentPlanId, currentExpiry, plan) => {
+  const now = new Date();
+  const keepsRunning =
+    currentPlanId && String(currentPlanId) === String(plan._id) && currentExpiry && new Date(currentExpiry) > now;
+  const expiry = new Date(keepsRunning ? currentExpiry : now);
+  expiry.setDate(expiry.getDate() + (plan.durationDays || 30));
+  return expiry;
+};
+
+/** Put the plan on the tailor / customer profile. @returns {Promise<Date>} new expiry */
+async function activatePlan(audience, userId, plan) {
+  if (audience === "tailor") {
+    const tailor = await Tailor.findOne({ user: userId });
+    if (!tailor) throw new ErrorResponse("Tailor profile not found", 404);
+    const expiry = nextExpiry(tailor.activePlan, tailor.planExpiryDate, plan);
+    tailor.activePlan = plan._id;
+    tailor.planExpiryDate = expiry;
+    if (plan.commissionPercentage !== undefined) tailor.commissionPercentage = plan.commissionPercentage;
+    await tailor.save();
+    return expiry;
+  }
+  let customer = await Customer.findOne({ user: userId });
+  if (!customer) customer = await Customer.create({ user: userId });
+  const expiry = nextExpiry(customer.activeCustomerPlan, customer.customerPlanExpiryDate, plan);
+  customer.activeCustomerPlan = plan._id;
+  customer.customerPlanExpiryDate = expiry;
+  await customer.save();
+  return expiry;
+}
+
+/** Razorpay order for a paid plan; the plan is locked to the order here */
+async function createPlanOrder(audience, userId, plan) {
+  const razorpayOrder = await razorpay.orders.create({
+    amount: Math.round(plan.price * 100),
+    currency: "INR",
+    receipt: `${audience === "tailor" ? "sub" : "cust_sub"}_${crypto.randomBytes(5).toString("hex")}`,
+    notes: { subscriptionPayment: "1", audience, planId: String(plan._id), userId: String(userId) },
+  });
+  await SubscriptionPayment.create({
+    user: userId,
+    audience,
+    plan: plan._id,
+    planName: plan.name,
+    amount: plan.price,
+    durationDays: plan.durationDays || 30,
+    razorpayOrderId: razorpayOrder.id,
+  });
+  return razorpayOrder;
+}
+
+/**
+ * Activate the plan a Razorpay order was created for. Used by the app's verify
+ * call and by the Razorpay webhook; a payment activates its plan only once.
+ * @param {{ razorpayOrderId: string, razorpayPaymentId: string, userId?: string }} p  userId is checked when given
+ */
+async function applySubscriptionPayment({ razorpayOrderId, razorpayPaymentId, userId = null }) {
+  const filter = { razorpayOrderId: String(razorpayOrderId), status: "created" };
+  if (userId) filter.user = userId;
+  const sp = await SubscriptionPayment.findOneAndUpdate(
+    filter,
+    { $set: { status: "processing", razorpayPaymentId } },
+    { returnDocument: "after" }
+  );
+
+  if (!sp) {
+    const existing = await SubscriptionPayment.findOne({ razorpayOrderId: String(razorpayOrderId) }).populate("plan");
+    if (existing && existing.status !== "created" && (!userId || String(existing.user) === String(userId))) {
+      return { payment: existing, plan: existing.plan, validTill: existing.validTill, alreadyApplied: true };
+    }
+    throw new ErrorResponse("This payment does not match a membership purchase", 400);
+  }
+
+  try {
+    const plan = await SubscriptionPlan.findById(sp.plan);
+    if (!plan) throw new ErrorResponse("The plan you paid for no longer exists. Please contact support.", 400);
+    const validTill = await activatePlan(sp.audience, sp.user, plan);
+    sp.status = "paid";
+    sp.paidAt = new Date();
+    sp.validTill = validTill;
+    await sp.save();
+    return { payment: sp, plan, validTill, alreadyApplied: false };
+  } catch (err) {
+    // Let a retry (or the webhook) try again
+    await SubscriptionPayment.updateOne({ _id: sp._id, status: "processing" }, { $set: { status: "created" } });
+    throw err;
+  }
+}
+exports.applySubscriptionPayment = applySubscriptionPayment;
+
+/** Cron: drop plans whose time is up, so expired tailors/customers lose their perks and ranking */
+exports.expireEndedPlans = async () => {
+  const now = new Date();
+  const [t, c] = await Promise.all([
+    Tailor.updateMany({ activePlan: { $ne: null }, planExpiryDate: { $lt: now } }, { $set: { activePlan: null } }),
+    Customer.updateMany({ activeCustomerPlan: { $ne: null }, customerPlanExpiryDate: { $lt: now } }, { $set: { activeCustomerPlan: null } }),
+  ]);
+  return (t.modifiedCount || 0) + (c.modifiedCount || 0);
+};
+
 /**
  * @desc    Get subscription system configuration (ON/OFF status)
  * @route   GET /api/v1/subscriptions/config
@@ -109,7 +223,7 @@ exports.getPlans = asyncHandler(async (req, res, next) => {
  */
 exports.createSubscriptionOrder = asyncHandler(async (req, res, next) => {
   const { planId } = req.body;
-  
+
   if (req.user.role !== "tailor") {
     return next(new ErrorResponse("Not authorized to access this route", 403));
   }
@@ -118,27 +232,20 @@ exports.createSubscriptionOrder = asyncHandler(async (req, res, next) => {
   if (!config.tailorSubscriptionEnabled) {
     return next(new ErrorResponse("Tailor subscriptions are currently disabled by administrator", 403));
   }
-  
+
   const plan = await SubscriptionPlan.findById(planId);
-  if (!plan) {
+  if (!plan || plan.audience === "customer") {
     return next(new ErrorResponse("Subscription plan not found", 404));
   }
-  if (plan.audience !== "tailor") {
-    return next(new ErrorResponse("This plan must be redeemed with loyalty points", 400));
+  if (plan.isActive === false) {
+    return next(new ErrorResponse("This plan is currently not available", 400));
   }
-  
   if (plan.price <= 0) {
     return next(new ErrorResponse("Plan price is zero, directly subscribe instead", 400));
   }
 
-  const options = {
-    amount: Math.round(plan.price * 100), // amount in paise
-    currency: "INR",
-    receipt: `sub_${crypto.randomBytes(5).toString("hex")}`,
-  };
-
   try {
-    const razorpayOrder = await razorpay.orders.create(options);
+    const razorpayOrder = await createPlanOrder("tailor", req.user.id, plan);
     res.status(200).json({
       success: true,
       data: {
@@ -156,7 +263,7 @@ exports.createSubscriptionOrder = asyncHandler(async (req, res, next) => {
 });
 
 /**
- * @desc    Subscribe to a plan
+ * @desc    Subscribe to a plan (verify payment, or take a free plan)
  * @route   POST /api/v1/subscriptions/subscribe
  * @access  Private (Tailor only)
  */
@@ -167,51 +274,37 @@ exports.subscribe = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Not authorized to access this route", 403));
   }
 
+  // Paid plan: the plan comes from the Razorpay order, not from the request
+  if (razorpay_order_id) {
+    if (!signatureValid(razorpay_order_id, razorpay_payment_id, razorpay_signature)) {
+      return next(new ErrorResponse("Invalid payment signature", 400));
+    }
+    const { plan, validTill } = await applySubscriptionPayment({
+      razorpayOrderId: razorpay_order_id,
+      razorpayPaymentId: razorpay_payment_id,
+      userId: req.user.id,
+    });
+    return res.status(200).json({
+      success: true,
+      message: "Successfully subscribed to plan",
+      data: { activePlan: plan, planExpiryDate: validTill },
+    });
+  }
+
   const config = await getSubConfig();
   if (!config.tailorSubscriptionEnabled) {
     return next(new ErrorResponse("Tailor subscriptions are currently disabled by administrator", 403));
   }
 
   const plan = await SubscriptionPlan.findById(planId);
-  if (!plan) {
+  if (!plan || plan.audience === "customer" || plan.isActive === false) {
     return next(new ErrorResponse("Subscription plan not found", 404));
   }
-  if (plan.audience !== "tailor") {
-    return next(new ErrorResponse("Use points redemption for customer plans", 400));
-  }
-
   if (plan.price > 0) {
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return next(new ErrorResponse("Payment details are required for this plan", 400));
-    }
-
-    const sign = razorpay_order_id + "|" + razorpay_payment_id;
-    const expectedSign = crypto
-      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
-      .update(sign.toString())
-      .digest("hex");
-
-    if (razorpay_signature !== expectedSign) {
-      return next(new ErrorResponse("Invalid payment signature", 400));
-    }
+    return next(new ErrorResponse("Payment details are required for this plan", 400));
   }
 
-  const tailor = await Tailor.findOne({ user: req.user.id });
-  if (!tailor) {
-    return next(new ErrorResponse("Tailor profile not found", 404));
-  }
-
-  // Calculate expiry date (30 days from now)
-  const expiryDate = new Date();
-  expiryDate.setDate(expiryDate.getDate() + (plan.durationDays || 30));
-
-  tailor.activePlan = plan._id;
-  tailor.planExpiryDate = expiryDate;
-  if (plan.commissionPercentage !== undefined) {
-    tailor.commissionPercentage = plan.commissionPercentage;
-  }
-  
-  await tailor.save();
+  const expiryDate = await activatePlan("tailor", req.user.id, plan);
 
   res.status(200).json({
     success: true,
@@ -253,28 +346,23 @@ exports.redeemWithPoints = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("This plan is not configured for points redemption", 400));
   }
 
-  const user = await User.findById(req.user.id);
+  // Deduct only if the balance is still enough (two taps can't spend the same points twice)
+  const user = await User.findOneAndUpdate(
+    { _id: req.user.id, loyaltyPoints: { $gte: pointsCost } },
+    { $inc: { loyaltyPoints: -pointsCost } },
+    { returnDocument: "after" }
+  );
   if (!user) {
-    return next(new ErrorResponse("User not found", 404));
-  }
-  if ((user.loyaltyPoints || 0) < pointsCost) {
     return next(new ErrorResponse("Insufficient loyalty points", 400));
   }
 
-  let customer = await Customer.findOne({ user: req.user.id });
-  if (!customer) {
-    customer = await Customer.create({ user: req.user.id });
+  let expiryDate;
+  try {
+    expiryDate = await activatePlan("customer", req.user.id, plan);
+  } catch (err) {
+    await User.updateOne({ _id: req.user.id }, { $inc: { loyaltyPoints: pointsCost } });
+    throw err;
   }
-
-  user.loyaltyPoints = (user.loyaltyPoints || 0) - pointsCost;
-  await user.save();
-
-  const expiryDate = new Date();
-  expiryDate.setDate(expiryDate.getDate() + (plan.durationDays || 30));
-
-  customer.activeCustomerPlan = plan._id;
-  customer.customerPlanExpiryDate = expiryDate;
-  await customer.save();
 
   await LoyaltyPointTransaction.create({
     user: user._id,
@@ -398,14 +486,8 @@ exports.createCustomerSubscriptionOrder = asyncHandler(async (req, res, next) =>
     return next(new ErrorResponse("This plan is free or redeemed with points only", 400));
   }
 
-  const options = {
-    amount: Math.round(plan.price * 100),
-    currency: "INR",
-    receipt: `cust_sub_${crypto.randomBytes(5).toString("hex")}`,
-  };
-
   try {
-    const razorpayOrder = await razorpay.orders.create(options);
+    const razorpayOrder = await createPlanOrder("customer", req.user.id, plan);
     res.status(200).json({
       success: true,
       data: {
@@ -423,7 +505,7 @@ exports.createCustomerSubscriptionOrder = asyncHandler(async (req, res, next) =>
 });
 
 /**
- * @desc    Activate customer membership after payment
+ * @desc    Activate customer membership after payment (or a free plan)
  * @route   POST /api/v1/subscriptions/subscribe-customer
  * @access  Private (Customer)
  */
@@ -434,43 +516,40 @@ exports.subscribeCustomer = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Only customers can purchase membership", 403));
   }
 
+  // Paid plan: the plan comes from the Razorpay order, not from the request
+  if (razorpay_order_id) {
+    if (!signatureValid(razorpay_order_id, razorpay_payment_id, razorpay_signature)) {
+      return next(new ErrorResponse("Invalid payment signature", 400));
+    }
+    const { plan, validTill } = await applySubscriptionPayment({
+      razorpayOrderId: razorpay_order_id,
+      razorpayPaymentId: razorpay_payment_id,
+      userId: req.user.id,
+    });
+    return res.status(200).json({
+      success: true,
+      message: `Successfully activated ${plan?.name || "your"} membership!`,
+      data: { activePlan: plan, planExpiryDate: validTill },
+    });
+  }
+
   const config = await getSubConfig();
   if (!config.customerMembershipEnabled) {
     return next(new ErrorResponse("Customer membership is currently disabled by administrator", 403));
   }
 
   const plan = await SubscriptionPlan.findById(planId);
-  if (!plan || plan.audience !== "customer") {
+  if (!plan || plan.audience !== "customer" || plan.isActive === false) {
     return next(new ErrorResponse("Customer membership plan not found", 404));
   }
-
   if (plan.price > 0) {
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return next(new ErrorResponse("Payment details are required for this plan", 400));
-    }
-
-    const sign = razorpay_order_id + "|" + razorpay_payment_id;
-    const expectedSign = crypto
-      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
-      .update(sign.toString())
-      .digest("hex");
-
-    if (razorpay_signature !== expectedSign) {
-      return next(new ErrorResponse("Invalid payment signature", 400));
-    }
+    return next(new ErrorResponse("Payment details are required for this plan", 400));
+  }
+  if ((Number(plan.pointsPrice) || 0) > 0) {
+    return next(new ErrorResponse("This plan is redeemed with loyalty points", 400));
   }
 
-  let customer = await Customer.findOne({ user: req.user.id });
-  if (!customer) {
-    customer = await Customer.create({ user: req.user.id });
-  }
-
-  const expiryDate = new Date();
-  expiryDate.setDate(expiryDate.getDate() + (plan.durationDays || 30));
-
-  customer.activeCustomerPlan = plan._id;
-  customer.customerPlanExpiryDate = expiryDate;
-  await customer.save();
+  const expiryDate = await activatePlan("customer", req.user.id, plan);
 
   res.status(200).json({
     success: true,

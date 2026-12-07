@@ -122,7 +122,10 @@ const Subscription = () => {
         );
     }
 
-    const activePlan = tailorData?.activePlan;
+    // A plan past its expiry date is over, even if the server has not cleared it yet
+    const planExpiry = tailorData?.planExpiryDate ? new Date(tailorData.planExpiryDate) : null;
+    const activePlan = tailorData?.activePlan && planExpiry && planExpiry > new Date() ? tailorData.activePlan : null;
+    const daysLeft = planExpiry ? Math.ceil((planExpiry.getTime() - Date.now()) / 86400000) : 0;
     const planExpiryDate = tailorData?.planExpiryDate ? new Date(tailorData.planExpiryDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not Subscribed';
 
     // Light, brand-consistent look per plan theme (content and actions are the same for every theme)
@@ -226,6 +229,9 @@ const Subscription = () => {
 
                 {plans.map((plan) => {
                     const isCurrentPlan = activePlan?._id === plan._id;
+                    // Paid plan can be renewed in its last 7 days; the new days are added on top
+                    const canRenew = isCurrentPlan && plan.price > 0 && daysLeft <= 7;
+                    const locked = isCurrentPlan && !canRenew;
                     const st = PLAN_STYLES[plan.theme] || PLAN_STYLES.basic;
                     const ThemeIcon = st.Icon;
 
@@ -260,10 +266,10 @@ const Subscription = () => {
                             </div>
                             <button
                                 onClick={() => handleSubscribe(plan._id)}
-                                disabled={isCurrentPlan}
-                                className={`w-full mt-3 py-2.5 rounded-xl font-semibold text-sm transition-all relative z-10 ${isCurrentPlan ? `${st.current} cursor-not-allowed` : `${st.button} active:scale-[0.98]`}`}
+                                disabled={locked}
+                                className={`w-full mt-3 py-2.5 rounded-xl font-semibold text-sm transition-all relative z-10 ${locked ? `${st.current} cursor-not-allowed` : `${st.button} active:scale-[0.98]`}`}
                             >
-                                {isCurrentPlan ? 'Current Plan' : st.cta}
+                                {locked ? 'Current Plan' : canRenew ? `Renew (+${plan.durationDays || 30} days)` : st.cta}
                             </button>
                         </div>
                     );
