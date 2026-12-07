@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Globe, ArrowLeft, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { safeBack } from '../../../utils/navigation';
 
 const LanguageSettings = () => {
     const navigate = useNavigate();
@@ -20,7 +21,7 @@ const LanguageSettings = () => {
         <div className="min-h-screen bg-white pb-20 md:p-6 font-sans">
             {/* Header */}
             <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur md:mb-8 md:border-0 md:bg-transparent">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] md:bg-white md:shadow-sm transition-all">
+                <button onClick={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] md:bg-white md:shadow-sm transition-all">
                     <ArrowLeft size={20} />
                 </button>
                 <div className="flex-1">

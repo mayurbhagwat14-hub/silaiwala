@@ -16,6 +16,7 @@ import MeasurementSchedulePicker from '../components/checkout/summary/Measuremen
 import { formatCheckoutAddress, splitAdvanceRemaining } from '../../../utils/checkoutBilling';
 
 import useOrderStore from '../../../store/orderStore';
+import { safeBack } from '../../../utils/navigation';
 
 const CheckoutSummary = () => {
     const navigate = useNavigate();
@@ -84,7 +85,7 @@ const CheckoutSummary = () => {
     const editFirstService = () => {
         const sid = currentCheckoutItems[0]?.serviceDetails?._id || currentCheckoutItems[0]?.serviceDetails?.id;
         if (sid) navigate(`/user/services/${sid}`);
-        else navigate(-1);
+        else safeBack(navigate, '/user/checkout/address');
     };
     // Same delivery estimate as the service configuration page (express 10, premium 7, standard 15 days)
     const checkoutDeliveryType = String(currentCheckoutItems[0]?.configuration?.deliveryType || 'standard').toLowerCase();
@@ -321,6 +322,7 @@ const CheckoutSummary = () => {
         setIsProcessing(true);
         try {
             let order;
+            let checkoutGroup = null;
 
             if (!bulkOrderId) {
                 // If it's a Custom Alteration from Cart
@@ -437,27 +439,19 @@ const CheckoutSummary = () => {
                         }
                     };
                 } else {
-                    const firstItemTailor = cartItems[0]?.tailor;
-                    const resolvedTailorId =
-                        (typeof firstItemTailor === 'object' ? (firstItemTailor?._id || firstItemTailor?.id) : firstItemTailor) ||
-                        null;
-
+                    // Store (ready-made) cart: the server splits it into one order per shop and prices it
                     payload = {
-                        tailorId: resolvedTailorId,
                         items: cartItems.map(item => {
-                            const productId = item._id || item.id || item.productId;
+                            const productId = item.productId || item._id || item.id;
                             return {
-                                product: (productId && typeof productId === 'string' && productId.length === 24) ? productId : productId,
+                                product: typeof productId === 'object' ? productId?._id : productId,
                                 quantity: item.quantity || 1,
-                                price: item.price || 0
+                                selectedSize: item.selectedSize || '',
+                                selectedColor: item.selectedColor || ''
                             };
                         }),
-                        totalAmount: finalTotal,
                         promoCode: appliedCoupon?.code || undefined,
                         specialInstructions: specialInstructions.trim() || undefined,
-                        deliveryFee: currentPricing.delivery || 0,
-                        platformFee: currentPricing.platformFee || 0,
-                        gstAmount: currentPricing.taxes || 0,
                         deliveryAddress: {
                             street: selectedAddress.street,
                             city: selectedAddress.city,
@@ -469,10 +463,11 @@ const CheckoutSummary = () => {
                 }
 
                 setLoadingText('Submitting order...');
-                const endpoint = isCartAlteration ? '/alterations/request' : '/orders';
+                const endpoint = isCartAlteration ? '/alterations/request' : (isServiceCheckout ? '/orders' : '/orders/store-checkout');
                 const orderRes = await api.post(endpoint, payload);
                 if (!orderRes.data.success) throw new Error(isCartAlteration ? 'Alteration request failed' : 'Order creation failed');
                 order = orderRes.data.data;
+                checkoutGroup = orderRes.data.checkoutGroup || null;
             }
 
             const targetOrderId = order?._id || order?.id || order?.orderId;
@@ -488,7 +483,10 @@ const CheckoutSummary = () => {
                 if (requireFullPayment && finalTotal > 0) {
                     setLoadingText('Connecting to Secure Payment...');
                     // Amount is computed by the server from the created order (never from client math)
-                    const rzpOrderRes = await api.post('/orders/razorpay/create', { amount: finalTotal, orderObjectId: targetOrderId, paymentType: 'full' });
+                    // A store checkout may be several orders (one per shop) paid together via checkoutGroup
+                    const rzpOrderRes = await api.post('/orders/razorpay/create', checkoutGroup
+                        ? { checkoutGroup, paymentType: 'full' }
+                        : { amount: finalTotal, orderObjectId: targetOrderId, paymentType: 'full' });
                     if (!rzpOrderRes.data.success) throw new Error('Razorpay order creation failed');
                     const rzpOrder = rzpOrderRes.data.data;
 
@@ -505,7 +503,7 @@ const CheckoutSummary = () => {
                                     razorpay_order_id: response.razorpay_order_id,
                                     razorpay_payment_id: response.razorpay_payment_id,
                                     razorpay_signature: response.razorpay_signature,
-                                    orderObjectId: targetOrderId,
+                                    ...(checkoutGroup ? { checkoutGroup } : { orderObjectId: targetOrderId }),
                                     paymentType: 'full'
                                 });
 
@@ -536,7 +534,9 @@ const CheckoutSummary = () => {
                         theme: { color: "#843D9B" },
                         modal: {
                             // Closing the Razorpay sheet must not leave the button stuck on "processing"
-                            ondismiss: () => { setIsProcessing(false); setLoadingText('Initializing...'); toast('Payment cancelled. Your order is saved — you can pay from My Orders.'); }
+                            ondismiss: () => { setIsProcessing(false); setLoadingText('Initializing...'); toast(checkoutGroup
+                                ? 'Payment cancelled. Your order is saved — pay from My Orders within 30 minutes or it will be cancelled.'
+                                : 'Payment cancelled. Your order is saved — you can pay from My Orders.', { duration: 6000 }); }
                         }
                     };
 
@@ -675,7 +675,7 @@ const CheckoutSummary = () => {
                 <span className="pointer-events-none absolute -left-10 bottom-0 h-24 w-24 rounded-full bg-[#E9D5F3]/30" />
                 <div className="relative mx-auto max-w-xl">
                     <div className="flex items-center justify-between">
-                        <button onClick={() => navigate(-1)} aria-label="Back" className="-ml-1.5 flex h-10 w-10 items-center justify-center rounded-full text-[#1A1523] hover:bg-[#F6EEFA] cursor-pointer">
+                        <button onClick={() => safeBack(navigate, '/user/checkout/address')} aria-label="Back" className="-ml-1.5 flex h-10 w-10 items-center justify-center rounded-full text-[#1A1523] hover:bg-[#F6EEFA] cursor-pointer">
                             <ArrowLeft size={24} />
                         </button>
                         <BrandLogo />

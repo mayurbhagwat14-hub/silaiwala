@@ -4,6 +4,7 @@ import {
     Shirt, Scissors, Pencil, Search, Trash2, SlidersHorizontal, Layers, ArrowLeftRight, Ruler,
     CheckCircle2, Eye, EyeOff, PersonStanding, Sparkles, MoveVertical, Star, BadgeCheck, ChevronRight, Home,
 } from 'lucide-react';
+import { safeBack } from '../../../../../utils/navigation';
 import api from '../../../../../utils/api';
 import SafeImage from '../../../../../components/Common/SafeImage';
 import AboutShopModal from './AboutShopModal';
@@ -72,7 +73,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
     const editService = () => {
         const sid = service._id || service.id;
         if (sid) navigate(`/user/services/${sid}`);
-        else navigate(-1);
+        else safeBack(navigate, '/user/services');
     };
 
     const shopName = tailorData?.shopName || service.tailorName || 'Tailor Partner';

@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import api from '../../../utils/api';
 import { getImageUrl } from '../../../utils/imageUrl';
 import { BRIDAL_STATUS, TONE_CLASSES, apiError, formatDate, formatINR, isCancelError } from '../utils/bridal';
+import { safeBack } from '../../../utils/navigation';
 
 const PLACEHOLDER = 'https://placehold.co/120x150/f3e9f9/6a2a8c?text=Bridal';
 
@@ -29,7 +30,7 @@ const MyBridalBookings = () => {
     return (
         <div className="min-h-screen bg-[#FBF9FC] pb-24 font-sans text-[#1E1529]">
             <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
-                <button type="button" onClick={() => navigate(-1)} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]"><ArrowLeft size={21} /></button>
+                <button type="button" onClick={() => safeBack(navigate, '/user/profile')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]"><ArrowLeft size={21} /></button>
                 <h1 className="flex-1 text-[18.5px] font-bold">My Bridal Bookings</h1>
                 <button type="button" onClick={() => navigate('/user/bridal')} className="flex items-center gap-1 text-[14px] font-semibold text-[#6A2A8C]"><Plus size={15} /> New</button>
             </header>

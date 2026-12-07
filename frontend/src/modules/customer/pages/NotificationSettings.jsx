@@ -3,6 +3,7 @@ import { ArrowLeft, Bell, Package, Tag, Clock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import api from '../../../utils/api';
+import { safeBack } from '../../../utils/navigation';
 
 const DEFAULTS = { orderUpdates: true, promotions: false, reminders: true };
 
@@ -70,7 +71,7 @@ const NotificationSettings = () => {
             <header className="sticky top-0 z-30 border-b border-gray-100 bg-white/90 backdrop-blur-md">
                 <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3.5">
                     <button
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate, '/user/profile')}
                         className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100"
                         aria-label="Back"
                     >

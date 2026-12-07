@@ -6,6 +6,7 @@ import api from '../../../utils/api';
 import BottomNav from '../components/BottomNav';
 import { sanitizeCmsHtml } from '../../../utils/formatHtml';
 import useBrandingStore from '../../../store/brandingStore';
+import { safeBack } from '../../../utils/navigation';
 
 const NO_NAV_SLUGS = ['privacy-policy', 'terms-of-service', 'terms-and-conditions'];
 
@@ -57,7 +58,7 @@ const CMSContentPage = ({ slug: slugProp, showBottomNav = true }) => {
             <header className="sticky top-0 z-30 border-b border-gray-100 bg-white/90 backdrop-blur-md">
                 <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3.5">
                     <button
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate, '/user')}
                         className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100"
                         aria-label="Back"
                     >
@@ -94,7 +95,7 @@ const CMSContentPage = ({ slug: slugProp, showBottomNav = true }) => {
                         <h2 className="text-base font-bold text-gray-900">Page not available</h2>
                         <p className="mx-auto mt-1 max-w-xs text-sm text-gray-500">This page hasn't been published yet. Please check back later.</p>
                         <button
-                            onClick={() => navigate(-1)}
+                            onClick={() => safeBack(navigate, '/user')}
                             className="mt-6 rounded-xl bg-[#843D9B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6f3284]"
                         >
                             Go Back

@@ -16,6 +16,7 @@ import RescheduleSheet from '../components/visit/RescheduleSheet';
 import CustomMeasurementModal from '../components/measurement-sheet/CustomMeasurementModal';
 import AddItemModal from '../components/measurement-sheet/AddItemModal';
 import ExecutiveMeasurementGuideModal from '../components/ExecutiveMeasurementGuideModal';
+import { safeBack } from '../../../utils/navigation';
 
 // Standard Kameez / top measurements
 const STANDARD_KAMEEZ_FIELDS = [
@@ -390,7 +391,7 @@ const RequestDetail = () => {
     const onBack = () => {
         if (step === 'measure' || step === 'verify') setStep('visit');
         else if (step === 'done') navigate('/executive/requests');
-        else navigate(-1);
+        else safeBack(navigate, '/executive/requests');
     };
 
     const canCancel = ['assigned', 'accepted'].includes(request.status);

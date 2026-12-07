@@ -18,6 +18,7 @@ router.post("/:id/tailor-location", authorize("tailor"), require("../controllers
 router.patch("/:id/tailor-complete-delivery", authorize("tailor"), require("../controllers/order.controller.js").completeTailorSelfDelivery);
 router.post("/:id/measurements/approve", authorize("customer", "admin"), approveMeasurements);
 router.post("/:id/measurements/request-revision", authorize("customer", "admin"), requestMeasurementRevision);
+router.post("/store-checkout", authorize("customer"), require("../controllers/storeCheckout.controller.js").createStoreCheckout);
 router.post("/", authorize("customer", "admin", "delivery", "tailor"), createOrder);
 router.get("/my-orders", authorize("customer", "delivery", "tailor", "admin"), getMyOrders);
 router.patch("/:id/change-tailor", authorize("customer"), changeTailorRequest);

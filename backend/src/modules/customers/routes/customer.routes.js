@@ -19,7 +19,9 @@ const {
 const {
   getCart,
   addToCart,
-  removeFromCart
+  removeFromCart,
+  updateCartItem,
+  clearCart
 } = require("../controllers/cart.controller.js");
 const { protect, authorize } = require("../../../middlewares/auth.middleware.js");
 
@@ -51,6 +53,8 @@ router.get("/referral-stats", authorize("customer", "admin", "tailor", "delivery
 // Cart Management
 router.get("/cart", authorize("customer", "admin", "tailor", "delivery"), getCart);
 router.post("/cart", authorize("customer", "admin", "tailor", "delivery"), addToCart);
+router.delete("/cart", authorize("customer", "admin", "tailor", "delivery"), clearCart);
+router.patch("/cart/:itemId", authorize("customer", "admin", "tailor", "delivery"), updateCartItem);
 router.delete("/cart/:itemId", authorize("customer", "admin", "tailor", "delivery"), removeFromCart);
 
 module.exports = router;

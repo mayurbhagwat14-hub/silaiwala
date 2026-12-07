@@ -3,6 +3,7 @@ import { ArrowLeft, HelpCircle, ChevronDown, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../utils/api';
 import BottomNav from '../components/BottomNav';
+import { safeBack } from '../../../utils/navigation';
 
 const DEFAULT_FAQS = [
     {
@@ -156,7 +157,7 @@ const FAQ = () => {
             <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
                 <button
                     type="button"
-                    onClick={() => navigate(-1)}
+                    onClick={() => safeBack(navigate, '/user/support')}
                     className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors cursor-pointer"
                 >
                     <ArrowLeft size={20} />

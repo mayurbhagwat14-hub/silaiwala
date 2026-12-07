@@ -11,6 +11,7 @@ import useLocationStore from '../../../store/locationStore';
 import LocationModal from '../components/LocationModal';
 import toast from 'react-hot-toast';
 import api from '../../../utils/api';
+import { safeBack } from '../../../utils/navigation';
 
 const GOOGLE_MAPS_LIBRARIES = ['places', 'geometry', 'drawing'];
 
@@ -352,7 +353,7 @@ const EditProfile = () => {
             {/* 1. Header */}
             <div className="sticky top-0 z-50 bg-white border-b border-gray-100 px-4 py-4 flex items-center justify-between pt-safe">
                 <div className="flex items-center gap-3">
-                    <button type="button" onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
+                    <button type="button" onClick={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
                         <ArrowLeft size={20} />
                     </button>
                     <h1 className="text-lg font-bold">Edit Profile</h1>

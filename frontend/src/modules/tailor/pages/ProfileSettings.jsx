@@ -11,6 +11,7 @@ import PlacesAutocompleteField from '../../../shared/components/PlacesAutocomple
 import { useJsApiLoader, GoogleMap, Marker } from '@react-google-maps/api';
 import useBrandingStore from '../../../store/brandingStore';
 import { getPageCache, setPageCache } from '../utils/pageCache';
+import { safeBack } from '../../../utils/navigation';
 
 const profileToForm = (data) => ({
     shopName: data.shopName || '',
@@ -668,7 +669,7 @@ const ProfileSettings = ({ page = null }) => {
             
             {/* ── MOBILE HEADER ── */}
             <div className="md:hidden sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-[#1E1529] backdrop-blur">
-                <button onClick={() => isEditing ? setIsEditing(false) : navigate(-1)} aria-label={isEditing ? 'Close' : 'Go back'} className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors">
+                <button onClick={() => isEditing ? setIsEditing(false) : safeBack(navigate, '/partner')} aria-label={isEditing ? 'Close' : 'Go back'} className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors">
                     {isEditing ? <X size={20} /> : <ArrowLeft size={21} />}
                 </button>
                 <h1 className="text-[18.5px] font-bold tracking-tight">

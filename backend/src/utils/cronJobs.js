@@ -24,7 +24,23 @@ const initCronJobs = () => {
         }
     });
 
-    console.log("⏰ Cron jobs initialized (delivery search expansion + admin escalation: every minute).");
+    // 3. Ready-made orders left unpaid for 30 minutes are cancelled (stock is only taken on payment)
+    let unpaidRunning = false;
+    cron.schedule("*/5 * * * *", async () => {
+        if (unpaidRunning) return;
+        unpaidRunning = true;
+        try {
+            const { cancelStaleUnpaidReadymade } = require("../modules/orders/controllers/storeCheckout.controller.js");
+            const n = await cancelStaleUnpaidReadymade();
+            if (n) console.log(`⏰ [cron] Cancelled ${n} unpaid ready-made order(s)`);
+        } catch (err) {
+            console.error("⏰ [cron] Unpaid ready-made cleanup failed:", err.message);
+        } finally {
+            unpaidRunning = false;
+        }
+    });
+
+    console.log("⏰ Cron jobs initialized (delivery search expansion + admin escalation: every minute; unpaid ready-made cleanup: every 5 min).");
 };
 
 module.exports = { initCronJobs };

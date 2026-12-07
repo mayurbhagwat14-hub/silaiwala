@@ -6,6 +6,7 @@ import api from '../../../utils/api';
 import SafeImage from '../../../components/Common/SafeImage';
 import BottomNav from '../components/BottomNav';
 import { isBridalCategory } from '../utils/bridal';
+import { safeBack } from '../../../utils/navigation';
 
 const SORT_OPTIONS = [
     { value: 'price_low', label: 'Price: Low to High' },
@@ -94,7 +95,7 @@ const CategoryServices = () => {
             <div className="sticky top-0 z-30 bg-white/90 backdrop-blur-xl border-b border-gray-100 shadow-sm">
                 <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
                     <button
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate, '/user/services')}
                         className="h-9 w-9 rounded-xl bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-gray-100 transition-colors shrink-0"
                     >
                         <ArrowLeft size={18} />

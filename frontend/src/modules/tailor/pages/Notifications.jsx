@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, Bell, AlertCircle, ShoppingBag } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useNotifications } from '../context/NotificationContext';
+import { safeBack } from '../../../utils/navigation';
 
 const Notifications = () => {
     const navigate = useNavigate();
@@ -58,7 +59,7 @@ const Notifications = () => {
             {/* ── MOBILE HEADER ── */}
             <div className="md:hidden bg-white px-2 h-14 flex items-center justify-between border-b border-gray-100 sticky top-0 z-50">
                 <div className="flex items-center gap-1">
-                    <button onClick={() => navigate(-1)} aria-label="Back" className="p-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors">
+                    <button onClick={() => safeBack(navigate, '/partner')} aria-label="Back" className="p-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors">
                         <ArrowLeft size={20} />
                     </button>
                     <h1 className="text-base font-bold text-gray-900 tracking-tight">Alerts</h1>

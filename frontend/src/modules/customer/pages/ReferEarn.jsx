@@ -5,6 +5,7 @@ import { toast } from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import useUserStore from '../../../store/userStore';
 import useBrandingStore from '../../../store/brandingStore';
+import { safeBack } from '../../../utils/navigation';
 
 const ReferEarn = () => {
     const navigate = useNavigate();
@@ -30,7 +31,7 @@ const ReferEarn = () => {
     return (
         <div className="min-h-screen bg-white font-sans text-gray-900 pb-20">
             <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
+                <button onClick={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
                 <h1 className="text-[18.5px] font-bold">Refer & Earn</h1>

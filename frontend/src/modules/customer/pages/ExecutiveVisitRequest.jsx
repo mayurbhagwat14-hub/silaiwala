@@ -8,6 +8,7 @@ import useAuthStore from '../../../store/authStore';
 import AddressForm from '../components/checkout/address/AddressForm';
 import { apiError, dateFromToday, formatDate, formatINR, isCancelError, TONE_CLASSES } from '../utils/bridal';
 import { VISIT_STATUS, VISIT_TIME_SLOTS } from '../../../shared/utils/executiveVisit';
+import { safeBack } from '../../../utils/navigation';
 
 const Section = ({ title, right, children }) => (
     <section>
@@ -118,7 +119,7 @@ const ExecutiveVisitRequest = () => {
     return (
         <div className="min-h-screen bg-[#FBF9FC] pb-32 font-sans text-[#1E1529]">
             <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
-                <button type="button" onClick={() => navigate(-1)} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]"><ArrowLeft size={21} /></button>
+                <button type="button" onClick={() => safeBack(navigate, '/user')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]"><ArrowLeft size={21} /></button>
                 <h1 className="flex-1 text-[18.5px] font-bold">Call a Measurement Expert</h1>
             </header>
 

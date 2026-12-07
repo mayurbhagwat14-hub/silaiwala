@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { Ruler, MapPin, X, ArrowRight, Check, Package, Navigation, Phone, Clock, User } from 'lucide-react';
 import socket from '../../../shared/utils/socket';
 import useMeasurementStore from '../store/measurementExecutiveStore';
@@ -50,6 +51,7 @@ const extractCustomerPhone = (data) => {
 const NewMeasurementRequestAlert = () => {
     const [request, setRequest] = useState(null);
     const [isAccepting, setIsAccepting] = useState(false);
+    const navigate = useNavigate();
     const { acceptRequest, rejectRequest } = useMeasurementStore();
     const dismissedRequestsRef = useRef(new Set());
     const requestRef = useRef(null);
@@ -117,6 +119,8 @@ const NewMeasurementRequestAlert = () => {
                     ? `${data.scheduledDate}${data.scheduledTimeSlot ? ' (' + data.scheduledTimeSlot + ')' : ''}`
                     : (data.scheduledTime ? new Date(data.scheduledTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'As soon as possible'),
                 earnings: data.earnings || data.payout || 150,
+                // Admin-assigned customer home visit: already ours, so the swipe opens it
+                isHomeVisit: data.kind === 'home_visit',
             });
         };
 
@@ -205,6 +209,15 @@ const NewMeasurementRequestAlert = () => {
         const reqId = request?._id || request?.requestId;
         if (!reqId || isAccepting) return;
 
+        if (request.isHomeVisit) {
+            dismissedRequestsRef.current.add(reqId.toString());
+            stopAlertAudio();
+            setRequest(null);
+            x.set(0);
+            navigate(`/executive/visits/${reqId}`);
+            return;
+        }
+
         setIsAccepting(true);
         if (reqId) dismissedRequestsRef.current.add(reqId.toString());
 
@@ -239,6 +252,13 @@ const NewMeasurementRequestAlert = () => {
         }
 
         if (reqId) dismissedRequestsRef.current.add(reqId.toString());
+
+        // Home visits are assigned by admin — closing only silences the alert; the visit stays in Home Visits
+        if (request.isHomeVisit) {
+            stopAlertAudio();
+            setRequest(null);
+            return;
+        }
 
         try {
             await rejectRequest(reqId);
@@ -286,10 +306,10 @@ const NewMeasurementRequestAlert = () => {
                             </div>
                             <div>
                                 <h3 className="text-sm font-black text-white tracking-widest uppercase mb-0.5 animate-pulse">
-                                    New Dispatch Request
+                                    {request.isHomeVisit ? 'Home Visit Assigned' : 'New Dispatch Request'}
                                 </h3>
                                 <p className="text-[11.5px] font-bold text-purple-300 tracking-widest leading-none">
-                                    EST. EARNINGS: ₹{request.earnings || 150}.00
+                                    {request.isHomeVisit ? `VISIT CHARGE: ₹${request.earnings || 0}` : `EST. EARNINGS: ₹${request.earnings || 150}.00`}
                                 </p>
                             </div>
                         </div>
@@ -349,7 +369,7 @@ const NewMeasurementRequestAlert = () => {
                                 <span>Visit Time: <strong className="text-white font-bold">{request.scheduledTime}</strong></span>
                             </div>
                             <div>
-                                Order: <strong className="text-purple-300 font-bold">#{request.orderIdStr}</strong>
+                                {request.isHomeVisit ? 'Visit' : 'Order'}: <strong className="text-purple-300 font-bold">#{request.orderIdStr}</strong>
                             </div>
                         </div>
 
@@ -368,7 +388,7 @@ const NewMeasurementRequestAlert = () => {
                                 className="absolute inset-0 flex items-center justify-center pointer-events-none"
                             >
                                 <span className="text-[11.5px] font-black text-white/40 uppercase tracking-[0.3em] flex items-center gap-2">
-                                    Swipe to Accept <ArrowRight size={12} />
+                                    {request.isHomeVisit ? 'Swipe to Open' : 'Swipe to Accept'} <ArrowRight size={12} />
                                 </span>
                             </motion.div>
 

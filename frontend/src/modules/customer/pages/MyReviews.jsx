@@ -3,6 +3,7 @@ import { ArrowLeft, Star, Calendar, Package, Truck, MessageSquare, Trash2, Edit2
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../../utils/api';
+import { safeBack } from '../../../utils/navigation';
 
 const MyReviews = () => {
     const navigate = useNavigate();
@@ -40,7 +41,7 @@ const MyReviews = () => {
         <div className="min-h-screen bg-white pb-20 font-sans text-gray-900">
             {/* Header */}
             <div className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
+                <button onClick={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
                 <h1 className="text-[18.5px] font-bold">My Reviews</h1>

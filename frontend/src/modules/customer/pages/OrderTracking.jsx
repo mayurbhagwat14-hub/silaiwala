@@ -314,7 +314,7 @@ const OrderTracking = () => {
                 amount: rzpOrder.amount,
                 currency: rzpOrder.currency,
                 name: "SilaiWala",
-                description: paymentType === 'advance' ? "Advance Payment" : "Remaining Payment",
+                description: paymentType === 'advance' ? "Advance Payment" : paymentType === 'full' ? "Order Payment" : "Remaining Payment",
                 order_id: rzpOrder.id,
                 handler: async function (response) {
                     try {
@@ -909,8 +909,31 @@ const OrderTracking = () => {
                     </div>
                 )}
 
-                {/* Waiting for Tailor Acceptance Card */}
-                {order.status === 'pending' && (
+                {/* Ready-made order placed but not paid yet: the shop only sees it after payment */}
+                {isReadyMade && order.status === 'pending' && order.paymentStatus !== 'paid' && (() => {
+                    const payBy = new Date(new Date(order.createdAt).getTime() + 30 * 60 * 1000);
+                    return (
+                        <div className="bg-white rounded-3xl p-5 border border-purple-100 shadow-sm flex flex-col items-center text-center space-y-3">
+                            <h3 className="text-sm font-bold text-gray-900">Complete Your Payment</h3>
+                            <p className="text-xs text-gray-600 max-w-xs">
+                                Your order is reserved. Pay ₹{Math.round(order.totalAmount || 0)} to confirm it — the shop starts packing once payment is received.
+                            </p>
+                            <p className="text-[11.5px] font-semibold text-amber-600">
+                                Unpaid orders are cancelled automatically at {payBy.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
+                            </p>
+                            <button
+                                onClick={() => handlePayment('full')}
+                                disabled={isProcessingPayment}
+                                className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-[#843D9B] hover:bg-[#723287] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                            >
+                                {isProcessingPayment ? <Loader2 size={18} className="animate-spin" /> : `Pay ₹${Math.round(order.totalAmount || 0)}`}
+                            </button>
+                        </div>
+                    );
+                })()}
+
+                {/* Waiting for Tailor Acceptance Card (stitching orders only) */}
+                {order.status === 'pending' && !isReadyMade && (
                     <div className="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col items-center text-center space-y-3 animate-in fade-in duration-300">
                         <div className="w-14 h-14 bg-amber-50 rounded-full flex items-center justify-center text-amber-600 relative">
                             <Scissors size={24} className="animate-pulse" />

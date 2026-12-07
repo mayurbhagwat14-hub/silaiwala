@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import useCheckoutStore from '../../../store/checkoutStore';
 import api from '../../../utils/api';
 import SafeImage from '../../../components/Common/SafeImage';
+import { safeBack } from '../../../utils/navigation';
 
 const FabricDetail = () => {
     const { id } = useParams();
@@ -49,7 +50,7 @@ const FabricDetail = () => {
     if (!fabric || !tailor) return (
         <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
             <h2 className="text-xl font-bold text-gray-900">Fabric Not Found</h2>
-            <button onClick={() => navigate(-1)} className="mt-4 text-[#843D9B] font-bold">Go Back</button>
+            <button onClick={() => safeBack(navigate, '/user/store?type=fabric')} className="mt-4 text-[#843D9B] font-bold">Go Back</button>
         </div>
     );
 
@@ -58,7 +59,7 @@ const FabricDetail = () => {
             {/* Header */}
             <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-safe flex items-center gap-4">
                 <button
-                    onClick={() => navigate(-1)}
+                    onClick={() => safeBack(navigate, '/user/store?type=fabric')}
                     className="p-2 -ml-2 rounded-full hover:bg-gray-100 text-gray-800 transition-all active:scale-90"
                 >
                     <ArrowLeft size={22} />

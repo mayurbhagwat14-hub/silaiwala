@@ -10,6 +10,7 @@ import LocationModal from '../components/LocationModal';
 import BottomNav from '../components/BottomNav';
 import { useRequireAuth } from '../../../hooks/useRequireAuth';
 import { tailorFiltersFromQuery, tailorFiltersToQuery } from '../utils/tailorFilters';
+import { safeBack } from '../../../utils/navigation';
 
 const SANS = "'Plus Jakarta Sans', sans-serif";
 
@@ -237,7 +238,7 @@ const TailorListing = () => {
                     <div className="flex items-center gap-2">
                         <button
                             type="button"
-                            onClick={() => navigate(-1)}
+                            onClick={() => safeBack(navigate, '/user')}
                             aria-label="Back"
                             className="-ml-1.5 flex h-10 w-9 shrink-0 items-center justify-center text-[#1A1523] active:scale-95"
                         >

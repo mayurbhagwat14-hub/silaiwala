@@ -15,6 +15,7 @@ import {
     Truck,
     Gem,
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import useCartStore from '../../../store/cartStore';
 import useWishlistStore from '../../../store/wishlistStore';
 import api from '../../../utils/api';
@@ -187,7 +188,7 @@ const StoreProductDetail = () => {
                     <div className="px-3.5 py-3 flex items-start justify-between">
                     <button
                         type="button"
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate, '/user/store')}
                         className="w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center text-gray-800 active:scale-95 transition"
                         aria-label="Back"
                     >

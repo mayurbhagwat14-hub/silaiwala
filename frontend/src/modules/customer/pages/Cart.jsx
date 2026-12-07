@@ -7,6 +7,7 @@ import useAddressStore from '../../../store/userStore';
 import CartItem from '../components/cart/CartItem';
 import CouponOfferSection from '../components/checkout/summary/CouponOfferSection';
 import api from '../../../utils/api';
+import { safeBack } from '../../../utils/navigation';
 
 const CartPage = () => {
     const navigate = useNavigate();
@@ -153,7 +154,7 @@ const CartPage = () => {
             <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between pt-safe">
                 <div className="flex items-center gap-3">
                     <button
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate, '/user/store')}
                         className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-700"
                     >
                         <ArrowLeft size={20} />

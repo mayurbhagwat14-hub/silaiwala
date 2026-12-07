@@ -8,6 +8,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import { ArrowLeft, User, Loader2, X } from 'lucide-react';
+import { safeBack } from '../../utils/navigation';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const ME_COLORS = {
@@ -23,7 +24,7 @@ export const PageHeader = ({ title, onBack, right = null, backTo }) => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
     const isDelivery = pathname.startsWith('/delivery');
-    const handleBack = onBack || (() => (backTo ? navigate(backTo) : navigate(-1)));
+    const handleBack = onBack || (() => (backTo ? navigate(backTo) : safeBack(navigate)));
     return (
         <header className={`sticky top-0 z-30 mb-3 flex items-center gap-3 bg-white/95 px-4 ${isDelivery ? 'py-3.5' : 'pt-app-navbar pb-4'} backdrop-blur md:static md:mb-4 md:bg-transparent md:px-0`}>
             <button

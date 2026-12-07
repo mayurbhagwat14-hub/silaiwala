@@ -9,6 +9,7 @@ const Settings = require("../../../models/Settings.js");
 const PaymentLedger = require("../../../models/PaymentLedger.js");
 const { getIO } = require("../../../config/socket.js");
 const crypto = require("crypto");
+const { checkStock, deductStockForOrder, cleanVariantValue } = require("../../../utils/readymadeStock.js");
 const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
@@ -180,6 +181,10 @@ const recordPaymentLedger = async (order, { paymentType, totalPaid, razorpay_pay
  */
 exports.createRazorpayOrder = asyncHandler(async (req, res, next) => {
   const { orderObjectId, paymentType } = req.body;
+  // Store checkout split across shops: one payment for the whole group
+  if (req.body.checkoutGroup && !orderObjectId) {
+    return require("./storeCheckout.controller.js").createGroupRazorpayOrder(req, res, next);
+  }
   let amount = req.body.amount;
   const notes = {};
 
@@ -566,6 +571,12 @@ user: order.tailor,
         return existing;
     };
 
+    // --- Ready-made: deduct stock once the order is paid in full ---
+    if (order.paymentStatus === "paid" && (order.items || []).some((item) => item.product)) {
+        const oversold = await deductStockForOrder(order, session);
+        if (oversold.length) order.$locals.oversold = oversold;
+    }
+
     // --- Create Measurement Request if applicable ---
     if (order.isMeasurementHome && (paymentType === 'advance' || paymentType === 'full' || !['advance', 'remaining', 'full'].includes(paymentType))) {
         try {
@@ -593,6 +604,26 @@ user: order.tailor,
  */
 async function afterPaymentCommitted(order, paymentType) {
     const isFinalPayment = paymentType === "remaining";
+    const productIds = (order.items || []).filter((item) => item.product).map((item) => item.product?._id || item.product);
+
+    if (productIds.length && !isFinalPayment) {
+      try {
+        const Cart = require("../../../models/Cart.js");
+        await Cart.updateOne({ user: order.customer }, { $pull: { items: { product: { $in: productIds } } } });
+      } catch (cartErr) {
+        console.error("Could not clear purchased items from cart:", cartErr.message);
+      }
+      const oversold = order.$locals?.oversold;
+      if (oversold?.length) {
+        await sendNotification({
+          recipient: "admins",
+          type: "STOCK_ALERT",
+          title: "Oversold Stock",
+          message: `Order #${order.orderId} was paid but stock ran out for: ${oversold.join(", ")}. Contact the shop.`,
+          data: { orderId: order._id, targetUrl: "/admin/orders" },
+        }).catch(() => {});
+      }
+    }
 
     try {
       await sendNotification({
@@ -671,6 +702,50 @@ async function afterPaymentCommitted(order, paymentType) {
  * @route   POST /api/v1/orders/razorpay/verify
  * @access  Private (Customer)
  */
+/** Verify one Razorpay payment covering every order of a store checkout group */
+async function verifyGroupPayment(req, res, next) {
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature, checkoutGroup } = req.body;
+  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    return next(new ErrorResponse("Missing payment verification details", 400));
+  }
+  const expectedSign = crypto
+    .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+    .digest("hex");
+  const sigOk = expectedSign.length === String(razorpay_signature).length &&
+    crypto.timingSafeEqual(Buffer.from(expectedSign), Buffer.from(String(razorpay_signature)));
+  if (!sigOk) return next(new ErrorResponse("Invalid payment signature!", 400));
+
+  let paidRupees = null;
+  try {
+    const rzpOrder = await razorpay.orders.fetch(razorpay_order_id);
+    if (rzpOrder?.notes?.checkoutGroup && String(rzpOrder.notes.checkoutGroup) !== String(checkoutGroup)) {
+      return next(new ErrorResponse("Payment does not belong to this checkout", 400));
+    }
+    paidRupees = Number(rzpOrder?.amount || 0) / 100;
+  } catch (fetchErr) {
+    console.warn("[verifyGroupPayment] Could not fetch Razorpay order:", fetchErr?.error?.description || fetchErr.message);
+  }
+
+  try {
+    const { all } = await require("./storeCheckout.controller.js").applyGroupPayment({
+      checkoutGroup,
+      customerId: req.user.id,
+      razorpay_order_id,
+      razorpay_payment_id,
+      paidRupees,
+      applyVerifiedPayment,
+      afterPaymentCommitted,
+    });
+    if (!all.length) return next(new ErrorResponse("Checkout not found", 404));
+    return res.status(200).json({ success: true, message: "Payment verified successfully", data: all[0], orders: all });
+  } catch (err) {
+    if (err instanceof ErrorResponse) return next(err);
+    console.error("Group payment transaction aborted:", err);
+    return next(new ErrorResponse("Payment processing failed. If money was deducted it will be reconciled automatically.", 500));
+  }
+}
+
 exports.verifyPayment = asyncHandler(async (req, res, next) => {
   const {
     razorpay_order_id,
@@ -679,6 +754,10 @@ exports.verifyPayment = asyncHandler(async (req, res, next) => {
     orderObjectId, // MongoDB Order _id
   } = req.body;
   const paymentType = req.body.paymentType || "full"; // 'advance' | 'remaining' | 'full'
+
+  if (req.body.checkoutGroup && !orderObjectId) {
+    return verifyGroupPayment(req, res, next);
+  }
 
   if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !orderObjectId) {
     return next(new ErrorResponse("Missing payment verification details", 400));
@@ -808,6 +887,28 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       }
     }
 
+    // Store checkout paid as one group
+    if (notes.checkoutGroup) {
+      const anyOrder = await Order.findOne({ checkoutGroup: String(notes.checkoutGroup) }).select("customer").lean();
+      if (anyOrder) {
+        try {
+          await require("./storeCheckout.controller.js").applyGroupPayment({
+            checkoutGroup: notes.checkoutGroup,
+            customerId: anyOrder.customer,
+            razorpay_order_id,
+            razorpay_payment_id,
+            paidRupees: amount,
+            applyVerifiedPayment,
+            afterPaymentCommitted,
+          });
+        } catch (err) {
+          console.error("[webhook] Failed to apply group payment:", err.message);
+          if (!(err instanceof ErrorResponse)) return res.status(500).send("Retry");
+        }
+      }
+      return res.status(200).send("OK");
+    }
+
     let order = null;
     if (notes.orderObjectId && mongoose.Types.ObjectId.isValid(notes.orderObjectId)) {
       order = await Order.findById(notes.orderObjectId);
@@ -879,6 +980,27 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
  * @route   POST /api/v1/orders
  * @access  Private (Customer)
  */
+/** Store cart lines grouped by the product's shop, each line carrying that shop's location */
+async function groupCartItemsByShop(items) {
+  const Product = require("../../../models/Product.js");
+  const idOf = (item) => {
+    const raw = item?.product?._id || item?.product || item?.productId || item?._id || item?.id;
+    return raw && mongoose.Types.ObjectId.isValid(String(raw)) ? String(raw) : null;
+  };
+  const ids = [...new Set((items || []).map(idOf).filter(Boolean))];
+  if (!ids.length) return null;
+  const products = await Product.find({ _id: { $in: ids } }).select("tailor").populate("tailor", "location").lean();
+  const shopOf = new Map(products.map((p) => [String(p._id), p.tailor]));
+  const groups = new Map();
+  for (const item of items || []) {
+    const shop = shopOf.get(idOf(item));
+    const key = String(shop?._id || "unknown");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(shop ? { ...item, tailor: shop } : item);
+  }
+  return [...groups.values()];
+}
+
 exports.createOrder = asyncHandler(async (req, res, next) => {
   let { 
     tailorId, 
@@ -1241,7 +1363,20 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
       selectedStyle: item.selectedStyle || null,
       styleAddons,
       customizations: normalizedCustomizations,
+      ...(validProduct ? {
+        selectedSize: cleanVariantValue(item.selectedSize || item.size || item.config?.size) || undefined,
+        selectedColor: cleanVariantValue(item.selectedColor || item.color || item.config?.color) || undefined,
+      } : {}),
     });
+  }
+
+  // Ready-made: one order per shop (store checkout splits the cart) and enough stock
+  if (formattedItems.some((it) => it.product)) {
+    if (uniqueOwnerProfileIds.length > 1) {
+      return next(new ErrorResponse("Products from different shops must be ordered through the store checkout", 400));
+    }
+    const stockProblem = await checkStock(formattedItems);
+    if (stockProblem) return next(new ErrorResponse(stockProblem, 400));
   }
 
   // 3. Generate unique order ID
@@ -1250,7 +1385,8 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
   // 4. Check if fabric pickup is required
   const fabricPickupRequired = formattedItems.some(item => item.fabricSource === 'customer');
   const isReadyMade = formattedItems.some(item => item.product);
-  const initialStatus = isReadyMade ? "in-progress" : "pending";
+  // Ready-made stays "pending" until paid in full; payment moves it to in-progress (packing)
+  const initialStatus = "pending";
 
   const settings = await Settings.getSettings();
 
@@ -1411,7 +1547,7 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
     bridalTime,
     trackingHistory: [{ 
         status: initialStatus, 
-        message: isReadyMade ? "Order received and automatically assigned. Processing started." : "Waiting for the tailor to accept the order before assigning a delivery partner."
+        message: isReadyMade ? "Order placed. Waiting for payment." : "Waiting for the tailor to accept the order before assigning a delivery partner."
     }],
   });
 
@@ -1460,7 +1596,8 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
   }
 
   // 7. Socket Emission and Notification for Tailor
-  try {
+  // Ready-made orders are announced to the tailor only once paid (see afterPaymentCommitted).
+  if (!isReadyMade) try {
     const io = getIO();
     if (io) {
         io.to(`user_${String(targetTailorUserId)}`).emit('receive_new_order', {
@@ -2358,7 +2495,23 @@ exports.calculatePriceSummary = asyncHandler(async (req, res, next) => {
     customerMembership = custRecord.activeCustomerPlan;
   }
 
-  const data = await computeCheckoutPricing(pricingItems, deliveryAddress, !!isCartCheckout, settings, customerMembership);
+  let data;
+  // Store cart: each shop becomes its own order with its own delivery fee — price per shop and add up
+  const shopGroups = isCartCheckout ? await groupCartItemsByShop(pricingItems) : null;
+  if (shopGroups && shopGroups.length > 1) {
+    const parts = [];
+    for (const g of shopGroups) parts.push(await computeCheckoutPricing(g, deliveryAddress, true, settings, customerMembership));
+    const SUM = ["total", "base", "taxes", "delivery", "actualDeliveryCost", "pickupDeliveryCost", "dropoffDeliveryCost", "addons", "tailorAtHome", "fabric", "platformFee", "subtotalBeforeTax", "membershipDiscount"];
+    data = { ...parts[0] };
+    for (const k of SUM) data[k] = parts.reduce((sum, p) => sum + (Number(p[k]) || 0), 0);
+    data.distanceKm = Math.max(...parts.map((p) => Number(p.distanceKm) || 0));
+    data.freeDeliveryApplied = parts.every((p) => p.freeDeliveryApplied);
+    data.shopCount = shopGroups.length;
+    data.perShop = parts.map((p) => ({ total: p.total, delivery: p.delivery }));
+  } else {
+    data = await computeCheckoutPricing(shopGroups?.[0] || pricingItems, deliveryAddress, !!isCartCheckout, settings, customerMembership);
+    if (shopGroups) data.shopCount = 1;
+  }
 
   // Same advance rule createOrder applies, so the screens show exactly what Razorpay will charge
   const { resolveAdvancePct, splitAdvanceRemaining } = require("../../../utils/checkoutPricing.js");

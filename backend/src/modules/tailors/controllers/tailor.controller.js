@@ -299,7 +299,7 @@ exports.getDashboardData = asyncHandler(async (req, res, next) => {
 
   // Optimization: Single database trip using Aggregation $facet
   const dashboardData = await Order.aggregate([
-    { $match: { tailor: tailorId } },
+    { $match: { tailor: tailorId, $nor: [UNPAID_READYMADE] } },
     {
       $facet: {
         // 1. General Stats
@@ -602,6 +602,10 @@ exports.getEarningsData = asyncHandler(async (req, res, next) => {
  * active  → everything in between (accepted, measurement, fabric, production, dispatch)
  */
 const TAILOR_NEW_STATUSES = ["pending"];
+/** Store order still waiting for the customer's payment (hidden from the shop) */
+const UNPAID_READYMADE = { "items.product": { $ne: null }, "items.service": null, paymentStatus: { $ne: "paid" } };
+const isUnpaidReadymade = (order) =>
+  (order.items || []).some((i) => i.product) && !(order.items || []).some((i) => i.service) && order.paymentStatus !== "paid";
 const TAILOR_HISTORY_STATUSES = [
   "delivered",
   "product-delivered",
@@ -631,7 +635,8 @@ exports.getOrders = asyncHandler(async (req, res, next) => {
   const { status, page = 1, limit = 10 } = req.query;
   const skip = (page - 1) * limit;
 
-  let query = { tailor: req.user.id, isRework: { $ne: true } };
+  // Ready-made orders reach the tailor only once paid in full
+  let query = { tailor: req.user.id, isRework: { $ne: true }, $nor: [UNPAID_READYMADE] };
 
   if (status) {
     const statusLower = status.toLowerCase();
@@ -845,6 +850,10 @@ exports.updateOrderStatus = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Order not found or not assigned to you", 404));
   }
 
+  if (isUnpaidReadymade(order) && !(order.createdByAdmin && status === "cancelled")) {
+    return next(new ErrorResponse("The customer has not paid for this order yet", 400));
+  }
+
   // Accept is a one-way action from New → Active. If an order has already moved
   // further through the workflow (e.g. fabric-picked-up), gracefully return the current order.
   if (status === "accepted" && !["pending", "accepted"].includes(order.status)) {
@@ -1012,10 +1021,13 @@ exports.updateOrderStatus = asyncHandler(async (req, res, next) => {
       notificationType = "ORDER_REJECTED";
       title = "Order Cancelled";
       notificationMessage = `Your order ${order.orderId} was cancelled.`;
-    } else if (status === "ready-for-delivery" || status === "ready") {
+    } else if ((status === "ready-for-delivery" || status === "ready") && order.remainingPaymentAmount > 0 && order.remainingPaymentStatus !== "paid") {
       notificationType = "ORDER_STATUS_UPDATED";
       title = "Order Ready - Final Payment Due";
       notificationMessage = `Your order ${order.orderId} is ready for delivery. Please complete your remaining payment of ₹${order.remainingPaymentAmount}.`;
+    } else if (status === "ready-for-delivery" || status === "ready") {
+      title = "Order Packed";
+      notificationMessage = `Your order ${order.orderId} is packed and ready to ship.`;
     }
 
     // Notify Customer about status update

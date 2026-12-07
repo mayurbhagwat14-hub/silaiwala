@@ -5,6 +5,7 @@ import api from '../../../modules/tailor/services/api';
 import { toast } from 'react-hot-toast';
 import { useTailorAuth } from '../context/AuthContext';
 import useSocketStore from '../../../store/socketStore';
+import { safeBack } from '../../../utils/navigation';
 
 const TailorIssueDetails = () => {
     const { issueId } = useParams();
@@ -67,7 +68,7 @@ const TailorIssueDetails = () => {
         } catch (err) {
             if (err.name === 'CanceledError' || err.code === 'ERR_CANCELED') return;
             toast.error("Failed to load issue details");
-            navigate(-1);
+            safeBack(navigate, '/partner/issues');
         } finally {
             setIsLoading(false);
         }
@@ -185,7 +186,7 @@ const TailorIssueDetails = () => {
     return (
         <div className="flex flex-col h-[100dvh] pb-[76px] md:pb-0 bg-white relative">
             <div className="bg-white border-b border-gray-100 p-4 flex items-center gap-4 sticky top-0 z-10 shadow-sm">
-                <button onClick={() => navigate(-1)} className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full text-gray-900 active:scale-95 transition-transform">
+                <button onClick={() => safeBack(navigate, '/partner/issues')} className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full text-gray-900 active:scale-95 transition-transform">
                     <ChevronLeft size={20} />
                 </button>
                 <div className="flex-1 min-w-0">

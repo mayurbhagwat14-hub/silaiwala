@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
+import { safeBack } from '../../utils/navigation';
 import { 
     ArrowLeft, 
     Shield, 
@@ -277,7 +278,7 @@ const PolicyPage = ({ type: propType, category = 'general' }) => {
             <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/90 backdrop-blur-md">
                 <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3.5 sm:px-6">
                     <button
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate)}
                         className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100"
                         aria-label="Back"
                     >

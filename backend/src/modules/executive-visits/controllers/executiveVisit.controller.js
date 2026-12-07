@@ -12,6 +12,7 @@ const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
 const { tryGetIO } = require("../../../config/socket.js");
 const { todayIST, isDateStr } = require("../../bridal/utils/bridalPricing.js");
+const { invokeAsCustomer } = require("../../../utils/invokeController.js");
 
 const { TIME_SLOTS, OPEN_STATUSES } = ExecutiveVisit;
 const ADMIN_ROLES = ["admin", "super_admin", "support_agent"];
@@ -313,13 +314,32 @@ exports.adminAssign = asyncHandler(async (req, res, next) => {
   await visit.save();
 
   const when = `${visit.preferredDate} ${visit.preferredTimeSlot}`;
+  // Same type + socket event as normal measurement requests so the executive app rings.
+  // kind: "home_visit" tells the alert to open the visit instead of calling accept/reject.
+  const alertData = {
+    kind: "home_visit",
+    visitId: visit._id,
+    requestId: visit._id,
+    requestIdStr: visit.requestId,
+    orderIdStr: visit.requestId,
+    customerName: visit.contactName,
+    customerPhone: visit.contactPhone,
+    address: [visit.address?.street, visit.address?.landmark, visit.address?.city, visit.address?.zipCode].filter(Boolean).join(", "),
+    scheduledDate: visit.preferredDate,
+    scheduledTimeSlot: visit.preferredTimeSlot,
+    earnings: visit.visitCharge,
+    targetUrl: `/executive/visits/${visit._id}`,
+  };
+  const io = tryGetIO();
+  if (io) io.to(`user_${executiveId}`).emit("new_measurement_request", alertData);
+
   await Promise.all([
     sendNotification({
       recipient: executiveId,
-      type: "EXECUTIVE_VISIT_ASSIGNED",
-      title: "New Home Visit Assigned",
+      type: "NEW_MEASUREMENT_REQUEST",
+      title: "New Home Visit Assigned! 📐",
       message: `${visit.requestId}: ${visit.contactName}, ${visit.address?.city || ""} — ${when}.`,
-      data: { visitId: visit._id, targetUrl: `/executive/visits/${visit._id}` },
+      data: alertData,
     }),
     sendNotification({
       recipient: visit.customer,
@@ -480,33 +500,6 @@ exports.executiveArrive = asyncHandler(async (req, res, next) => {
   res.status(200).json({ success: true, data: present(visit, "executive") });
 });
 
-/** Run an existing controller as the customer, so orders follow the normal checkout rules. */
-const runAsCustomer = (handler, customerId, body) =>
-  new Promise((resolve, reject) => {
-    const req = {
-      body,
-      params: {},
-      query: {},
-      headers: {},
-      user: { id: String(customerId), _id: customerId, role: "customer" },
-    };
-    const res = {
-      statusCode: 200,
-      status(code) {
-        this.statusCode = code;
-        return this;
-      },
-      json(payload) {
-        resolve({ status: this.statusCode, payload });
-        return this;
-      },
-      set() {
-        return this;
-      },
-      setHeader() {},
-    };
-    Promise.resolve(handler(req, res, (err) => reject(err || new Error("Order could not be placed")))).catch(reject);
-  });
 
 const cleanMeasurements = (fields, raw) => {
   const out = {};
@@ -550,7 +543,7 @@ exports.executivePlaceOrder = asyncHandler(async (req, res, next) => {
     if (missing.length) return next(new ErrorResponse(`Fill ${missing.slice(0, 3).join(", ")}${missing.length > 3 ? "…" : ""}`, 400));
 
     const addr = visit.address || {};
-    const { payload } = await runAsCustomer(require("../../orders/controllers/order.controller.js").createOrder, visit.customer, {
+    const { payload } = await invokeAsCustomer(require("../../orders/controllers/order.controller.js").createOrder, visit.customer, {
       items: [
         {
           service: serviceId,
@@ -596,7 +589,7 @@ exports.executivePlaceOrder = asyncHandler(async (req, res, next) => {
   } else if (kind === "bridal") {
     const { items, trialDate, trialTimeSlot, requestedDeliveryDate, notes } = req.body;
     if (!visit.addressId) return next(new ErrorResponse("Visit has no saved address to book against", 400));
-    const { payload } = await runAsCustomer(require("../../bridal/controllers/bridalBooking.controller.js").createBooking, visit.customer, {
+    const { payload } = await invokeAsCustomer(require("../../bridal/controllers/bridalBooking.controller.js").createBooking, visit.customer, {
       items: (Array.isArray(items) ? items : []).slice(0, 20),
       measurementMode: "self",
       trialSchedule: "common",

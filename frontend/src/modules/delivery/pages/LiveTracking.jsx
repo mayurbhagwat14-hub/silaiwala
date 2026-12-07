@@ -14,6 +14,7 @@ import {
   ArrowUp, ArrowUpLeft, ArrowUpRight, CornerUpLeft, CornerUpRight, Undo2, RotateCcw, RotateCw, Merge, Split, Flag,
   ExternalLink, ChevronRight,
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import { useDeliveryAuthStore } from '../store/deliveryStore';
 import { getTaskStops, googleNavUrl } from '../utils/taskStops';
 import { detailedRoutePath } from '../../../shared/utils/routePath';
@@ -312,7 +313,7 @@ const LiveTracking = () => {
         </div>
       ) : (
         <div className="relative z-20 flex items-center gap-3 border-b border-[#F0E6F6] bg-white px-4 py-3">
-          <button type="button" onClick={() => navigate(-1)} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
+          <button type="button" onClick={() => safeBack(navigate, '/delivery/tasks')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
             <ArrowLeft size={21} />
           </button>
           <div className="min-w-0 flex-1">

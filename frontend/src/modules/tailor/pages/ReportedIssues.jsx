@@ -4,6 +4,7 @@ import { ChevronLeft, AlertTriangle, ChevronRight, Loader2 } from 'lucide-react'
 import api from '../../../modules/tailor/services/api'; // Tailor has a specific api file
 import { getPageCache, setPageCache } from '../utils/pageCache';
 import { toast } from 'react-hot-toast';
+import { safeBack } from '../../../utils/navigation';
 
 const ReportedIssues = () => {
     const navigate = useNavigate();
@@ -32,7 +33,7 @@ const ReportedIssues = () => {
         <div className="min-h-screen bg-white pb-20">
             {/* Header */}
             <div className="bg-white border-b border-gray-100 p-4 sticky top-0 z-10 shadow-sm flex items-center gap-4">
-                <button onClick={() => navigate(-1)} className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full active:scale-95">
+                <button onClick={() => safeBack(navigate, '/partner/orders')} className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full active:scale-95">
                     <ChevronLeft size={20} />
                 </button>
                 <h1 className="text-lg font-black tracking-tight uppercase text-gray-900">Reported Issues</h1>

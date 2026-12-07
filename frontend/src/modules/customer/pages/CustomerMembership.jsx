@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import api from '../../../utils/api';
 import useUserStore from '../../../store/userStore';
+import { safeBack } from '../../../utils/navigation';
 
 const CustomerMembership = () => {
     const navigate = useNavigate();
@@ -186,7 +187,7 @@ const CustomerMembership = () => {
         return (
             <div className="min-h-screen bg-white flex flex-col font-sans text-gray-900">
                 <div className="bg-white px-4 py-4 flex items-center gap-3 shadow-sm border-b border-gray-100">
-                    <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-gray-100">
+                    <button onClick={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-xl hover:bg-gray-100">
                         <ArrowLeft size={20} className="text-gray-700" />
                     </button>
                     <div>
@@ -218,7 +219,7 @@ const CustomerMembership = () => {
             {/* Header */}
             <div className="bg-white px-4 py-4 flex items-center justify-between sticky top-0 z-50 shadow-sm border-b border-gray-100">
                 <div className="flex items-center gap-3">
-                    <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-gray-100 active:scale-95 transition-all">
+                    <button onClick={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-xl hover:bg-gray-100 active:scale-95 transition-all">
                         <ArrowLeft size={20} className="text-gray-700" />
                     </button>
                     <div>

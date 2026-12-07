@@ -76,11 +76,16 @@ const OrderCard = ({ order }) => {
     const displayId = order.orderId || 'ORD-0000';
     const itemCount = getOrderItemCount(items);
     const statusKey = String(order.status || 'pending').toLowerCase();
-    const badge = statusBadge(statusKey);
+    const productOnlyItems = items.length > 0 && items.every((i) => i.product && !i.service);
+    // Store orders stay "pending" until paid; tell the customer payment is what's missing
+    const awaitingPayment = productOnlyItems && statusKey === 'pending' && order.paymentStatus !== 'paid' && !order.createdByAdmin;
+    const badge = awaitingPayment
+        ? { label: 'Payment pending', icon: Clock, cls: 'bg-rose-50 text-rose-600' }
+        : statusBadge(statusKey);
     const BadgeIcon = badge.icon;
     const delivery = DELIVERY[String(items[0]?.deliveryType || 'standard').toLowerCase()] || DELIVERY.standard;
     const DeliveryIcon = delivery.icon;
-    const productOnly = items.length > 0 && items.every((i) => i.product && !i.service);
+    const productOnly = productOnlyItems;
     const cancelled = statusKey === 'cancelled' || statusKey === 'failed-delivery';
     const { current } = stepOf(statusKey, productOnly);
     const trackUrl = `/user/orders/${order._id || order.orderId}/track`;
@@ -133,7 +138,7 @@ const OrderCard = ({ order }) => {
                     <span className="text-[17.5px] font-bold text-[#1A1523]">₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}</span>
                     <ChevronRight size={17} className="mt-1 text-gray-300 transition-colors group-hover:text-[#6A2385]" />
                     <span className="mt-auto flex items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5 text-[13px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
-                        View Details <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                        {awaitingPayment ? 'Pay Now' : 'View Details'} <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                 </div>
             </Link>

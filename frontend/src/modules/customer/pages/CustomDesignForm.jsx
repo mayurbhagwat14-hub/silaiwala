@@ -4,6 +4,7 @@ import {
     ArrowLeft, UploadCloud, X, Loader2, Star, Plus, Trash2, Camera, ChevronRight, Check, Shirt, Scissors,
     Ruler, NotebookPen, MapPin, ImagePlus, Sparkles,
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import api from '../../../utils/api';
 import toast from 'react-hot-toast';
 import SafeImage from '../../../components/Common/SafeImage';
@@ -319,7 +320,7 @@ const CustomDesignForm = () => {
         <div className="min-h-screen bg-white pb-28 font-sans text-[#1E1529]">
             {/* Header */}
             <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
-                <button type="button" onClick={() => navigate(-1)} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
+                <button type="button" onClick={() => safeBack(navigate, '/user')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
                     <ArrowLeft size={21} />
                 </button>
                 <div className="min-w-0 flex-1">

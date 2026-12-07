@@ -9,6 +9,7 @@ import {
   Phone, MapPin, Package, CreditCard, Route, Clock, Navigation, RectangleEllipsis, RotateCw, X,
   IndianRupee, Wallet, QrCode, Banknote, AlertTriangle,
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import CancellationModal from '../components/CancellationModal';
 import { googleNavUrl } from '../utils/taskStops';
 import { formatPrice } from '../../../shared/utils/helpers';
@@ -517,7 +518,7 @@ const DeliveryOrderDetail = () => {
     const isPickup = currentPhase === 'pickup';
     // Backend sends the pickup OTP and the final drop-off OTP to the customer; only the fabric drop-off OTP goes to the tailor
     const otpFrom = isFabricDropToTailor ? 'tailor' : 'customer';
-    const back = () => (view === 'proof' ? setView('otp') : view === 'otp' ? setView('verify') : navigate(-1));
+    const back = () => (view === 'proof' ? setView('otp') : view === 'otp' ? setView('verify') : safeBack(navigate, '/delivery/tasks'));
 
     if (view === 'verify') {
       return (

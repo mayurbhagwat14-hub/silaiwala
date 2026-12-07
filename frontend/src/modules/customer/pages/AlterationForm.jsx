@@ -5,6 +5,7 @@ import {
     PencilLine, Send, Scissors, MoveVertical, Shirt, Smile, ClipboardList, Copy, Clock, Bell, Users, FileText,
     Mail, CheckCircle2, Truck, Home, Plus, Info,
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import api from '../../../utils/api';
 import toast from 'react-hot-toast';
 import SafeImage from '../../../components/Common/SafeImage';
@@ -268,14 +269,14 @@ const AlterationForm = () => {
     };
 
     if (submitted) {
-        return <RequestSubmitted data={submitted} onBack={() => navigate(-1)} navigate={navigate} />;
+        return <RequestSubmitted data={submitted} onBack={() => safeBack(navigate, '/user')} navigate={navigate} />;
     }
 
     const canSubmit = !isSubmitting && selectedTailorId && description.trim() && images.length > 0 && addresses.length > 0;
 
     return (
         <div className="min-h-screen bg-white pb-28 font-sans">
-            <Header onBack={() => navigate(-1)} />
+            <Header onBack={() => safeBack(navigate, '/user')} />
 
             <div className="mx-auto max-w-2xl space-y-4 px-4">
                 <Stepper current={currentStep} lastLabel="Request" />

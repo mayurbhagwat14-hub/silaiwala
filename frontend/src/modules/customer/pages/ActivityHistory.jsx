@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Bell, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../utils/api';
+import { safeBack } from '../../../utils/navigation';
 
 const ActivityHistory = () => {
     const navigate = useNavigate();
@@ -39,7 +40,7 @@ const ActivityHistory = () => {
         <div className="min-h-screen bg-white font-sans text-gray-900 pb-20">
             {/* Header */}
             <div className="sticky top-0 z-50 bg-white border-b border-gray-100 px-4 py-4 flex items-center gap-3 pt-safe">
-                <button type="button" onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
+                <button type="button" onClick={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
                     <ArrowLeft size={20} />
                 </button>
                 <div>

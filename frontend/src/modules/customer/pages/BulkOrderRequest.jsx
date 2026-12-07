@@ -16,6 +16,7 @@ import {
     Check,
     Clock
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import api from '../../../utils/api';
 import useBrandingStore from '../../../store/brandingStore';
 
@@ -441,7 +442,7 @@ const BulkOrderRequest = () => {
     return (
         <div className="min-h-screen bg-white pb-8">
             <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 py-3 flex items-center gap-4">
-                <button onClick={() => navigate(-1)} className="p-2 -ml-2 text-gray-800"><ArrowLeft size={20} /></button>
+                <button onClick={() => safeBack(navigate, '/user')} className="p-2 -ml-2 text-gray-800"><ArrowLeft size={20} /></button>
                 <div className="flex-1 leading-none"><h1 className="text-base font-black text-gray-900">Bulk Inquiry</h1><p className="text-[9.5px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Wholesale & School</p></div>
             </div>
             <div className="max-w-xl mx-auto px-4 mt-4">

@@ -5,6 +5,7 @@ import {
     LayoutGrid, Scissors, Image as ImageIcon, MessageSquareText, Info, Store, ShieldCheck, Truck, RefreshCw,
     Lock, ArrowRight, Users, Briefcase, Gem, Wand2, Layers, XCircle,
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import useCheckoutStore from '../../../store/checkoutStore';
 import useBrandingStore from '../../../store/brandingStore';
 import useLocationStore from '../../../store/locationStore';
@@ -167,7 +168,7 @@ const TailorProfile = () => {
         return (
             <div className="flex min-h-screen flex-col items-center justify-center bg-white p-6 text-center">
                 <h2 className="text-lg font-semibold text-[#1A1523]">Tailor not found</h2>
-                <button onClick={() => navigate(-1)} className="mt-4 rounded-full bg-[#5A1A78] px-5 py-2 text-[14.5px] font-semibold text-white">Go back</button>
+                <button onClick={() => safeBack(navigate, '/user/tailors')} className="mt-4 rounded-full bg-[#5A1A78] px-5 py-2 text-[14.5px] font-semibold text-white">Go back</button>
             </div>
         );
     }
@@ -301,7 +302,7 @@ const TailorProfile = () => {
                 </div>
 
                 <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-                    <button onClick={() => navigate(-1)} aria-label="Back" className="flex h-10 w-10 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm active:scale-90">
+                    <button onClick={() => safeBack(navigate, '/user/tailors')} aria-label="Back" className="flex h-10 w-10 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm active:scale-90">
                         <ArrowLeft size={22} />
                     </button>
                     <div className="flex gap-2">

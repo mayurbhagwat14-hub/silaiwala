@@ -5,6 +5,7 @@ import api from '../../../utils/api';
 import { toast } from 'react-hot-toast';
 
 import { compressImage } from '../../../utils/imageCompression';
+import { safeBack } from '../../../utils/navigation';
 
 const ReportIssue = () => {
     const { orderId } = useParams();
@@ -92,7 +93,7 @@ const ReportIssue = () => {
             <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100">
                 <div className="max-w-md mx-auto px-4 h-16 flex items-center gap-4">
                     <button 
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate, '/user/orders')}
                         className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-900 active:scale-95 transition-transform"
                     >
                         <ChevronLeft size={20} />

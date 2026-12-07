@@ -6,6 +6,7 @@ import {
   FiCamera, FiPhone, FiUser, FiMapPin, FiClock, FiTarget, FiZap,
   FiShield, FiDollarSign, FiCreditCard, FiTrash2, FiAlertCircle
 } from 'react-icons/fi';
+import { safeBack } from '../../../utils/navigation';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import toast from 'react-hot-toast';
@@ -157,7 +158,7 @@ const BatchDetail = () => {
         <div className="px-6 pt-12 pb-8 bg-slate-900 text-white rounded-b-[40px] shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full -mr-32 -mt-32 blur-3xl" />
           <div className="relative z-10">
-            <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white/10 rounded-2xl flex items-center justify-center mb-6">
+            <button onClick={() => safeBack(navigate, '/delivery/tasks')} className="w-10 h-10 bg-white/10 rounded-2xl flex items-center justify-center mb-6">
               <FiChevronLeft size={20} />
             </button>
             <div className="flex items-center gap-2 mb-1">

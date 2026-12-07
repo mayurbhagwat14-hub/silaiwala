@@ -19,6 +19,7 @@ import {
     FileText,
     Scissors
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import api from '../../../utils/api';
 import useBrandingStore from '../../../store/brandingStore';
 
@@ -80,7 +81,7 @@ const MyBulkOrders = () => {
             {/* Header */}
             <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 py-3 flex items-center gap-4">
                 <button
-                    onClick={() => navigate(-1)}
+                    onClick={() => safeBack(navigate, '/user/profile')}
                     className="p-2 -ml-2 rounded-full hover:bg-gray-100 text-gray-800 transition-all active:scale-90"
                 >
                     <ArrowLeft size={20} />

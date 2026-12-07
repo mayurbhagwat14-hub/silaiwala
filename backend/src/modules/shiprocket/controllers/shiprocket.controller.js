@@ -47,6 +47,13 @@ exports.createShipment = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Shipment already exists for this order", 400));
   }
 
+  if (order.paymentStatus !== 'paid') {
+    return next(new ErrorResponse("This order is not paid yet", 400));
+  }
+  if (!['in-progress', 'ready', 'ready-for-delivery', 'ready-for-pickup'].includes(order.status)) {
+    return next(new ErrorResponse(`Shipment cannot be created while the order is ${order.status}`, 400));
+  }
+
   const tailorProfile = await Tailor.findOne({ user: order.tailor }).populate('user');
   
   // 1. Strict Validation
@@ -317,8 +324,12 @@ exports.getLabel = asyncHandler(async (req, res, next) => {
  */
 exports.webhookListener = asyncHandler(async (req, res, next) => {
   const payload = req.body;
-  const signature = req.headers['x-shiprocket-signature'];
-  // TODO: Validate signature using Shiprocket API secret in production
+  // Shiprocket sends the token configured in its webhook settings as "x-api-key".
+  // Set SHIPROCKET_WEBHOOK_TOKEN to the same value to reject forged status updates.
+  const expectedToken = process.env.SHIPROCKET_WEBHOOK_TOKEN;
+  if (expectedToken && req.headers['x-api-key'] !== expectedToken) {
+    return res.status(401).send("Unauthorized");
+  }
 
   const awbCode = payload.awb;
   const currentStatus = payload.current_status;
@@ -332,21 +343,29 @@ exports.webhookListener = asyncHandler(async (req, res, next) => {
 
   let internalStatusUpdate = null;
 
-  // Map Shiprocket status to internal status
-  if (currentStatus === 'PICKED UP') {
-    internalStatusUpdate = 'picked-up';
-  } else if (currentStatus === 'OUT FOR DELIVERY') {
+  // Map Shiprocket status to internal status. Once the courier has the parcel it is on
+  // its way to the customer, which the app shows as "Out for Delivery".
+  const status = String(currentStatus || '').toUpperCase();
+  if (['PICKED UP', 'SHIPPED', 'IN TRANSIT', 'OUT FOR DELIVERY', 'REACHED AT DESTINATION HUB'].includes(status)) {
     internalStatusUpdate = 'out-for-delivery';
-  } else if (currentStatus === 'DELIVERED') {
+  } else if (status === 'DELIVERED') {
     internalStatusUpdate = 'delivered';
-    if (!order.deliveredAt) order.deliveredAt = new Date();
-  } else if (currentStatus === 'CANCELED') {
+  } else if (['CANCELED', 'CANCELLED'].includes(status)) {
     internalStatusUpdate = 'cancelled';
   }
 
   if (internalStatusUpdate && order.status !== internalStatusUpdate) {
     const { transitionOrder } = require("../../../utils/orderStateMachine.js");
-    transitionOrder(order, internalStatusUpdate, `Shiprocket update: ${currentStatus}`);
+    try {
+      transitionOrder(order, internalStatusUpdate, `Shiprocket update: ${currentStatus}`);
+      if (internalStatusUpdate === 'delivered' && !order.deliveredAt) order.deliveredAt = new Date();
+    } catch (transitionErr) {
+      // e.g. a late "IN TRANSIT" after DELIVERED — keep the status, still log the event
+      console.warn(`[shiprocket webhook] Ignored ${order.status} → ${internalStatusUpdate} for ${order.orderId}: ${transitionErr.message}`);
+      internalStatusUpdate = null;
+    }
+  } else {
+    internalStatusUpdate = null;
   }
 
   order.trackingHistory.push({

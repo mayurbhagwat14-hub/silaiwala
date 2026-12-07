@@ -23,6 +23,7 @@ import { calculateDistance } from '../../../utils/distance';
 import api from '../../../utils/api';
 import { getImageUrl } from '../../../utils/imageUrl';
 import { sanitizeMeasurementFields } from '../../../utils/measurementFields';
+import { safeBack } from '../../../utils/navigation';
 
 const FAQItem = ({ question, answer }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -631,7 +632,7 @@ const ServiceDetail = () => {
 
     if (!serviceData) return <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
         <h2 className="text-xl font-bold text-gray-900">Service Not Found</h2>
-        <button onClick={() => navigate(-1)} className="mt-4 text-primary font-bold underline">Go Back</button>
+        <button onClick={() => safeBack(navigate, '/user/services')} className="mt-4 text-primary font-bold underline">Go Back</button>
     </div>;
 
     // Pricing Logic
@@ -1222,7 +1223,7 @@ const ServiceDetail = () => {
                 <div className="relative mx-auto max-w-2xl">
                     <div className="flex items-center justify-between">
                         <button
-                            onClick={() => navigate(-1)}
+                            onClick={() => safeBack(navigate, '/user/services')}
                             className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition-all hover:bg-white/15 active:scale-90"
                             aria-label="Back"
                         >

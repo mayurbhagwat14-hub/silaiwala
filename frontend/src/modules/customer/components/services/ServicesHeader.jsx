@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import AnimatedSearchBar from '../AnimatedSearchBar';
 import api from '../../../../utils/api';
 import useCheckoutStore from '../../../../store/checkoutStore';
+import { safeBack } from '../../../../utils/navigation';
 
 const ServicesHeader = ({ searchQuery, setSearchQuery, activeFilter, setActiveFilter }) => {
     const navigate = useNavigate();
@@ -63,7 +64,7 @@ const ServicesHeader = ({ searchQuery, setSearchQuery, activeFilter, setActiveFi
                 <div className="flex items-center gap-3">
                     <button
                         type="button"
-                        onClick={() => navigate(-1)}
+                        onClick={() => safeBack(navigate, '/user')}
                         className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-900 active:scale-90 transition-transform"
                         aria-label="Back"
                     >

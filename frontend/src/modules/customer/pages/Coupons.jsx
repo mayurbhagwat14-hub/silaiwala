@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Tag, ArrowLeft, Percent, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../utils/api';
+import { safeBack } from '../../../utils/navigation';
 
 const Coupons = () => {
     const navigate = useNavigate();
@@ -28,7 +29,7 @@ const Coupons = () => {
             <div className="bg-white border-b border-gray-100 px-4 py-4 flex items-center gap-3 sticky top-0 z-10">
                 <button
                     type="button"
-                    onClick={() => navigate(-1)}
+                    onClick={() => safeBack(navigate, '/user/profile')}
                     className="w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center cursor-pointer"
                 >
                     <ArrowLeft size={18} className="text-gray-700" />

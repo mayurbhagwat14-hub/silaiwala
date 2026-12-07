@@ -3,6 +3,7 @@ import { Star, ArrowLeft, Loader2, Info } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../utils/api';
 import useUserStore from '../../../store/userStore';
+import { safeBack } from '../../../utils/navigation';
 
 const LoyaltyPointsPage = () => {
     const navigate = useNavigate();
@@ -50,7 +51,7 @@ const LoyaltyPointsPage = () => {
             {/* Header */}
             <div className="bg-white px-4 py-4 flex items-center gap-4 sticky top-0 z-50 shadow-sm border-b border-gray-100">
                 <button 
-                    onClick={() => navigate(-1)}
+                    onClick={() => safeBack(navigate, '/user/profile')}
                     className="p-2 -ml-2 rounded-xl hover:bg-gray-100 transition-colors"
                 >
                     <ArrowLeft size={20} />

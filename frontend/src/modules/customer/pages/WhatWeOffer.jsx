@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import BottomNav from '../components/BottomNav';
+import { safeBack } from '../../../utils/navigation';
 
 const WhatWeOffer = () => {
     const navigate = useNavigate();
@@ -68,7 +69,7 @@ const WhatWeOffer = () => {
             {/* Header */}
             <div className="sticky top-0 z-50 bg-white shadow-sm px-4 py-4 flex items-center gap-4">
                 <button 
-                    onClick={() => navigate(-1)}
+                    onClick={() => safeBack(navigate, '/user')}
                     className="p-2 hover:bg-gray-100 rounded-full transition-colors"
                 >
                     <ArrowLeft size={24} className="text-gray-700" />

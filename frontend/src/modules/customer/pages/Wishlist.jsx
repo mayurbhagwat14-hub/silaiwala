@@ -3,6 +3,7 @@ import { ArrowLeft, Heart, ShoppingBag } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import useWishlistStore from '../../../store/wishlistStore';
 import ProductCard from '../components/store/ProductCard';
+import { safeBack } from '../../../utils/navigation';
 
 const WishlistPage = () => {
     const navigate = useNavigate();
@@ -35,7 +36,7 @@ const WishlistPage = () => {
             {/* 1. Header */}
             <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between pt-safe">
                 <div className="flex items-center gap-3">
-                    <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-700">
+                    <button onClick={() => safeBack(navigate, '/user/store')} className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-700">
                         <ArrowLeft size={20} />
                     </button>
                     <div>

@@ -23,6 +23,7 @@ import {
     Package, 
     CheckCircle2 
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import BottomNav from '../components/BottomNav';
 import api from '../../../utils/api';
 import useAuthStore from '../../../store/authStore';
@@ -323,7 +324,7 @@ const Support = () => {
                     <div className="flex items-center justify-between">
                         <button
                             type="button"
-                            onClick={() => navigate(-1)}
+                            onClick={() => safeBack(navigate, '/user/profile')}
                             className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/25"
                             aria-label="Go Back"
                         >

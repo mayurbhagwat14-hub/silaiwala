@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Delete, Loader2, ArrowUpRight, Check, Wallet } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import { safeBack } from '../../../utils/navigation';
 
 const Withdraw = () => {
     const navigate = useNavigate();
@@ -92,7 +93,7 @@ const Withdraw = () => {
 
             {/* ── MOBILE HEADER ── */}
             <div className="md:hidden bg-white px-5 pt-5 pb-4 flex items-center justify-between border-b border-gray-100 sticky top-0 z-50">
-                <button onClick={() => navigate(-1)} className="p-1.5 -ml-2 text-gray-400 hover:text-[#843D9B] transition-colors">
+                <button onClick={() => safeBack(navigate, '/partner/earnings')} className="p-1.5 -ml-2 text-gray-400 hover:text-[#843D9B] transition-colors">
                     <ArrowLeft size={20} />
                 </button>
                 <h1 className="text-[18.5px] font-black text-[#843D9B] tracking-tight uppercase">Withdrawal</h1>

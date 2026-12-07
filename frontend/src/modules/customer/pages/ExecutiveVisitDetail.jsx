@@ -73,7 +73,7 @@ const ExecutiveVisitDetail = () => {
     return (
         <div className="min-h-screen bg-[#FBF9FC] pb-24 font-sans text-[#1E1529]">
             <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
-                <button type="button" onClick={() => navigate('/user/executive-visit')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]"><ArrowLeft size={21} /></button>
+                <button type="button" onClick={() => navigate('/user/executive-visit', { replace: true })} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]"><ArrowLeft size={21} /></button>
                 <div className="min-w-0 flex-1">
                     <h1 className="text-[17.5px] font-bold leading-tight">Executive Visit</h1>
                     <p className="text-[12.5px] text-gray-500">{visit.requestId}</p>

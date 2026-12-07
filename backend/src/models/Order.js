@@ -82,6 +82,9 @@ const orderSchema = new mongoose.Schema(
         selectedStyle: Object,
         styleAddons: { type: Array, default: [] },
         customizations: { type: mongoose.Schema.Types.Mixed, default: {} },
+        // Ready-made products: variant the customer picked
+        selectedSize: { type: String, trim: true },
+        selectedColor: { type: String, trim: true },
       },
     ],
     totalAmount: {
@@ -434,6 +437,10 @@ const orderSchema = new mongoose.Schema(
       default: false,
       index: true,
     },
+    // Store checkout: orders split per shop but paid with one Razorpay payment share this id
+    checkoutGroup: { type: String, default: null, index: true },
+    // Ready-made stock is deducted once, when the order is paid
+    stockDeducted: { type: Boolean, default: false },
     // Placed by a measurement executive during a customer-requested home visit
     executiveVisit: { type: mongoose.Schema.Types.ObjectId, ref: "ExecutiveVisit", default: null },
     placedByExecutive: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },

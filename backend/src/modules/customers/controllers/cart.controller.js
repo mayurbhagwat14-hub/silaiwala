@@ -80,13 +80,17 @@ exports.addToCart = asyncHandler(async (req, res, next) => {
   }
 
   // Check if item already exists (Alterations don't stack by ID usually, but we check if it's identical or just add new)
+  // Same product in another size/color is a separate cart line
+  const sameVariant = (item) =>
+    String(item.config?.size || "") === String(config?.size || "") &&
+    String(item.config?.color || "") === String(config?.color || "");
   const itemIndex = cart.items.findIndex(item => 
-    (productId && item.product?.toString() === productId) || 
+    (productId && item.product?.toString() === productId && sameVariant(item)) || 
     (serviceId && item.service?.toString() === serviceId && !isAlteration && !isCustomDesign)
   );
 
   if (itemIndex > -1 && !isAlteration && !isCustomDesign) {
-    cart.items[itemIndex].quantity += (quantity || 1);
+    cart.items[itemIndex].quantity = Math.min(50, cart.items[itemIndex].quantity + (quantity || 1));
     if (config) cart.items[itemIndex].config = config;
   } else {
     cart.items.push({
@@ -107,6 +111,35 @@ exports.addToCart = asyncHandler(async (req, res, next) => {
     success: true,
     data: cart,
   });
+});
+
+/**
+ * @desc    Set the quantity of one cart line
+ * @route   PATCH /api/v1/customers/cart/:itemId
+ * @access  Private
+ */
+exports.updateCartItem = asyncHandler(async (req, res, next) => {
+  const quantity = Math.floor(Number(req.body?.quantity));
+  if (!Number.isFinite(quantity) || quantity < 1 || quantity > 50) {
+    return next(new ErrorResponse("Quantity must be between 1 and 50", 400));
+  }
+  const cart = await Cart.findOneAndUpdate(
+    { user: req.user.id, "items._id": req.params.itemId },
+    { $set: { "items.$.quantity": quantity } },
+    { returnDocument: "after" }
+  );
+  if (!cart) return next(new ErrorResponse("Cart item not found", 404));
+  res.status(200).json({ success: true, data: cart });
+});
+
+/**
+ * @desc    Empty the cart
+ * @route   DELETE /api/v1/customers/cart
+ * @access  Private
+ */
+exports.clearCart = asyncHandler(async (req, res) => {
+  await Cart.updateOne({ user: req.user.id }, { $set: { items: [] } });
+  res.status(200).json({ success: true, data: { items: [] } });
 });
 
 /**

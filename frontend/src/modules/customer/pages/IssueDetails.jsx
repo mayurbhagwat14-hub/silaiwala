@@ -5,6 +5,7 @@ import api from '../../../utils/api';
 import { toast } from 'react-hot-toast';
 import useAuthStore from '../../../store/authStore';
 import useSocketStore from '../../../store/socketStore';
+import { safeBack } from '../../../utils/navigation';
 
 const IssueDetails = () => {
     const { issueId } = useParams();
@@ -52,7 +53,7 @@ const IssueDetails = () => {
         } catch (err) {
             if (err.name === 'CanceledError' || err.code === 'ERR_CANCELED') return;
             toast.error("Failed to load issue details");
-            navigate(-1);
+            safeBack(navigate, '/user/orders');
         } finally {
             setIsLoading(false);
         }
@@ -93,7 +94,7 @@ const IssueDetails = () => {
         <div className="flex flex-col h-[100dvh] bg-white">
             {/* HEADER */}
             <div className="bg-white border-b border-gray-100 p-4 flex items-center gap-4 sticky top-0 z-10 shadow-sm">
-                <button onClick={() => navigate(-1)} className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full text-gray-900 active:scale-95 transition-transform">
+                <button onClick={() => safeBack(navigate, '/user/orders')} className="w-10 h-10 flex items-center justify-center bg-gray-50 rounded-full text-gray-900 active:scale-95 transition-transform">
                     <ChevronLeft size={20} />
                 </button>
                 <div className="flex-1 min-w-0">

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
     ArrowLeft, Check, ChevronDown, Crown, Home, Loader2, MapPin, Minus, Plus, Ruler, Scissors, Shirt, Trash2, CalendarDays,
 } from 'lucide-react';
+import { safeBack } from '../../../utils/navigation';
 import toast from 'react-hot-toast';
 import api from '../../../utils/api';
 import { getImageUrl } from '../../../utils/imageUrl';
@@ -230,7 +231,7 @@ const BridalBooking = () => {
     };
 
     const back = () => {
-        if (step === 0) navigate(-1);
+        if (step === 0) safeBack(navigate, '/user');
         else setStep((s) => s - 1);
     };
 
