@@ -145,6 +145,9 @@ app.use("/api/v1/bridal", require("./modules/bridal/routes/bridal.routes.js"));
 app.use("/api/v1/executive-visits", require("./modules/executive-visits/routes/executiveVisit.routes.js"));
 app.use("/api/v1/issues", require("./modules/issues/routes/issue.routes.js"));
 app.use("/api/v1/shiprocket", require("./modules/shiprocket/routes/shiprocket.routes.js"));
+// Courier tracking webhook. Shiprocket rejects webhook URLs containing
+// "shiprocket", "kartrocket", "sr" or "kr", so it is also served here.
+app.post("/api/v1/courier-updates/webhook", require("./modules/shiprocket/controllers/shiprocket.controller.js").webhookListener);
 
 // ─── 404 Handler ─────────────────────────────────────────────────────────────
 
