@@ -190,8 +190,9 @@ const MeasurementGuideModal = ({ isOpen, onClose, onSelectAddMeasurements, onBoo
     ];
 
     return (
-        <div className="fixed inset-0 z-[9999] bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
-            <div className="bg-[#FAF9FF] w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col border border-purple-100/80">
+        <div className="fixed inset-0 z-[9999] bg-slate-900/70 backdrop-blur-md flex items-end justify-center sm:items-center p-0 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
+            <div className="bg-[#FAF9FF] w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col border border-purple-100/80">
+                <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                 
                 {/* 1. Header (Exact match to Photo 3) */}
                 <div className="bg-white px-4 py-3.5 border-b border-purple-50 flex items-center justify-between sticky top-0 z-30 shadow-2xs">

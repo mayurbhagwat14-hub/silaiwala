@@ -4,6 +4,7 @@ import {
     Settings, ChevronRight, Share2, MessageSquare, FileText, Shield, Ticket, Bell, Globe, Package, Trash2, AlertTriangle, Crown, Map
 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
+import { Sheet } from '../../../shared/components/PartnerUI';
 import { toast } from 'react-hot-toast';
 import useAuthStore from '../../../store/authStore';
 import BottomNav from '../components/BottomNav';
@@ -440,45 +441,41 @@ const ProfilePage = () => {
                     {appName} • Version 1.0.0
                 </p>
 
-            {/* Delete Account Confirmation Modal */}
-            {showDeleteModal && (
-                <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setShowDeleteModal(false)}>
-                    <div className="bg-white w-full max-w-sm rounded-[24px] shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
-                        <div className="flex flex-col items-center text-center gap-3">
-                            <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-                                <AlertTriangle size={24} className="text-red-600" />
-                            </div>
-                            <h3 className="text-lg font-bold text-gray-900 tracking-tight">Delete Account?</h3>
-                            <p className="text-xs text-gray-500 leading-relaxed">This action is <span className="font-bold text-red-600">permanent</span> and cannot be undone. All your data, orders, and measurements will be lost forever.</p>
-                        </div>
-                        <div>
-                            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-widest mb-1.5 block">Type DELETE to confirm</label>
-                            <input
-                                type="text"
-                                value={deleteConfirmText}
-                                onChange={e => setDeleteConfirmText(e.target.value)}
-                                placeholder="DELETE"
-                                className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-bold text-center tracking-widest focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100 transition-all"
-                            />
-                        </div>
-                        <div className="flex gap-2">
-                            <button
-                                onClick={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
-                                className="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold text-[12.5px] uppercase tracking-wider hover:bg-gray-200 transition-all"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleDeleteAccount}
-                                disabled={deleteConfirmText !== 'DELETE' || isDeleting}
-                                className="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold text-[12.5px] uppercase tracking-wider hover:bg-red-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-                            >
-                                {isDeleting ? 'Deleting...' : 'Delete'}
-                            </button>
-                        </div>
+            {/* Delete Account */}
+            <Sheet
+                open={showDeleteModal}
+                onClose={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
+                icon={AlertTriangle}
+                title="Delete Account?"
+                subtitle="This cannot be undone"
+                footer={
+                    <div className="flex gap-3">
+                        <button
+                            onClick={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
+                            className="h-[52px] flex-1 rounded-2xl bg-[#F5F1F8] text-[16px] font-semibold text-[#4B3A57]"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            onClick={handleDeleteAccount}
+                            disabled={deleteConfirmText !== 'DELETE' || isDeleting}
+                            className="h-[52px] flex-1 rounded-2xl bg-red-600 text-[16px] font-semibold text-white disabled:opacity-40"
+                        >
+                            {isDeleting ? 'Deleting...' : 'Delete'}
+                        </button>
                     </div>
-                </div>
-            )}
+                }
+            >
+                <p className="text-sm leading-relaxed text-gray-500">This action is <span className="font-bold text-red-600">permanent</span>. All your data, orders, and measurements will be lost forever.</p>
+                <label className="mb-1.5 mt-5 block text-[13px] font-semibold text-gray-600">Type DELETE to confirm</label>
+                <input
+                    type="text"
+                    value={deleteConfirmText}
+                    onChange={(e) => setDeleteConfirmText(e.target.value)}
+                    placeholder="DELETE"
+                    className="w-full rounded-2xl border border-gray-200 px-4 py-3.5 text-center text-sm font-bold tracking-widest focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100"
+                />
+            </Sheet>
             </div>
 
             <BottomNav />

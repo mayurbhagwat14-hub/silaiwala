@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import api from '../../../utils/api';
 import { getImageUrl } from '../../../utils/imageUrl';
 import { createRazorpayInstance, resolveRazorpayKey } from '../../../utils/razorpay';
+import useOnlinePayment from '../../../shared/hooks/useOnlinePayment';
 import {
     BRIDAL_PROGRESS, BRIDAL_STATUS, TONE_CLASSES, apiError, formatDate, formatINR, isCancelError, progressIndex,
 } from '../utils/bridal';
@@ -29,6 +30,7 @@ const BridalBookingDetail = () => {
     const [booking, setBooking] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [busy, setBusy] = useState(false);
+    const onlinePayment = useOnlinePayment();
 
     const load = useCallback(async () => {
         try {
@@ -318,9 +320,9 @@ const BridalBookingDetail = () => {
                             <p className="text-[12px] text-gray-500">Advance ({p.advancePercentage}%)</p>
                             <p className="text-[17px] font-bold">{formatINR(p.advanceAmount)}</p>
                         </div>
-                        <button type="button" onClick={payAdvance} disabled={busy} className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[16px] font-semibold text-white disabled:opacity-50">
+                        {onlinePayment && <button type="button" onClick={payAdvance} disabled={busy} className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[16px] font-semibold text-white disabled:opacity-50">
                             {busy ? <Loader2 size={18} className="animate-spin" /> : 'Pay Advance'}
-                        </button>
+                        </button>}
                     </div>
                 </div>
             )}

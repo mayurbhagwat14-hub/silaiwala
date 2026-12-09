@@ -11,6 +11,7 @@ import PlacesAutocompleteField from '../../../shared/components/PlacesAutocomple
 import { useJsApiLoader, GoogleMap, Marker } from '@react-google-maps/api';
 import useBrandingStore from '../../../store/brandingStore';
 import { getPageCache, setPageCache } from '../utils/pageCache';
+import { Sheet } from '../../../shared/components/PartnerUI';
 import { safeBack } from '../../../utils/navigation';
 
 const profileToForm = (data) => ({
@@ -640,29 +641,20 @@ const ProfileSettings = ({ page = null }) => {
                                 </form>
     );
 
-    // ── Full-page sections: /partner/reviews, /partner/pickup-info, /partner/privacy, /partner/edit-profile
-    if (page) {
-        const PAGE_TITLES = { reviews: 'Your Reviews', pickup: 'Pick Up Information', privacy: 'Privacy & Security', edit: 'Edit Profile' };
-        return (
-            <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-24 md:pb-8">
-                <div className="sticky top-0 z-20 bg-white border-b border-gray-100 px-2 md:px-0 h-14 flex items-center gap-1 shrink-0">
-                    <button
-                        onClick={() => navigate('/partner/settings')}
-                        aria-label="Back to profile"
-                        className="p-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors"
-                    >
-                        <ArrowLeft size={20} />
-                    </button>
-                    <h1 className="text-base md:text-xl font-bold text-gray-900 tracking-tight">{PAGE_TITLES[page]}</h1>
-                </div>
-                <div className="flex-1 p-3 md:p-0 md:pt-4">
-                    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 md:p-6 max-w-2xl">
-                        {page === 'edit' ? renderEditForm() : renderModalContent(page)}
-                    </div>
-                </div>
-            </div>
-        );
-    }
+    // /partner/reviews, /partner/pickup-info, /partner/privacy and /partner/edit-profile open as sheets above the profile
+    const PAGE_META = {
+        reviews: { title: 'Your Reviews', subtitle: 'Rating & customer feedback', icon: Star },
+        pickup: { title: 'Pick Up Information', subtitle: 'Manage your pickup address', icon: MapPin },
+        privacy: { title: 'Privacy & Security', subtitle: 'Legal guidelines', icon: Shield },
+        edit: { title: 'Edit Profile', subtitle: 'Keep your shop details up to date', icon: Edit2 },
+    };
+    const pageMeta = page ? PAGE_META[page] : null;
+    const MODAL_META = {
+        reviews: PAGE_META.reviews,
+        pickup: PAGE_META.pickup,
+        terms: { title: 'Terms & Conditions', subtitle: 'Platform terms for partners', icon: FileText },
+        privacy: PAGE_META.privacy,
+    };
 
     return (
         <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-20">
@@ -822,104 +814,90 @@ const ProfileSettings = ({ page = null }) => {
                 </div>
             </div>
 
-            {/* Slide-up Modals for Desktop/Mobile */}
-            {activeModal && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-300">
-                    <div className="bg-white w-full max-w-xl rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-500 max-h-[85vh]">
-                        <div className="px-8 pt-8 pb-4 flex items-center justify-between border-b border-gray-50">
-                            <h3 className="text-xl font-black text-gray-900 tracking-tight">
-                                {activeModal === 'reviews' ? 'Your Reviews' : activeModal === 'pickup' ? 'Pick Up Information' : activeModal === 'terms' ? 'Terms & Conditions' : 'Privacy & Security'}
-                            </h3>
-                            <button
-                                onClick={() => setActiveModal(null)}
-                                className="h-10 w-10 flex items-center justify-center rounded-2xl bg-gray-50 text-gray-400 hover:text-rose-500 hover:bg-rose-50 transition-all shadow-sm"
-                            >
-                                <X size={20} />
-                            </button>
-                        </div>
-                        <div className="flex-1 overflow-y-auto p-8 pt-6 custom-scrollbar">
-                            {renderModalContent()}
-                        </div>
-                        <div className="p-8 border-t border-gray-50">
-                            <button 
-                                onClick={() => setActiveModal(null)} 
-                                className="w-full bg-[#843D9B] text-white rounded-2xl py-4 font-black uppercase tracking-widest text-[11.5px] shadow-xl shadow-[#843D9B]/20 active:scale-95 transition-all"
-                            >
-                                {activeModal === 'reviews' ? 'Close' : 'Close Information'}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            {/* Profile sections */}
+            {pageMeta && (
+                <Sheet
+                    open
+                    fullScreen={page === 'edit'}
+                    onClose={() => navigate('/partner/settings')}
+                    icon={pageMeta.icon}
+                    title={pageMeta.title}
+                    subtitle={pageMeta.subtitle}
+                >
+                    {page === 'edit' ? renderEditForm() : renderModalContent(page)}
+                </Sheet>
             )}
 
-            {/* Delete Account Confirmation Modal */}
-            {showDeleteModal && (
-                <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md" onClick={() => setShowDeleteModal(false)}>
-                    <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-300" onClick={e => e.stopPropagation()}>
-                        <div className="flex flex-col items-center text-center gap-3">
-                            <div className="w-14 h-14 rounded-2xl bg-red-100 flex items-center justify-center">
-                                <AlertTriangle size={28} className="text-red-600" />
-                            </div>
-                            <h3 className="text-lg font-black text-gray-900 tracking-tight">Delete Account?</h3>
-                            <p className="text-xs text-gray-500 leading-relaxed">This action is <span className="font-bold text-red-600">permanent</span> and cannot be undone. All your shop data, orders, and earnings history will be lost forever.</p>
-                        </div>
-                        <div>
-                            <label className="text-[11.5px] font-bold text-gray-500 uppercase tracking-widest mb-1.5 block">Type DELETE to confirm</label>
-                            <input
-                                type="text"
-                                value={deleteConfirmText}
-                                onChange={e => setDeleteConfirmText(e.target.value)}
-                                placeholder="DELETE"
-                                className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm font-bold text-center tracking-widest focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100 transition-all"
-                            />
-                        </div>
-                        <div className="flex gap-3">
-                            <button
-                                onClick={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
-                                className="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-gray-200 transition-all"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleDeleteAccount}
-                                disabled={deleteConfirmText !== 'DELETE' || isDeleting}
-                                className="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-red-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-                            >
-                                {isDeleting ? 'Deleting...' : 'Delete Forever'}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <Sheet
+                open={!!activeModal}
+                onClose={() => setActiveModal(null)}
+                icon={MODAL_META[activeModal]?.icon}
+                title={MODAL_META[activeModal]?.title || ''}
+                subtitle={MODAL_META[activeModal]?.subtitle}
+                footer={
+                    <button
+                        onClick={() => setActiveModal(null)}
+                        className="h-[52px] w-full rounded-2xl bg-[#6A2A8C] text-[16px] font-semibold text-white active:scale-[0.98] transition-all"
+                    >
+                        {activeModal === 'reviews' ? 'Close' : 'Close Information'}
+                    </button>
+                }
+            >
+                {activeModal && renderModalContent()}
+            </Sheet>
 
-            {/* Logout Confirmation Modal */}
-            {showLogoutModal && (
-                <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md" onClick={() => setShowLogoutModal(false)}>
-                    <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 space-y-5 animate-in zoom-in-95 duration-300" onClick={e => e.stopPropagation()}>
-                        <div className="flex flex-col items-center text-center gap-3">
-                            <div className="w-14 h-14 rounded-2xl bg-rose-100 flex items-center justify-center">
-                                <LogOut size={28} className="text-rose-600" />
-                            </div>
-                            <h3 className="text-lg font-black text-gray-900 tracking-tight">Logout Account?</h3>
-                            <p className="text-xs text-gray-500 leading-relaxed">Are you sure you want to end your current session? You will need to login again to access your account.</p>
-                        </div>
-                        <div className="flex gap-3">
-                            <button
-                                onClick={() => setShowLogoutModal(false)}
-                                className="flex-1 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-gray-200 transition-all"
-                            >
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleLogout}
-                                className="flex-1 py-3 bg-rose-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-rose-700 transition-all"
-                            >
-                                Logout
-                            </button>
-                        </div>
+            {/* Delete Account */}
+            <Sheet
+                open={showDeleteModal}
+                onClose={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
+                icon={AlertTriangle}
+                title="Delete Account?"
+                subtitle="This cannot be undone"
+                footer={
+                    <div className="flex gap-3">
+                        <button
+                            onClick={() => { setShowDeleteModal(false); setDeleteConfirmText(''); }}
+                            className="h-[52px] flex-1 rounded-2xl bg-[#F5F1F8] text-[16px] font-semibold text-[#4B3A57]"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            onClick={handleDeleteAccount}
+                            disabled={deleteConfirmText !== 'DELETE' || isDeleting}
+                            className="h-[52px] flex-1 rounded-2xl bg-red-600 text-[16px] font-semibold text-white disabled:opacity-40"
+                        >
+                            {isDeleting ? 'Deleting...' : 'Delete Forever'}
+                        </button>
                     </div>
-                </div>
-            )}
+                }
+            >
+                <p className="text-sm leading-relaxed text-gray-500">This action is <span className="font-bold text-red-600">permanent</span>. All your shop data, orders, and earnings history will be lost forever.</p>
+                <label className="mb-1.5 mt-5 block text-[13px] font-semibold text-gray-600">Type DELETE to confirm</label>
+                <input
+                    type="text"
+                    value={deleteConfirmText}
+                    onChange={(e) => setDeleteConfirmText(e.target.value)}
+                    placeholder="DELETE"
+                    className="w-full rounded-2xl border border-gray-200 px-4 py-3.5 text-center text-sm font-bold tracking-widest focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100"
+                />
+            </Sheet>
+
+            {/* Logout */}
+            <Sheet
+                open={showLogoutModal}
+                onClose={() => setShowLogoutModal(false)}
+                icon={LogOut}
+                title="Logout Account?"
+                subtitle="You will need to login again"
+                footer={
+                    <div className="flex gap-3">
+                        <button onClick={() => setShowLogoutModal(false)} className="h-[52px] flex-1 rounded-2xl bg-[#F5F1F8] text-[16px] font-semibold text-[#4B3A57]">Cancel</button>
+                        <button onClick={handleLogout} className="h-[52px] flex-1 rounded-2xl bg-rose-600 text-[16px] font-semibold text-white">Logout</button>
+                    </div>
+                }
+            >
+                <p className="text-sm leading-relaxed text-gray-500">Are you sure you want to end your current session?</p>
+            </Sheet>
         </div>
     );
 };

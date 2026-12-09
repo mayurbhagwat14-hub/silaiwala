@@ -1,5 +1,6 @@
 import React from 'react';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../../utils/razorpay';
+import useOnlinePayment from '../../../../shared/hooks/useOnlinePayment';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../../utils/api';
 import toast from 'react-hot-toast';
@@ -10,6 +11,7 @@ const CustomDesignCard = ({ design, onPaymentSuccess }) => {
     const navigate = useNavigate();
     const [showDetails, setShowDetails] = React.useState(false);
 
+    const onlinePayment = useOnlinePayment();
     const [deliveryRates, setDeliveryRates] = React.useState({ baseFee: 49, perKmRate: 10 });
     const [platformFeePercentage, setPlatformFeePercentage] = React.useState(5);
     const [gstPercentage, setGstPercentage] = React.useState(18);
@@ -150,12 +152,12 @@ const CustomDesignCard = ({ design, onPaymentSuccess }) => {
                             <span className="text-[10.5px] text-gray-500 font-bold">₹{remainingPaymentAmount}</span>
                         </div>
                     </div>
-                    <button 
+                    {onlinePayment && <button 
                         onClick={handleAcceptAndPay}
                         className="w-full bg-[#843D9B] text-white py-2.5 rounded-[10px] text-[12.5px] font-black uppercase tracking-wider hover:bg-[#6b2a80] transition-colors shadow-sm"
                     >
                         Pay Advance ₹{advancePaymentAmount}
-                    </button>
+                    </button>}
                 </div>
             )}
             <RequestDetailsSheet

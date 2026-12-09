@@ -1673,12 +1673,13 @@ const Orders = () => {
 
             {/* Receive Fabric (customer self drop-off) */}
             {fabricCodeOrder && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[110] flex items-end justify-center sm:items-center p-0 sm:p-4">
                     <div
                         className="absolute inset-0 bg-black/40 backdrop-blur-sm"
                         onClick={() => !updatingOrders[fabricCodeOrder._id] && setFabricCodeOrder(null)}
                     />
-                    <form onSubmit={submitFabricCode} className="relative bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl">
+                    <form onSubmit={submitFabricCode} className="relative bg-white rounded-t-3xl sm:rounded-3xl p-6 max-w-sm w-full shadow-2xl">
+                        <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                         <div className="flex items-center justify-between mb-3">
                             <h3 className="text-lg font-black text-gray-900">Receive fabric</h3>
                             <button type="button" onClick={() => setFabricCodeOrder(null)} className="p-2 bg-gray-100 rounded-full hover:bg-gray-200 text-gray-600">
@@ -1710,12 +1711,13 @@ const Orders = () => {
 
             {/* Delivery Dispatch Modal */}
             {dispatchOrder && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[110] flex items-end justify-center sm:items-center p-0 sm:p-4">
                     <div 
                         className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200"
                         onClick={() => !isDispatching && setDispatchOrder(null)}
                     />
-                    <div className="relative bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl animate-in zoom-in-95 duration-200">
+                    <div className="relative bg-white rounded-t-3xl sm:rounded-3xl p-6 max-w-md w-full shadow-2xl animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
+                        <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                         <div className="flex items-center justify-between mb-4">
                             <h3 className="text-lg font-black text-gray-900">How will this order reach the customer?</h3>
                             <button onClick={() => !isDispatching && setDispatchOrder(null)} className="p-2 bg-gray-100 rounded-full hover:bg-gray-200 text-gray-600">

@@ -40,7 +40,7 @@ const WithdrawalModal = ({ isOpen, onClose, balance, onWithdrawalRequested }) =>
 
     return (
         <AnimatePresence>
-            <div className={`fixed inset-0 z-[60] flex items-center justify-center p-4`}>
+            <div className={`fixed inset-0 z-[60] flex items-end justify-center sm:items-center p-0 sm:p-4`}>
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -49,12 +49,13 @@ const WithdrawalModal = ({ isOpen, onClose, balance, onWithdrawalRequested }) =>
                     className="absolute inset-0 bg-black/60 backdrop-blur-sm"
                 />
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                    initial={{ opacity: 0, y: 60 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                    className="bg-white rounded-3xl w-full max-w-sm overflow-hidden relative shadow-2xl"
+                    exit={{ opacity: 0, y: 60 }}
+                    className="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-sm overflow-hidden relative shadow-2xl"
                     onClick={e => e.stopPropagation()}
                 >
+                    <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                     {/* Header */}
                     <div className="bg-gradient-to-r from-primary-600 to-emerald-600 p-6 text-white">
                         <button onClick={onClose} className="absolute top-4 right-4 text-white/80 hover:text-white transition-colors">

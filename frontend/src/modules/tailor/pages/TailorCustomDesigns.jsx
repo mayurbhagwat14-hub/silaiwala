@@ -195,8 +195,9 @@ const TailorCustomDesigns = () => {
 
             {/* Details Modal - Modern Centered Modal */}
             {detailsModalOpen && selectedDesign && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md animate-in fade-in duration-200">
-                    <div className="bg-white rounded-3xl p-6 md:p-8 w-full max-w-xl relative max-h-[85vh] overflow-y-auto shadow-2xl border border-gray-100 custom-scrollbar">
+                <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center bg-black/60 p-0 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
+                    <div className="bg-white rounded-t-3xl sm:rounded-3xl p-6 md:p-8 w-full max-w-xl relative max-h-[85vh] overflow-y-auto shadow-2xl border border-gray-100 custom-scrollbar">
+                        <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                         <button 
                             onClick={() => setDetailsModalOpen(false)}
                             className="absolute top-5 right-5 text-gray-400 hover:text-gray-900 transition-colors bg-gray-50 hover:bg-gray-100 rounded-full p-2 border border-gray-200 shadow-xs cursor-pointer"
@@ -290,8 +291,9 @@ const TailorCustomDesigns = () => {
 
             {/* Quote Modal - Modern Centered Modal */}
             {quoteModalOpen && selectedDesign && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-md animate-in fade-in duration-200">
-                    <div className="bg-white rounded-3xl p-6 md:p-8 w-full max-w-md relative shadow-2xl border border-gray-100 animate-in zoom-in-95 duration-200">
+                <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center bg-black/60 p-0 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
+                    <div className="bg-white rounded-t-3xl sm:rounded-3xl p-6 md:p-8 w-full max-w-md relative shadow-2xl border border-gray-100 animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
+                        <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                         <button 
                             onClick={() => setQuoteModalOpen(false)}
                             className="absolute top-5 right-5 text-gray-400 hover:text-gray-900 transition-colors bg-gray-50 hover:bg-gray-100 rounded-full p-2 border border-gray-200 shadow-xs cursor-pointer"

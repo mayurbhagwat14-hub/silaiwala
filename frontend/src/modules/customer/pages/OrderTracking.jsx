@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../utils/razorpay';
+import useOnlinePayment from '../../../shared/hooks/useOnlinePayment';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import {
     ArrowLeft, MapPin, Phone, MessageSquare,
@@ -113,6 +114,7 @@ const OrderTracking = () => {
     const [isReviewed, setIsReviewed] = useState(false);
     const [isBulk, setIsBulk] = useState(location.state?.isBulk || false);
     const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+    const onlinePayment = useOnlinePayment();
     const [isUpdatingPreference, setIsUpdatingPreference] = useState(false);
     const [measurementOtp, setMeasurementOtp] = useState(null);
     const [settings, setSettings] = useState(null);
@@ -921,13 +923,13 @@ const OrderTracking = () => {
                             <p className="text-[11.5px] font-semibold text-amber-600">
                                 Unpaid orders are cancelled automatically at {payBy.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
                             </p>
-                            <button
+                            {onlinePayment && <button
                                 onClick={() => handlePayment('full')}
                                 disabled={isProcessingPayment}
                                 className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-[#843D9B] hover:bg-[#723287] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                             >
                                 {isProcessingPayment ? <Loader2 size={18} className="animate-spin" /> : `Pay ₹${Math.round(order.totalAmount || 0)}`}
-                            </button>
+                            </button>}
                         </div>
                     );
                 })()}
@@ -958,13 +960,13 @@ const OrderTracking = () => {
                         <p className="text-xs text-gray-600 max-w-xs">
                             Tailor has accepted your order! Please pay the advance amount of ₹{order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)} to confirm your booking and dispatch the measurement executive.
                         </p>
-                        <button
+                        {onlinePayment && <button
                             onClick={() => handlePayment('advance')}
                             disabled={isProcessingPayment}
                             className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-[#843D9B] hover:bg-[#723287] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
                         >
                             {isProcessingPayment ? <Loader2 size={18} className="animate-spin" /> : `Pay ₹${order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)}`}
-                        </button>
+                        </button>}
                     </div>
                 )}
 
@@ -1028,13 +1030,13 @@ const OrderTracking = () => {
                         <p className="text-xs text-gray-600 max-w-xs">
                             Your order is ready! Pay the remaining balance of ₹{order.remainingPaymentAmount}.
                         </p>
-                        <button
+                        {onlinePayment && <button
                             onClick={() => handlePayment('remaining')}
                             disabled={isProcessingPayment}
                             className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-emerald-600 hover:bg-emerald-700 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
                         >
                             {isProcessingPayment ? <Loader2 size={18} className="animate-spin" /> : `Pay Online ₹${order.remainingPaymentAmount}`}
-                        </button>
+                        </button>}
                     </div>
                 )}
 

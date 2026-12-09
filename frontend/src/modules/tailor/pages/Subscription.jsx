@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../utils/razorpay';
+import useOnlinePayment from '../../../shared/hooks/useOnlinePayment';
 import { CreditCard, Zap, Calendar, ArrowUpCircle, AlertTriangle, Star } from 'lucide-react';
 import api from '../services/api';
 import toast from 'react-hot-toast';
@@ -9,6 +10,7 @@ const Subscription = () => {
     const [tailorData, setTailorData] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isSubEnabled, setIsSubEnabled] = useState(true);
+    const onlinePayment = useOnlinePayment();
 
     useEffect(() => {
         const fetchData = async () => {
@@ -264,13 +266,13 @@ const Subscription = () => {
                                     {plan.features.join(', ')}
                                 </p>
                             </div>
-                            <button
+                            {onlinePayment && <button
                                 onClick={() => handleSubscribe(plan._id)}
                                 disabled={locked}
                                 className={`w-full mt-3 py-2.5 rounded-xl font-semibold text-sm transition-all relative z-10 ${locked ? `${st.current} cursor-not-allowed` : `${st.button} active:scale-[0.98]`}`}
                             >
                                 {locked ? 'Current Plan' : canRenew ? `Renew (+${plan.durationDays || 30} days)` : st.cta}
-                            </button>
+                            </button>}
                         </div>
                     );
                 })}

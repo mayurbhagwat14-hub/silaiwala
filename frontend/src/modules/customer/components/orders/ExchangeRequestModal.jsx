@@ -33,8 +33,9 @@ const ExchangeRequestModal = ({ isOpen, onClose, orderId, onSuccess }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-            <div className="bg-white rounded-[2rem] w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center p-0 sm:p-4 bg-black/50 backdrop-blur-sm">
+            <div className="bg-white rounded-t-[2rem] sm:rounded-[2rem] w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom sm:zoom-in duration-200">
+                <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                 <div className="p-6 bg-gradient-to-br from-purple-500 to-primary-dark text-white relative">
                     <button 
                         onClick={onClose}

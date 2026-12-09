@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../utils/razorpay';
+import useOnlinePayment from '../../../shared/hooks/useOnlinePayment';
 import { ArrowLeft, ArrowRight, Lock, ShieldCheck, MapPin, Package, Loader2, FileText, ShoppingBag, Truck, Calendar, Home, Headphones, Heart, ShoppingCart, ChevronRight, ChevronUp, Gift } from 'lucide-react';
 import BrandLogo from '../../../components/Common/BrandLogo';
 import OrderFlowStepper from '../components/OrderFlowStepper';
@@ -311,6 +312,10 @@ const CheckoutSummary = () => {
     ? Number(currentPricing.advancePercentage)
     : (requireFullPayment ? 100 : (advancePercentage || 30));
     const { advanceAmount } = splitAdvanceRemaining(finalTotal, effectiveAdvancePct);
+
+    const onlinePayment = useOnlinePayment();
+    // store / alteration orders and bulk deposits are paid at checkout; stitching orders pay after the tailor accepts
+    const paymentBlocked = !onlinePayment && finalTotal > 0 && (requireFullPayment || !!bulkOrderId);
 
     const handlePayment = async () => {
         if (!selectedAddress) {
@@ -952,13 +957,13 @@ const CheckoutSummary = () => {
                     </div>
                     <button
                         onClick={handlePayment}
-                        disabled={isProcessing || !selectedAddress}
+                        disabled={isProcessing || !selectedAddress || paymentBlocked}
                         className="flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] px-6 py-3.5 text-[16.5px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(74,18,101,0.9)] transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                     >
                         {isProcessing ? (
                             <><Loader2 size={18} className="animate-spin" /> Submitting...</>
                         ) : (
-                            <>Place Order <ArrowRight size={18} /></>
+                            <>{paymentBlocked ? 'Payment Unavailable' : 'Place Order'} <ArrowRight size={18} /></>
                         )}
                     </button>
                 </div>

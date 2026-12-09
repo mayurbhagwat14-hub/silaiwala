@@ -962,8 +962,9 @@ const Products = () => {
             {/* ═══ DIALOG: OFFER / CONFIGURE STITCHING SERVICE ═══ */}
             {/* Tailor sets ONLY price and delivery days. Photo & Title are from Admin Category. */}
             {serviceModalOpen && selectedAdminCategory && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-                    <div className="bg-white w-full max-w-xl rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh] animate-in zoom-in-95 duration-200">
+                <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center p-0 sm:p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+                    <div className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh] animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
+                        <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                         
                         {/* Header Banner with Admin Official Photo & Title */}
                         <div className="relative bg-gradient-to-br from-[#843D9B] to-[#5C236E] text-white p-4 sm:p-6">
@@ -1234,8 +1235,9 @@ const Products = () => {
                     }}
                 />
             ) : showModal && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-                    <div className="bg-white w-full max-w-2xl rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] sm:max-h-[90vh]">
+                <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center p-0 sm:p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
+                    <div className="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden max-h-[92vh] sm:max-h-[90vh]">
+                        <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                         <div className="p-4 sm:p-6 border-b border-gray-100 flex items-center justify-between">
                             <div>
                                 <h4 className="text-lg sm:text-xl font-black text-[#843D9B]">

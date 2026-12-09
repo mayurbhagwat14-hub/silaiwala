@@ -26,7 +26,7 @@ const CancellationModal = ({ isOpen, onClose, onConfirm, isSubmitting }) => {
     return createPortal(
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[9999] flex items-end justify-center sm:items-center p-0 sm:p-4">
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -36,11 +36,12 @@ const CancellationModal = ({ isOpen, onClose, onConfirm, isSubmitting }) => {
                     />
 
                     <motion.div
-                        initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 60 }}
                         animate={{ scale: 1, opacity: 1, y: 0 }}
-                        exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                        className="relative bg-white w-full max-w-sm rounded-[32px] overflow-hidden shadow-2xl z-[10000] border border-white"
+                        exit={{ opacity: 0, y: 60 }}
+                        className="relative bg-white w-full max-w-sm rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl z-[10000] border border-white"
                     >
+                        <div className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC] sm:hidden" />
                         {/* Header */}
                         <div className="bg-rose-50 px-6 py-6 border-b border-rose-100/50 flex flex-col items-center text-center">
                             <div className="w-12 h-12 bg-rose-500 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-rose-200 mb-4">

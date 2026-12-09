@@ -738,7 +738,11 @@ const AdminSettings = () => {
                                         <div className="w-12 h-12 bg-white rounded-xl border border-gray-200 flex items-center justify-center font-bold text-primary shadow-sm">RP</div>
                                         <div>
                                             <p className="text-sm font-black text-gray-900">Razorpay</p>
-                                            <p className="text-[11.5px] text-gray-500 font-medium">Standard Indian payment gateway</p>
+                                            <p className="text-[11.5px] text-gray-500 font-medium">
+                                                {settings.paymentGateways.razorpay.enabled
+                                                    ? 'Online payment option is shown'
+                                                    : 'Online payment option is hidden in the apps and website'}
+                                            </p>
                                         </div>
                                     </div>
                                     <label className="relative inline-flex items-center cursor-pointer">

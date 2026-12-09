@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import api from '../../../../utils/api';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../../utils/razorpay';
+import useOnlinePayment from '../../../../shared/hooks/useOnlinePayment';
 import useBrandingStore from '../../../../store/brandingStore';
 import deliveryService from '../../services/deliveryService';
 import BankDetailsSheet from '../../components/BankDetailsSheet';
@@ -64,6 +65,7 @@ const DeliveryWallet = () => {
     const [upiId, setUpiId] = useState('');
     const [bank, setBank] = useState({ accountName: '', accountNumber: '', ifscCode: '', bankName: '' });
     const [qrFile, setQrFile] = useState(null);
+    const onlinePayment = useOnlinePayment();
     const [depositAmount, setDepositAmount] = useState('');
     const [depositRemarks, setDepositRemarks] = useState('');
 
@@ -242,14 +244,14 @@ const DeliveryWallet = () => {
                                 <p className="text-[13px] text-gray-500">To deposit</p>
                                 <p className="text-[24px] font-bold">{money(wallet.codWalletBalance)}</p>
                             </div>
-                            <button
+                            {onlinePayment && <button
                                 type="button"
                                 disabled={!wallet.codWalletBalance}
                                 onClick={() => setSheet('deposit')}
                                 className="rounded-xl bg-[#6A2A8C] px-4 py-2.5 text-[14.5px] font-semibold text-white disabled:opacity-40"
                             >
                                 Deposit Cash
-                            </button>
+                            </button>}
                         </div>
                         {deposits.length > 0 && (
                             <div className="mt-3 divide-y divide-[#F3ECF7]">
