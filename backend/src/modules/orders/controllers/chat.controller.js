@@ -46,11 +46,37 @@ exports.getOrderChat = asyncHandler(async (req, res, next) => {
     });
 });
 
+/** Notification text for a message without words */
+const previewText = (attachments) => {
+    if (attachments.some((a) => a.kind === 'audio')) return '🎤 Voice message';
+    if (attachments.some((a) => a.kind === 'video')) return '🎥 Video';
+    return attachments.length > 1 ? `📷 ${attachments.length} photos` : '📷 Photo';
+};
+
 exports.sendChatMessage = asyncHandler(async (req, res, next) => {
     const orderId = req.params.id;
-    const { message } = req.body;
-    
-    if (!message || !message.trim()) {
+    const message = typeof req.body.message === 'string' ? req.body.message.trim() : '';
+    const rawAttachments = Array.isArray(req.body.attachments) ? req.body.attachments : [];
+
+    if (rawAttachments.length > 10) {
+        return next(new ErrorResponse("You can send up to 10 files at once", 400));
+    }
+    const attachments = [];
+    for (const a of rawAttachments) {
+        const url = typeof a?.url === 'string' ? a.url.trim() : '';
+        if (!['image', 'video', 'audio'].includes(a?.kind) || !/^https?:\/\//i.test(url) || url.length > 2000) {
+            return next(new ErrorResponse("Invalid attachment", 400));
+        }
+        const duration = Number(a.duration);
+        attachments.push({
+            kind: a.kind,
+            url,
+            ...(Number.isFinite(duration) && duration > 0 ? { duration: Math.round(duration) } : {}),
+            ...(typeof a.name === 'string' && a.name ? { name: a.name.slice(0, 120) } : {}),
+        });
+    }
+
+    if (!message && attachments.length === 0) {
         return next(new ErrorResponse("Message cannot be empty", 400));
     }
 
@@ -83,7 +109,8 @@ exports.sendChatMessage = asyncHandler(async (req, res, next) => {
         order: order._id,
         sender: req.user.id,
         senderModel,
-        message: message.trim()
+        message,
+        attachments
     });
 
     const populatedMessage = await OrderChat.findById(newMessage._id).populate('sender', 'name profileImage');
@@ -101,7 +128,7 @@ exports.sendChatMessage = asyncHandler(async (req, res, next) => {
             recipient: recipient,
             type: "NEW_MESSAGE",
             title: `New message from ${isCustomer ? 'Customer' : 'Tailor'}`,
-            message: populatedMessage.message,
+            message: populatedMessage.message || previewText(attachments),
             data: { orderId: order._id, type: 'chat' }
         });
     }

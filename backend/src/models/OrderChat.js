@@ -16,10 +16,18 @@ const orderChatSchema = new mongoose.Schema({
         enum: ['Customer', 'Tailor'],
         required: true
     },
+    // Text is optional when the message carries photos, videos or a voice note
     message: {
         type: String,
-        required: true
+        default: ''
     },
+    attachments: [{
+        _id: false,
+        kind: { type: String, enum: ['image', 'video', 'audio'], required: true },
+        url: { type: String, required: true },
+        duration: { type: Number }, // seconds, for voice notes / videos
+        name: { type: String }
+    }],
     isRead: {
         type: Boolean,
         default: false

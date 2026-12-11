@@ -1,258 +1,290 @@
-import React, { useState, useEffect } from 'react';
-import { 
-    ArrowLeft, ArrowUpRight, ArrowDownRight, Wallet, 
-    Download, LayoutGrid, History, Banknote, Loader2, Info 
+import React, { useCallback, useEffect, useState } from 'react';
+import PullToRefresh from 'react-simple-pull-to-refresh';
+import { toast } from 'react-hot-toast';
+import {
+    Wallet, IndianRupee, Clock, History, Banknote, ChevronRight, ArrowDownLeft, ArrowUpRight,
+    Smartphone, Building2, QrCode, UploadCloud, ReceiptText,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import api from '../../../utils/api';
-import { motion, AnimatePresence } from 'framer-motion';
-import toast from 'react-hot-toast';
-import { safeBack } from '../../../utils/navigation';
+import { PageHeader, Screen, Card, Loading, Sheet, PrimaryButton, Field, inputClass, Pill, EmptyState } from '../../../shared/components/PartnerUI';
+
+const money = (n) => `₹${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
+const formatDate = (value) => {
+    if (!value) return '';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+
+const payoutMeta = (status) => {
+    if (!status || status === 'paid' || status === 'approved' || status === 'completed') return { label: 'Successful', tone: 'green' };
+    if (status === 'pending') return { label: 'Processing', tone: 'amber' };
+    return { label: 'Rejected', tone: 'red' };
+};
+
+const TxnRow = ({ txn }) => {
+    const credit = txn.type === 'credit';
+    const meta = payoutMeta(txn.withdrawalRequest?.status);
+    return (
+        <div className="flex items-center gap-3 py-3">
+            <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${credit ? 'bg-emerald-50 text-emerald-600' : 'bg-[#EEE2F6] text-[#6A2A8C]'}`}>
+                {credit ? <ArrowDownLeft size={17} /> : <ArrowUpRight size={17} />}
+            </span>
+            <div className="min-w-0 flex-1">
+                <p className="truncate text-[15px] font-semibold">
+                    {txn.order?.orderId ? `Order #${txn.order.orderId}` : txn.category === 'withdrawal' ? 'Payout' : txn.description || 'Transaction'}
+                </p>
+                <p className="text-[13px] text-gray-500">{formatDate(txn.createdAt)}</p>
+            </div>
+            <div className="text-right">
+                <p className={`text-[15.5px] font-bold ${credit ? 'text-emerald-600' : 'text-[#1E1529]'}`}>{credit ? '+' : '−'}{money(txn.amount)}</p>
+                {!credit && txn.category === 'withdrawal' && <Pill tone={meta.tone} className="mt-1 !px-2 !py-0.5 !text-[12px]">{meta.label}</Pill>}
+            </div>
+        </div>
+    );
+};
+
+// eslint-disable-next-line no-unused-vars
+const Row = ({ icon: Icon, label, value, onClick }) => (
+    <button type="button" onClick={onClick} className="flex w-full items-center gap-3 py-3.5 text-left">
+        <Icon size={18} className="shrink-0 text-[#6A2A8C]" />
+        <span className="flex-1 text-[15px]">{label}</span>
+        {value !== undefined && <span className="text-[15.5px] font-bold">{value}</span>}
+        <ChevronRight size={17} className="shrink-0 text-gray-400" />
+    </button>
+);
+
+const emptyBank = { accountName: '', accountNumber: '', ifscCode: '', bankName: '' };
 
 const WalletPage = () => {
-    const navigate = useNavigate();
-    const [stats, setStats] = useState({ balance: 0, totalWithdrawn: 0, currency: "INR" });
-    const [transactions, setTransactions] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [showWithdraw, setShowWithdraw] = useState(false);
-    const [amount, setAmount] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [wallet, setWallet] = useState(null);
+    const [sheet, setSheet] = useState(null); // withdraw | history | payouts
+    const [allTxns, setAllTxns] = useState(null);
+    const [submitting, setSubmitting] = useState(false);
 
-    const fetchData = async () => {
-        setIsLoading(true);
+    const [amount, setAmount] = useState('');
+    const [method, setMethod] = useState('upi');
+    const [upiId, setUpiId] = useState('');
+    const [bank, setBank] = useState(emptyBank);
+    const [qrFile, setQrFile] = useState(null);
+
+    const load = useCallback(async () => {
         try {
-            const balanceRes = await api.get('/wallet/dashboard');
-            setStats(balanceRes.data.data);
-            setTransactions(balanceRes.data.data.recentTransactions || []);
-            setIsLoading(false);
+            const res = await api.get('/wallet/dashboard');
+            if (res.data?.success) setWallet(res.data.data);
         } catch (error) {
             if (error?.name === 'CanceledError') return;
-            console.error('Failed to fetch wallet data:', error);
             toast.error('Could not load wallet details');
-            setIsLoading(false);
+            setWallet((w) => w || { balance: 0, recentTransactions: [] });
         }
-    };
-
-    useEffect(() => {
-        fetchData();
     }, []);
 
-    const handleWithdraw = async (e) => {
-        e.preventDefault();
-        const numAmount = parseFloat(amount);
-        if (!numAmount || numAmount <= 0) return toast.error('Enter a valid amount');
-        if (numAmount > stats.balance) return toast.error('Insufficient balance');
+    useEffect(() => { load(); }, [load]);
 
-        setIsSubmitting(true);
+    const openHistory = async () => {
+        setSheet('history');
+        setAllTxns(null);
         try {
-            const res = await api.post('/wallet/withdraw', { amount: numAmount });
+            const res = await api.get('/wallet/transactions');
+            setAllTxns(res.data?.data || []);
+        } catch {
+            setAllTxns([]);
+        }
+    };
+
+    const balance = wallet?.balance || 0;
+
+    const handleWithdraw = async () => {
+        const value = parseFloat(amount);
+        if (!value || value < 50) return toast.error('Minimum withdrawal amount is ₹50');
+        if (value > balance) return toast.error('Insufficient balance');
+        if (method === 'upi' && !upiId.includes('@')) return toast.error('Please enter a valid UPI ID');
+        if (method === 'bank_transfer' && Object.values(bank).some((v) => !String(v).trim())) return toast.error('Please fill all bank details');
+        if (method === 'qr_code' && !qrFile) return toast.error('Please upload a QR code image');
+        setSubmitting(true);
+        try {
+            let qrUrl = '';
+            if (method === 'qr_code') {
+                const fd = new FormData();
+                fd.append('image', qrFile);
+                const up = await api.post('/upload/public', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+                if (!up.data.success) throw new Error('QR upload failed');
+                qrUrl = up.data.data;
+            }
+            const res = await api.post('/wallet/withdraw', {
+                amount: value,
+                method,
+                bankDetails: method === 'upi' ? { upiId } : method === 'bank_transfer' ? { ...bank } : { qrCodeImage: qrUrl },
+            });
             if (res.data.success) {
-                toast.success('Withdrawal request submitted!');
-                setShowWithdraw(false);
+                toast.success('Withdrawal request submitted');
+                setSheet(null);
                 setAmount('');
-                fetchData();
+                setQrFile(null);
+                load();
             }
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Withdrawal failed');
+            toast.error(error.response?.data?.message || error.message || 'Withdrawal request failed');
         } finally {
-            setIsSubmitting(false);
+            setSubmitting(false);
         }
     };
 
-    const getStatusStyle = (status) => {
-        switch (status?.toLowerCase()) {
-            case 'completed': return 'bg-green-100 text-green-700 border-green-200';
-            case 'pending': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
-            case 'failed': return 'bg-red-100 text-red-700 border-red-200';
-            default: return 'bg-gray-100 text-gray-700 border-gray-200';
-        }
-    };
+    if (!wallet) return <Loading label="Loading wallet…" />;
 
-    if (isLoading) {
-        return (
-            <div className="min-h-screen bg-white flex flex-col items-center justify-center p-10">
-                <Loader2 className="w-10 h-10 animate-spin text-primary mb-4" />
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-gray-400">Loading Wallet...</p>
-            </div>
-        );
-    }
+    const recent = wallet.recentTransactions || [];
+    const payouts = recent.filter((t) => t.category === 'withdrawal');
 
     return (
-        <div className="min-h-screen bg-white pb-20 md:p-6 font-sans">
-            {/* Header */}
-            <div className="sticky top-0 z-50 bg-primary md:bg-transparent md:mb-8 px-4 py-4 flex items-center gap-4 text-white md:text-gray-900 border-b border-white/10 md:border-0 backdrop-blur-md">
-                <button onClick={() => safeBack(navigate)} className="p-2 -ml-2 rounded-2xl md:bg-white md:shadow-sm hover:bg-white/10 md:hover:bg-gray-50 transition-all">
-                    <ArrowLeft size={20} />
-                </button>
-                <div className="flex-1">
-                    <h1 className="text-sm md:text-2xl font-black md:tracking-tight italic uppercase md:not-italic md:normal-case">Earning Wallet</h1>
-                </div>
-                <button className="md:hidden p-2 rounded-2xl hover:bg-white/10">
-                    <Info size={20} />
-                </button>
-            </div>
-
-            <div className="max-w-4xl mx-auto px-4 md:px-0 space-y-6">
-                
-                {/* Balance Card Section */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {/* Primary Card */}
-                    <div className="md:col-span-2 relative h-56 bg-gradient-to-br from-primary to-[#0a1e1a] rounded-[2.5rem] p-8 shadow-2xl overflow-hidden flex flex-col justify-between group">
-                        <div className="absolute top-0 right-0 p-10 opacity-10 pointer-events-none group-hover:scale-110 transition-transform duration-700">
-                            <Wallet size={180} strokeWidth={1} />
-                        </div>
-                        
-                        <div>
-                            <p className="text-[11.5px] md:text-xs font-black uppercase tracking-[0.2em] text-green-100/60 mb-2 underline decoration-green-100/20">Available Balance</p>
-                            <h2 className="text-5xl md:text-6xl font-black text-white tracking-tighter flex items-start">
-                                <span className="text-2xl mt-2 mr-1">₹</span>
-                                {stats.balance.toLocaleString()}
-                            </h2>
-                        </div>
-
-                        <div className="flex justify-between items-end">
-                            <button 
-                                onClick={() => setShowWithdraw(true)}
-                                className="bg-white text-primary px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl active:scale-95 transition-all hover:bg-green-50"
-                            >
-                                Withdraw Funds
-                            </button>
-                            <p className="text-[10.5px] text-white/40 font-bold uppercase tracking-widest italic hidden md:block">Safe & Secure Transactions</p>
-                        </div>
-                    </div>
-
-                    {/* Secondary Stat Card */}
-                    <div className="bg-white rounded-[2.5rem] p-8 border border-gray-100 shadow-sm flex flex-col justify-center items-center text-center">
-                        <div className="p-4 bg-green-50 text-primary rounded-3xl mb-4">
-                            <Banknote size={24} />
-                        </div>
-                        <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-1">Total Payouts</h3>
-                        <p className="text-3xl font-black text-gray-900 tracking-tighter">₹{stats.totalWithdrawn.toLocaleString()}</p>
-                        <p className="text-[10.5px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded mt-3 uppercase tracking-wider italic">Lifetime Earnings</p>
-                    </div>
-                </div>
-
-                {/* Transactions History Section */}
-                <div className="bg-white rounded-[2.5rem] p-6 md:p-10 border border-gray-100 shadow-sm">
-                    <div className="flex justify-between items-center mb-8">
-                        <h3 className="text-sm md:text-lg font-black text-gray-900 tracking-widest md:tracking-tight uppercase md:normal-case italic md:not-italic flex items-center gap-2">
-                            <History size={18} className="text-primary" />
-                            Journal Records
-                        </h3>
-                        <button className="text-[11.5px] font-black text-primary flex items-center gap-1 uppercase tracking-widest hover:underline">
-                            <Download size={14} /> Export CSV
-                        </button>
-                    </div>
-
-                    <div className="space-y-4">
-                        {transactions.map((txn, idx) => (
-                            <motion.div 
-                                initial={{ opacity: 0, x: -10 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: idx * 0.03 }}
-                                key={txn._id} 
-                                className="flex items-center gap-4 p-4 rounded-3xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-all group"
-                            >
-                                <div className={`h-12 w-12 shrink-0 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 ${txn.type === 'credit' ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}`}>
-                                    {txn.type === 'credit' ? <ArrowDownRight size={20} /> : <ArrowUpRight size={20} />}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <div className="flex justify-between items-start">
-                                        <div>
-                                            <h4 className="text-xs font-black text-gray-900 line-clamp-1">{txn.description || 'Transaction Record'}</h4>
-                                            <p className="text-[11.5px] text-gray-400 font-bold uppercase mt-0.5">
-                                                {new Date(txn.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                                            </p>
-                                        </div>
-                                        <div className="text-right">
-                                            <p className={`text-sm font-black tracking-tight ${txn.type === 'credit' ? 'text-green-600' : 'text-red-600'}`}>
-                                                {txn.type === 'credit' ? '+' : '-'} ₹{txn.amount.toLocaleString()}
-                                            </p>
-                                            <span className={`text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full border tracking-tighter italic ${getStatusStyle(txn.status)}`}>
-                                                {txn.status}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-
-                        {transactions.length === 0 && (
-                            <div className="py-20 text-center flex flex-col items-center justify-center opacity-30 grayscale saturate-0">
-                                <LayoutGrid size={48} strokeWidth={1} />
-                                <p className="text-xs font-black uppercase tracking-widest mt-4 italic">No Transactional History Found</p>
+        <PullToRefresh onRefresh={load}>
+            <Screen>
+                <PageHeader title="Wallet" />
+                <div className="space-y-4 px-4">
+                    {/* Balance */}
+                    <div className="rounded-2xl bg-gradient-to-br from-[#7B35A0] to-[#5A1F78] p-5 text-white shadow-[0_14px_30px_-14px_rgba(90,31,120,0.8)]">
+                        <div className="flex items-center gap-3">
+                            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15"><Wallet size={22} /></span>
+                            <div>
+                                <p className="text-[14px] text-white/80">Available Balance</p>
+                                <p className="text-[30px] font-bold leading-none tracking-tight">{money(balance)}</p>
                             </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setSheet('withdraw')}
+                            className="mt-4 w-full rounded-xl bg-white py-2.5 text-[15px] font-semibold text-[#6A2A8C] active:scale-[0.98]"
+                        >
+                            Withdraw
+                        </button>
+                        {wallet.pendingWithdrawals > 0 && (
+                            <p className="mt-3 text-[13px] text-white/75">{money(wallet.pendingWithdrawals)} withdrawal in process</p>
+                        )}
+                    </div>
+
+                    <Card className="divide-y divide-[#F3ECF7] px-4">
+                        <Row icon={IndianRupee} label="Total Payouts" value={money(wallet.totalWithdrawn)} onClick={() => setSheet('payouts')} />
+                        <Row icon={Clock} label="Pending Payout" value={money(wallet.pendingWithdrawals)} onClick={() => setSheet('payouts')} />
+                    </Card>
+
+                    <Card className="divide-y divide-[#F3ECF7] px-4">
+                        <Row icon={History} label="Transaction History" onClick={openHistory} />
+                        <Row icon={Banknote} label="Payouts" onClick={() => setSheet('payouts')} />
+                    </Card>
+
+                    {/* Recent */}
+                    <div>
+                        <div className="mb-1 flex items-center justify-between">
+                            <h3 className="text-[16.5px] font-bold">Recent Activity</h3>
+                            {recent.length > 0 && <button type="button" onClick={openHistory} className="text-[14px] font-semibold text-[#6A2A8C]">View all</button>}
+                        </div>
+                        {recent.length === 0 ? (
+                            <EmptyState icon={ReceiptText} title="No transactions yet" subtitle="Refunds and rewards added to your wallet will show here." />
+                        ) : (
+                            <Card className="divide-y divide-[#F3ECF7] px-4">
+                                {recent.slice(0, 5).map((t) => <TxnRow key={t._id} txn={t} />)}
+                            </Card>
                         )}
                     </div>
                 </div>
+            </Screen>
 
-            </div>
+            {/* Withdraw */}
+            <Sheet
+                open={sheet === 'withdraw'}
+                onClose={() => !submitting && setSheet(null)}
+                icon={Wallet}
+                title="Withdraw Money"
+                subtitle={`Available balance ${money(balance)}`}
+                footer={<PrimaryButton loading={submitting} onClick={handleWithdraw} disabled={!amount}>{amount ? `Withdraw ${money(amount)}` : 'Request Withdrawal'}</PrimaryButton>}
+            >
+                <div className="space-y-5">
+                    <div className="rounded-3xl bg-[#F6F2F9] px-4 pb-4 pt-5 text-center">
+                        <p className="text-[13.5px] font-semibold text-[#8A7B97]">Enter amount</p>
+                        <div className="mt-1 flex items-center justify-center gap-1">
+                            <span className="text-[32px] font-bold text-[#A79BB2]">₹</span>
+                            <input
+                                type="number"
+                                inputMode="decimal"
+                                value={amount}
+                                onChange={(e) => setAmount(e.target.value)}
+                                placeholder="0"
+                                aria-label="Withdrawal amount"
+                                style={{ width: `${Math.max(String(amount || '0').length, 1) + 1}ch` }}
+                                className="min-w-[2ch] max-w-[9ch] bg-transparent text-center text-[38px] font-bold text-[#1E1529] outline-none placeholder:text-[#CFC4D8] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                            />
+                        </div>
+                        <div className="mt-3 flex justify-center gap-2">
+                            {[500, 1000].filter((v) => v <= balance).map((v) => (
+                                <button key={v} type="button" onClick={() => setAmount(String(v))} className={`rounded-full px-3 py-1.5 text-[13.5px] font-semibold ${Number(amount) === v ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}>{money(v)}</button>
+                            ))}
+                            <button type="button" onClick={() => setAmount(String(balance))} className="rounded-full bg-white px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#E6DAEE]">Max</button>
+                        </div>
+                        <p className="mt-2.5 text-[12.5px] text-[#A79BB2]">Minimum withdrawal ₹50</p>
+                    </div>
+                    <div>
+                        <span className="mb-2 block text-[14.5px] font-semibold text-[#2E2238]">Send to</span>
+                        <div className="grid grid-cols-3 gap-2">
+                            {[{ id: 'upi', label: 'UPI ID', icon: Smartphone }, { id: 'bank_transfer', label: 'Bank A/C', icon: Building2 }, { id: 'qr_code', label: 'QR Image', icon: QrCode }].map((m) => (
+                                <button key={m.id} type="button" onClick={() => setMethod(m.id)} className={`flex flex-col items-center gap-1.5 rounded-2xl py-3.5 text-[13.5px] font-semibold ${method === m.id ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#6F6279]'}`}>
+                                    <m.icon size={19} /> {m.label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    {method === 'upi' && (
+                        <Field label="UPI ID" hint="Money goes to any UPI app linked to this ID">
+                            <input value={upiId} onChange={(e) => setUpiId(e.target.value.trim())} placeholder="yourname@upi" autoCapitalize="none" className={inputClass} />
+                        </Field>
+                    )}
+                    {method === 'bank_transfer' && (
+                        <div className="space-y-4">
+                            <Field label="Account holder name"><input value={bank.accountName} onChange={(e) => setBank({ ...bank, accountName: e.target.value })} placeholder="Full name" className={inputClass} /></Field>
+                            <Field label="Bank name"><input value={bank.bankName} onChange={(e) => setBank({ ...bank, bankName: e.target.value })} placeholder="e.g. HDFC Bank" className={inputClass} /></Field>
+                            <Field label="Account number"><input value={bank.accountNumber} onChange={(e) => setBank({ ...bank, accountNumber: e.target.value.replace(/\D/g, '') })} inputMode="numeric" placeholder="0000 0000 0000" className={`${inputClass} tracking-wider`} /></Field>
+                            <Field label="IFSC code"><input value={bank.ifscCode} onChange={(e) => setBank({ ...bank, ifscCode: e.target.value.toUpperCase().trim() })} maxLength={11} placeholder="HDFC0001234" className={`${inputClass} uppercase tracking-wider`} /></Field>
+                        </div>
+                    )}
+                    {method === 'qr_code' && (
+                        <label className="relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-[#D9C4E6] bg-[#F6F2F9] py-7">
+                            <input type="file" accept="image/*" onChange={(e) => setQrFile(e.target.files?.[0] || null)} className="absolute inset-0 opacity-0" />
+                            {qrFile ? <img src={URL.createObjectURL(qrFile)} alt="QR preview" className="h-32 w-32 rounded-lg object-cover" /> : (
+                                <><UploadCloud size={26} className="text-[#6A2A8C]" /><span className="text-[13.5px] font-semibold text-gray-500">Tap to upload QR image</span></>
+                            )}
+                        </label>
+                    )}
+                    <p className="text-center text-[12.5px] text-gray-400">Money is sent to your selected method after admin review.</p>
+                </div>
+            </Sheet>
 
-            {/* Withdrawal Modal */}
-            <AnimatePresence>
-                {showWithdraw && (
-                    <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4">
-                        <motion.div 
-                            initial={{ opacity: 0, y: 100 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: 100 }}
-                            className="bg-white w-full max-w-md rounded-[2.5rem] shadow-2xl p-8 relative overflow-hidden"
-                        >
-                            <div className="absolute top-0 right-0 p-8 opacity-5">
-                                <Banknote size={100} />
-                            </div>
+            {/* Transactions */}
+            <Sheet open={sheet === 'history'} onClose={() => setSheet(null)} icon={ReceiptText} title="Transaction History" subtitle="Credits and payouts">
+                {!allTxns ? <Loading label="Loading…" /> : allTxns.length === 0 ? (
+                    <p className="py-8 text-center text-sm text-gray-500">No transactions yet.</p>
+                ) : (
+                    <div className="divide-y divide-[#F3ECF7]">{allTxns.map((t) => <TxnRow key={t._id} txn={t} />)}</div>
+                )}
+            </Sheet>
 
-                            <h3 className="text-xl font-black text-gray-900 tracking-tight italic">Request Payout</h3>
-                            <p className="text-xs text-gray-500 font-medium mt-2">Funds will be transferred to your registered bank account.</p>
-
-                            <form onSubmit={handleWithdraw} className="mt-8 space-y-6">
-                                <div>
-                                    <label className="text-[11.5px] font-black uppercase tracking-widest text-gray-400 mb-2 block">Enter Amount (INR)</label>
-                                    <div className="relative">
-                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-bold text-gray-400">₹</span>
-                                        <input 
-                                            type="number" 
-                                            value={amount}
-                                            onChange={(e) => setAmount(e.target.value)}
-                                            placeholder="Min. 500"
-                                            className="w-full pl-10 pr-6 py-5 bg-gray-50 border-2 border-transparent focus:border-primary outline-none rounded-2xl text-2xl font-black tracking-tighter"
-                                        />
-                                    </div>
-                                    <div className="flex justify-between items-center mt-3">
-                                        <span className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider">Balance: ₹{stats.balance.toLocaleString()}</span>
-                                        <button 
-                                            type="button"
-                                            onClick={() => setAmount(stats.balance.toString())}
-                                            className="text-[11.5px] font-black text-primary uppercase tracking-widest hover:underline"
-                                        >
-                                            Max
-                                        </button>
-                                    </div>
+            {/* Payouts */}
+            <Sheet open={sheet === 'payouts'} onClose={() => setSheet(null)} icon={Banknote} title="Payouts" subtitle="Withdrawals to your bank / UPI">
+                {payouts.length === 0 ? (
+                    <EmptyState icon={Banknote} title="No payouts yet" subtitle="Withdraw your balance to see payouts here." />
+                ) : (
+                    <div className="divide-y divide-[#F3ECF7]">
+                        {payouts.map((t) => {
+                            const meta = payoutMeta(t.withdrawalRequest?.status);
+                            return (
+                                <div key={t._id} className="flex items-center gap-4 py-3">
+                                    <span className="w-20 text-[15.5px] font-bold">{money(t.amount)}</span>
+                                    <span className="flex-1 text-[14px] text-gray-500">{formatDate(t.createdAt)}</span>
+                                    <Pill tone={meta.tone}>{meta.label}</Pill>
                                 </div>
-
-                                <div className="flex gap-3 pt-2">
-                                    <button 
-                                        type="button" 
-                                        onClick={() => setShowWithdraw(false)}
-                                        className="flex-1 py-4 bg-gray-100 text-gray-500 font-black rounded-2xl text-xs uppercase tracking-widest hover:bg-gray-200 transition-all"
-                                    >
-                                        Cancel
-                                    </button>
-                                    <button 
-                                        type="submit"
-                                        disabled={isSubmitting || !amount || parseFloat(amount) <= 0 || parseFloat(amount) > stats.balance}
-                                        className="flex-[2] py-4 bg-primary text-white font-black rounded-2xl text-xs uppercase tracking-widest shadow-xl shadow-green-900/20 active:scale-95 transition-all disabled:opacity-50 disabled:active:scale-100 flex items-center justify-center gap-2"
-                                    >
-                                        {isSubmitting && <Loader2 size={16} className="animate-spin" />}
-                                        {isSubmitting ? 'Sending...' : 'Confirm Withdrawal'}
-                                    </button>
-                                </div>
-                            </form>
-                        </motion.div>
+                            );
+                        })}
                     </div>
                 )}
-            </AnimatePresence>
-        </div>
+            </Sheet>
+        </PullToRefresh>
     );
 };
 

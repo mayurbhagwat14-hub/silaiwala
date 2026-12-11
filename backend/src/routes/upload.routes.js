@@ -33,6 +33,13 @@ const isVideoFile = (file) => {
   );
 };
 
+// Voice notes are stored on disk like videos so they stream directly
+const isAudioFile = (file) => {
+  const mime = (file.mimetype || "").toLowerCase();
+  const ext = path.extname(file.originalname || "").toLowerCase();
+  return mime.startsWith("audio/") || [".m4a", ".mp3", ".aac", ".wav", ".oga", ".opus"].includes(ext);
+};
+
 // Generate public URL for a file stored in /uploads
 const getPublicFileUrl = (req, filename) => {
   const host = req.headers["x-forwarded-host"] || req.get("host") || "";
@@ -49,6 +56,10 @@ const saveFileToDisk = async (file, req) => {
   const isVideo = isVideoFile(file);
   const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
   let ext = path.extname(file.originalname || "").toLowerCase();
+  if (!ext && isAudioFile(file)) {
+    const m = (file.mimetype || "").toLowerCase();
+    ext = m.includes("webm") ? ".webm" : m.includes("ogg") ? ".ogg" : m.includes("mpeg") ? ".mp3" : m.includes("wav") ? ".wav" : ".m4a";
+  }
   if (!ext) {
     if (file.mimetype?.includes("mp4")) ext = ".mp4";
     else if (file.mimetype?.includes("webm")) ext = ".webm";
@@ -58,7 +69,7 @@ const saveFileToDisk = async (file, req) => {
     else ext = ".jpg";
   }
 
-  const prefix = isVideo ? "video" : "file";
+  const prefix = isAudioFile(file) ? "audio" : isVideo ? "video" : "file";
   const filename = `${prefix}-${uniqueSuffix}${ext}`;
   const filePath = path.join(UPLOAD_DIR, filename);
 
@@ -108,7 +119,7 @@ const processUpload = async (req, res, isMultiple) => {
     const urls = [];
 
     for (const file of files) {
-      const isVideo = isVideoFile(file) || folderName === "videos";
+      const isVideo = isVideoFile(file) || isAudioFile(file) || folderName === "videos";
 
       // 1. VIDEOS: Save directly to backend/uploads folder so they stream smoothly without 3rd-party limits
       if (isVideo) {

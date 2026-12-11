@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Send, Loader2, Info } from 'lucide-react';
+import { ArrowLeft, Loader2, Info } from 'lucide-react';
 import api from '../services/api';
 import useSocketStore from '../../../store/socketStore';
+import ChatComposer, { ChatAttachments } from '../../../shared/components/chat/ChatComposer';
 
 const TailorOrderChat = () => {
     const { id } = useParams();
@@ -10,9 +11,7 @@ const TailorOrderChat = () => {
     const { socket } = useSocketStore();
     
     const [messages, setMessages] = useState([]);
-    const [newMessage, setNewMessage] = useState('');
     const [isLoading, setIsLoading] = useState(true);
-    const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState(null);
     const [order, setOrder] = useState(null);
     const messagesEndRef = useRef(null);
@@ -69,22 +68,11 @@ const TailorOrderChat = () => {
         }
     }, [id, socket]);
 
-    const handleSendMessage = async (e) => {
-        e.preventDefault();
-        if (!newMessage.trim() || isSending) return;
-
-        setIsSending(true);
-        try {
-            const res = await api.post(`/orders/${id}/chat`, { message: newMessage });
-            if (res.data.success) {
-                setNewMessage('');
-            }
-        } catch (err) {
-            console.error("Failed to send message:", err);
-            alert(err.response?.data?.message || "Failed to send message");
-        } finally {
-            setIsSending(false);
-        }
+    // Used by the composer (text, photos, videos, voice); throws so the draft is kept on failure
+    const postMessage = async (payload) => {
+        const res = await api.post(`/orders/${id}/chat`, payload);
+        const saved = res.data?.data;
+        if (saved?._id) setMessages((prev) => (prev.find((m) => m._id === saved._id) ? prev : [...prev, saved]));
     };
 
     if (isLoading) {
@@ -161,13 +149,14 @@ const TailorOrderChat = () => {
                         const isMe = msg.senderModel === 'Tailor';
                         return (
                             <div key={msg._id || index} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
-                                <div className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-sm relative ${
+                                <div className={`max-w-[80%] rounded-2xl ${msg.attachments?.length ? 'p-1.5' : 'px-4 py-3'} shadow-sm relative ${
                                     isMe 
                                         ? 'bg-gradient-to-br from-[#843D9B] to-[#6a317c] text-white rounded-br-sm shadow-primary/20' 
                                         : 'bg-white text-gray-800 border border-gray-100 rounded-bl-sm shadow-gray-200/50'
                                 }`}>
-                                    <p className="text-[16.5px] leading-relaxed break-words">{msg.message}</p>
-                                    <div className={`text-[11.5px] mt-1.5 flex items-center gap-1 ${isMe ? 'justify-end text-white/70' : 'justify-start text-gray-400'}`}>
+                                    <ChatAttachments attachments={msg.attachments} mine={isMe} />
+                                    {msg.message && <p className={`text-[16.5px] leading-relaxed break-words whitespace-pre-line ${msg.attachments?.length ? 'px-2.5 pt-1.5' : ''}`}>{msg.message}</p>}
+                                    <div className={`text-[11.5px] mt-1.5 flex items-center gap-1 ${msg.attachments?.length ? 'px-2.5 pb-1' : ''} ${isMe ? 'justify-end text-white/70' : 'justify-start text-gray-400'}`}>
                                         <span className="font-semibold">{new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                     </div>
                                 </div>
@@ -180,26 +169,7 @@ const TailorOrderChat = () => {
 
             {/* Input Area */}
             <div className="bg-white/80 backdrop-blur-xl border-t border-gray-100 p-3 pb-safe z-10 shadow-[0_-8px_30px_-15px_rgba(0,0,0,0.05)]">
-                <form onSubmit={handleSendMessage} className="flex items-center gap-2 relative max-w-3xl mx-auto">
-                    <input
-                        type="text"
-                        value={newMessage}
-                        onChange={(e) => setNewMessage(e.target.value)}
-                        placeholder="Message..."
-                        className="flex-1 bg-gray-50/80 border border-gray-200 rounded-full py-3.5 pl-5 pr-14 text-[16.5px] outline-none focus:border-primary/40 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all"
-                    />
-                    <button
-                        type="submit"
-                        disabled={!newMessage.trim() || isSending}
-                        className={`absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shrink-0 ${
-                            newMessage.trim() && !isSending 
-                                ? 'bg-gradient-to-br from-primary to-[#6a317c] hover:shadow-lg hover:shadow-primary/30 active:scale-95' 
-                                : 'bg-gray-300'
-                        }`}
-                    >
-                        {isSending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} className="ml-0.5" />}
-                    </button>
-                </form>
+                <ChatComposer api={api} onSend={postMessage} tone="tailor" placeholder="Message..." />
             </div>
         </div>
     );
