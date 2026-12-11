@@ -1,5 +1,7 @@
 {
     "recommendations": [
-        "anthropic.claude-code"
+        "myml.vscode-markdown-plantuml-preview",
+        "esbenp.prettier-vscode",
+        "jebbs.plantuml"
     ]
 }

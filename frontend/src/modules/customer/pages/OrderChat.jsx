@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Send, Loader2, Info, BadgeCheck, Ruler, Truck, MessageCircle } from 'lucide-react';
 import api from '../../../utils/api';
 import useSocketStore from '../../../store/socketStore';
+import ChatComposer, { ChatAttachments } from '../../../shared/components/chat/ChatComposer';
 
 // One-tap messages above the input (sent as normal chat text)
 const QUICK_REPLIES = [
@@ -39,7 +40,6 @@ const OrderChat = () => {
     const { socket } = useSocketStore();
 
     const [messages, setMessages] = useState([]);
-    const [newMessage, setNewMessage] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState(null);
@@ -78,29 +78,24 @@ const OrderChat = () => {
         return () => socket.off('new_chat_message', handleNewMessage);
     }, [id, socket]);
 
+    // Used by the composer (text, photos, videos, voice); throws so the draft is kept on failure
+    const postMessage = async (payload) => {
+        const res = await api.post(`/orders/${id}/chat`, payload);
+        // Show it right away; the socket echo is de-duplicated by _id
+        const saved = res.data?.data;
+        if (saved?._id) setMessages((prev) => (prev.find((m) => m._id === saved._id) ? prev : [...prev, saved]));
+    };
+
     const send = async (text) => {
-        const message = (text ?? newMessage).trim();
-        if (!message || isSending) return;
+        if (isSending) return;
         setIsSending(true);
         try {
-            const res = await api.post(`/orders/${id}/chat`, { message });
-            if (res.data.success) {
-                setNewMessage('');
-                // Show it right away; the socket echo is de-duplicated by _id
-                const saved = res.data.data;
-                if (saved?._id) setMessages((prev) => (prev.find((m) => m._id === saved._id) ? prev : [...prev, saved]));
-            }
+            await postMessage({ message: text });
         } catch (err) {
-            console.error('Failed to send message:', err);
             alert(err.response?.data?.message || 'Failed to send message');
         } finally {
             setIsSending(false);
         }
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        send();
     };
 
     if (isLoading) {
@@ -174,9 +169,10 @@ const OrderChat = () => {
                                 )}
                                 <div className={`flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'}`}>
                                     {!isMe && <TailorAvatar tailor={tailor} size={28} />}
-                                    <div className={`max-w-[78%] rounded-2xl px-3.5 py-2.5 ${isMe ? 'rounded-br-md bg-[#EEE2F6] text-[#1E1529]' : 'rounded-bl-md bg-[#F6F2F9] text-[#1E1529]'}`}>
-                                        <p className="whitespace-pre-line break-words text-[15.5px] leading-relaxed">{msg.message}</p>
-                                        <p className="mt-1 text-right text-[12px] text-gray-500">{timeOf(msg.createdAt)}</p>
+                                    <div className={`max-w-[78%] rounded-2xl ${msg.attachments?.length ? 'p-1.5' : 'px-3.5 py-2.5'} ${isMe ? 'rounded-br-md bg-[#EEE2F6] text-[#1E1529]' : 'rounded-bl-md bg-[#F6F2F9] text-[#1E1529]'}`}>
+                                        <ChatAttachments attachments={msg.attachments} />
+                                        {msg.message && <p className={`whitespace-pre-line break-words text-[15.5px] leading-relaxed ${msg.attachments?.length ? 'px-2 pt-1.5' : ''}`}>{msg.message}</p>}
+                                        <p className={`mt-1 text-right text-[12px] text-gray-500 ${msg.attachments?.length ? 'px-2 pb-0.5' : ''}`}>{timeOf(msg.createdAt)}</p>
                                     </div>
                                 </div>
                             </React.Fragment>
@@ -201,23 +197,7 @@ const OrderChat = () => {
                         </button>
                     ))}
                 </div>
-                <form onSubmit={handleSubmit} className="mx-auto flex max-w-3xl items-center gap-2">
-                    <input
-                        type="text"
-                        value={newMessage}
-                        onChange={(e) => setNewMessage(e.target.value)}
-                        placeholder="Type a message…"
-                        className="h-12 flex-1 rounded-full border border-transparent bg-[#F6F2F9] px-5 text-[16px] outline-none placeholder:text-[#A79BB2] focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10"
-                    />
-                    <button
-                        type="submit"
-                        disabled={!newMessage.trim() || isSending}
-                        aria-label="Send"
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6A2A8C] text-white transition-all active:scale-95 disabled:bg-gray-300"
-                    >
-                        {isSending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} className="ml-0.5" />}
-                    </button>
-                </form>
+                <ChatComposer api={api} onSend={postMessage} />
             </div>
         </div>
     );

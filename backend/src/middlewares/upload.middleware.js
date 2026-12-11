@@ -21,13 +21,14 @@ const fileFilter = (req, file, cb) => {
   const allowedExtensions = [
     '.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg', '.heic', '.heif', '.avif', '.bmp', '.tiff', '.ico',
     '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt', '.csv',
-    '.mp4', '.webm', '.ogg', '.mov', '.avi', '.mkv', '.3gp', '.wmv', '.m4v'
+    '.mp4', '.webm', '.ogg', '.mov', '.avi', '.mkv', '.3gp', '.wmv', '.m4v',
+    '.m4a', '.mp3', '.aac', '.wav', '.oga', '.opus' // voice messages
   ];
 
   const mime = (file.mimetype || "").toLowerCase();
 
   // Check 1: Is it any image or video media type?
-  const isImageOrVideoMime = mime.startsWith("image/") || mime.startsWith("video/");
+  const isImageOrVideoMime = mime.startsWith("image/") || mime.startsWith("video/") || mime.startsWith("audio/");
 
   // Check 2: Is it a supported document MIME type?
   const isDocumentMime = [
@@ -51,7 +52,7 @@ const fileFilter = (req, file, cb) => {
   if (isImageOrVideoMime || isDocumentMime || isAllowedExt || isBlobUpload) {
     cb(null, true);
   } else {
-    cb(new Error("Invalid file format. Only images (JPG, PNG, WEBP, HEIC, GIF, SVG), documents (PDF, DOC), and videos (MP4, WEBM, MOV) are allowed."), false);
+    cb(new Error("Invalid file format. Only images (JPG, PNG, WEBP, HEIC, GIF, SVG), documents (PDF, DOC), and videos (MP4, WEBM, MOV) and audio are allowed."), false);
   }
 };
 
