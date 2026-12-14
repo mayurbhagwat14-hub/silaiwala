@@ -83,6 +83,7 @@ const TailorSelection = React.lazy(() => import('./modules/customer/pages/Tailor
 const CouponsPage = React.lazy(() => import('./modules/customer/pages/Coupons'));
 const LanguageSettingsPage = React.lazy(() => import('./modules/customer/pages/LanguageSettings'));
 const NotificationSettingsPage = React.lazy(() => import('./modules/customer/pages/NotificationSettings'));
+const CustomerNotificationsPage = React.lazy(() => import('./modules/customer/pages/Notifications'));
 const PaymentMethodsPage = React.lazy(() => import('./modules/customer/pages/PaymentMethods'));
 const FAQPage = React.lazy(() => import('./modules/customer/pages/FAQ'));
 import CustomerProtectedRoute from './modules/customer/components/CustomerProtectedRoute';
@@ -278,6 +279,7 @@ const AppRoutes = () => {
                         <Route path="coupons" element={<CouponsPage />} />
                         <Route path="language" element={<LanguageSettingsPage />} />
                         <Route path="notifications" element={<NotificationSettingsPage />} />
+                        <Route path="inbox" element={<CustomerNotificationsPage />} />
                         <Route path="payments" element={<PaymentMethodsPage />} />
                         <Route path="faq" element={<FAQPage />} />
                         <Route path="cart" element={<CartPage />} />

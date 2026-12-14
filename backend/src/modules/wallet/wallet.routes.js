@@ -5,7 +5,9 @@ const {
   getUserTransactions,
   requestWithdrawal,
   getAllWithdrawals,
-  updateWithdrawalStatus
+  updateWithdrawalStatus,
+  createTopupOrder,
+  verifyTopup
 } = require("./controllers/wallet.controller.js");
 
 const { protect, authorize } = require("../../middlewares/auth.middleware.js");
@@ -20,5 +22,9 @@ router.patch("/admin/withdrawals/:id", authorize("admin"), updateWithdrawalStatu
 router.get("/dashboard", authorize("tailor", "delivery", "user", "customer", "measurement_executive"), getWalletDashboard);
 router.get("/transactions", authorize("tailor", "delivery", "user", "customer", "measurement_executive"), getUserTransactions);
 router.post("/withdraw", authorize("tailor", "delivery", "user", "customer", "measurement_executive"), requestWithdrawal);
+
+// Customer: add money to wallet (Razorpay)
+router.post("/topup/order", authorize("user", "customer"), createTopupOrder);
+router.post("/topup/verify", authorize("user", "customer"), verifyTopup);
 
 module.exports = router;

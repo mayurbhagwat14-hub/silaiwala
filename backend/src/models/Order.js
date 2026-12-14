@@ -244,6 +244,17 @@ const orderSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // Customer wallet money used to pay this order (all stages). Refund this part to the wallet on cancellation.
+    walletAmountUsed: {
+      type: Number,
+      default: 0,
+    },
+    // Wallet part of an open split (wallet + Razorpay) payment; deducted when that Razorpay order is paid
+    walletShare: {
+      razorpayOrderId: String,
+      paymentType: String,
+      amount: Number,
+    },
     remainingPaymentAmount: {
       type: Number,
       default: 0,

@@ -11,6 +11,9 @@ import {
     Sparkles, Plus
 } from 'lucide-react';
 import api from '../../../utils/api';
+import useWalletBalance from '../hooks/useWalletBalance';
+import WalletPayToggle from '../components/WalletPayToggle';
+import { walletSplit } from '../utils/walletSplit';
 import TrackingTimeline from '../components/orders/TrackingTimeline';
 import { io } from 'socket.io-client';
 import { SOCKET_URL } from '../../../config/constants';
@@ -115,6 +118,8 @@ const OrderTracking = () => {
     const [isBulk, setIsBulk] = useState(location.state?.isBulk || false);
     const [isProcessingPayment, setIsProcessingPayment] = useState(false);
     const onlinePayment = useOnlinePayment();
+    const { balance: walletBalance, refresh: refreshWallet } = useWalletBalance();
+    const [useWallet, setUseWallet] = useState(true);
     const [isUpdatingPreference, setIsUpdatingPreference] = useState(false);
     const [measurementOtp, setMeasurementOtp] = useState(null);
     const [settings, setSettings] = useState(null);
@@ -304,12 +309,26 @@ const OrderTracking = () => {
         try {
             // The server derives the exact amount due from the order (advance / remaining);
             // no client-side fallback math (it used to charge a ₹50 minimum that wasn't owed).
+            const withWallet = useWallet && walletBalance > 0;
             const rzpOrderRes = await api.post('/orders/razorpay/create', {
                 orderObjectId: order._id,
                 paymentType,
+                useWallet: withWallet,
             });
             if (!rzpOrderRes.data.success) throw new Error('Razorpay order creation failed');
             const rzpOrder = rzpOrderRes.data.data;
+
+            // Wallet covers the whole amount → no Razorpay
+            if (rzpOrder?.walletCovers) {
+                const payRes = await api.post(`/orders/${order._id}/pay-with-wallet`, { paymentType });
+                if (payRes.data.success) {
+                    alert(`₹${rzpOrder.walletAmount} paid from your wallet!`);
+                    fetchOrderDetails();
+                    refreshWallet();
+                }
+                setIsProcessingPayment(false);
+                return;
+            }
 
             const options = {
                 key: resolveRazorpayKey(rzpOrder),
@@ -337,6 +356,7 @@ const OrderTracking = () => {
                         alert(err.response?.data?.message || 'Payment verification failed. Please contact support.');
                         fetchOrderDetails(); // webhook may still have recorded it
                     } finally {
+                        refreshWallet();
                         setIsProcessingPayment(false);
                     }
                 },
@@ -360,6 +380,27 @@ const OrderTracking = () => {
             alert(error.response?.data?.message || error.message || 'Payment initialization failed. Please try again.');
             setIsProcessingPayment(false);
         }
+    };
+
+    /** Wallet toggle + pay button for one payment stage */
+    const renderPayAction = (paymentType, due, label, buttonClass) => {
+        const split = walletSplit(walletBalance, due, useWallet);
+        if (!onlinePayment && !split.coversAll) return null;
+        return (
+            <div className="w-full max-w-xs space-y-2.5">
+                <WalletPayToggle balance={walletBalance} due={due} checked={useWallet} onChange={setUseWallet} />
+                <button
+                    onClick={() => handlePayment(paymentType)}
+                    disabled={isProcessingPayment}
+                    className={`w-full py-3 rounded-full font-bold text-white text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 ${buttonClass}`}
+                >
+                    {isProcessingPayment ? <Loader2 size={18} className="animate-spin" />
+                        : split.coversAll ? `Pay ₹${split.fromWallet} from Wallet`
+                        : split.fromWallet > 0 ? `Pay ₹${split.online} Online`
+                        : label}
+                </button>
+            </div>
+        );
     };
 
     const handleDeliveryPreference = async (preference) => {
@@ -923,13 +964,7 @@ const OrderTracking = () => {
                             <p className="text-[11.5px] font-semibold text-amber-600">
                                 Unpaid orders are cancelled automatically at {payBy.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
                             </p>
-                            {onlinePayment && <button
-                                onClick={() => handlePayment('full')}
-                                disabled={isProcessingPayment}
-                                className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-[#843D9B] hover:bg-[#723287] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-                            >
-                                {isProcessingPayment ? <Loader2 size={18} className="animate-spin" /> : `Pay ₹${Math.round(order.totalAmount || 0)}`}
-                            </button>}
+                            {renderPayAction('full', Math.round(order.totalAmount || 0), `Pay ₹${Math.round(order.totalAmount || 0)}`, 'bg-[#843D9B] hover:bg-[#723287]')}
                         </div>
                     );
                 })()}
@@ -960,13 +995,7 @@ const OrderTracking = () => {
                         <p className="text-xs text-gray-600 max-w-xs">
                             Tailor has accepted your order! Please pay the advance amount of ₹{order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)} to confirm your booking and dispatch the measurement executive.
                         </p>
-                        {onlinePayment && <button
-                            onClick={() => handlePayment('advance')}
-                            disabled={isProcessingPayment}
-                            className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-[#843D9B] hover:bg-[#723287] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                            {isProcessingPayment ? <Loader2 size={18} className="animate-spin" /> : `Pay ₹${order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)}`}
-                        </button>}
+                        {renderPayAction('advance', order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3), `Pay ₹${order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)}`, 'bg-[#843D9B] hover:bg-[#723287]')}
                     </div>
                 )}
 
@@ -1030,13 +1059,7 @@ const OrderTracking = () => {
                         <p className="text-xs text-gray-600 max-w-xs">
                             Your order is ready! Pay the remaining balance of ₹{order.remainingPaymentAmount}.
                         </p>
-                        {onlinePayment && <button
-                            onClick={() => handlePayment('remaining')}
-                            disabled={isProcessingPayment}
-                            className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-emerald-600 hover:bg-emerald-700 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
-                        >
-                            {isProcessingPayment ? <Loader2 size={18} className="animate-spin" /> : `Pay Online ₹${order.remainingPaymentAmount}`}
-                        </button>}
+                        {renderPayAction('remaining', order.remainingPaymentAmount, `Pay Online ₹${order.remainingPaymentAmount}`, 'bg-emerald-600 hover:bg-emerald-700')}
                     </div>
                 )}
 

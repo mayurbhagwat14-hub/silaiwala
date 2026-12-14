@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getPendingEmbroidery, clearPendingEmbroidery } from '../utils/pendingEmbroidery';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useRequireAuth } from '../../../hooks/useRequireAuth';
 import OrderFlowStepper from '../components/OrderFlowStepper';
@@ -477,6 +478,22 @@ const ServiceDetail = () => {
     // Live bill from the SAME backend calculation the payment page uses (/orders/price-summary),
     // so the amount shown here always equals what checkout charges (delivery & visit fee depend on
     // the address distance, which only the server knows). Local maths is only a fallback.
+    // Designs picked on the Embroidery Hub → add to this (new) service once
+    useEffect(() => {
+        if (!serviceData || restoreBasketItem || typeof editBasketIndex === 'number') return;
+        const pending = getPendingEmbroidery();
+        if (!pending.length) return;
+        clearPendingEmbroidery();
+        setSelectedAddons((prev) => [
+            ...prev,
+            ...pending.filter((p) => !prev.some((a) => (a._id || a.id) === p._id)),
+        ]);
+        import('react-hot-toast').then(({ toast }) => {
+            toast.success(`${pending.length} embroidery design${pending.length > 1 ? 's' : ''} added to this outfit`);
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [serviceData]);
+
     const [serverPricing, setServerPricing] = useState(null);
     useEffect(() => {
         if (!serviceData) return undefined;
@@ -1214,77 +1231,74 @@ const ServiceDetail = () => {
     })();
 
     return (
-        <div className="min-h-screen bg-white pb-40 font-sans">
-            {/* 1. Purple header: title + service card */}
-            <div className="relative overflow-hidden rounded-b-[26px] bg-gradient-to-br from-[#8A3FA6] via-[#6F2A8C] to-[#4E1468] px-4 pb-4 pt-[max(14px,env(safe-area-inset-top))] shadow-[0_16px_34px_-22px_rgba(78,20,104,0.9)]">
-                <span className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full bg-white/10" />
-                <span className="pointer-events-none absolute -left-10 top-20 h-32 w-32 rounded-full bg-white/[0.06]" />
-                <span className="pointer-events-none absolute bottom-6 right-1/4 h-16 w-16 rounded-full bg-white/[0.05]" />
-                <div className="relative mx-auto max-w-2xl">
-                    <div className="flex items-center justify-between">
-                        <button
-                            onClick={() => safeBack(navigate, '/user/services')}
-                            className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition-all hover:bg-white/15 active:scale-90"
-                            aria-label="Back"
-                        >
-                            <ArrowLeft size={22} />
-                        </button>
-                        {serviceItems.length > 0 ? (
-                            <button
-                                type="button"
-                                onClick={() => document.getElementById('order-basket')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25"
-                                aria-label={`${serviceItems.length} items in basket`}
-                            >
-                                <ShoppingBag size={16} />
-                                <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-white px-1 text-[11.5px] font-black text-[#6A2385] shadow">{serviceItems.length}</span>
-                            </button>
-                        ) : (
-                            <span className="w-9 shrink-0" />
-                        )}
-                    </div>
-                    <div className="-mt-1 px-2 text-center">
-                        <h1 className="text-[19.5px] font-extrabold leading-tight tracking-tight text-white" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                            {isAlteration ? 'Alteration Order' : 'Stitching Order Configuration'}
+        <div className="min-h-screen overflow-x-clip bg-white pb-40 font-sans">
+            {/* 1. Header: back, title, basket */}
+            <div className="sticky top-0 z-40 border-b border-[#F1EAF6] bg-white/95 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur">
+                <div className="mx-auto flex max-w-2xl items-center gap-2">
+                    <button
+                        onClick={() => safeBack(navigate, '/user/services')}
+                        className="-ml-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#1A1523] transition-all hover:bg-[#F6EEFA] active:scale-90"
+                        aria-label="Back"
+                    >
+                        <ArrowLeft size={22} />
+                    </button>
+                    <div className="min-w-0 flex-1">
+                        <h1 className="truncate text-[18px] font-extrabold leading-tight tracking-tight text-[#1A1523]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                            {isAlteration ? 'Alteration Order' : 'Configure Your Order'}
                         </h1>
-                        <p className="mx-auto mt-0.5 text-[12.5px] leading-snug text-white/80">Customize your outfit, add details and get it stitched by top tailors</p>
+                        <p className="truncate text-[12.5px] text-gray-500">Customize your outfit and get it stitched by top tailors</p>
                     </div>
+                    {serviceItems.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => document.getElementById('order-basket')?.scrollIntoView({ behavior: 'smooth' })}
+                            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F6EEFA] text-[#6A2385]"
+                            aria-label={`${serviceItems.length} items in basket`}
+                        >
+                            <ShoppingBag size={18} />
+                            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#843D9B] px-1 text-[11px] font-bold text-white">{serviceItems.length}</span>
+                        </button>
+                    )}
+                </div>
+            </div>
 
-                    {/* Current service */}
-                    <div className="mt-3 flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-[0_14px_30px_-18px_rgba(20,5,30,0.7)] ring-1 ring-white/60 backdrop-blur">
-                        <div className="h-[64px] w-[60px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]">
-                            <img
-                                src={getImageUrl(serviceData.image) || 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800'}
-                                alt={serviceData.title}
-                                className="h-full w-full object-cover"
-                                onError={(e) => {
-                                    e.currentTarget.src = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800';
-                                }}
-                            />
+            {/* Current service */}
+            <div className="mx-auto max-w-2xl px-4 pt-4">
+                <div className="flex items-start gap-3 rounded-2xl bg-white p-3 shadow-[0_8px_24px_-16px_rgba(74,26,99,0.35)] ring-1 ring-[#EFE8F4]">
+                    <div className="h-[72px] w-[64px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA]">
+                        <img
+                            src={getImageUrl(serviceData.image) || 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800'}
+                            alt={serviceData.title}
+                            className="h-full w-full object-cover"
+                            onError={(e) => {
+                                e.currentTarget.src = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800';
+                            }}
+                        />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                            <h2 className="min-w-0 truncate text-[16.5px] font-bold capitalize leading-tight text-[#1A1523]">{serviceData.title}</h2>
+                            <div className="shrink-0 text-right">
+                                <p className="text-[11px] font-medium leading-none text-gray-500">From</p>
+                                <p className="text-[18px] font-extrabold leading-tight text-[#5A1A78]">₹{(serviceData.basePrice || 0).toLocaleString('en-IN')}</p>
+                            </div>
                         </div>
-                        <div className="min-w-0 flex-1">
-                            <h2 className="truncate text-[16.5px] font-bold leading-tight text-[#1A1523]">{serviceData.title}</h2>
-                            <p className="mt-0.5 flex items-center gap-1 truncate text-[13px] text-gray-500">
-                                <Scissors size={12} className="shrink-0 text-[#6A2385]" />
-                                <span className="truncate">{preSelectedTailor?.shopName ? `By ${preSelectedTailor.shopName}` : (isAlteration ? 'Alteration Service' : 'Stitching Service')}</span>
-                            </p>
-                            <button
-                                type="button"
-                                onClick={handleSaveAndAddAnother}
-                                className="mt-1.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[12.5px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6] transition-colors hover:bg-[#F6EEFA]"
-                            >
-                                <ShoppingBag size={12} /> Add Another Service
-                            </button>
-                        </div>
-                        <div className="shrink-0 self-start text-right">
-                            <p className="whitespace-nowrap text-[11.5px] font-medium text-gray-500">Starting from</p>
-                            <p className="text-[21px] font-extrabold leading-tight text-[#5A1A78]">₹{(serviceData.basePrice || 0).toLocaleString('en-IN')}</p>
-                        </div>
+                        <p className="flex items-center gap-1 truncate text-[13px] text-gray-500">
+                            <Scissors size={12} className="shrink-0 text-[#6A2385]" />
+                            <span className="truncate">{preSelectedTailor?.shopName ? `By ${preSelectedTailor.shopName}` : (isAlteration ? 'Alteration Service' : 'Stitching Service')}</span>
+                        </p>
+                        <button
+                            type="button"
+                            onClick={handleSaveAndAddAnother}
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[12.5px] font-bold text-[#6A2385] transition-colors hover:bg-[#EEE2F6]"
+                        >
+                            <ShoppingBag size={12} /> Add Another Service
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div className="relative mx-auto max-w-2xl space-y-3.5 px-4 pb-44 pt-4">
+            <div className="relative mx-auto max-w-2xl space-y-3.5 px-4 pb-44 pt-3">
                 {!isAlteration && (
                     <OrderFlowStepper plain current={isMeasurementValid ? 3 : (measurementType ? 2 : 1)} />
                 )}

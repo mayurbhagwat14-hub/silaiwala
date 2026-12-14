@@ -147,7 +147,7 @@ function getDistanceInKm(lat1, lon1, lat2, lon2) {
 }
 
 exports.getTailors = asyncHandler(async (req, res, next) => {
-  const { lat, lng, search, minPrice, maxPrice, rating, sortBy, strictRadius } = req.query;
+  const { lat, lng, search, minPrice, maxPrice, rating, sortBy, strictRadius, nearbyKm } = req.query;
   const isStrict = strictRadius === 'true';
 
   const Settings = require("../../../models/Settings.js");
@@ -157,16 +157,21 @@ exports.getTailors = asyncHandler(async (req, res, next) => {
 
   let query = {};
 
+  // "Near you" lists (strictRadius) need a radius even when Admin left it on "default" (no limit):
+  // they pass nearbyKm as the fallback. Admin's radius always wins when set.
+  const fallbackKm = Number(nearbyKm) > 0 ? Math.min(Number(nearbyKm), 500) : 0;
+  const strictRadiusKm = searchRadiusKm > 0 ? searchRadiusKm : fallbackKm;
+
   // 1. Geographic Filter
   // Only apply hard geographic limit to the mongo query if isStrict is explicitly true
-  if (lat && lng && isStrict && searchRadiusKm > 0) {
+  if (lat && lng && isStrict && strictRadiusKm > 0) {
     query.location = {
       $near: {
         $geometry: {
           type: "Point",
           coordinates: [parseFloat(lng), parseFloat(lat)],
         },
-        $maxDistance: searchRadiusKm * 1000
+        $maxDistance: strictRadiusKm * 1000
       }
     };
   }

@@ -11,6 +11,8 @@ router.use(protect);
 router.post("/price-summary", authorize("customer", "admin"), calculatePriceSummary);
 router.post("/razorpay/create", authorize("customer", "admin", "delivery", "tailor"), createRazorpayOrder);
 router.post("/razorpay/verify", authorize("customer", "admin", "delivery", "tailor"), verifyPayment);
+router.post("/pay-group-with-wallet", authorize("customer"), require("../controllers/order.controller.js").payGroupWithWallet);
+router.post("/:id/pay-with-wallet", authorize("customer"), require("../controllers/order.controller.js").payWithWallet);
 router.post("/:id/delivery-preference", authorize("customer", "admin"), updateDeliveryPreference);
 router.post("/:id/delivery/retry-search", authorize("customer", "tailor", "admin"), require("../controllers/order.controller.js").retryDeliverySearch);
 router.post("/:id/customer-location", authorize("customer"), require("../controllers/order.controller.js").broadcastCustomerLocation);

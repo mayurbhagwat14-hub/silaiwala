@@ -264,3 +264,126 @@ exports.updateWithdrawalStatus = asyncHandler(async (req, res, next) => {
     data: withdrawal
   });
 });
+
+/* ───────────── Customer wallet top-up (Razorpay) ───────────── */
+
+const TOPUP_MIN = 10;
+const TOPUP_MAX = 50000;
+
+/**
+ * @desc    Create a Razorpay order to add money to the customer's wallet
+ * @route   POST /api/v1/wallet/topup/order
+ * @access  Private (Customer)
+ */
+exports.createTopupOrder = asyncHandler(async (req, res, next) => {
+  const amount = Math.round(Number(req.body?.amount));
+  if (!Number.isFinite(amount) || amount < TOPUP_MIN) {
+    return next(new ErrorResponse(`Minimum amount is ₹${TOPUP_MIN}`, 400));
+  }
+  if (amount > TOPUP_MAX) {
+    return next(new ErrorResponse(`You can add up to ₹${TOPUP_MAX.toLocaleString("en-IN")} at a time`, 400));
+  }
+
+  const customer = await Customer.findOne({ user: req.user.id }).select("_id");
+  if (!customer) return next(new ErrorResponse("Profile not found", 404));
+
+  const razorpay = require("../../../config/razorpay.js");
+  let order;
+  try {
+    order = await razorpay.orders.create({
+      amount: amount * 100,
+      currency: "INR",
+      receipt: `wallet_${String(req.user.id).slice(-8)}_${Date.now()}`.slice(0, 40),
+      notes: { purpose: "wallet_topup", userId: String(req.user.id) },
+    });
+  } catch (e) {
+    console.error("Wallet top-up Razorpay order failed:", e?.error || e?.message);
+    return next(new ErrorResponse("Could not start payment. Please try again.", 502));
+  }
+
+  res.status(200).json({ success: true, data: { ...order, key: process.env.RAZORPAY_KEY_ID } });
+});
+
+/**
+ * @desc    Verify a top-up payment and credit the wallet (safe to retry)
+ * @route   POST /api/v1/wallet/topup/verify
+ * @access  Private (Customer)
+ */
+exports.verifyTopup = asyncHandler(async (req, res, next) => {
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    return next(new ErrorResponse("Payment details missing", 400));
+  }
+
+  const crypto = require("crypto");
+  const expected = crypto
+    .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET || "")
+    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+    .digest("hex");
+  const sigOk =
+    typeof razorpay_signature === "string" &&
+    razorpay_signature.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(razorpay_signature), Buffer.from(expected));
+  if (!sigOk) return next(new ErrorResponse("Invalid payment signature", 400));
+
+  const userId = String(req.user.id);
+  const balanceNow = async () => (await Customer.findOne({ user: userId }).select("walletBalance"))?.walletBalance || 0;
+
+  // Already credited (retried verify) → just report the balance
+  const done = await WalletTransaction.findOne({ paymentId: razorpay_payment_id });
+  if (done) {
+    if (String(done.user) !== userId) return next(new ErrorResponse("Invalid payment", 400));
+    return res.status(200).json({ success: true, data: { amount: done.amount, balance: await balanceNow() } });
+  }
+
+  // Amount and owner come from Razorpay, never from the client
+  const razorpay = require("../../../config/razorpay.js");
+  let order;
+  try {
+    order = await razorpay.orders.fetch(razorpay_order_id);
+  } catch (e) {
+    console.error("Wallet top-up: order fetch failed:", e?.error || e?.message);
+    return next(new ErrorResponse("Could not confirm payment. If money was deducted it will be added shortly.", 502));
+  }
+  if (order?.notes?.purpose !== "wallet_topup" || String(order?.notes?.userId) !== userId) {
+    return next(new ErrorResponse("Invalid payment", 400));
+  }
+  const amount = Number(order.amount) / 100;
+
+  let txn;
+  try {
+    txn = await WalletTransaction.create({
+      user: userId,
+      amount,
+      type: "credit",
+      category: "wallet_topup",
+      paymentId: razorpay_payment_id,
+      description: "Money added to wallet",
+    });
+  } catch (e) {
+    if (e?.code === 11000) {
+      return res.status(200).json({ success: true, data: { amount, balance: await balanceNow() } });
+    }
+    throw e;
+  }
+
+  const customer = await Customer.findOneAndUpdate(
+    { user: userId },
+    { $inc: { walletBalance: amount } },
+    { new: true }
+  );
+  if (!customer) {
+    txn.status = "failed";
+    await txn.save();
+    await sendNotification({
+      recipient: "admins",
+      type: "WALLET_TOPUP_FAILED",
+      title: "Wallet top-up needs attention",
+      message: `Payment ${razorpay_payment_id} (₹${amount}) could not be credited: customer profile missing. Check and refund.`,
+      data: { targetUrl: "/admin/finance" },
+    });
+    return next(new ErrorResponse("Could not add money. Our team will contact you about a refund.", 409));
+  }
+
+  res.status(200).json({ success: true, data: { amount, balance: customer.walletBalance } });
+});

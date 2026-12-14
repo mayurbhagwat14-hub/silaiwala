@@ -18,7 +18,7 @@ const walletTransactionSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ["order_earnings", "advance_payment", "delivery_earnings", "executive_earnings", "withdrawal", "commission_deduction", "referral_bonus", "refund"],
+      enum: ["order_earnings", "advance_payment", "delivery_earnings", "executive_earnings", "withdrawal", "commission_deduction", "referral_bonus", "refund", "wallet_topup", "order_payment"],
       required: true,
     },
     order: {
@@ -35,10 +35,14 @@ const walletTransactionSchema = new mongoose.Schema(
       default: "completed",
     },
     description: String,
+    // Razorpay payment id for customer top-ups (unique, so one payment is credited once)
+    paymentId: String,
   },
   {
     timestamps: true,
   }
 );
+
+walletTransactionSchema.index({ paymentId: 1 }, { unique: true, partialFilterExpression: { paymentId: { $type: "string" } } });
 
 module.exports = mongoose.model("WalletTransaction", walletTransactionSchema);

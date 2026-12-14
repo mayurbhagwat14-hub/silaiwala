@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import api from '../utils/api';
 import axios from 'axios';
 
+let latestRequest = 0;
+
 const useTailorStore = create((set) => ({
     tailors: [],
     isLoading: false,
@@ -9,14 +11,18 @@ const useTailorStore = create((set) => ({
 
     fetchTailors: async (params = {}) => {
         const { tailors, isLoading } = useTailorStore.getState();
-        // Optimization: Prevent redundant calls if already loading or data exists
-        if (isLoading || (tailors.length > 0 && Object.keys(params).length === 0)) return;
+        // Skip a parameterless refetch when data is already there / on the way.
+        // A call WITH params (e.g. the location changed) always runs; the newest one wins.
+        if (Object.keys(params).length === 0 && (isLoading || tailors.length > 0)) return;
 
+        const requestId = ++latestRequest;
         set({ isLoading: true, error: null });
         try {
             const response = await api.get('/customers/tailors', { params });
+            if (requestId !== latestRequest) return; // an older location's answer
             set({ tailors: response.data.data || [], isLoading: false });
         } catch (err) {
+            if (requestId !== latestRequest) return;
             if (!axios.isCancel(err)) {
                 set({ error: err.message, isLoading: false });
             }

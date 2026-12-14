@@ -81,12 +81,12 @@ export const FabricStore = () => {
                     <Link
                         key={t.id}
                         to={storeLink('fabric', t)}
-                        className="flex w-[84px] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_8px_20px_-14px_rgba(42,15,56,0.6)] ring-1 ring-[#EFE8F4] sm:w-[120px]"
+                        className="flex w-[112px] shrink-0 snap-start flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_8px_20px_-14px_rgba(42,15,56,0.6)] ring-1 ring-[#EFE8F4] sm:w-[140px]"
                     >
-                        <span className="block aspect-square overflow-hidden bg-[#F6EEFA]">
+                        <span className="block aspect-[4/5] overflow-hidden bg-[#F6EEFA]">
                             <TileImage tile={t} />
                         </span>
-                        <span className="truncate px-1.5 py-1.5 text-center text-[13px] font-semibold text-[#1A1523]">{t.name}</span>
+                        <span className="truncate px-2 py-2 text-center text-[14px] font-semibold text-[#1A1523]">{t.name}</span>
                     </Link>
                 ))}
             </div>

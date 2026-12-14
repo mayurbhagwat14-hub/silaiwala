@@ -165,7 +165,7 @@ const recordPaymentLedger = async (order, { paymentType, totalPaid, razorpay_pay
       netPlatformEarning: order.netPlatformEarning || 0,
       totalPaid: Math.round(Number(totalPaid) || 0),
       paymentType,
-      paymentMethod: "online",
+      paymentMethod: order.$locals?.paidByWallet ? "wallet" : "online",
       paymentStatus: "paid",
       paidAt: new Date(),
     }], session ? { session } : undefined);
@@ -173,6 +173,10 @@ const recordPaymentLedger = async (order, { paymentType, totalPaid, razorpay_pay
     console.error(`Failed to create PaymentLedger (${paymentType}) entry:`, ledgerErr.message);
   }
 };
+
+/* ───────────── Customer wallet as a payment source ───────────── */
+
+const { WalletShortError, walletShareFor, getWalletBalance, debitWalletForOrder, creditShortPaymentToWallet } = require("../../../utils/orderWallet.js");
 
 /**
  * @desc    Create a new order in Razorpay
@@ -213,6 +217,21 @@ exports.createRazorpayOrder = asyncHandler(async (req, res, next) => {
     notes.orderObjectId = String(order._id);
     notes.orderId = order.orderId;
     notes.paymentType = paymentType || "full";
+
+    // Customer chose to use wallet balance: it covers all (→ pay-with-wallet) or part (→ Razorpay for the rest)
+    const isOwner = String(order.customer) === String(req.user.id) && ["customer", "user"].includes(req.user.role);
+    let walletPart = 0;
+    if (req.body.useWallet && isOwner) {
+      walletPart = Math.min(await getWalletBalance(req.user.id), Math.round(Number(amount)));
+      if (walletPart > 0 && walletPart >= Math.round(Number(amount))) {
+        return res.status(200).json({ success: true, data: { walletCovers: true, walletAmount: walletPart } });
+      }
+    }
+    if (walletPart > 0) {
+      amount = Math.round(Number(amount)) - walletPart;
+      notes.walletAmount = String(walletPart);
+    }
+    req.walletPart = walletPart;
   }
 
   if (amount === undefined || amount === null) {
@@ -232,9 +251,18 @@ exports.createRazorpayOrder = asyncHandler(async (req, res, next) => {
 
   try {
     const razorpayOrder = await razorpay.orders.create(options);
+    if (orderObjectId) {
+      // Remember the wallet part for THIS Razorpay order (cleared when not using the wallet)
+      await Order.updateOne(
+        { _id: orderObjectId },
+        req.walletPart > 0
+          ? { $set: { walletShare: { razorpayOrderId: razorpayOrder.id, paymentType: paymentType || "full", amount: req.walletPart } } }
+          : { $unset: { walletShare: 1 } }
+      );
+    }
     res.status(200).json({
       success: true,
-      data: { ...razorpayOrder, key: process.env.RAZORPAY_KEY_ID },
+      data: { ...razorpayOrder, key: process.env.RAZORPAY_KEY_ID, walletAmount: req.walletPart || 0 },
     });
   } catch (error) {
     console.error("Razorpay Error Object:", error);
@@ -741,6 +769,21 @@ async function verifyGroupPayment(req, res, next) {
     return res.status(200).json({ success: true, message: "Payment verified successfully", data: all[0], orders: all });
   } catch (err) {
     if (err instanceof ErrorResponse) return next(err);
+    if (err instanceof WalletShortError) {
+      const first = await Order.findOne({ checkoutGroup: String(checkoutGroup), customer: req.user.id });
+      if (paidRupees != null) {
+        await creditShortPaymentToWallet(first, { rupees: paidRupees, razorpay_payment_id });
+      } else {
+        await sendNotification({
+          recipient: "admins",
+          type: "WALLET_PAYMENT_MISMATCH",
+          title: "Checkout payment needs attention",
+          message: `Payment ${razorpay_payment_id} for checkout ${checkoutGroup} could not be applied (wallet balance changed). Credit the paid amount to the customer's wallet.`,
+          data: { targetUrl: "/admin/orders" },
+        }).catch(() => {});
+      }
+      return next(new ErrorResponse("Your wallet balance changed during payment. The amount you paid was added to your wallet — please pay again.", 409));
+    }
     console.error("Group payment transaction aborted:", err);
     return next(new ErrorResponse("Payment processing failed. If money was deducted it will be reconciled automatically.", 500));
   }
@@ -794,7 +837,7 @@ exports.verifyPayment = asyncHandler(async (req, res, next) => {
     }
     const paidRupees = Number(rzpOrder?.amount || 0) / 100;
     const dueRupees = expectedAmountForPayment(existing, paymentType);
-    if (paidRupees + 1 < dueRupees) {
+    if (paidRupees + walletShareFor(existing, razorpay_order_id, paymentType) + 1 < dueRupees) {
       console.error(`[verifyPayment] Amount mismatch for ${existing.orderId}: paid ₹${paidRupees}, due ₹${dueRupees} (${paymentType})`);
       return next(new ErrorResponse(`Paid amount ₹${paidRupees} is less than the amount due ₹${dueRupees}`, 400));
     }
@@ -812,10 +855,19 @@ exports.verifyPayment = asyncHandler(async (req, res, next) => {
       await session.abortTransaction();
       return res.status(200).json({ success: true, message: "Payment already verified", data: order });
     }
+    const share = walletShareFor(order, razorpay_order_id, paymentType);
+    if (share > 0) {
+      await debitWalletForOrder(order, { amount: share, paymentType, paymentRef: `WALLET-${razorpay_payment_id}`, session });
+    }
     await applyVerifiedPayment(order, { paymentType, razorpay_payment_id, razorpay_order_id, session });
     await session.commitTransaction();
   } catch (error) {
     if (session.inTransaction()) await session.abortTransaction();
+    if (error instanceof WalletShortError) {
+      const share = walletShareFor(existing, razorpay_order_id, paymentType);
+      await creditShortPaymentToWallet(existing, { rupees: expectedAmountForPayment(existing, paymentType) - share, razorpay_payment_id });
+      return next(new ErrorResponse("Your wallet balance changed during payment. The amount you paid was added to your wallet — please pay again.", 409));
+    }
     console.error("Payment verification transaction aborted:", error);
     return next(new ErrorResponse("Payment processing failed. If money was deducted it will be reconciled automatically.", 500));
   } finally {
@@ -829,6 +881,76 @@ exports.verifyPayment = asyncHandler(async (req, res, next) => {
     message: "Payment verified successfully",
     data: order
   });
+});
+
+/**
+ * @desc    Pay a whole store checkout group from the customer's wallet
+ * @route   POST /api/v1/orders/pay-group-with-wallet
+ * @access  Private (Customer)
+ */
+exports.payGroupWithWallet = asyncHandler(async (req, res, next) => {
+  const { checkoutGroup } = req.body || {};
+  if (!checkoutGroup) return next(new ErrorResponse("Checkout not found", 404));
+  const all = await require("./storeCheckout.controller.js").payGroupWithWallet({
+    checkoutGroup,
+    customerId: req.user.id,
+    applyVerifiedPayment,
+    afterPaymentCommitted,
+  });
+  res.status(200).json({ success: true, message: "Paid from wallet", data: all[0], orders: all });
+});
+
+/**
+ * @desc    Pay an order stage fully from the customer's wallet
+ * @route   POST /api/v1/orders/:id/pay-with-wallet
+ * @access  Private (Customer)
+ */
+exports.payWithWallet = asyncHandler(async (req, res, next) => {
+  const paymentType = req.body?.paymentType || "full";
+  if (!["advance", "remaining", "full"].includes(paymentType)) return next(new ErrorResponse("Invalid payment type", 400));
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) return next(new ErrorResponse("Order not found", 404));
+
+  const existing = await Order.findById(req.params.id);
+  if (!existing) return next(new ErrorResponse("Order not found", 404));
+  if (String(existing.customer) !== String(req.user.id)) return next(new ErrorResponse("Not authorized to pay for this order", 403));
+  if (existing.status === "cancelled") return next(new ErrorResponse("This order has been cancelled", 400));
+  if (isPaymentAlreadyApplied(existing, paymentType)) {
+    return res.status(200).json({ success: true, message: "Payment already completed", data: existing });
+  }
+  if (paymentType === "advance" && existing.status === "pending" && !existing.acceptedAt) {
+    return next(new ErrorResponse("Please wait for the tailor to accept your order before paying the advance", 400));
+  }
+
+  const session = await mongoose.startSession();
+  let order;
+  try {
+    session.startTransaction();
+    order = await Order.findById(existing._id).session(session);
+    if (isPaymentAlreadyApplied(order, paymentType)) {
+      await session.abortTransaction();
+      return res.status(200).json({ success: true, message: "Payment already completed", data: order });
+    }
+    const due = expectedAmountForPayment(order, paymentType);
+    if (!(due > 0)) {
+      await session.abortTransaction();
+      return next(new ErrorResponse("Nothing to pay for this order", 400));
+    }
+    const ref = `WALLET-${order._id}-${paymentType}`;
+    await debitWalletForOrder(order, { amount: due, paymentType, paymentRef: ref, session });
+    order.$locals.paidByWallet = true;
+    await applyVerifiedPayment(order, { paymentType, razorpay_payment_id: ref, razorpay_order_id: null, session });
+    await session.commitTransaction();
+  } catch (error) {
+    if (session.inTransaction()) await session.abortTransaction();
+    if (error instanceof WalletShortError) return next(new ErrorResponse("Insufficient wallet balance", 400));
+    console.error("Wallet payment aborted:", error);
+    return next(new ErrorResponse("Wallet payment failed. No money was deducted.", 500));
+  } finally {
+    session.endSession();
+  }
+
+  await afterPaymentCommitted(order, paymentType);
+  res.status(200).json({ success: true, message: "Paid from wallet", data: order });
 });
 
 /**
@@ -916,6 +1038,11 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
             afterPaymentCommitted,
           });
         } catch (err) {
+          if (err instanceof WalletShortError) {
+            const first = await Order.findOne({ checkoutGroup: String(notes.checkoutGroup) });
+            await creditShortPaymentToWallet(first, { rupees: amount, razorpay_payment_id });
+            return res.status(200).send("OK");
+          }
           console.error("[webhook] Failed to apply group payment:", err.message);
           if (!(err instanceof ErrorResponse)) return res.status(500).send("Retry");
         }
@@ -952,7 +1079,8 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       return res.status(200).send("OK");
     }
 
-    if (amount + 1 < expectedAmountForPayment(order, paymentType)) {
+    const webhookShare = walletShareFor(order, razorpay_order_id, paymentType);
+    if (amount + webhookShare + 1 < expectedAmountForPayment(order, paymentType)) {
       console.error(`[webhook] Underpayment for ${order.orderId}: ₹${amount} for ${paymentType}`);
       return res.status(200).send("OK");
     }
@@ -963,6 +1091,10 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       session.startTransaction();
       const fresh = await Order.findById(order._id).session(session);
       if (!isPaymentAlreadyApplied(fresh, paymentType)) {
+        const share = walletShareFor(fresh, razorpay_order_id, paymentType);
+        if (share > 0) {
+          await debitWalletForOrder(fresh, { amount: share, paymentType, paymentRef: `WALLET-${razorpay_payment_id}`, session });
+        }
         await applyVerifiedPayment(fresh, { paymentType, razorpay_payment_id, razorpay_order_id, session });
         fresh.trackingHistory.push({
           status: fresh.status,
@@ -976,6 +1108,10 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       await session.commitTransaction();
     } catch (err) {
       if (session.inTransaction()) await session.abortTransaction();
+      if (err instanceof WalletShortError) {
+        await creditShortPaymentToWallet(order, { rupees: amount, razorpay_payment_id });
+        return res.status(200).send("OK");
+      }
       console.error("[webhook] Failed to apply payment:", err);
       // Non-2xx so Razorpay retries later
       return res.status(500).send("Retry");

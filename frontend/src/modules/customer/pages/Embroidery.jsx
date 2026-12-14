@@ -4,12 +4,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../../utils/cn';
 import api from '../../../utils/api';
 import DesignDetailModal from '../components/DesignDetailModal';
+import { getPendingEmbroidery, setPendingEmbroidery } from '../utils/pendingEmbroidery';
 
 import { ArrowLeft, Sparkles, Scissors, ShoppingBag, CheckCircle2, ChevronRight, Info, Loader2, Feather } from 'lucide-react';
 
 const EmbroideryPage = () => {
     const navigate = useNavigate();
-    const [selectedDesigns, setSelectedDesigns] = useState({});
+    // { categoryId: [design] } — restored from the session so coming back keeps the picks
+    const [selectedDesigns, setSelectedDesigns] = useState(() => getPendingEmbroidery().reduce((acc, a) => {
+        const cat = a.categoryId || 'general';
+        (acc[cat] = acc[cat] || []).push({ id: a._id, name: a.name, price: a.price, image: a.image, categoryId: cat, category: a.category });
+        return acc;
+    }, {}));
     const [categories, setCategories] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [detailDesign, setDetailDesign] = useState(null);
@@ -38,7 +44,8 @@ const EmbroideryPage = () => {
                             image: addon.image,
                             description: addon.description,
                             referenceImages: addon.referenceImages,
-                            categoryId: cat.toLowerCase().replace(/\s+/g, '-')
+                            categoryId: cat.toLowerCase().replace(/\s+/g, '-'),
+                            category: cat
                         });
                         return acc;
                     }, {});
@@ -64,9 +71,22 @@ const EmbroideryPage = () => {
         });
     };
 
-    const calculateTotal = () => {
-        return Object.values(selectedDesigns).flat().reduce((sum, d) => sum + d.price, 0);
-    };
+    const picked = Object.values(selectedDesigns).flat();
+    const total = picked.reduce((sum, d) => sum + (Number(d.price) || 0), 0);
+
+    // Keep picks for the next stitching service the customer configures
+    useEffect(() => {
+        setPendingEmbroidery(picked.map((d) => ({
+            _id: d.id,
+            name: d.name,
+            price: Number(d.price) || 0,
+            image: d.image,
+            category: d.category,
+            categoryId: d.categoryId,
+            addonType: 'embroidery',
+        })));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedDesigns]);
 
     return (
         <div className="min-h-screen bg-white pb-40 font-sans selection:bg-[#843D9B] selection:text-white">
@@ -170,6 +190,40 @@ const EmbroideryPage = () => {
             </div>
 
 
+
+            {/* Selection bar → pick the outfit to stitch with these designs */}
+            <AnimatePresence>
+                {picked.length > 0 && (
+                    <motion.div
+                        initial={{ y: 80, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: 80, opacity: 0 }}
+                        className="fixed inset-x-0 bottom-0 z-[60] border-t border-gray-100 bg-white px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-10px_30px_-20px_rgba(42,15,56,0.5)]"
+                    >
+                        <div className="mx-auto flex max-w-2xl items-center gap-3">
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[12.5px] font-semibold text-gray-500">{picked.length} design{picked.length > 1 ? 's' : ''} selected</p>
+                                <p className="text-[20px] font-extrabold leading-tight text-[#1A1523]">+₹{total.toLocaleString('en-IN')}</p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setSelectedDesigns({})}
+                                className="shrink-0 rounded-full px-3 py-2 text-[13.5px] font-semibold text-gray-500 hover:bg-gray-50"
+                            >
+                                Clear
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => navigate('/user/services')}
+                                className="flex shrink-0 items-center gap-1 rounded-full bg-[#843D9B] px-5 py-3 text-[14.5px] font-bold text-white shadow-lg shadow-[#843D9B]/25 active:scale-95"
+                            >
+                                Choose Outfit <ChevronRight size={17} />
+                            </button>
+                        </div>
+                        <p className="mx-auto mt-1.5 max-w-2xl text-[11.5px] text-gray-400">Designs will be added to the next outfit you configure.</p>
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
             {/* Design Detail Modal */}
             {isDetailModalOpen && detailDesign && (

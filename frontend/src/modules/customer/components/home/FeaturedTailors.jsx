@@ -8,6 +8,7 @@ import { getImageUrl } from '../../../../utils/imageUrl';
 import { SectionHeader } from './PopularServices';
 
 const FAV_KEY = 'favouriteTailors';
+const NEARBY_KM = 25;
 
 // Favourites are a per-device convenience, kept in localStorage.
 const readFavourites = () => {
@@ -34,7 +35,10 @@ const TailorCard = ({ tailor, favourite, onToggleFavourite, onBook }) => {
     const name = tailor.shopName || tailor.user?.name || 'Tailor';
     const rating = Number(tailor.rating) || 0;
     const reviews = Number(tailor.totalReviews) || 0;
-    const place = tailor.location?.city || tailor.location?.address?.split(',')[0]?.trim() || 'Near you';
+    const km = Number(tailor.distanceKm);
+    const place = tailor.distance && Number.isFinite(km)
+        ? (km < 1 ? 'Under 1 km' : `${km < 10 ? km.toFixed(1) : Math.round(km)} km away`)
+        : tailor.location?.city || tailor.location?.address?.split(',')[0]?.trim() || 'Near you';
     const photo = tailor.user?.profileImage ? getImageUrl(tailor.user.profileImage) : '';
 
     return (
@@ -99,7 +103,8 @@ const FeaturedTailors = () => {
     const lng = coordinates?.lng;
 
     useEffect(() => {
-        const params = { strictRadius: true };
+        // Only tailors around the selected location (admin radius, else NEARBY_KM)
+        const params = { strictRadius: true, nearbyKm: NEARBY_KM };
         if (lat && lng) {
             params.lat = lat;
             params.lng = lng;

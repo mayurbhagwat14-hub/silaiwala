@@ -5,6 +5,8 @@ import useCartStore from '../../../store/cartStore';
 import useAuthStore from '../../../store/authStore';
 import useLocationStore from '../../../store/locationStore';
 import useBrandingStore from '../../../store/brandingStore';
+import { useApplyPartnerTheme } from '../../../shared/utils/partnerTheme';
+import '../../../shared/styles/customerDark.css';
 
 const CustomerMainLayout = () => {
     const location = useLocation();
@@ -12,6 +14,7 @@ const CustomerMainLayout = () => {
     const user = useAuthStore(state => state.user);
     const { address: deliveryAddress } = useLocationStore();
     const { appName, logos } = useBrandingStore();
+    useApplyPartnerTheme('customer', 'customer-dark'); // Profile → Appearance
 
     const navItems = [
         { to: '/user', icon: Shirt, label: 'Services' },

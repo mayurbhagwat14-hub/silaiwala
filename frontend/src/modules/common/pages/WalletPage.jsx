@@ -3,9 +3,12 @@ import PullToRefresh from 'react-simple-pull-to-refresh';
 import { toast } from 'react-hot-toast';
 import {
     Wallet, IndianRupee, Clock, History, Banknote, ChevronRight, ArrowDownLeft, ArrowUpRight,
-    Smartphone, Building2, QrCode, UploadCloud, ReceiptText,
+    Smartphone, Building2, QrCode, UploadCloud, ReceiptText, Plus, ShieldCheck,
 } from 'lucide-react';
 import api from '../../../utils/api';
+import useAuthStore from '../../../store/authStore';
+import useBrandingStore from '../../../store/brandingStore';
+import { createRazorpayInstance, resolveRazorpayKey } from '../../../utils/razorpay';
 import { PageHeader, Screen, Card, Loading, Sheet, PrimaryButton, Field, inputClass, Pill, EmptyState } from '../../../shared/components/PartnerUI';
 
 const money = (n) => `₹${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
@@ -32,7 +35,7 @@ const TxnRow = ({ txn }) => {
             </span>
             <div className="min-w-0 flex-1">
                 <p className="truncate text-[15px] font-semibold">
-                    {txn.order?.orderId ? `Order #${txn.order.orderId}` : txn.category === 'withdrawal' ? 'Payout' : txn.description || 'Transaction'}
+                    {txn.order?.orderId ? `Order #${txn.order.orderId}` : txn.category === 'withdrawal' ? 'Payout' : txn.category === 'wallet_topup' ? 'Added to wallet' : txn.description || 'Transaction'}
                 </p>
                 <p className="text-[13px] text-gray-500">{formatDate(txn.createdAt)}</p>
             </div>
@@ -55,10 +58,17 @@ const Row = ({ icon: Icon, label, value, onClick }) => (
 );
 
 const emptyBank = { accountName: '', accountNumber: '', ifscCode: '', bankName: '' };
+const TOPUP_MIN = 10;
+const TOPUP_MAX = 50000;
+const TOPUP_CHIPS = [100, 500, 1000, 2000];
 
 const WalletPage = () => {
     const [wallet, setWallet] = useState(null);
-    const [sheet, setSheet] = useState(null); // withdraw | history | payouts
+    const [sheet, setSheet] = useState(null); // topup | withdraw | history | payouts
+    const [topupAmount, setTopupAmount] = useState('');
+    const [paying, setPaying] = useState(false);
+    const user = useAuthStore((st) => st.user);
+    const appName = useBrandingStore((st) => st.appName);
     const [allTxns, setAllTxns] = useState(null);
     const [submitting, setSubmitting] = useState(false);
 
@@ -130,6 +140,50 @@ const WalletPage = () => {
         }
     };
 
+    const handleTopup = async () => {
+        const value = Math.round(Number(topupAmount));
+        if (!value || value < TOPUP_MIN) return toast.error(`Minimum amount is ₹${TOPUP_MIN}`);
+        if (value > TOPUP_MAX) return toast.error(`You can add up to ${money(TOPUP_MAX)} at a time`);
+        setPaying(true);
+        try {
+            const res = await api.post('/wallet/topup/order', { amount: value });
+            const order = res.data?.data;
+            if (!order?.id) throw new Error('Could not start payment');
+            const rzp = await createRazorpayInstance({
+                key: resolveRazorpayKey(order),
+                amount: order.amount,
+                currency: order.currency || 'INR',
+                order_id: order.id,
+                name: appName || 'Sewzella',
+                description: 'Add money to wallet',
+                prefill: { name: user?.name || '', email: user?.email || '', contact: user?.phoneNumber || user?.phone || '' },
+                theme: { color: '#843D9B' },
+                modal: { ondismiss: () => setPaying(false) },
+                handler: async (payment) => {
+                    try {
+                        const v = await api.post('/wallet/topup/verify', payment);
+                        toast.success(`${money(v.data?.data?.amount ?? value)} added to your wallet`);
+                        setSheet(null);
+                        setTopupAmount('');
+                        load();
+                    } catch (err) {
+                        toast.error(err.response?.data?.message || 'Payment received but could not be confirmed. It will be added shortly.');
+                    } finally {
+                        setPaying(false);
+                    }
+                },
+            });
+            rzp.on?.('payment.failed', (r) => {
+                toast.error(r?.error?.description || 'Payment failed. Please try again.');
+                setPaying(false);
+            });
+            rzp.open();
+        } catch (error) {
+            toast.error(error.response?.data?.message || error.message || 'Could not start payment');
+            setPaying(false);
+        }
+    };
+
     if (!wallet) return <Loading label="Loading wallet…" />;
 
     const recent = wallet.recentTransactions || [];
@@ -149,13 +203,22 @@ const WalletPage = () => {
                                 <p className="text-[30px] font-bold leading-none tracking-tight">{money(balance)}</p>
                             </div>
                         </div>
-                        <button
-                            type="button"
-                            onClick={() => setSheet('withdraw')}
-                            className="mt-4 w-full rounded-xl bg-white py-2.5 text-[15px] font-semibold text-[#6A2A8C] active:scale-[0.98]"
-                        >
-                            Withdraw
-                        </button>
+                        <div className="mt-4 grid grid-cols-2 gap-2.5">
+                            <button
+                                type="button"
+                                onClick={() => setSheet('topup')}
+                                className="flex items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[15px] font-semibold text-[#6A2A8C] active:scale-[0.98]"
+                            >
+                                <Plus size={17} strokeWidth={2.5} /> Add Money
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setSheet('withdraw')}
+                                className="rounded-xl bg-white/15 py-2.5 text-[15px] font-semibold text-white ring-1 ring-white/30 active:scale-[0.98]"
+                            >
+                                Withdraw
+                            </button>
+                        </div>
                         {wallet.pendingWithdrawals > 0 && (
                             <p className="mt-3 text-[13px] text-white/75">{money(wallet.pendingWithdrawals)} withdrawal in process</p>
                         )}
@@ -178,7 +241,7 @@ const WalletPage = () => {
                             {recent.length > 0 && <button type="button" onClick={openHistory} className="text-[14px] font-semibold text-[#6A2A8C]">View all</button>}
                         </div>
                         {recent.length === 0 ? (
-                            <EmptyState icon={ReceiptText} title="No transactions yet" subtitle="Refunds and rewards added to your wallet will show here." />
+                            <EmptyState icon={ReceiptText} title="No transactions yet" subtitle="Money you add, refunds and rewards will show here." />
                         ) : (
                             <Card className="divide-y divide-[#F3ECF7] px-4">
                                 {recent.slice(0, 5).map((t) => <TxnRow key={t._id} txn={t} />)}
@@ -187,6 +250,44 @@ const WalletPage = () => {
                     </div>
                 </div>
             </Screen>
+
+            {/* Add money */}
+            <Sheet
+                open={sheet === 'topup'}
+                onClose={() => !paying && setSheet(null)}
+                icon={Plus}
+                title="Add Money"
+                subtitle={`Current balance ${money(balance)}`}
+                footer={<PrimaryButton loading={paying} onClick={handleTopup} disabled={!topupAmount}>{topupAmount ? `Add ${money(topupAmount)}` : 'Enter amount'}</PrimaryButton>}
+            >
+                <div className="space-y-5">
+                    <div className="rounded-3xl bg-[#F6F2F9] px-4 pb-4 pt-5 text-center">
+                        <p className="text-[13.5px] font-semibold text-[#8A7B97]">Enter amount</p>
+                        <div className="mt-1 flex items-center justify-center gap-1">
+                            <span className="text-[32px] font-bold text-[#A79BB2]">₹</span>
+                            <input
+                                type="number"
+                                inputMode="numeric"
+                                value={topupAmount}
+                                onChange={(e) => setTopupAmount(e.target.value.replace(/\D/g, '').slice(0, 5))}
+                                placeholder="0"
+                                aria-label="Amount to add"
+                                style={{ width: `${Math.max(String(topupAmount || '0').length, 1) + 1}ch` }}
+                                className="min-w-[2ch] max-w-[9ch] bg-transparent text-center text-[38px] font-bold text-[#1E1529] outline-none placeholder:text-[#CFC4D8] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                            />
+                        </div>
+                        <div className="mt-3 flex flex-wrap justify-center gap-2">
+                            {TOPUP_CHIPS.map((v) => (
+                                <button key={v} type="button" onClick={() => setTopupAmount(String(v))} className={`rounded-full px-3 py-1.5 text-[13.5px] font-semibold ${Number(topupAmount) === v ? 'bg-[#6A2A8C] text-white' : 'bg-white text-[#4B3A57] ring-1 ring-[#E6DAEE]'}`}>+{money(v)}</button>
+                            ))}
+                        </div>
+                        <p className="mt-2.5 text-[12.5px] text-[#A79BB2]">Min {money(TOPUP_MIN)} · Max {money(TOPUP_MAX)}</p>
+                    </div>
+                    <p className="flex items-center justify-center gap-1.5 text-center text-[12.5px] text-gray-500">
+                        <ShieldCheck size={15} className="text-emerald-600" /> Secure payment via UPI, cards or net banking
+                    </p>
+                </div>
+            </Sheet>
 
             {/* Withdraw */}
             <Sheet

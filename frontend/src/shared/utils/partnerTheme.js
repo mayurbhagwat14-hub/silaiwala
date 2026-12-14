@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import '../styles/partnerDark.css';
 
 /**
- * Light / dark / system theme for the partner apps ("delivery", "executive").
+ * Light / dark / system theme for the partner apps ("delivery", "executive") and the
+ * customer app ("customer", applied with the "customer-dark" class).
  * The choice is saved per app on the device; dark is applied with the "partner-dark"
  * class on <html> (so sheets rendered in portals are themed too) and only
  * while a partner layout is mounted.
@@ -46,8 +47,8 @@ export const usePartnerTheme = (app) => {
     return theme;
 };
 
-/** Call in the partner layout: applies dark mode while mounted, removes it on leave */
-export const useApplyPartnerTheme = (app) => {
+/** Call in the app's layout: applies dark mode while mounted, removes it on leave */
+export const useApplyPartnerTheme = (app, darkClass = 'partner-dark') => {
     const theme = usePartnerTheme(app);
     const [systemDark, setSystemDark] = useState(systemPrefersDark);
 
@@ -62,14 +63,14 @@ export const useApplyPartnerTheme = (app) => {
     const dark = theme === 'dark' || (theme === 'system' && systemDark);
     useEffect(() => {
         const root = document.documentElement;
-        root.classList.toggle('partner-dark', dark);
+        root.classList.toggle(darkClass, dark);
         const meta = document.querySelector('meta[name="theme-color"]');
         const prevColor = meta?.getAttribute('content');
         if (meta && dark) meta.setAttribute('content', '#121016');
         return () => {
-            root.classList.remove('partner-dark');
+            root.classList.remove(darkClass);
             if (meta && prevColor) meta.setAttribute('content', prevColor);
         };
-    }, [dark]);
+    }, [dark, darkClass]);
     return dark;
 };

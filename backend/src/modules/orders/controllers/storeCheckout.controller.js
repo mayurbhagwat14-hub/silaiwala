@@ -8,6 +8,7 @@ const razorpay = require("../../../config/razorpay.js");
 const { PUBLIC_PRODUCT_FILTER } = require("../../../utils/catalogVisibility.js");
 const { checkStock, cleanVariantValue } = require("../../../utils/readymadeStock.js");
 const { invokeController } = require("../../../utils/invokeController.js");
+const { WalletShortError, walletShareFor, getWalletBalance, debitWalletForOrder } = require("../../../utils/orderWallet.js");
 
 /**
  * Store (ready-made) checkout.
@@ -118,7 +119,18 @@ exports.createGroupRazorpayOrder = async (req, res, next) => {
   const orders = await groupOrdersForPayment(checkoutGroup, req.user.id);
   if (!orders.length) return next(new ErrorResponse("Nothing left to pay in this checkout", 400));
 
-  const amount = groupTotal(orders);
+  const total = groupTotal(orders);
+  let amount = total;
+
+  // Wallet: covers everything (→ pay-group-with-wallet) or part (→ Razorpay for the rest)
+  let walletPart = 0;
+  if (req.body.useWallet) {
+    walletPart = Math.min(await getWalletBalance(req.user.id), total);
+    if (walletPart > 0 && walletPart >= total) {
+      return res.status(200).json({ success: true, data: { walletCovers: true, walletAmount: walletPart } });
+    }
+    amount = total - walletPart;
+  }
   try {
     const razorpayOrder = await razorpay.orders.create({
       amount: amount * 100,
@@ -126,7 +138,19 @@ exports.createGroupRazorpayOrder = async (req, res, next) => {
       receipt: `receipt_${crypto.randomBytes(5).toString("hex")}`,
       notes: { checkoutGroup: String(checkoutGroup), paymentType: "full", orderIds: orders.map((o) => o.orderId).join(",").slice(0, 250) },
     });
-    return res.status(200).json({ success: true, data: { ...razorpayOrder, key: process.env.RAZORPAY_KEY_ID } });
+    // Spread the wallet part over the group's orders (cleared on orders it doesn't reach)
+    let left = walletPart;
+    for (const o of orders) {
+      const share = Math.min(left, Math.round(Number(o.totalAmount) || 0));
+      left -= share;
+      await Order.updateOne(
+        { _id: o._id },
+        share > 0
+          ? { $set: { walletShare: { razorpayOrderId: razorpayOrder.id, paymentType: "full", amount: share } } }
+          : { $unset: { walletShare: 1 } }
+      );
+    }
+    return res.status(200).json({ success: true, data: { ...razorpayOrder, key: process.env.RAZORPAY_KEY_ID, walletAmount: walletPart } });
   } catch (error) {
     console.error("Razorpay group order error:", error);
     return res.status(500).json({ success: false, message: "Razorpay error", error: error.message || error.description });
@@ -141,7 +165,8 @@ exports.createGroupRazorpayOrder = async (req, res, next) => {
 exports.applyGroupPayment = async ({ checkoutGroup, customerId, razorpay_order_id, razorpay_payment_id, paidRupees, applyVerifiedPayment, afterPaymentCommitted }) => {
   const pending = await groupOrdersForPayment(checkoutGroup, customerId);
   const due = groupTotal(pending);
-  if (pending.length && paidRupees != null && paidRupees + 1 < due) {
+  const walletTotal = pending.reduce((sum, o) => sum + walletShareFor(o, razorpay_order_id, "full"), 0);
+  if (pending.length && paidRupees != null && paidRupees + walletTotal + 1 < due) {
     throw new ErrorResponse(`Paid amount ₹${paidRupees} is less than the amount due ₹${due}`, 400);
   }
 
@@ -151,6 +176,10 @@ exports.applyGroupPayment = async ({ checkoutGroup, customerId, razorpay_order_i
     session.startTransaction();
     const fresh = await groupOrdersForPayment(checkoutGroup, customerId, session);
     for (const order of fresh) {
+      const share = walletShareFor(order, razorpay_order_id, "full");
+      if (share > 0) {
+        await debitWalletForOrder(order, { amount: share, paymentType: "full", paymentRef: `WALLET-${razorpay_payment_id}-${order._id}`, session });
+      }
       await applyVerifiedPayment(order, { paymentType: "full", razorpay_payment_id, razorpay_order_id, session });
       applied.push(order);
     }
@@ -165,6 +194,36 @@ exports.applyGroupPayment = async ({ checkoutGroup, customerId, razorpay_order_i
   for (const order of applied) await afterPaymentCommitted(order, "full");
   const all = await Order.find({ checkoutGroup: String(checkoutGroup), customer: customerId }).lean();
   return { applied, all };
+};
+
+/**
+ * Pay every unpaid order of a checkout group from the wallet (wallet covers the whole group).
+ * Called from order.controller (which owns applyVerifiedPayment / afterPaymentCommitted).
+ */
+exports.payGroupWithWallet = async ({ checkoutGroup, customerId, applyVerifiedPayment, afterPaymentCommitted }) => {
+  const session = await mongoose.startSession();
+  const applied = [];
+  try {
+    session.startTransaction();
+    const fresh = await groupOrdersForPayment(checkoutGroup, customerId, session);
+    if (!fresh.length) throw new ErrorResponse("Nothing left to pay in this checkout", 400);
+    for (const order of fresh) {
+      const ref = `WALLET-${order._id}-full`;
+      await debitWalletForOrder(order, { amount: Math.round(Number(order.totalAmount) || 0), paymentType: "full", paymentRef: ref, session });
+      order.$locals.paidByWallet = true;
+      await applyVerifiedPayment(order, { paymentType: "full", razorpay_payment_id: ref, razorpay_order_id: null, session });
+      applied.push(order);
+    }
+    await session.commitTransaction();
+  } catch (err) {
+    if (session.inTransaction()) await session.abortTransaction();
+    if (err instanceof WalletShortError) throw new ErrorResponse("Insufficient wallet balance", 400);
+    throw err;
+  } finally {
+    session.endSession();
+  }
+  for (const order of applied) await afterPaymentCommitted(order, "full");
+  return Order.find({ checkoutGroup: String(checkoutGroup), customer: customerId }).lean();
 };
 
 /**

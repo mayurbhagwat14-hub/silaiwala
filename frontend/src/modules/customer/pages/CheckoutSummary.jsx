@@ -2,11 +2,13 @@ import React, { useEffect, useState, useRef } from 'react';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../utils/razorpay';
 import useOnlinePayment from '../../../shared/hooks/useOnlinePayment';
 import { ArrowLeft, ArrowRight, Lock, ShieldCheck, MapPin, Package, Loader2, FileText, ShoppingBag, Truck, Calendar, Home, Headphones, Heart, ShoppingCart, ChevronRight, ChevronUp, Gift } from 'lucide-react';
-import BrandLogo from '../../../components/Common/BrandLogo';
 import OrderFlowStepper from '../components/OrderFlowStepper';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import api from '../../../utils/api';
+import useWalletBalance from '../hooks/useWalletBalance';
+import WalletPayToggle from '../components/WalletPayToggle';
+import { walletSplit } from '../utils/walletSplit';
 import useCheckoutStore from '../../../store/checkoutStore';
 import useAddressStore from '../../../store/userStore';
 import useCartStore from '../../../store/cartStore';
@@ -314,8 +316,13 @@ const CheckoutSummary = () => {
     const { advanceAmount } = splitAdvanceRemaining(finalTotal, effectiveAdvancePct);
 
     const onlinePayment = useOnlinePayment();
+    // Wallet can pay store / alteration orders at checkout (stitching orders use it when paying the advance)
+    const walletEligible = requireFullPayment && !bulkOrderId && finalTotal > 0;
+    const { balance: walletBalance } = useWalletBalance(walletEligible);
+    const [useWallet, setUseWallet] = useState(true);
+    const walletPay = walletSplit(walletBalance, finalTotal, walletEligible && useWallet);
     // store / alteration orders and bulk deposits are paid at checkout; stitching orders pay after the tailor accepts
-    const paymentBlocked = !onlinePayment && finalTotal > 0 && (requireFullPayment || !!bulkOrderId);
+    const paymentBlocked = !onlinePayment && finalTotal > 0 && (requireFullPayment || !!bulkOrderId) && !walletPay.coversAll;
 
     const handlePayment = async () => {
         if (!selectedAddress) {
@@ -489,11 +496,34 @@ const CheckoutSummary = () => {
                     setLoadingText('Connecting to Secure Payment...');
                     // Amount is computed by the server from the created order (never from client math)
                     // A store checkout may be several orders (one per shop) paid together via checkoutGroup
+                    const withWallet = walletPay.fromWallet > 0;
                     const rzpOrderRes = await api.post('/orders/razorpay/create', checkoutGroup
-                        ? { checkoutGroup, paymentType: 'full' }
-                        : { amount: finalTotal, orderObjectId: targetOrderId, paymentType: 'full' });
+                        ? { checkoutGroup, paymentType: 'full', useWallet: withWallet }
+                        : { amount: finalTotal, orderObjectId: targetOrderId, paymentType: 'full', useWallet: withWallet });
                     if (!rzpOrderRes.data.success) throw new Error('Razorpay order creation failed');
                     const rzpOrder = rzpOrderRes.data.data;
+
+                    // Wallet covers the whole order → pay from wallet, no Razorpay
+                    if (rzpOrder?.walletCovers) {
+                        setLoadingText('Paying from wallet...');
+                        const payRes = checkoutGroup
+                            ? await api.post('/orders/pay-group-with-wallet', { checkoutGroup })
+                            : await api.post(`/orders/${targetOrderId}/pay-with-wallet`, { paymentType: 'full' });
+                        if (payRes.data.success) {
+                            if (isServiceCheckout) clearCheckout();
+                            else {
+                                clearCart();
+                                clearAppliedCoupon();
+                            }
+                            navigate('/user/checkout/success', {
+                                replace: true,
+                                state: { orderId: targetOrderId, orderNumber: targetOrderNum, isFullyPaid: true, isNewOrder: true }
+                            });
+                        }
+                        setIsProcessing(false);
+                        setLoadingText('Initializing...');
+                        return;
+                    }
 
                     const options = {
                         key: resolveRazorpayKey(rzpOrder),
@@ -526,7 +556,7 @@ const CheckoutSummary = () => {
                                 }
                             } catch (err) {
                                 console.error('Verification failed:', err);
-                                alert('Payment verification failed. Please contact support.');
+                                alert(err.response?.data?.message || 'Payment verification failed. Please contact support.');
                             } finally {
                                 setIsProcessing(false);
                                 setLoadingText('Initializing...');
@@ -665,7 +695,7 @@ const CheckoutSummary = () => {
     }
 
     return (
-        <div className="min-h-screen bg-white pb-36 font-sans text-gray-900">
+        <div className="min-h-screen overflow-x-clip bg-white pb-52 font-sans text-gray-900">
             {/* Full Screen Processing Loader */}
             {isProcessing && (
                 <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-md z-[1000] flex flex-col items-center justify-center text-white">
@@ -675,41 +705,36 @@ const CheckoutSummary = () => {
                 </div>
             )}
             {/* 1. Header */}
-            <div className="relative overflow-hidden rounded-b-[28px] bg-gradient-to-b from-white via-[#FBF7FD] to-[#F1E4F7] px-4 pb-5 pt-[max(14px,env(safe-area-inset-top))] text-[#1A1523] shadow-[0_12px_28px_-22px_rgba(90,26,120,0.55)] ring-1 ring-[#EFE8F4]">
-                <span className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#E9D5F3]/40" />
-                <span className="pointer-events-none absolute -left-10 bottom-0 h-24 w-24 rounded-full bg-[#E9D5F3]/30" />
-                <div className="relative mx-auto max-w-xl">
-                    <div className="flex items-center justify-between">
-                        <button onClick={() => safeBack(navigate, '/user/checkout/address')} aria-label="Back" className="-ml-1.5 flex h-10 w-10 items-center justify-center rounded-full text-[#1A1523] hover:bg-[#F6EEFA] cursor-pointer">
-                            <ArrowLeft size={24} />
-                        </button>
-                        <BrandLogo />
-                        <div className="flex items-center gap-1">
-                            <button onClick={() => navigate('/user/wishlist')} aria-label="Wishlist" className="flex h-10 w-10 items-center justify-center rounded-full text-[#6A2385] hover:bg-[#F6EEFA] cursor-pointer">
-                                <Heart size={22} />
-                            </button>
-                            <button onClick={() => navigate('/user/cart')} aria-label="Cart" className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#6A2385] hover:bg-[#F6EEFA] cursor-pointer">
-                                <ShoppingCart size={22} />
-                                {cartItems.length > 0 && (
-                                    <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E64980] px-1 text-[11px] font-bold text-white">
-                                        {cartItems.length}
-                                    </span>
-                                )}
-                            </button>
-                        </div>
+            <div className="sticky top-0 z-40 border-b border-[#F1EAF6] bg-white/95 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur">
+                <div className="mx-auto flex max-w-xl items-center gap-2">
+                    <button onClick={() => safeBack(navigate, '/user/checkout/address')} aria-label="Back" className="-ml-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#1A1523] hover:bg-[#F6EEFA] cursor-pointer">
+                        <ArrowLeft size={22} />
+                    </button>
+                    <div className="min-w-0 flex-1">
+                        <h1 className="truncate text-[18px] font-extrabold leading-tight tracking-tight text-[#1A1523]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Review &amp; Place Order</h1>
+                        <p className="truncate text-[12.5px] text-gray-500">
+                            {isServiceCheckout && currentCheckoutItems.length > 1
+                                ? `${currentCheckoutItems.length} outfits · one tailor · one delivery`
+                                : isServiceCheckout ? 'Check details and confirm your stitching order' : 'Check your details and confirm your order'}
+                        </p>
                     </div>
-                    <h1 className="mt-3 text-center text-[22px] font-extrabold leading-tight tracking-tight text-[#1A1523]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Review &amp; Place Order</h1>
-                    <p className="mt-1 text-center text-[13.5px] leading-snug text-gray-500">
-                        {isServiceCheckout && currentCheckoutItems.length > 1
-                            ? `${currentCheckoutItems.length} outfits · one tailor · one delivery`
-                            : isServiceCheckout ? 'Check your details, price and confirm your stitching order' : 'Check your details and confirm your order'}
-                    </p>
+                    <button onClick={() => navigate('/user/wishlist')} aria-label="Wishlist" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#6A2385] hover:bg-[#F6EEFA] cursor-pointer">
+                        <Heart size={21} />
+                    </button>
+                    <button onClick={() => navigate('/user/cart')} aria-label="Cart" className="relative -mr-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#6A2385] hover:bg-[#F6EEFA] cursor-pointer">
+                        <ShoppingCart size={21} />
+                        {cartItems.length > 0 && (
+                            <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E64980] px-1 text-[11px] font-bold text-white">
+                                {cartItems.length}
+                            </span>
+                        )}
+                    </button>
                 </div>
             </div>
 
-            <div className="relative mx-auto mt-4 max-w-xl space-y-3.5 px-4 pb-4 animate-in fade-in duration-500">
+            <div className="relative mx-auto mt-3 max-w-xl space-y-3.5 px-4 pb-4 animate-in fade-in duration-500">
 
-                {isServiceCheckout && !bulkOrderId ? <OrderFlowStepper current={3} /> : <div className="h-6" />}
+                {isServiceCheckout && !bulkOrderId && <OrderFlowStepper current={3} />}
 
                 {isCalculatingDistance && (
                     <div className="bg-white ring-1 ring-[#EFE8F4] p-4 rounded-[22px] flex items-center gap-3 text-[#6A2385] animate-pulse">
@@ -938,6 +963,11 @@ const CheckoutSummary = () => {
 
             {/* Sticky Bottom Bar */}
             <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-[24px] bg-white/95 px-4 pt-3.5 shadow-[0_-12px_36px_-12px_rgba(42,15,56,0.22)] backdrop-blur-2xl" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+                {walletEligible && walletBalance > 0 && (
+                    <div className="mx-auto mb-3 max-w-xl">
+                        <WalletPayToggle balance={walletBalance} due={finalTotal} checked={useWallet} onChange={setUseWallet} />
+                    </div>
+                )}
                 <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
                     <div className="min-w-0 text-left">
                         <p className="text-[12.5px] font-semibold text-gray-500">Total Payable</p>

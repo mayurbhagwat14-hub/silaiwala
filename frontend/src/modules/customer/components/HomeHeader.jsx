@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Bell, X, MapPin, ChevronDown, SlidersHorizontal, User } from 'lucide-react';
+import { Bell, MapPin, ChevronDown, SlidersHorizontal, User } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import LocationModal from './LocationModal';
 import useLocationStore from '../../../store/locationStore';
 import useAuthStore from '../../../store/authStore';
@@ -28,8 +27,7 @@ const splitLocation = (address) => {
  */
 const HomeHeader = () => {
     const navigate = useNavigate();
-    const [showNotifications, setShowNotifications] = useState(false);
-    const { notifications = [], unreadCount, markAsRead, markAllRead } = useNotifications();
+    const { unreadCount } = useNotifications();
     const [showLocationModal, setShowLocationModal] = useState(false);
     const { address: location } = useLocationStore();
     const user = useAuthStore((st) => st.user);
@@ -45,14 +43,11 @@ const HomeHeader = () => {
     };
 
     useEffect(() => {
-        document.body.style.overflow = showNotifications || showLocationModal || showFilters ? 'hidden' : 'unset';
+        document.body.style.overflow = showLocationModal || showFilters ? 'hidden' : 'unset';
         return () => { document.body.style.overflow = 'unset'; };
-    }, [showNotifications, showLocationModal, showFilters]);
+    }, [showLocationModal, showFilters]);
 
-    const openNotifications = () => {
-        setShowNotifications(true);
-        if (unreadCount > 0 && markAllRead) markAllRead();
-    };
+    const openNotifications = () => navigate('/user/inbox');
 
     return (
         <>
@@ -125,55 +120,6 @@ const HomeHeader = () => {
                 </div>
             </div>
 
-            {/* Notifications */}
-            <AnimatePresence>
-                {showNotifications && (
-                    <>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setShowNotifications(false)}
-                            className="fixed inset-0 z-[110] bg-black/20 backdrop-blur-sm"
-                        />
-                        <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            className="fixed left-4 right-4 top-20 z-[120] mx-auto max-w-sm overflow-hidden rounded-3xl bg-white p-5 shadow-2xl"
-                        >
-                            <div className="mb-4 flex items-center justify-between">
-                                <h3 className="text-lg font-bold text-gray-900">Notifications</h3>
-                                <button onClick={() => setShowNotifications(false)} className="rounded-full bg-gray-50 p-1.5 text-gray-400" aria-label="Close">
-                                    <X size={16} />
-                                </button>
-                            </div>
-                            <div className="max-h-72 space-y-3 overflow-y-auto">
-                                {(notifications || []).length > 0 ? (notifications || []).map((n) => (
-                                    <div
-                                        key={n._id}
-                                        onClick={() => markAsRead(n._id)}
-                                        className={`cursor-pointer rounded-2xl border p-3 transition-all ${!n.isRead ? 'border-purple-100 bg-purple-50/50' : 'border-gray-100 bg-white'}`}
-                                    >
-                                        <div className="mb-1 flex items-start justify-between">
-                                            <span className="text-xs font-bold leading-tight text-gray-900">{n.title}</span>
-                                            <span className="text-[10.5px] font-bold text-gray-400">
-                                                {new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                            </span>
-                                        </div>
-                                        <p className="text-[12.5px] font-medium leading-snug text-gray-500">{n.message}</p>
-                                    </div>
-                                )) : (
-                                    <div className="py-8 text-center">
-                                        <Bell size={32} className="mx-auto mb-2 text-gray-200" />
-                                        <p className="text-xs font-bold text-gray-400">No new notifications</p>
-                                    </div>
-                                )}
-                            </div>
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
             <LocationModal isOpen={showLocationModal} onClose={() => setShowLocationModal(false)} />
             <TailorFilterDrawer
                 isOpen={showFilters}

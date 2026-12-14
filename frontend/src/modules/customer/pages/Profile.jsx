@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
     ShoppingBag, MapPin, Ruler, LogOut, Wallet, Star,
-    Settings, ChevronRight, Share2, MessageSquare, FileText, Shield, Ticket, Bell, Globe, Package, Trash2, AlertTriangle, Crown, Map
+    Settings, ChevronRight, Share2, MessageSquare, FileText, Shield, Ticket, Bell, Globe, Package, Trash2, AlertTriangle, Crown, Map, Moon
 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Sheet } from '../../../shared/components/PartnerUI';
@@ -15,6 +15,8 @@ import api from '../../../utils/api';
 import useBrandingStore from '../../../store/brandingStore';
 import { formatOrderItemsTitle, getItemImage } from '../../../utils/orderItems';
 import { getImageUrl } from '../../../utils/imageUrl';
+import PartnerThemePicker from '../../../shared/components/PartnerThemePicker';
+import { THEME_OPTIONS, usePartnerTheme } from '../../../shared/utils/partnerTheme';
 
 const LegalLinks = () => {
     const [docs, setDocs] = useState([]);
@@ -61,6 +63,9 @@ const ProfilePage = () => {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [deleteConfirmText, setDeleteConfirmText] = useState('');
     const [isDeleting, setIsDeleting] = useState(false);
+    const [showTheme, setShowTheme] = useState(false);
+    const theme = usePartnerTheme('customer');
+    const themeLabel = THEME_OPTIONS.find((o) => o.value === theme)?.label || 'Light';
     const appName = useBrandingStore(state => state.appName);
     
     const [activeOrder, setActiveOrder] = useState(null);
@@ -358,6 +363,12 @@ const ProfilePage = () => {
                             to="/user/language"
                         />
                         <MenuOption
+                            icon={Moon}
+                            label="Appearance"
+                            subLabel={`${themeLabel} mode`.replace('System default mode', 'System default')}
+                            onClick={() => setShowTheme(true)}
+                        />
+                        <MenuOption
                             icon={Bell}
                             label="Notifications"
                             subLabel="Manage preferences"
@@ -440,6 +451,11 @@ const ProfilePage = () => {
                 <p className="text-center text-[10.5px] font-bold text-gray-400 pb-6 uppercase tracking-widest opacity-60">
                     {appName} • Version 1.0.0
                 </p>
+
+            {/* Appearance */}
+            <Sheet open={showTheme} onClose={() => setShowTheme(false)} icon={Moon} title="Appearance" subtitle="Choose how the app looks">
+                <PartnerThemePicker app="customer" />
+            </Sheet>
 
             {/* Delete Account */}
             <Sheet
