@@ -434,6 +434,10 @@ const OrderTracking = () => {
         if (isBulk && order.expectedDeliveryDate) {
             return new Date(order.expectedDeliveryDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         }
+        // Alteration / custom design orders: date fixed from the tailor's quote (same date the tailor sees)
+        if (order.expectedDeliveryDate) {
+            return new Date(order.expectedDeliveryDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
         const baseDate = order.acceptedAt ? new Date(order.acceptedAt) : new Date(order.createdAt);
         const firstItem = orderItems[0];
         const deliveryType = firstItem?.deliveryType || 'standard';

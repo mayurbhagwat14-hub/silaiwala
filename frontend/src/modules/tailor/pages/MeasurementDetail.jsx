@@ -3,6 +3,7 @@ import { ArrowLeft, Search, Edit3, Ruler, Plus, Info, Check } from 'lucide-react
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../services/api';
 import { useTailorAuth } from '../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const MeasurementDetail = ({ orderId, inline = false }) => {
     const navigate = useNavigate();
@@ -116,11 +117,11 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
             if (res.data.success) {
                 setProfile(res.data.data);
                 setIsEditing(false);
-                alert('Measurements updated successfully');
+                toast.success('Measurements updated successfully');
             }
         } catch (e) {
             console.error(e);
-            alert('Failed to update measurements');
+            toast.error(e.response?.data?.message || 'Failed to update measurements');
         } finally {
             setIsSaving(false);
         }
@@ -285,14 +286,14 @@ const MeasurementDetail = ({ orderId, inline = false }) => {
                                 const res = await api.post(`/tailors/orders/${id}/send-measurement-confirmation`);
                                 if (res.data.success) {
                                     setOrder(res.data.data);
-                                    alert('Sent for confirmation successfully');
+                                    toast.success('Sent to the customer for confirmation');
                                     if (window.location.pathname.includes('/orders')) {
                                         window.location.reload();
                                     }
                                 }
                             } catch (e) {
                                 console.error(e);
-                                alert('Failed to send confirmation');
+                                toast.error(e.response?.data?.message || 'Failed to send confirmation');
                             }
                         }}
                         className="w-full py-3 bg-[#843D9B] rounded-xl text-sm font-semibold text-white shadow-md shadow-[#843D9B]/20 hover:bg-[#6B2F7E] active:scale-[0.98] transition-all flex items-center justify-center gap-2"

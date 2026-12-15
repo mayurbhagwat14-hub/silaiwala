@@ -29,6 +29,9 @@ function toTitleCase(str) {
 
 export function getItemLabel(item) {
   if (!item) return 'Custom Tailoring';
+  // Orders created from an alteration / custom design quote carry no service or product
+  if (item.isAlteration) return 'Alteration';
+  if (item.isCustomDesign) return 'Custom Design';
   
   const explicit = (
     item.service?.title ||
@@ -75,6 +78,8 @@ export function getItemImage(item) {
 
   // 1. Direct image properties
   const direct = (
+    item.alterationRef?.images?.[0] ||
+    item.customDesignRef?.images?.[0] ||
     item.service?.image ||
     item.product?.images?.[0] ||
     item.product?.image ||

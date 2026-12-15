@@ -1,15 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Edit2, History, Bell, MapPin, Shield, LogOut, ChevronRight, FileText, Save, X, Phone, Mail, Wallet, Star, Ticket, Navigation, Trash2, AlertTriangle } from 'lucide-react';
-import { Input, Button } from '../components/UIElements';
+import { ArrowLeft, Edit2, Bell, MapPin, Shield, LogOut, ChevronRight, Phone, Mail, Wallet, Star, Ticket, Navigation, Trash2, AlertTriangle } from 'lucide-react';
 import { useTailorAuth } from '../context/AuthContext';
+import PartnerPrivacySecurity from '../../../shared/components/PartnerPrivacySecurity';
 import api from '../services/api';
 import toast from 'react-hot-toast';
 import ImageUploader from '../../../components/Common/ImageUploader';
 import useUnifiedLocation from '../../../shared/hooks/useUnifiedLocation';
 import PlacesAutocompleteField from '../../../shared/components/PlacesAutocompleteField';
 import { useJsApiLoader, GoogleMap, Marker } from '@react-google-maps/api';
-import useBrandingStore from '../../../store/brandingStore';
 import { getPageCache, setPageCache } from '../utils/pageCache';
 import { Sheet } from '../../../shared/components/PartnerUI';
 import { safeBack } from '../../../utils/navigation';
@@ -57,17 +56,15 @@ const ProfileSettings = ({ page = null }) => {
     const { logout, user } = useTailorAuth();
     const userId = user?._id || user?.id;
     const cached = getPageCache(userId, 'profile');
-    const appName = useBrandingStore(state => state.appName);
-    const [isEditing, setIsEditing] = useState(false);
-    const closeEdit = () => (page === 'edit' ? navigate('/partner/settings') : setIsEditing(false));
+    // Leave the edit page once the profile is saved (or on Cancel)
+    const closeEdit = () => { if (page === 'edit') navigate('/partner/settings'); };
     const [isEditingPickup, setIsEditingPickup] = useState(false);
-    const [activeModal, setActiveModal] = useState(null); // 'pickup', 'terms', 'privacy'
     const [isSaving, setIsSaving] = useState(false);
     const [isLoading, setIsLoading] = useState(!cached);
     const [profile, setProfile] = useState(cached?.profile || null);
     const [isSubEnabled, setIsSubEnabled] = useState(cached?.isSubEnabled ?? true);
     const isEditingRef = useRef(false);
-    isEditingRef.current = isEditing;
+    isEditingRef.current = page === 'edit' || isEditingPickup;
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [showLogoutModal, setShowLogoutModal] = useState(false);
     const [deleteConfirmText, setDeleteConfirmText] = useState('');
@@ -101,17 +98,6 @@ const ProfileSettings = ({ page = null }) => {
         googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
         libraries: GOOGLE_MAPS_LIBRARIES,
     });
-
-    useEffect(() => {
-        if (showDeleteModal || showLogoutModal || activeModal) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'auto';
-        }
-        return () => {
-            document.body.style.overflow = 'auto';
-        };
-    }, [showDeleteModal, showLogoutModal, activeModal]);
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -183,25 +169,26 @@ const ProfileSettings = ({ page = null }) => {
         });
     };
 
+    // Resolves true once saved, false on a validation / network error
     const handleSave = async (e) => {
-        e.preventDefault();
+        e?.preventDefault();
         
         // Strict Owner Name validation (Letters and spaces only, no numbers or special chars)
         const cleanName = (formData.name || '').replace(/[^a-zA-Z\s]/g, '').trim();
         if (!cleanName) {
             toast.error('Owner name should contain only letters and spaces');
-            return;
+            return false;
         }
 
         // Strict 10-digit Contact Number validation
         const cleanPhone = (formData.phoneNumber || '').replace(/\D/g, '');
         if (!cleanPhone) {
             toast.error('Contact number is required');
-            return;
+            return false;
         }
         if (cleanPhone.length !== 10) {
             toast.error('Contact number must be exactly 10 digits');
-            return;
+            return false;
         }
 
         setIsSaving(true);
@@ -220,7 +207,7 @@ const ProfileSettings = ({ page = null }) => {
                 } catch (err) {
                     toast.error('Failed to upload image');
                     setIsSaving(false);
-                    return;
+                    return false;
                 }
             }
 
@@ -236,12 +223,15 @@ const ProfileSettings = ({ page = null }) => {
                 setFormData({ ...formData, phoneNumber: cleanPhone, profileImage: uploadedImageUrl });
                 closeEdit();
                 toast.success("Profile details saved successfully!");
+                return true;
             }
         } catch (error) {
             toast.error(error.response?.data?.message || 'Update failed');
+            return false;
         } finally {
             setIsSaving(false);
         }
+        return false;
     };
 
     const handleLogout = async () => {
@@ -265,15 +255,6 @@ const ProfileSettings = ({ page = null }) => {
         }
     };
 
-    const menuOptions = [
-        { icon: <Edit2 size={20} />, label: 'Edit Profile', action: () => setIsEditing(true) },
-        ...(isSubEnabled ? [{ icon: <Ticket size={20} />, label: 'Subscription Plan', path: '/partner/subscription' }] : []),
-        { icon: <History size={20} />, label: 'Order History', path: '/partner/orders' },
-        { icon: <Bell size={20} />, label: 'Notifications', path: '/partner/notifications' },
-        { icon: <MapPin size={20} />, label: 'Pick Up Information', action: () => setActiveModal('pickup') },
-        { icon: <FileText size={20} />, label: 'Terms & Conditions', action: () => setActiveModal('terms') },
-        { icon: <Shield size={20} />, label: 'Privacy & Security', action: () => setActiveModal('privacy') },
-    ];
 
     if (isLoading) {
         return <div className="min-h-screen flex items-center justify-center bg-white">
@@ -281,7 +262,8 @@ const ProfileSettings = ({ page = null }) => {
         </div>;
     }
 
-    const renderModalContent = (which = activeModal) => {
+    // Body of the /partner/reviews, /partner/pickup-info and /partner/privacy pages
+    const renderSectionContent = (which) => {
         switch (which) {
             case 'reviews': {
                 if (isLoadingReviews) {
@@ -366,23 +348,24 @@ const ProfileSettings = ({ page = null }) => {
             case 'pickup':
                 return (
                     <div className="space-y-4">
-                        <div className="flex justify-between items-center">
-                            <h3 className="text-lg font-black text-gray-900">Pick Up Information</h3>
+                        <div className="flex justify-between items-start gap-3">
+                            <p className="text-sm text-gray-600">Default pickup location is your registered shop address. Delivery partners will arrive between 10 AM - 6 PM.</p>
                             {!isEditingPickup && (
-                                <button 
+                                <button
+                                    type="button"
                                     onClick={() => setIsEditingPickup(true)}
-                                    className="p-2 bg-indigo-50 text-primary rounded-xl hover:bg-indigo-100 transition-colors"
+                                    aria-label="Edit pickup address"
+                                    className="p-2 bg-[#F5EDFA] text-[#843D9B] rounded-xl hover:bg-[#EBDDF3] transition-colors shrink-0"
                                 >
                                     <Edit2 size={16} />
                                 </button>
                             )}
                         </div>
-                        <p className="text-sm text-gray-600">Default pickup location is your registered shop address. Delivery partners will arrive between 10 AM - 6 PM.</p>
-                        
+
                         {isEditingPickup ? (
-                            <form onSubmit={(e) => {
-                                handleSave(e);
-                                setIsEditingPickup(false);
+                            <form onSubmit={async (e) => {
+                                e.preventDefault();
+                                if (await handleSave(e)) setIsEditingPickup(false);
                             }} className="space-y-4 mt-4 animate-in fade-in zoom-in-95 duration-200">
                                 {isLoaded ? (
                                     <div className="space-y-3">
@@ -469,40 +452,16 @@ const ProfileSettings = ({ page = null }) => {
                         )}
                     </div>
                 );
-            case 'terms':
-                return (
-                    <div className="space-y-4">
-                        <h3 className="text-lg font-black text-gray-900">Terms & Conditions</h3>
-                        <div className="text-xs text-gray-600 space-y-2 h-48 overflow-y-auto custom-scrollbar pr-2 leading-relaxed">
-                            <p>1. By using {appName}, you agree to fulfill all accepted orders within the specified deadline.</p>
-                            <p>2. {formData.shopName} is responsible for the fabric quality if provided by the shop.</p>
-                            <p>3. Payments are processed every Friday for completed orders.</p>
-                            <p>4. Platform commission is fixed at 12% per transaction.</p>
-                        </div>
-                    </div>
-                );
             case 'privacy':
-                return (
-                    <div className="space-y-4">
-                        <h3 className="text-lg font-black text-gray-900">Privacy & Security</h3>
-                        <div className="space-y-3">
-                            <Button onClick={() => alert("Change Password dialog opened")} variant="secondary" className="text-xs py-3 border-gray-200">Change Password</Button>
-                            <Button onClick={() => alert("Manage Devices dialog opened")} variant="secondary" className="text-xs py-3 border-gray-200">Manage Devices</Button>
-                            <div className="p-3 bg-red-50 rounded-xl border border-red-100 flex items-start gap-2">
-                                <Shield size={16} className="text-red-500 shrink-0 mt-0.5" />
-                                <p className="text-[11.5px] text-red-700 leading-tight">Your data is fully encrypted. We never share your shop financials with third parties.</p>
-                            </div>
-                        </div>
-                    </div>
-                );
+                return <PartnerPrivacySecurity legalBase="/partner/legal" />;
             default:
                 return null;
         }
     };
 
-    // Profile edit form (shared by the inline card and /partner/edit-profile)
+    // Profile edit form (/partner/edit-profile)
     const renderEditForm = () => (
-                                <form onSubmit={handleSave} className={`${page === 'edit' ? '' : 'mt-6 md:mt-8'} space-y-4 animate-in fade-in duration-300`}>
+                                <form onSubmit={handleSave} className="space-y-4 animate-in fade-in duration-300">
                                     <div className="space-y-1 mb-6">
                                         <label className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest ml-2 block mb-2">Profile Image</label>
                                         <div className="w-fit">
@@ -641,31 +600,50 @@ const ProfileSettings = ({ page = null }) => {
                                 </form>
     );
 
-    // /partner/reviews, /partner/pickup-info, /partner/privacy and /partner/edit-profile open as sheets above the profile
+    // /partner/reviews, /partner/pickup-info, /partner/privacy and /partner/edit-profile are
+    // their own pages: a back-arrow header at the top and the content right below it.
     const PAGE_META = {
-        reviews: { title: 'Your Reviews', subtitle: 'Rating & customer feedback', icon: Star },
-        pickup: { title: 'Pick Up Information', subtitle: 'Manage your pickup address', icon: MapPin },
-        privacy: { title: 'Privacy & Security', subtitle: 'Legal guidelines', icon: Shield },
-        edit: { title: 'Edit Profile', subtitle: 'Keep your shop details up to date', icon: Edit2 },
+        reviews: { title: 'Your Reviews', subtitle: 'Rating & customer feedback' },
+        pickup: { title: 'Pick Up Information', subtitle: 'Manage your pickup address' },
+        privacy: { title: 'Privacy & Security', subtitle: 'Password & legal policies' },
+        edit: { title: 'Edit Profile', subtitle: 'Keep your shop details up to date' },
     };
     const pageMeta = page ? PAGE_META[page] : null;
-    const MODAL_META = {
-        reviews: PAGE_META.reviews,
-        pickup: PAGE_META.pickup,
-        terms: { title: 'Terms & Conditions', subtitle: 'Platform terms for partners', icon: FileText },
-        privacy: PAGE_META.privacy,
-    };
+
+    if (pageMeta) {
+        return (
+            <div className="min-h-full bg-white flex flex-col font-sans pb-24">
+                <header className="sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-[#1E1529] backdrop-blur md:static md:border-0 md:bg-transparent md:px-8 md:pt-6">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/partner/settings')}
+                        aria-label="Back to profile"
+                        className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors"
+                    >
+                        <ArrowLeft size={21} />
+                    </button>
+                    <div className="min-w-0">
+                        <h1 className="truncate text-[18.5px] font-bold leading-tight tracking-tight">{pageMeta.title}</h1>
+                        <p className="truncate text-[13px] text-gray-500">{pageMeta.subtitle}</p>
+                    </div>
+                </header>
+                <div className="mx-auto w-full max-w-2xl flex-1 px-4 pt-4">
+                    {page === 'edit' ? renderEditForm() : renderSectionContent(page)}
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-20">
-            
+
             {/* ── MOBILE HEADER ── */}
             <div className="md:hidden sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-[#1E1529] backdrop-blur">
-                <button onClick={() => isEditing ? setIsEditing(false) : safeBack(navigate, '/partner')} aria-label={isEditing ? 'Close' : 'Go back'} className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors">
-                    {isEditing ? <X size={20} /> : <ArrowLeft size={21} />}
+                <button onClick={() => safeBack(navigate, '/partner')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors">
+                    <ArrowLeft size={21} />
                 </button>
                 <h1 className="text-[18.5px] font-bold tracking-tight">
-                    {isEditing ? 'Edit Profile' : 'Profile Settings'}
+                    Profile Settings
                 </h1>
             </div>
 
@@ -713,7 +691,7 @@ const ProfileSettings = ({ page = null }) => {
                                 </div>
                             </div>
 
-                            {isEditing ? renderEditForm() : (
+                            {(
                                 <div className="mt-4 md:mt-8 bg-white md:bg-gray-50 rounded-xl border border-gray-100 divide-y divide-gray-100 md:grid md:grid-cols-2 md:divide-y-0 md:divide-x">
                                     <div className="flex items-center gap-3 px-3.5 py-3 min-w-0">
                                         <span className="w-8 h-8 rounded-lg bg-[#F5EDFA] md:bg-white flex items-center justify-center text-[#843D9B] shrink-0"><Phone size={15} /></span>
@@ -741,6 +719,12 @@ const ProfileSettings = ({ page = null }) => {
                         <div>
                             <h3 className="text-[12.5px] font-semibold text-gray-400 uppercase tracking-wider px-1 mb-2">Quick Navigation</h3>
                             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden divide-y divide-gray-100">
+                                <ProfileRow
+                                    icon={Edit2}
+                                    label="Edit Profile"
+                                    subLabel="Shop name, contact & address"
+                                    to="/partner/edit-profile"
+                                />
                                 <ProfileRow
                                     icon={Wallet}
                                     label="Wallet & Payouts"
@@ -770,8 +754,8 @@ const ProfileSettings = ({ page = null }) => {
                                 />
                                 <ProfileRow
                                     icon={Shield}
-                                    label="Privacy & Terms"
-                                    subLabel="Legal guidelines"
+                                    label="Privacy & Security"
+                                    subLabel="Password, privacy policy & terms"
                                     to="/partner/privacy"
                                 />
                                 {/* Test Push */}
@@ -813,38 +797,6 @@ const ProfileSettings = ({ page = null }) => {
                     </div>
                 </div>
             </div>
-
-            {/* Profile sections */}
-            {pageMeta && (
-                <Sheet
-                    open
-                    fullScreen={page === 'edit'}
-                    onClose={() => navigate('/partner/settings')}
-                    icon={pageMeta.icon}
-                    title={pageMeta.title}
-                    subtitle={pageMeta.subtitle}
-                >
-                    {page === 'edit' ? renderEditForm() : renderModalContent(page)}
-                </Sheet>
-            )}
-
-            <Sheet
-                open={!!activeModal}
-                onClose={() => setActiveModal(null)}
-                icon={MODAL_META[activeModal]?.icon}
-                title={MODAL_META[activeModal]?.title || ''}
-                subtitle={MODAL_META[activeModal]?.subtitle}
-                footer={
-                    <button
-                        onClick={() => setActiveModal(null)}
-                        className="h-[52px] w-full rounded-2xl bg-[#6A2A8C] text-[16px] font-semibold text-white active:scale-[0.98] transition-all"
-                    >
-                        {activeModal === 'reviews' ? 'Close' : 'Close Information'}
-                    </button>
-                }
-            >
-                {activeModal && renderModalContent()}
-            </Sheet>
 
             {/* Delete Account */}
             <Sheet

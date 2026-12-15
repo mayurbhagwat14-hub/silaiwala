@@ -856,3 +856,55 @@ exports.resetPassword = asyncHandler(async (req, res, next) => {
 
   res.status(200).json({ success: true, message: "Password updated successfully" });
 });
+
+/**
+ * @desc    Change (or set) the password of the logged-in user
+ * @route   PATCH /api/v1/auth/change-password
+ * @access  Private
+ *
+ * Accounts created with OTP / Google sign-in have no password yet: they can set one
+ * without `currentPassword`. Everyone else must confirm the current password.
+ */
+exports.changePassword = asyncHandler(async (req, res, next) => {
+  const { currentPassword, newPassword } = req.body || {};
+
+  if (!newPassword || typeof newPassword !== "string" || newPassword.length < 6) {
+    return next(new ErrorResponse("New password must be at least 6 characters", 400));
+  }
+
+  const user = await User.findById(req.user.id).select("+password");
+  if (!user) {
+    return next(new ErrorResponse("User not found", 404));
+  }
+
+  if (user.password) {
+    if (!currentPassword) {
+      return next(new ErrorResponse("Please enter your current password", 400));
+    }
+    const matches = await user.comparePassword(currentPassword);
+    if (!matches) {
+      return next(new ErrorResponse("Current password is incorrect", 400));
+    }
+    if (await user.comparePassword(newPassword)) {
+      return next(new ErrorResponse("New password must be different from the current one", 400));
+    }
+  }
+
+  user.password = newPassword;
+  await user.save();
+
+  res.status(200).json({ success: true, message: "Password updated successfully" });
+});
+
+/**
+ * @desc    Whether the logged-in user has a password set (for the change-password form)
+ * @route   GET /api/v1/auth/password-status
+ * @access  Private
+ */
+exports.getPasswordStatus = asyncHandler(async (req, res, next) => {
+  const user = await User.findById(req.user.id).select("+password");
+  if (!user) {
+    return next(new ErrorResponse("User not found", 404));
+  }
+  res.status(200).json({ success: true, data: { hasPassword: Boolean(user.password) } });
+});

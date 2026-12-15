@@ -267,7 +267,7 @@ const CustomDesignForm = () => {
             navigate('/user/checkout/success', {
                 state: {
                     orderId: createdDesign?._id,
-                    orderNumber: createdDesign?.designId || 'DES-REQ',
+                    orderNumber: createdDesign?.customDesignId || 'DES-REQ',
                     pendingAcceptance: true,
                     isCustomDesign: true,
                     isNewOrder: true,

@@ -280,7 +280,7 @@ const Profile = () => {
                 profile={profile}
                 onSave={(p) => save(p, 'Profile updated')}
             />
-            <Sheet open={sheet === 'theme'} onClose={() => setSheet(null)} icon={SunMedium} title="App Theme" subtitle="Saved on this device">
+            <Sheet fullScreen open={sheet === 'theme'} onClose={() => setSheet(null)} icon={SunMedium} title="App Theme" subtitle="Saved on this device">
                 <PartnerThemePicker app="executive" />
             </Sheet>
             <BankSheet open={sheet === 'bank'} onClose={() => setSheet(null)} profile={profile} onSave={(p) => save(p, 'Bank details saved')} />

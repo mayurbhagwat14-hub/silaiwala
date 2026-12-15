@@ -1,77 +1,66 @@
-import React, { useState, useEffect } from 'react';
-import { Search, Filter, ArrowLeft, Menu, UserPlus, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Search, ChevronRight, Ruler, CalendarDays, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
-import { useTailorAuth } from '../context/AuthContext';
+import { getItemLabel } from '../../../utils/orderItems';
+import { getExpectedDeliveryDate, formatDeliveryDate } from '../utils/deliveryDate';
+import { safeBack } from '../../../utils/navigation';
+
+const DONE = ['delivered', 'product-delivered', 'order-completed', 'cancelled', 'failed-delivery'];
+const NEEDS_ACTION = ['measurements-uploaded', 'measurement-revision-required', 'measurement-verification'];
+
+const FILTERS = [
+    { id: 'active', label: 'Active' },
+    { id: 'action', label: 'Needs action' },
+    { id: 'all', label: 'All' },
+];
+
+const statusLabel = (s = '') => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+// Shop (ready-made) orders have no measurements
+const isStitchingOrder = (order) => (order.items || []).some((item) => !item.product || item.service);
 
 const MeasurementList = () => {
     const navigate = useNavigate();
-    const { user } = useTailorAuth();
-
-    const [activeFilter, setActiveFilter] = useState('All Profiles');
+    const [filter, setFilter] = useState('active');
     const [searchQuery, setSearchQuery] = useState('');
-    const [profiles, setProfiles] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
-
-    const filters = ['All Profiles', 'Recent Updates', 'High Priority'];
-
-    // Fetch Orders to display as measurement profiles
-    const fetchProfiles = async () => {
-        setIsLoading(true);
-        try {
-            const response = await api.get('/tailors/orders');
-            if (response.data.success) {
-                const mappedProfiles = response.data.data.map(order => ({
-                    _id: order._id,
-                    orderId: order.orderId,
-                    profileName: order.customer?.name || 'Customer',
-                    updatedTime: order.createdAt,
-                    metrics: 12,
-                    tags: [order.status.toUpperCase()],
-                    status: order.status === 'delivered' ? 'Expired' : 'Active'
-                }));
-                setProfiles(mappedProfiles);
-            }
-        } catch (error) {
-            console.error('Error fetching measurements profiles:', error);
-        } finally {
-            setIsLoading(false);
-        }
-    };
+    const [orders, setOrders] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        fetchProfiles();
+        let alive = true;
+        api.get('/tailors/orders', { params: { status: 'all', limit: 200 } })
+            .then((res) => {
+                if (alive && res.data.success) setOrders((res.data.data || []).filter(isStitchingOrder));
+            })
+            .catch((error) => console.error('Error fetching measurement profiles:', error))
+            .finally(() => { if (alive) setIsLoading(false); });
+        return () => { alive = false; };
     }, []);
 
-    const filteredProfiles = profiles.filter(item => {
-        const matchesSearch = (item.profileName || '').toLowerCase().includes(searchQuery.toLowerCase()) || 
-                              (item.orderId || '').toLowerCase().includes(searchQuery.toLowerCase());
-        
-        let matchesFilter = true;
-        if (activeFilter === 'High Priority') {
-            // Consider pending, accepted, or in-progress orders as high priority
-            matchesFilter = ['PENDING', 'ACCEPTED', 'IN-PROGRESS'].includes(item.tags[0]);
-        }
-        
-        return matchesSearch && matchesFilter;
-    }).sort((a, b) => {
-        if (activeFilter === 'Recent Updates') {
-            return new Date(b.updatedTime) - new Date(a.updatedTime);
-        }
-        // Default sorting
-        return new Date(b.updatedTime) - new Date(a.updatedTime);
-    });
+    const visible = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        return orders.filter((o) => {
+            if (filter === 'active' && DONE.includes(o.status)) return false;
+            if (filter === 'action' && !NEEDS_ACTION.includes(o.status)) return false;
+            if (!q) return true;
+            return (o.customer?.name || '').toLowerCase().includes(q) || (o.orderId || '').toLowerCase().includes(q);
+        });
+    }, [orders, filter, searchQuery]);
 
     return (
-        <div className="min-h-screen bg-white pb-24 flex flex-col relative pt-0">
+        <div className="min-h-full bg-white pb-24">
+            <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 backdrop-blur md:static md:border-0 md:bg-transparent md:px-0">
+                <button type="button" onClick={() => safeBack(navigate, '/partner/orders')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
+                    <ArrowLeft size={21} />
+                </button>
+                <div className="min-w-0">
+                    <h1 className="text-[18.5px] font-bold leading-tight tracking-tight text-[#1E1529]">Customer Measurements</h1>
+                    <p className="text-[13px] text-gray-500">Measurements for your stitching orders</p>
+                </div>
+            </header>
 
-            <div className="flex-1 px-4 py-3 space-y-3.5">
-                {/* Title */}
-                <h2 className="text-[22px] font-black text-gray-900 tracking-tighter leading-none">
-                    Customer Measurements
-                </h2>
-
-                {/* Search */}
+            <div className="mx-auto max-w-2xl space-y-3.5 px-4 pt-3 md:px-0">
                 <div className="relative">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={17} />
                     <input
@@ -79,94 +68,72 @@ const MeasurementList = () => {
                         placeholder="Search by name or order ID..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-11 pr-4 py-3 bg-white border border-gray-100 rounded-2xl focus:outline-none focus:border-[#843D9B] text-[14.5px] text-gray-900 shadow-sm"
+                        className="w-full rounded-2xl border border-gray-100 bg-white py-3 pl-11 pr-4 text-[14.5px] text-gray-900 shadow-sm focus:border-[#843D9B] focus:outline-none"
                     />
                 </div>
 
-                {/* Filter Pills */}
-                <div className="flex bg-gray-200/30 rounded-xl p-0.5 gap-0.5 overflow-x-auto no-scrollbar">
-                    {filters.map((filter) => (
+                <div className="flex gap-1 rounded-xl bg-gray-100 p-1">
+                    {FILTERS.map((f) => (
                         <button
-                            key={filter}
-                            onClick={() => setActiveFilter(filter)}
-                            className={`whitespace-nowrap px-4 py-2 rounded-lg text-[11.5px] font-black tracking-wide transition-all ${
-                                activeFilter === filter
-                                    ? 'bg-[#843D9B] text-white shadow-sm'
-                                    : 'text-gray-500'
-                            }`}
+                            key={f.id}
+                            type="button"
+                            onClick={() => setFilter(f.id)}
+                            className={`flex-1 rounded-lg py-2 text-[13px] font-semibold transition-all ${filter === f.id ? 'bg-[#843D9B] text-white shadow-sm' : 'text-gray-500'}`}
                         >
-                            {filter}
+                            {f.label}
                         </button>
                     ))}
                 </div>
 
-                {/* Measurement List Cards */}
-                <div className="space-y-3 mt-2">
-                    {isLoading ? (
-                        <div className="flex justify-center py-10">
-                            <div className="h-6 w-6 border-2 border-[#843D9B] border-t-transparent rounded-full animate-spin"></div>
-                        </div>
-                    ) : filteredProfiles.map((profile, i) => {
-                        const avatarChar = profile.profileName?.charAt(0) || 'C';
-                        return (
-                            <div 
-                                key={profile._id || i}
-                                onClick={() => navigate(`/partner/measurements/${profile._id}`)}
-                                className="bg-white rounded-2xl p-3.5 border border-gray-100 shadow-sm space-y-3 cursor-pointer active:scale-[0.99] transition-all"
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-2.5">
-                                        <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center font-black text-gray-700 text-base relative">
-                                            {avatarChar}
-                                            <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white ${profile.status === 'Expired' ? 'bg-red-400' : 'bg-[#10B981]'}`} />
+                {isLoading ? (
+                    <div className="flex justify-center py-10">
+                        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#843D9B] border-t-transparent" />
+                    </div>
+                ) : visible.length === 0 ? (
+                    <div className="flex flex-col items-center rounded-2xl border border-dashed border-[#E3D3EE] px-6 py-12 text-center">
+                        <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5EEF9] text-[#843D9B]"><Ruler size={22} /></span>
+                        <p className="text-sm font-semibold text-gray-900">No orders here</p>
+                        <p className="mt-1 text-xs text-gray-500">Stitching orders with measurements will appear here.</p>
+                    </div>
+                ) : (
+                    <div className="space-y-3">
+                        {visible.map((order) => {
+                            const due = DONE.includes(order.status) ? null : getExpectedDeliveryDate(order);
+                            const needsAction = NEEDS_ACTION.includes(order.status);
+                            return (
+                                <button
+                                    type="button"
+                                    key={order._id}
+                                    onClick={() => navigate(`/partner/measurements/${order._id}`)}
+                                    className="w-full space-y-2.5 rounded-2xl border border-gray-100 bg-white p-3.5 text-left shadow-sm transition-all active:scale-[0.99]"
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5EDFA] text-base font-bold text-[#843D9B]">
+                                            {(order.customer?.name || 'C').charAt(0).toUpperCase()}
                                         </div>
-                                        <div>
-                                            <h4 className="text-[16.5px] font-black text-gray-900 leading-none">{profile.profileName}</h4>
-                                            <p className="text-[11.5px] text-gray-400 font-bold uppercase mt-1 leading-none">
-                                                {profile.updatedTime || new Date(profile.updatedAt).toLocaleDateString()}
+                                        <div className="min-w-0 flex-1">
+                                            <p className="truncate text-[15.5px] font-bold text-gray-900">{order.customer?.name || 'Customer'}</p>
+                                            <p className="truncate text-[12.5px] text-gray-500">
+                                                #{order.orderId} · {getItemLabel(order.items?.[0])}{order.items?.length > 1 ? ` +${order.items.length - 1}` : ''}
                                             </p>
                                         </div>
+                                        <ChevronRight size={18} className="shrink-0 text-gray-300" />
                                     </div>
-                                    <div className="text-right">
-                                        <p className="text-[19.5px] font-black text-[#843D9B] leading-none">
-                                            {profile.metrics || Object.keys(profile.measurements || {}).length || '12'}
-                                        </p>
-                                        <span className="text-[8.5px] font-bold text-gray-400 uppercase tracking-widest block mt-0.5">Metrics</span>
+                                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-gray-50 pt-2.5">
+                                        <span className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${needsAction ? 'bg-amber-50 text-amber-700' : 'bg-gray-100 text-gray-600'}`}>
+                                            {statusLabel(order.status)}
+                                        </span>
+                                        <span className="flex items-center gap-1 text-[12px] text-gray-500">
+                                            <CalendarDays size={12} />
+                                            {due ? `Deliver by ${formatDeliveryDate(due)}` : `Placed ${new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}
+                                        </span>
                                     </div>
-                                </div>
-
-                                <div className="flex items-center justify-between pt-2.5 border-t border-gray-50">
-                                    <div className="flex gap-1">
-                                        {(profile.tags || [profile.garmentType]).map((tag, idx) => (
-                                            <span 
-                                                key={idx} 
-                                                className={`text-[9.5px] font-black uppercase px-2 py-0.5 rounded-md ${
-                                                    tag === 'EXPIRED' 
-                                                        ? 'bg-red-50 text-red-500' 
-                                                        : 'bg-gray-50 text-gray-400 border border-gray-100'
-                                                }`}
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    <button className="text-[12.5px] font-black text-[#843D9B] flex items-center gap-1">
-                                        View <ChevronRight size={12} strokeWidth={3} />
-                                    </button>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
             </div>
-
-            {/* Floating Action Button */}
-            <button 
-                onClick={() => alert('Feature coming soon')}
-                className="fixed bottom-24 right-4 w-12 h-12 bg-[#843D9B] text-white rounded-xl flex items-center justify-center shadow-lg active:scale-95 transition-all z-20"
-            >
-                <UserPlus size={20} />
-            </button>
         </div>
     );
 };

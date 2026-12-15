@@ -16,7 +16,26 @@ import toast from 'react-hot-toast';
 import MeasurementDetail from './MeasurementDetail';
 import MeasurementDataDisplay from '../../../components/Common/MeasurementDataDisplay';
 import { isGarmentStoreOrder } from '../../../shared/utils/shiprocketEligibility';
-import { formatOrderItemsTitle, getItemImage } from '../../../utils/orderItems';
+import { formatOrderItemsTitle, getItemImage, getItemLabel } from '../../../utils/orderItems';
+import { getExpectedDeliveryDate, formatDeliveryDate, describeDue } from '../utils/deliveryDate';
+
+const DONE_STATUSES = ['delivered', 'product-delivered', 'order-completed', 'cancelled', 'failed-delivery'];
+
+// Stitching / alteration orders carry a delivery promise; finished, cancelled and shop orders do not
+const deliveryDueOf = (order) => {
+    if (!order || DONE_STATUSES.includes(order.status) || isReadyMadeOrder(order)) return null;
+    const date = getExpectedDeliveryDate(order);
+    return date ? { date, ...describeDue(date) } : null;
+};
+
+const DUE_TONE = {
+    red: 'bg-red-50 text-red-600 border-red-100',
+    amber: 'bg-amber-50 text-amber-700 border-amber-100',
+    green: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+};
+
+// The alteration / custom design request behind an order item (populated by the tailor orders API)
+const requestOf = (item) => item?.alterationRef || item?.customDesignRef || null;
 
 const CUSTOMIZATION_SLOT_LABELS = {
     neck: 'Neck Design',
@@ -674,7 +693,7 @@ const Orders = () => {
                             <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-1">Order ID</p>
                             <h3 className="text-lg font-bold text-gray-900 tracking-tight break-all leading-tight">#{order.orderId || 'ALT-8829-X'}</h3>
                             <p className="text-[12.5px] text-gray-400 font-medium mt-1 flex items-center gap-1">
-                                <Clock size={12} /> {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                <Clock size={12} /> Placed {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                             </p>
                         </div>
                         {(() => {
@@ -686,6 +705,27 @@ const Orders = () => {
                             );
                         })()}
                     </div>
+
+                    {/* Promised delivery date */}
+                    {(() => {
+                        const due = deliveryDueOf(order);
+                        if (!due) return null;
+                        return (
+                            <div className="bg-white rounded-xl p-4 border border-gray-100 flex items-center gap-3">
+                                <span className="w-10 h-10 rounded-xl bg-[#F5EDFA] text-[#843D9B] flex items-center justify-center shrink-0">
+                                    <Calendar size={18} />
+                                </span>
+                                <div className="flex-1 min-w-0">
+                                    <p className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">Deliver to customer by</p>
+                                    <p className="text-[15.5px] font-bold text-gray-900 mt-0.5">{formatDeliveryDate(due.date)}</p>
+                                    {!order.expectedDeliveryDate && !order.acceptedAt && (
+                                        <p className="text-[12px] text-gray-400 mt-0.5">Estimated — fixed when you accept the order</p>
+                                    )}
+                                </div>
+                                <span className={`text-[11.5px] font-semibold px-2.5 py-1 rounded-full border shrink-0 ${DUE_TONE[due.tone]}`}>{due.text}</span>
+                            </div>
+                        );
+                    })()}
                     {/* Order Items Section */}
                     <div className="space-y-3 pt-2">
                         {order.isBridalConsultation && (
@@ -717,15 +757,15 @@ const Orders = () => {
                             <div key={idx} className="bg-white rounded-xl p-4 border border-gray-100 flex flex-col gap-3 shadow-2xs">
                                 <div className="flex items-center gap-3">
                                     <div className="w-16 h-16 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
-                                        {item.selectedFabric?.image || item.selectedFabric?.images?.[0] || item.product?.image || item.product?.images?.[0] || item.service?.image || item.service?.images?.[0] ? (
-                                            <img src={item.selectedFabric?.image || item.selectedFabric?.images?.[0] || item.product?.image || item.product?.images?.[0] || item.service?.image || item.service?.images?.[0]} className="w-full h-full object-cover" />
+                                        {requestOf(item)?.images?.[0] || item.selectedFabric?.image || item.selectedFabric?.images?.[0] || item.product?.image || item.product?.images?.[0] || item.service?.image || item.service?.images?.[0] ? (
+                                            <img src={requestOf(item)?.images?.[0] || item.selectedFabric?.image || item.selectedFabric?.images?.[0] || item.product?.image || item.product?.images?.[0] || item.service?.image || item.service?.images?.[0]} className="w-full h-full object-cover" />
                                         ) : (
                                             <Scissors size={24} className="text-gray-400" />
                                         )}
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex justify-between items-start gap-2">
-                                            <h4 className="text-[16.5px] font-bold text-gray-900 leading-snug truncate">{item.service?.title || item.product?.name || 'Custom Garment'}</h4>
+                                            <h4 className="text-[16.5px] font-bold text-gray-900 leading-snug truncate">{item.service?.title || item.product?.name || getItemLabel(item)}</h4>
                                             <p className="text-[16.5px] font-bold text-gray-900 shrink-0">₹{Math.round(((Number(item.price) || 0) + (item.styleAddons || []).reduce((s, a) => s + (Number(a?.price) || 0), 0)) * (Number(item.quantity) || 1))}</p>
                                         </div>
                                         <p className="text-[12.5px] text-gray-400 mt-0.5 font-medium">
@@ -763,6 +803,37 @@ const Orders = () => {
                                         </div>
                                     </div>
                                 </div>
+
+                                {/* What the customer asked for (alteration / custom design request) */}
+                                {requestOf(item) && (
+                                    <div className="p-3 bg-purple-50/70 rounded-xl border border-purple-100 space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <p className="text-[11.5px] font-bold uppercase text-[#843D9B] tracking-wider flex items-center gap-1.5">
+                                                <Scissors size={12} /> {item.isAlteration ? 'Alteration request' : 'Custom design request'}
+                                            </p>
+                                            <span className="text-[10.5px] font-bold uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md shrink-0">
+                                                #{requestOf(item).alterationId || requestOf(item).customDesignId}
+                                            </span>
+                                        </div>
+                                        <p className="text-[13.5px] text-gray-800 leading-relaxed whitespace-pre-wrap">{requestOf(item).description}</p>
+                                        {requestOf(item).estimatedCompletionTime && (
+                                            <p className="text-[12.5px] text-gray-500">Your quote: ₹{requestOf(item).quoteAmount} · {requestOf(item).estimatedCompletionTime} to complete</p>
+                                        )}
+                                        {requestOf(item).images?.length > 0 && (
+                                            <div className="flex gap-2 overflow-x-auto pb-1">
+                                                {requestOf(item).images.map((img, i) => (
+                                                    <img
+                                                        key={i}
+                                                        src={img}
+                                                        alt={`Request photo ${i + 1}`}
+                                                        onClick={() => window.open(img, '_blank')}
+                                                        className="h-20 w-20 shrink-0 cursor-pointer rounded-lg border border-purple-200 object-cover"
+                                                    />
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
 
                                 {(item.selectedStyle || item.configuration?.selectedStyle) && (
                                     <div className="p-3 bg-purple-50/70 rounded-xl border border-purple-100 space-y-2">
@@ -1068,7 +1139,7 @@ const Orders = () => {
                                     <div key={idx} className="space-y-3">
                                         {order.items.length > 1 && (
                                             <p key={`info-${idx}`} className="text-xs text-gray-500 font-medium">
-                                                Item {idx + 1}: {item.service?.title || item.product?.name || 'Custom Garment'}
+                                                Item {idx + 1}: {item.service?.title || item.product?.name || getItemLabel(item)}
                                             </p>
                                         )}
                                         
@@ -1426,11 +1497,23 @@ const Orders = () => {
                                             <p className="text-xs text-gray-500 truncate">{order.customer?.name}</p>
                                             <div className="flex items-center gap-1 mt-1 text-[12.5px] text-gray-400 min-w-0">
                                                 <Clock size={11} className="shrink-0" />
-                                                <span className="shrink-0">Received {new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                                <span className="shrink-0">Received {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}, {new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                                 <span className="shrink-0">·</span>
                                                 <MapPin size={11} className="shrink-0" />
                                                 <span className="truncate">{order.deliveryAddress?.street || 'Local Pick-up'}</span>
                                             </div>
+                                            {(() => {
+                                                const due = deliveryDueOf(order);
+                                                if (!due) return null;
+                                                return (
+                                                    <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                                        <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-gray-700">
+                                                            <Calendar size={12} className="text-[#843D9B]" /> Deliver by {due.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                                                        </span>
+                                                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${DUE_TONE[due.tone]}`}>{due.text}</span>
+                                                    </div>
+                                                );
+                                            })()}
                                         </div>
                                         <div className="flex flex-col items-end justify-between self-stretch shrink-0 gap-2">
                                             <span className={cn(

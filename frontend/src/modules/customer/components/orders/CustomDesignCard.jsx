@@ -98,7 +98,8 @@ const CustomDesignCard = ({ design, onPaymentSuccess }) => {
 
     
     // Action Logic
-    const isPaid = design.quotationStatus === 'accepted' && design.advancePaymentStatus === 'paid';
+    // The request stores paymentStatus 'paid' once the advance is paid (advancePaymentStatus lives on the order)
+    const isPaid = design.quotationStatus === 'accepted' && (design.paymentStatus === 'paid' || design.advancePaymentStatus === 'paid');
     const hasTracker = isPaid && design.linkedOrderId;
 
     const navigateToTrack = () => {
@@ -116,7 +117,7 @@ const CustomDesignCard = ({ design, onPaymentSuccess }) => {
             tailorName={design.tailor?.shopName}
             price={design.quoteAmount}
             state={requestState(design.quotationStatus, isPaid)}
-            note={design.description}
+            note={design.quotationStatus === 'rejected' && design.rejectionReason ? `Declined: ${design.rejectionReason}` : design.description}
             onOpen={navigateToTrack}
         >
             {/* Payment Summary Box (Only if quoted) */}

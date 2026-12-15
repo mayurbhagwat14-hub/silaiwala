@@ -5,6 +5,7 @@ const {
   submitAlterationRequest,
   getAlterations,
   submitQuote,
+  rejectAlteration,
   createRazorpayAlterationOrder,
   verifyAlterationPayment
 } = require("../controllers/alteration.controller.js");
@@ -21,6 +22,7 @@ router.post("/:id/verify", authorize("customer", "admin"), verifyAlterationPayme
 
 // Tailor endpoints
 router.patch("/:id/quote", authorize("tailor", "admin"), submitQuote);
+router.patch("/:id/reject", authorize("tailor", "admin"), rejectAlteration);
 
 // General endpoints
 router.get("/", getAlterations);

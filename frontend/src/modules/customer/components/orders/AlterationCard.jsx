@@ -111,7 +111,7 @@ const AlterationCard = ({ alteration, onPaymentSuccess }) => {
             tailorName={alteration.tailor?.shopName}
             price={alteration.quoteAmount}
             state={requestState(alteration.quotationStatus, isPaid)}
-            note={alteration.description}
+            note={alteration.quotationStatus === 'rejected' && alteration.rejectionReason ? `Declined: ${alteration.rejectionReason}` : alteration.description}
             onOpen={navigateToTrack}
         >
             {/* Payment Summary Box (Only if quoted) */}

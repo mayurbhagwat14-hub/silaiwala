@@ -1,5 +1,4 @@
 const CustomDesign = require("../../../models/CustomDesign.js");
-const Order = require("../../../models/Order.js");
 const crypto = require("crypto");
 const mongoose = require("mongoose");
 const Tailor = require("../../../models/Tailor.js");
@@ -8,7 +7,14 @@ const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
 const razorpay = require("../../../config/razorpay.js");
-const { getIO } = require("../../../config/socket.js");
+const { normalizeAddress, applyQuote, applyRejection, buildOrderFromRequest } = require("../../../utils/quoteRequests.js");
+
+const getAdvancePercentage = async (session = null) => {
+  const query = Settings.findOne();
+  if (session) query.session(session);
+  const adminSettings = (await query) || (await Settings.create({}));
+  return adminSettings.walletConfig?.advancePercentage || 30;
+};
 
 /**
  * @desc    Submit a Custom Design Request from Cart
@@ -51,7 +57,7 @@ exports.submitCustomDesignRequest = asyncHandler(async (req, res, next) => {
     tailor: targetTailorUserId,
     description: description,
     images: images,
-    pickupAddress: deliveryAddress, // Reused as deliveryAddress in the Order
+    pickupAddress: normalizeAddress(deliveryAddress), // Reused as deliveryAddress in the Order
     quotationStatus: "pending"
   });
 
@@ -61,7 +67,7 @@ exports.submitCustomDesignRequest = asyncHandler(async (req, res, next) => {
       type: "CUSTOM_DESIGN_REQUEST",
       title: "New Custom Design Request!",
       message: `You have received a new custom design request (${customDesignId}). Please review and provide a quote.`,
-      data: { customDesignId: customDesign._id, targetUrl: "/tailor/custom-designs" }
+      data: { customDesignId: customDesign._id, targetUrl: "/partner/custom-designs" }
   });
 
   res.status(201).json({
@@ -77,7 +83,7 @@ exports.submitCustomDesignRequest = asyncHandler(async (req, res, next) => {
  */
 exports.getCustomDesigns = asyncHandler(async (req, res, next) => {
   let query = {};
-  
+
   if (req.user.role === 'customer') {
     query.customer = req.user.id;
   } else if (req.user.role === 'tailor') {
@@ -89,9 +95,9 @@ exports.getCustomDesigns = asyncHandler(async (req, res, next) => {
   }
 
   const customDesigns = await CustomDesign.find(query)
-    .populate('customer', 'name email phone profileImage')
-    .populate('tailor', 'name email phone profileImage')
-    .populate('linkedOrderId')
+    .populate('customer', 'name email phoneNumber profileImage')
+    .populate('tailor', 'name email phoneNumber profileImage')
+    .populate('linkedOrderId', 'orderId status expectedDeliveryDate acceptedAt createdAt paymentStatus')
     .sort('-createdAt');
 
   const tailorUserIds = customDesigns.map(a => a.tailor?._id).filter(Boolean);
@@ -123,13 +129,7 @@ exports.getCustomDesigns = asyncHandler(async (req, res, next) => {
  * @access  Private (Tailor)
  */
 exports.submitQuote = asyncHandler(async (req, res, next) => {
-  const { quoteAmount, estimatedCompletionTime } = req.body;
-
-  if (!quoteAmount || !estimatedCompletionTime) {
-    return next(new ErrorResponse("Please provide quoteAmount and estimatedCompletionTime", 400));
-  }
-
-  let customDesign = await CustomDesign.findById(req.params.id);
+  const customDesign = await CustomDesign.findById(req.params.id);
 
   if (!customDesign) {
     return next(new ErrorResponse("Custom Design not found", 404));
@@ -139,14 +139,8 @@ exports.submitQuote = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Not authorized to quote this custom design", 403));
   }
 
-  if (customDesign.quotationStatus === 'accepted' || customDesign.quotationStatus === 'rejected') {
-    return next(new ErrorResponse("Cannot modify a quote that has already been decided", 400));
-  }
-
-  customDesign.quoteAmount = quoteAmount;
-  customDesign.estimatedCompletionTime = estimatedCompletionTime;
-  customDesign.quotationStatus = "quoted";
-
+  const quoteError = applyQuote(customDesign, req.body);
+  if (quoteError) return next(quoteError);
   await customDesign.save();
 
   // Notify Customer
@@ -154,7 +148,41 @@ exports.submitQuote = asyncHandler(async (req, res, next) => {
       recipient: customDesign.customer,
       type: "CUSTOM_DESIGN_QUOTE",
       title: "Custom Design Quote Received",
-      message: `Your tailor has quoted ₹${quoteAmount} for your custom design (${customDesign.customDesignId}). Please review and pay to proceed.`,
+      message: `Your tailor has quoted ₹${customDesign.quoteAmount} for your custom design (${customDesign.customDesignId}), ready in about ${customDesign.estimatedCompletionTime}. Please review and pay to proceed.`,
+      data: { customDesignId: customDesign._id, targetUrl: "/profile/custom-designs" }
+  });
+
+  res.status(200).json({
+    success: true,
+    data: customDesign
+  });
+});
+
+/**
+ * @desc    Tailor declines a custom design request
+ * @route   PATCH /api/v1/custom-designs/:id/reject
+ * @access  Private (Tailor)
+ */
+exports.rejectCustomDesign = asyncHandler(async (req, res, next) => {
+  const customDesign = await CustomDesign.findById(req.params.id);
+
+  if (!customDesign) {
+    return next(new ErrorResponse("Custom Design not found", 404));
+  }
+
+  if (customDesign.tailor.toString() !== req.user.id && req.user.role !== 'admin') {
+    return next(new ErrorResponse("Not authorized to decline this custom design", 403));
+  }
+
+  const rejectError = applyRejection(customDesign, req.body?.reason);
+  if (rejectError) return next(rejectError);
+  await customDesign.save();
+
+  await sendNotification({
+      recipient: customDesign.customer,
+      type: "CUSTOM_DESIGN_QUOTE",
+      title: "Custom Design Request Declined",
+      message: `Your tailor could not take up custom design ${customDesign.customDesignId}.${customDesign.rejectionReason ? ` Reason: ${customDesign.rejectionReason}` : ''} You can send the design to another tailor.`,
       data: { customDesignId: customDesign._id, targetUrl: "/profile/custom-designs" }
   });
 
@@ -191,8 +219,7 @@ exports.createRazorpayCustomDesignOrder = asyncHandler(async (req, res, next) =>
   const finalTotal = req.body.finalTotal || customDesign.quoteAmount;
 
   // Calculate Advance Amount
-  const adminSettings = await Settings.findOne() || await Settings.create({});
-  const advancePercentage = adminSettings.walletConfig?.advancePercentage || 30;
+  const advancePercentage = await getAdvancePercentage();
   const advancePaymentAmount = Math.round(finalTotal * (advancePercentage / 100));
 
   const options = {
@@ -230,98 +257,57 @@ exports.verifyCustomDesignPayment = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Invalid payment signature!", 400));
   }
 
+  // Lazy: the order controller is large and loads many modules
+  const { applyVerifiedPayment, afterPaymentCommitted } = require("../../orders/controllers/order.controller.js");
+
   const session = await mongoose.startSession();
   session.startTransaction();
 
+  let order;
   try {
     const customDesign = await CustomDesign.findById(req.params.id).session(session);
     if (!customDesign) {
-      await session.abortTransaction(); session.endSession(); return next(new ErrorResponse("Custom Design not found", 404));
+      await session.abortTransaction(); return next(new ErrorResponse("Custom Design not found", 404));
+    }
+
+    if (customDesign.customer.toString() !== req.user.id) {
+      await session.abortTransaction(); return next(new ErrorResponse("Not authorized to pay for this custom design", 403));
     }
 
     if (customDesign.paymentStatus === 'paid') {
-      await session.abortTransaction(); session.endSession(); return next(new ErrorResponse("Already paid", 400));
+      await session.abortTransaction(); return next(new ErrorResponse("Already paid", 400));
     }
 
     customDesign.paymentStatus = 'paid';
     customDesign.quotationStatus = 'accepted';
 
-    // Bridge the Custom Design into the Main Order system!
-    const orderId = `ORD-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
-    
-    // Calculate Advanced and Remaining Payment
-    const totalQuote = finalTotal || customDesign.quoteAmount;
-    const adminSettings = await Settings.findOne().session(session) || await Settings.create({}, { session });
-    const advancePercentage = adminSettings.walletConfig?.advancePercentage || 30;
-    const advancePaymentAmount = Math.round(totalQuote * (advancePercentage / 100));
-    const remainingPaymentAmount = totalQuote - advancePaymentAmount;
-    
-    const newOrder = await Order.create([{
-      orderId,
-      customer: customDesign.customer,
-      tailor: customDesign.tailor,
-      totalAmount: totalQuote,
-      deliveryFee: deliveryFee || 0,
-      platformFee: platformFee || 0,
-      taxes: taxes || 0,
-      status: "accepted", // Automatically skips pending, goes to accepted to start measurement
-      paymentStatus: "pending", // Overall payment is pending because remaining is left
-      advancePaymentAmount,
-      remainingPaymentAmount,
-      advancePaymentStatus: "paid",
-      remainingPaymentStatus: "pending",
-      advancePaymentId: razorpay_payment_id,
-      razorpayOrderId: razorpay_order_id,
-      acceptedAt: new Date(),
-      deliveryAddress: customDesign.pickupAddress, // The delivery address
-      fabricPickupRequired: true, // Needs fabric later
-      isMeasurementHome: true, // Assuming measurement is required for custom designs (can be customized)
-      items: [{
-        isCustomDesign: true,
-        customDesignRef: customDesign._id,
-        quantity: 1,
-        price: customDesign.quoteAmount,
-        fabricSource: "customer" // Fabric provided by customer
-      }],
-      trackingHistory: [{
-        status: "accepted",
-        timestamp: new Date(),
-        message: `Advance Payment of ₹${advancePaymentAmount} received. Custom Design order confirmed and ready for measurements.`
-      }]
-    }], { session });
+    // Bridge the Custom Design into the main Order system. It runs through the same
+    // advance-payment pipeline as a regular stitching order with home measurement:
+    // status → measurement-requested, a MeasurementRequest is created and an executive is
+    // assigned; once the customer approves the measurements the fabric is picked up
+    // automatically. The tailor wallet and payment ledger are updated as usual.
+    const advancePct = await getAdvancePercentage(session);
+    order = buildOrderFromRequest("customDesign", customDesign, { finalTotal, deliveryFee, platformFee, taxes, advancePct });
+    await applyVerifiedPayment(order, { paymentType: "advance", razorpay_payment_id, razorpay_order_id, session });
 
-    customDesign.linkedOrderId = newOrder[0]._id;
+    customDesign.linkedOrderId = order._id;
     await customDesign.save({ session });
 
-    // Notify Tailor
-    await sendNotification({
-        recipient: customDesign.tailor,
-        type: "ORDER_CREATED",
-        title: "Custom Design Quote Accepted & Advance Paid!",
-        message: `Customer has paid advance ₹${advancePaymentAmount} for Custom Design ${customDesign.customDesignId}. The order has been moved to accepted state to start measurements.`,
-        data: { orderId: newOrder[0]._id, targetUrl: "/orders" }
-    });
-    
-    const io = getIO();
-    if (io) {
-        io.to(`user_${customDesign.tailor}`).emit('receive_new_order', {
-            orderId: newOrder[0].orderId,
-            status: 'accepted'
-        });
-    }
-
     await session.commitTransaction();
-
-    res.status(200).json({
-      success: true,
-      message: "Payment verified successfully",
-      data: newOrder[0]
-    });
   } catch (error) {
-    await session.abortTransaction();
+    if (session.inTransaction()) await session.abortTransaction();
     console.error("Custom Design payment verification failed:", error);
     return next(new ErrorResponse("Payment processing failed", 500));
   } finally {
     session.endSession();
   }
+
+  // Notifications, sockets and measurement-executive assignment run after commit
+  await afterPaymentCommitted(order, "advance");
+
+  res.status(200).json({
+    success: true,
+    message: "Payment verified successfully",
+    data: order
+  });
 });

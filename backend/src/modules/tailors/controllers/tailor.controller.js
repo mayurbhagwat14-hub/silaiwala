@@ -13,6 +13,10 @@ const Notification = require("../../../models/Notification.js");
 const { getIO } = require("../../../config/socket.js");
 const { autoAssignDelivery } = require("../../../utils/deliveryAssignment.js");
 const { getCached, invalidateCache } = require("../../../utils/cache.js");
+const { getExpectedDeliveryDate } = require("../../../utils/deliveryEstimate.js");
+
+// Alteration / custom design requests behind an order item: what the customer asked for
+const REQUEST_REF_FIELDS = 'description images alterationId customDesignId quoteAmount estimatedCompletionTime estimatedDays';
 
 /**
  * @desc    Get all tailors with filters and location
@@ -686,6 +690,8 @@ exports.getOrders = asyncHandler(async (req, res, next) => {
       path: 'items.selectedFabric',
       select: 'title image'
     })
+    .populate({ path: 'items.alterationRef', select: REQUEST_REF_FIELDS })
+    .populate({ path: 'items.customDesignRef', select: REQUEST_REF_FIELDS })
     .select('+pickupDeliveryOtp +dropoffDeliveryOtp')
     .sort('-createdAt')
     .skip(skip)
@@ -723,6 +729,7 @@ exports.getOrders = asyncHandler(async (req, res, next) => {
     const o = order.toObject ? order.toObject({ virtuals: true }) : order;
     hideCustomerHeldOtps(o);
     o.reportedIssue = issueMap[o._id.toString()] || null;
+    o.expectedDeliveryDate = getExpectedDeliveryDate(o);
     o.vendorLatitude = vendorLatitude;
     o.vendorLongitude = vendorLongitude;
     if (tailorProfile) {
@@ -1193,10 +1200,13 @@ exports.updateOrderStatus = asyncHandler(async (req, res, next) => {
     .populate({ path: 'items.service', select: 'title image' })
     .populate({ path: 'items.product', select: 'name image images' })
     .populate({ path: 'items.selectedFabric', select: 'title image' })
+    .populate({ path: 'items.alterationRef', select: REQUEST_REF_FIELDS })
+    .populate({ path: 'items.customDesignRef', select: REQUEST_REF_FIELDS })
     .select('+pickupDeliveryOtp +dropoffDeliveryOtp')
     .lean();
 
   const responseOrder = updatedOrder || (order.toObject ? order.toObject() : order);
+  responseOrder.expectedDeliveryDate = getExpectedDeliveryDate(responseOrder);
   res.status(200).json({
     success: true,
     data: hideCustomerHeldOtps(responseOrder),

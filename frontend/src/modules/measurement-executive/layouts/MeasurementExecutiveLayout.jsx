@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Home, CalendarDays, Ruler, Wallet, User, LogOut } from 'lucide-react';
 import { MeasurementAuthProvider } from '../context/MeasurementAuthContext';
@@ -21,6 +21,13 @@ const LayoutContent = () => {
     const location = useLocation();
     const navigate = useNavigate();
     useApplyPartnerTheme('executive');
+    const mainRef = useRef(null);
+
+    // <main> is the scroll container: open every screen at its top, not at the previous screen's scroll position
+    useEffect(() => {
+        mainRef.current?.scrollTo(0, 0);
+    }, [location.pathname]);
+
     const isTab = TAB_PATHS.includes(location.pathname.replace(/\/$/, ''));
     const isActive = (href) =>
         location.pathname === href || (href !== '/executive/dashboard' && location.pathname.startsWith(`${href}/`));
@@ -71,7 +78,7 @@ const LayoutContent = () => {
             <div className="relative flex w-0 flex-1 flex-col overflow-hidden">
                 <NewMeasurementRequestAlert />
 
-                <main className="relative flex-1 overflow-y-auto md:px-8 md:py-6">
+                <main ref={mainRef} className="relative flex-1 overflow-y-auto md:px-8 md:py-6">
                     <Outlet />
                 </main>
 

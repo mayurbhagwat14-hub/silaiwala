@@ -2913,3 +2913,8 @@ exports.completeTailorSelfDelivery = asyncHandler(async (req, res, next) => {
   res.status(200).json({ success: true, data: order });
 });
 
+
+// Shared payment pipeline, reused by the alteration / custom design flows when a paid
+// quote becomes an order (see utils/quoteRequests.js).
+exports.applyVerifiedPayment = applyVerifiedPayment;
+exports.afterPaymentCommitted = afterPaymentCommitted;

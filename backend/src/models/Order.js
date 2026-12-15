@@ -282,11 +282,16 @@ const orderSchema = new mongoose.Schema(
     },
     paymentId: String, // Razorpay Payment ID
     razorpayOrderId: String,
+    // Promised delivery date when it is fixed up front (alteration / custom design quote).
+    // Other orders derive it from acceptedAt + delivery type (utils/deliveryEstimate.js).
+    expectedDeliveryDate: { type: Date, default: null },
     deliveryAddress: {
       street: String,
       city: String,
       state: String,
       zipCode: String,
+      receiverName: String,
+      phone: String,
       location: {
         type: {
           type: String,

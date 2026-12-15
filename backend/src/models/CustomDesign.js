@@ -33,6 +33,17 @@ const customDesignSchema = new mongoose.Schema(
     estimatedCompletionTime: {
       type: String,
     },
+    // Days the tailor needs to finish once work can start (from the quote form)
+    estimatedDays: {
+      type: Number,
+      min: 1,
+    },
+    // Tailor declined the request (quotationStatus "rejected")
+    rejectionReason: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+    },
     quotationStatus: {
       type: String,
       enum: ["pending", "quoted", "accepted", "rejected"],
@@ -44,6 +55,8 @@ const customDesignSchema = new mongoose.Schema(
       default: "pending",
     },
     pickupAddress: {
+      receiverName: String,
+      phone: String,
       street: String,
       city: String,
       state: String,

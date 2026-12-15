@@ -1,6 +1,4 @@
 const Alteration = require("../../../models/Alteration.js");
-const Order = require("../../../models/Order.js");
-const Cart = require("../../../models/Cart.js");
 const crypto = require("crypto");
 const mongoose = require("mongoose");
 const Tailor = require("../../../models/Tailor.js");
@@ -8,7 +6,7 @@ const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
 const razorpay = require("../../../config/razorpay.js");
-const { autoAssignDelivery } = require("../../../utils/deliveryAssignment.js");
+const { normalizeAddress, applyQuote, applyRejection, buildOrderFromRequest } = require("../../../utils/quoteRequests.js");
 
 /**
  * @desc    Submit an Alteration Request from Cart
@@ -51,7 +49,7 @@ exports.submitAlterationRequest = asyncHandler(async (req, res, next) => {
     tailor: targetTailorUserId,
     description: description,
     images: images,
-    pickupAddress: deliveryAddress,
+    pickupAddress: normalizeAddress(deliveryAddress),
     quotationStatus: "pending"
   });
 
@@ -61,7 +59,7 @@ exports.submitAlterationRequest = asyncHandler(async (req, res, next) => {
       type: "ALTERATION_REQUEST",
       title: "New Alteration Request!",
       message: `You have received a new alteration request (${alterationId}). Please review and provide a quote.`,
-      data: { alterationId: alteration._id, targetUrl: "/tailor/alterations" }
+      data: { alterationId: alteration._id, targetUrl: "/partner/alterations" }
   });
 
   res.status(201).json({
@@ -77,7 +75,7 @@ exports.submitAlterationRequest = asyncHandler(async (req, res, next) => {
  */
 exports.getAlterations = asyncHandler(async (req, res, next) => {
   let query = {};
-  
+
   if (req.user.role === 'customer') {
     query.customer = req.user.id;
   } else if (req.user.role === 'tailor') {
@@ -89,9 +87,9 @@ exports.getAlterations = asyncHandler(async (req, res, next) => {
   }
 
   const alterations = await Alteration.find(query)
-    .populate('customer', 'name email phone avatar')
-    .populate('tailor', 'name email phone avatar')
-    .populate('linkedOrderId')
+    .populate('customer', 'name email phoneNumber profileImage')
+    .populate('tailor', 'name email phoneNumber profileImage')
+    .populate('linkedOrderId', 'orderId status expectedDeliveryDate acceptedAt createdAt paymentStatus')
     .sort('-createdAt');
 
   // tailor can be missing (deleted account / not assigned) — never crash the whole list
@@ -123,13 +121,7 @@ exports.getAlterations = asyncHandler(async (req, res, next) => {
  * @access  Private (Tailor)
  */
 exports.submitQuote = asyncHandler(async (req, res, next) => {
-  const { quoteAmount, estimatedCompletionTime } = req.body;
-
-  if (!quoteAmount || !estimatedCompletionTime) {
-    return next(new ErrorResponse("Please provide quoteAmount and estimatedCompletionTime", 400));
-  }
-
-  let alteration = await Alteration.findById(req.params.id);
+  const alteration = await Alteration.findById(req.params.id);
 
   if (!alteration) {
     return next(new ErrorResponse("Alteration not found", 404));
@@ -139,14 +131,8 @@ exports.submitQuote = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Not authorized to quote this alteration", 403));
   }
 
-  if (alteration.quotationStatus === 'accepted' || alteration.quotationStatus === 'rejected') {
-    return next(new ErrorResponse("Cannot modify a quote that has already been decided", 400));
-  }
-
-  alteration.quoteAmount = quoteAmount;
-  alteration.estimatedCompletionTime = estimatedCompletionTime;
-  alteration.quotationStatus = "quoted";
-
+  const quoteError = applyQuote(alteration, req.body);
+  if (quoteError) return next(quoteError);
   await alteration.save();
 
   // Notify Customer
@@ -154,7 +140,41 @@ exports.submitQuote = asyncHandler(async (req, res, next) => {
       recipient: alteration.customer,
       type: "ALTERATION_QUOTE",
       title: "Alteration Quote Received",
-      message: `Your tailor has quoted ₹${quoteAmount} for your alteration (${alteration.alterationId}). Please review and pay to proceed.`,
+      message: `Your tailor has quoted ₹${alteration.quoteAmount} for your alteration (${alteration.alterationId}), ready in about ${alteration.estimatedCompletionTime}. Please review and pay to proceed.`,
+      data: { alterationId: alteration._id, targetUrl: "/profile/alterations" }
+  });
+
+  res.status(200).json({
+    success: true,
+    data: alteration
+  });
+});
+
+/**
+ * @desc    Tailor declines an alteration request
+ * @route   PATCH /api/v1/alterations/:id/reject
+ * @access  Private (Tailor)
+ */
+exports.rejectAlteration = asyncHandler(async (req, res, next) => {
+  const alteration = await Alteration.findById(req.params.id);
+
+  if (!alteration) {
+    return next(new ErrorResponse("Alteration not found", 404));
+  }
+
+  if (alteration.tailor.toString() !== req.user.id && req.user.role !== 'admin') {
+    return next(new ErrorResponse("Not authorized to decline this alteration", 403));
+  }
+
+  const rejectError = applyRejection(alteration, req.body?.reason);
+  if (rejectError) return next(rejectError);
+  await alteration.save();
+
+  await sendNotification({
+      recipient: alteration.customer,
+      type: "ALTERATION_QUOTE",
+      title: "Alteration Request Declined",
+      message: `Your tailor could not take up alteration ${alteration.alterationId}.${alteration.rejectionReason ? ` Reason: ${alteration.rejectionReason}` : ''} You can send the request to another tailor.`,
       data: { alterationId: alteration._id, targetUrl: "/profile/alterations" }
   });
 
@@ -225,82 +245,53 @@ exports.verifyAlterationPayment = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Invalid payment signature!", 400));
   }
 
+  // Lazy: the order controller is large and loads many modules
+  const { applyVerifiedPayment, afterPaymentCommitted } = require("../../orders/controllers/order.controller.js");
+
   const session = await mongoose.startSession();
   session.startTransaction();
 
+  let order;
   try {
     const alteration = await Alteration.findById(req.params.id).session(session);
     if (!alteration) {
-      await session.abortTransaction(); session.endSession(); return next(new ErrorResponse("Alteration not found", 404));
+      await session.abortTransaction(); return next(new ErrorResponse("Alteration not found", 404));
+    }
+
+    if (alteration.customer.toString() !== req.user.id && req.user.role !== 'admin') {
+      await session.abortTransaction(); return next(new ErrorResponse("Not authorized to pay for this alteration", 403));
     }
 
     if (alteration.paymentStatus === 'paid') {
-      await session.abortTransaction(); session.endSession(); return next(new ErrorResponse("Already paid", 400));
+      await session.abortTransaction(); return next(new ErrorResponse("Already paid", 400));
     }
 
     alteration.paymentStatus = 'paid';
     alteration.quotationStatus = 'accepted';
 
-    // Bridge the Alteration into the Main Order system!
-    const orderId = `ORD-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
-    
-    // We treat Alterations as fully-paid upfront orders that require fabric pickup
-    const newOrder = await Order.create([{
-      orderId,
-      customer: alteration.customer,
-      tailor: alteration.tailor,
-      totalAmount: finalTotal || alteration.quoteAmount,
-      deliveryFee: deliveryFee || 0,
-      platformFee: platformFee || 0,
-      taxes: taxes || 0,
-      status: "fabric-ready-for-pickup", // Triggers delivery partner to pick up garment from customer
-      paymentStatus: "paid",
-      paymentId: razorpay_payment_id,
-      razorpayOrderId: razorpay_order_id,
-      paidAt: new Date(),
-      deliveryAddress: alteration.pickupAddress,
-      fabricPickupRequired: true, 
-      items: [{
-        isAlteration: true,
-        alterationRef: alteration._id,
-        quantity: 1,
-        price: alteration.quoteAmount,
-        fabricSource: "customer" // Garment provided by customer
-      }],
-      trackingHistory: [{
-        status: "fabric-ready-for-pickup",
-        timestamp: new Date(),
-        message: `Payment of ₹${alteration.quoteAmount} received. Order confirmed and assigned for garment pickup.`
-      }]
-    }], { session });
+    // Bridge the Alteration into the main Order system. It runs through the same payment
+    // pipeline as any paid-in-full order: status → accepted, the customer then picks
+    // garment hand-off (self drop / delivery partner), tailor wallet + ledger are updated.
+    order = buildOrderFromRequest("alteration", alteration, { finalTotal, deliveryFee, platformFee, taxes });
+    await applyVerifiedPayment(order, { paymentType: "full", razorpay_payment_id, razorpay_order_id, session });
 
-    alteration.linkedOrderId = newOrder[0]._id;
+    alteration.linkedOrderId = order._id;
     await alteration.save({ session });
 
-    // Notify Tailor
-    await sendNotification({
-        recipient: alteration.tailor,
-        type: "ORDER_CREATED",
-        title: "Alteration Quote Accepted & Paid!",
-        message: `Customer has paid ₹${alteration.quoteAmount} for Alteration ${alteration.alterationId}. A delivery partner will bring the garment to you soon.`,
-        data: { orderId: newOrder[0]._id, targetUrl: "/orders" }
-    });
-
     await session.commitTransaction();
-
-    // Trigger auto-assignment of delivery partner for fabric pickup
-    // await autoAssignDelivery(newOrder[0]._id, "pickup");
-
-    res.status(200).json({
-      success: true,
-      message: "Payment verified successfully",
-      data: newOrder[0]
-    });
   } catch (error) {
-    await session.abortTransaction();
+    if (session.inTransaction()) await session.abortTransaction();
     console.error("Alteration payment verification failed:", error);
     return next(new ErrorResponse("Payment processing failed", 500));
   } finally {
     session.endSession();
   }
+
+  await afterPaymentCommitted(order, "full");
+
+  res.status(200).json({
+    success: true,
+    message: "Payment verified successfully",
+    data: order
+  });
 });
