@@ -684,3 +684,49 @@ exports.getSubscribedTailorsAdmin = asyncHandler(async (req, res, next) => {
     data: tailors,
   });
 });
+
+/**
+ * @desc    The logged-in tailor's plan: details, days left, this month's order usage
+ *          (same count the accept-order limit uses) and paid plan history
+ * @route   GET /api/v1/subscriptions/my-plan
+ * @access  Private (Tailor)
+ */
+exports.getMyTailorPlan = asyncHandler(async (req, res, next) => {
+  const Order = require("../../../models/Order.js");
+  const config = await getSubConfig();
+  const tailor = await Tailor.findOne({ user: req.user.id }).populate("activePlan");
+  if (!tailor) return next(new ErrorResponse("Tailor profile not found", 404));
+
+  const now = new Date();
+  const expiry = tailor.planExpiryDate ? new Date(tailor.planExpiryDate) : null;
+  const plan = tailor.activePlan && expiry && expiry > now ? tailor.activePlan : null;
+
+  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  const [ordersThisMonth, payments] = await Promise.all([
+    Order.countDocuments({ tailor: req.user.id, acceptedAt: { $gte: startOfMonth }, status: { $ne: "cancelled" } }),
+    SubscriptionPayment.find({ user: req.user.id, audience: "tailor", status: "paid" })
+      .sort({ paidAt: -1 })
+      .limit(10)
+      .select("planName amount durationDays paidAt validTill razorpayPaymentId")
+      .lean(),
+  ]);
+
+  res.status(200).json({
+    success: true,
+    data: {
+      isEnabled: config.tailorSubscriptionEnabled,
+      activePlan: plan,
+      planExpiryDate: plan ? expiry : null,
+      // Plan that ran out (still shown so the tailor knows what to renew)
+      expiredPlan: !plan && tailor.activePlan && expiry ? { name: tailor.activePlan.name, expiredOn: expiry } : null,
+      daysLeft: plan ? Math.max(0, Math.ceil((expiry - now) / 86400000)) : 0,
+      commissionPercentage: tailor.commissionPercentage ?? null,
+      usage: {
+        ordersThisMonth,
+        maxOrdersPerMonth: plan ? plan.maxOrdersPerMonth : null, // -1 = unlimited
+        monthStart: startOfMonth,
+      },
+      payments,
+    },
+  });
+});

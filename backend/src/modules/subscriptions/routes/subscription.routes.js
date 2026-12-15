@@ -2,6 +2,7 @@ const express = require("express");
 const {
   getPlans,
   subscribe,
+  getMyTailorPlan,
   createSubscriptionOrder,
   redeemWithPoints,
   getMyMembership,
@@ -28,6 +29,7 @@ router.put("/config", protect, authorize("admin"), updateSubscriptionConfig);
 router.get("/", getPlans);
 router.post("/create-order", protect, authorize("tailor"), createSubscriptionOrder);
 router.post("/subscribe", protect, authorize("tailor"), subscribe);
+router.get("/my-plan", protect, authorize("tailor"), getMyTailorPlan);
 
 // Customer Membership routes
 router.get("/my-membership", protect, authorize("customer"), getMyMembership);

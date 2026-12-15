@@ -188,7 +188,9 @@ exports.getMyProfile = asyncHandler(async (req, res, next) => {
   res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
   res.setHeader("Pragma", "no-cache");
   res.setHeader("Expires", "0");
-  const tailor = await Tailor.findOne({ user: req.user.id }).populate("user", "name email phoneNumber profileImage isActive");
+  const tailor = await Tailor.findOne({ user: req.user.id })
+    .populate("user", "name email phoneNumber profileImage isActive")
+    .populate("activePlan");
 
   if (!tailor) {
     return next(new ErrorResponse("Tailor profile not found", 404));
