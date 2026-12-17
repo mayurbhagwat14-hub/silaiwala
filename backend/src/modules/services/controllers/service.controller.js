@@ -3,6 +3,7 @@ const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { getCached, invalidateCache } = require("../../../utils/cache.js");
 const { PUBLIC_SERVICE_FILTER } = require("../../../utils/catalogVisibility.js");
+const { withCategoryStyles } = require("../../../utils/serviceStyles.js");
 
 /**
  * @desc    Get all services
@@ -67,7 +68,7 @@ exports.getServices = asyncHandler(async (req, res, next) => {
 
   return {
     count: filteredServices.length,
-    data: filteredServices,
+    data: filteredServices.map(withCategoryStyles),
   };
   }); // end getCached
 
@@ -108,7 +109,7 @@ exports.getServiceById = asyncHandler(async (req, res, next) => {
 
   res.status(200).json({
     success: true,
-    data: service,
+    data: withCategoryStyles(service),
   });
 });
 

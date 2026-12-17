@@ -1602,6 +1602,7 @@ exports.updateCategory = async (req, res) => {
     const category = await Category.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
     if (!category) return res.status(404).json({ success: false, message: "Category not found" });
     await invalidateCache("cache:categories:*");
+    await invalidateCache("cache:services:*"); // services carry the category styles / photos
     res.status(200).json({ success: true, data: category });
   } catch (error) {
     console.error("Error in updateCategory:", error);

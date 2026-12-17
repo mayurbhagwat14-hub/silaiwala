@@ -4,6 +4,7 @@ const Category = require("../../../models/Category.js");
 const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
+const { withCategoryStyles } = require("../../../utils/serviceStyles.js");
 
 /**
  * @desc    Get all services for logged in tailor
@@ -23,7 +24,7 @@ exports.getMyServices = asyncHandler(async (req, res, next) => {
   res.status(200).json({
     success: true,
     count: services.length,
-    data: services,
+    data: services.map(withCategoryStyles),
   });
 });
 
@@ -304,6 +305,6 @@ exports.getTailorServices = asyncHandler(async (req, res, next) => {
   res.status(200).json({
     success: true,
     count: services.length,
-    data: services,
+    data: services.map(withCategoryStyles),
   });
 });
