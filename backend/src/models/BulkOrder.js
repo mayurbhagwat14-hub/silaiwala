@@ -37,6 +37,10 @@ const bulkOrderSchema = new mongoose.Schema(
       type: String, // e.g., "Men's Formal Shirts", "Women's Blazers"
       required: true,
     },
+    category: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+    },
     estimatedQuantity: {
       type: Number,
       required: true,
@@ -57,8 +61,11 @@ const bulkOrderSchema = new mongoose.Schema(
     },
     measurementMethod: {
       type: String,
-      enum: ["standard-sizes", "custom-sheet", "on-site-service"],
+      enum: ["standard-sizes", "custom-sheet", "custom-measurements", "on-site-service"],
       default: "standard-sizes",
+    },
+    customMeasurements: {
+      type: mongoose.Schema.Types.Mixed,
     },
     sizeDistribution: {
       S: { type: Number, default: 0 },

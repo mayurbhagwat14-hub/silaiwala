@@ -8,41 +8,32 @@ import { ArrowLeft, Sparkles, Scissors, ShoppingBag, CheckCircle2, ChevronRight,
 import Screen from '../components/common/Screen';
 import { Box, Btn, I, Txt, Img, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
+
+// Used until the admin-managed content loads (or if it fails to load)
+const DEFAULT_CONFIG = {
+  title: 'Embroidery Hub',
+  subtitle: 'Custom Art for your outfits',
+  policyTitle: 'Pricing Policy',
+  policySubtitle: 'Standard rates per outfit',
+  policyText: 'Embellishment prices are indicative and may vary based on the length and density of the work. Our master will provide a final quote upon fabric inspection.',
+  showPolicy: true
+};
 const EmbroideryPage = () => {
   const navigate = useNavigate();
   const [selectedDesigns, setSelectedDesigns] = useState({});
   const [categories, setCategories] = useState([]);
+  const [config, setConfig] = useState(DEFAULT_CONFIG);
   const [isLoading, setIsLoading] = useState(true);
   const [detailDesign, setDetailDesign] = useState(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   useEffect(() => {
     const fetchAddons = async () => {
       try {
-        const res = await api.get('/style-addons?isActive=true&addonType=embroidery');
+        // Page text, sections (order/subtitle set by admin) and their designs
+        const res = await api.get('/style-addons/embroidery-hub');
         if (res.data.success) {
-          // Group add-ons by category
-          const grouped = res.data.data.reduce((acc, addon) => {
-            const cat = addon.category || 'General';
-            if (!acc[cat]) {
-              acc[cat] = {
-                id: cat.toLowerCase().replace(/\s+/g, '-'),
-                name: cat,
-                description: `Premium ${cat} additions & finishes`,
-                designs: []
-              };
-            }
-            acc[cat].designs.push({
-              id: addon._id,
-              name: addon.name,
-              price: addon.price,
-              image: addon.image,
-              description: addon.description,
-              referenceImages: addon.referenceImages,
-              categoryId: cat.toLowerCase().replace(/\s+/g, '-')
-            });
-            return acc;
-          }, {});
-          setCategories(Object.values(grouped).sort((a, b) => a.name.localeCompare(b.name)));
+          setConfig({ ...DEFAULT_CONFIG, ...res.data.data.config });
+          setCategories(res.data.data.categories || []);
         }
       } catch (error) {
         console.error('Failed to fetch embellishments:', error);
@@ -79,8 +70,8 @@ const EmbroideryPage = () => {
                             <I icon={ArrowLeft} size={22} className="text-gray-900" />
                         </Btn>
                         <Box>
-                            <Txt className="text-lg font-black text-gray-900 leading-none">Embroidery Hub</Txt>
-                            <Txt className="text-[10px] text-primary font-bold uppercase tracking-widest mt-1">Custom Art for your outfits</Txt>
+                            <Txt className="text-lg font-black text-gray-900 leading-none">{config.title}</Txt>
+                            {!!config.subtitle && <Txt className="text-[10px] text-primary font-bold uppercase tracking-widest mt-1">{config.subtitle}</Txt>}
                         </Box>
                     </Box>
                     <Box className="w-10 h-10 rounded-2xl bg-[#843D9B] flex items-center justify-center text-[#E2C17D] shadow-lg shadow-[#843D9B]/20">
@@ -97,7 +88,7 @@ const EmbroideryPage = () => {
                             <Box className="flex justify-between items-end px-2">
                                 <Box>
                                     <Txt className="text-sm font-black text-gray-900 uppercase tracking-widest">{category.name}</Txt>
-                                    <Txt className="text-[10px] text-gray-400 font-bold">{category.description}</Txt>
+                                    {!!category.description && <Txt className="text-[10px] text-gray-400 font-bold">{category.description}</Txt>}
                                 </Box>
                                 {selectedDesigns[category.id]?.length > 0 && <Txt className="text-[10px] font-black text-primary bg-indigo-50 px-2 py-0.5 rounded-full uppercase">
                                         {selectedDesigns[category.id].length} Selected
@@ -132,20 +123,20 @@ const EmbroideryPage = () => {
                     </Box>}
 
                 {/* Info Card */}
-                <Box className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 mb-10">
+                {config.showPolicy && <Box className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 mb-10">
                     <Box className="flex items-center gap-3 mb-4">
                         <Box className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-primary">
                             <I icon={Info} size={18} />
                         </Box>
                         <Box>
-                            <Txt className="text-xs font-black text-gray-900 uppercase tracking-widest">Pricing Policy</Txt>
-                            <Txt className="text-[10px] text-gray-400 font-bold">Standard rates per outfit</Txt>
+                            <Txt className="text-xs font-black text-gray-900 uppercase tracking-widest">{config.policyTitle}</Txt>
+                            {!!config.policySubtitle && <Txt className="text-[10px] text-gray-400 font-bold">{config.policySubtitle}</Txt>}
                         </Box>
                     </Box>
                     <Txt className="text-[11px] text-gray-500 font-medium leading-relaxed">
-                        Embellishment prices are indicative and may vary based on the length and density of the work. Our master will provide a final quote upon fabric inspection.
+                        {config.policyText}
                     </Txt>
-                </Box>
+                </Box>}
             </Scroll>
 
 

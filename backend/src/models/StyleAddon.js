@@ -31,6 +31,11 @@ const styleAddonSchema = new mongoose.Schema({
         type: Boolean,
         default: true
     },
+    // Display position within its category (lower shows first)
+    sortOrder: {
+        type: Number,
+        default: 0
+    },
     addonType: {
         type: String,
         default: 'embellishment'

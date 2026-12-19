@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -14,11 +14,13 @@ import {
     Mail,
     Info,
     Check,
-    Clock
+    Clock,
+    Ruler
 } from 'lucide-react';
 import { safeBack } from '../../../utils/navigation';
 import api from '../../../utils/api';
 import useBrandingStore from '../../../store/brandingStore';
+import { isHeadingField, getFieldKey } from '../../../utils/measurementFields';
 
 const steps = [
     { id: 1, title: 'Inquiry', icon: <Building2 /> },
@@ -33,6 +35,10 @@ const BulkOrderRequest = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
     const [uploadProgress, setUploadProgress] = useState(0);
+    const [categories, setCategories] = useState([]);
+    const [loadingCategories, setLoadingCategories] = useState(true);
+    const [selectedCategoryId, setSelectedCategoryId] = useState('');
+    const [measurementSheetName, setMeasurementSheetName] = useState('');
 
     const [formData, setFormData] = useState({
         organizationName: '',
@@ -44,16 +50,43 @@ const BulkOrderRequest = () => {
         pincode: '',
         orderType: 'corporate',
         serviceType: '',
+        category: '',
         estimatedQuantity: 50,
         fabricPreference: 'platform-provided',
         measurementMethod: 'standard-sizes',
         sizeDistribution: { S: 10, M: 20, L: 20, XL: 0, XXL: 0 },
+        customMeasurements: {},
         expectedDeliveryDate: '',
         notes: '',
         measurementSheet: null
     });
 
     const [errors, setErrors] = useState({});
+
+    useEffect(() => {
+        let alive = true;
+        api.get('/products/categories', { params: { type: 'service' } })
+            .then((res) => {
+                const list = (res.data?.data || []).filter((c) => c?.name && c.isActive !== false);
+                if (alive) setCategories(list);
+            })
+            .catch(() => {})
+            .finally(() => {
+                if (alive) setLoadingCategories(false);
+            });
+        return () => { alive = false; };
+    }, []);
+
+    const selectedCategory = categories.find((c) => c._id === selectedCategoryId) || null;
+    const activeMeasurementFields = (selectedCategory?.measurementFields && selectedCategory.measurementFields.length > 0)
+        ? selectedCategory.measurementFields
+        : [
+            { type: 'field', key: 'chest', label: 'Chest (inches)' },
+            { type: 'field', key: 'waist', label: 'Waist (inches)' },
+            { type: 'field', key: 'length', label: 'Length (inches)' },
+            { type: 'field', key: 'shoulder', label: 'Shoulder (inches)' },
+            { type: 'field', key: 'sleeve', label: 'Sleeve (inches)' },
+        ];
 
     const validateStep1 = () => {
         const newErrors = {};
@@ -94,6 +127,12 @@ const BulkOrderRequest = () => {
         if (formData.measurementMethod === 'custom-sheet' && !formData.measurementSheet) {
             newErrors.measurementSheet = 'Please upload sheet';
         }
+        if (formData.measurementMethod === 'custom-measurements') {
+            const hasAny = Object.values(formData.customMeasurements || {}).some((v) => String(v ?? '').trim() !== '');
+            if (!hasAny) {
+                newErrors.customMeasurements = 'Enter at least one measurement';
+            }
+        }
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -112,17 +151,32 @@ const BulkOrderRequest = () => {
         const file = e.target.files[0];
         if (!file) return;
         setIsUploading(true);
-        setUploadProgress(0);
-        const interval = setInterval(() => {
-            setUploadProgress(p => p >= 95 ? 95 : p + 5);
-        }, 100);
-        setTimeout(() => {
-            clearInterval(interval);
+        setUploadProgress(15);
+        try {
+            const body = new FormData();
+            body.append('image', file);
+            body.append('folder', 'bulk_measurements');
+            const res = await api.post('/upload/public', body, {
+                onUploadProgress: (evt) => {
+                    if (evt.total) {
+                        setUploadProgress(Math.min(95, Math.round((evt.loaded * 100) / evt.total)));
+                    }
+                },
+            });
+            const uploadedUrl = res.data?.data || res.data?.url;
+            if (!uploadedUrl) throw new Error('Upload failed');
             setUploadProgress(100);
-            setFormData({ ...formData, measurementSheet: file.name });
-            setErrors({ ...errors, measurementSheet: null });
+            setMeasurementSheetName(file.name);
+            setFormData((prev) => ({ ...prev, measurementSheet: uploadedUrl }));
+            setErrors((prev) => ({ ...prev, measurementSheet: null }));
+        } catch (err) {
+            setErrors((prev) => ({
+                ...prev,
+                measurementSheet: err.response?.data?.message || 'Could not upload file',
+            }));
+        } finally {
             setIsUploading(false);
-        }, 1500);
+        }
     };
 
     const handleSubmit = async (e) => {
@@ -271,6 +325,62 @@ const BulkOrderRequest = () => {
             </div>
 
             <div className="space-y-3">
+                {/* Category Selector */}
+                <div className="space-y-1.5">
+                    <p className="text-[10.5px] font-black text-gray-400 uppercase italic tracking-widest px-1">
+                        Garment Category
+                    </p>
+                    {loadingCategories ? (
+                        <div className="flex gap-2 overflow-x-auto pb-1">
+                            {[1, 2, 3, 4].map((i) => (
+                                <div key={i} className="h-8 w-24 shrink-0 rounded-xl bg-gray-100 animate-pulse" />
+                            ))}
+                        </div>
+                    ) : categories.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5">
+                            {categories.map((cat) => {
+                                const isSel = selectedCategoryId === cat._id;
+                                return (
+                                    <button
+                                        key={cat._id}
+                                        type="button"
+                                        onClick={() => {
+                                            setSelectedCategoryId(cat._id);
+                                            setFormData((prev) => ({
+                                                ...prev,
+                                                category: cat._id,
+                                                serviceType: cat.name,
+                                            }));
+                                            if (errors.serviceType) setErrors((prev) => ({ ...prev, serviceType: null }));
+                                        }}
+                                        className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold transition-all ${
+                                            isSel
+                                                ? 'bg-[#843D9B] text-white border-[#843D9B] shadow-sm'
+                                                : 'bg-white text-gray-700 border-gray-200 hover:border-[#843D9B]/40'
+                                        }`}
+                                    >
+                                        {cat.name}
+                                    </button>
+                                );
+                            })}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setSelectedCategoryId('other');
+                                    setFormData((prev) => ({ ...prev, category: '', serviceType: '' }));
+                                }}
+                                className={`px-3 py-1.5 rounded-xl border text-[11px] font-bold transition-all ${
+                                    selectedCategoryId === 'other'
+                                        ? 'bg-[#843D9B] text-white border-[#843D9B] shadow-sm'
+                                        : 'bg-white text-gray-500 border-gray-200 hover:border-[#843D9B]/40'
+                                }`}
+                            >
+                                Other
+                            </button>
+                        </div>
+                    ) : null}
+                </div>
+
                 <div className="relative">
                     <Scissors className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors ${errors.serviceType ? 'text-error' : 'text-gray-300'}`} size={14} />
                     <input
@@ -339,10 +449,11 @@ const BulkOrderRequest = () => {
                 <div className="grid grid-cols-1 gap-2">
                     {[
                         { id: 'standard-sizes', label: 'Standard Sizing', desc: 'Breakdown of S, M, L, XL' },
-                        { id: 'custom-sheet', label: 'Digital Measurement Sheet', desc: 'Upload your Excel/CSV data' },
+                        { id: 'custom-measurements', label: 'Custom Measurements', desc: selectedCategory ? `${selectedCategory.name} measurement fields` : 'Enter garment measurements' },
+                        { id: 'custom-sheet', label: 'Digital Measurement Sheet', desc: 'Upload your Excel/CSV/PDF data' },
                         { id: 'on-site-service', label: 'Professional Tailor Visit', desc: 'We take measurements on-site' }
                     ].map(opt => (
-                        <button key={opt.id} onClick={() => setFormData({ ...formData, measurementMethod: opt.id })} className={`px-4 py-3 rounded-2xl border flex items-center justify-between transition-all ${formData.measurementMethod === opt.id ? 'border-[#843D9B] bg-[#843D9B]/5 ring-1 ring-[#843D9B]/20' : 'bg-white border-gray-100'}`}>
+                        <button type="button" key={opt.id} onClick={() => setFormData({ ...formData, measurementMethod: opt.id })} className={`px-4 py-3 rounded-2xl border flex items-center justify-between transition-all ${formData.measurementMethod === opt.id ? 'border-[#843D9B] bg-[#843D9B]/5 ring-1 ring-[#843D9B]/20' : 'bg-white border-gray-100'}`}>
                             <div className="flex items-center gap-4">
                                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all ${formData.measurementMethod === opt.id ? 'bg-[#843D9B] border-[#843D9B] text-white' : 'border-gray-200 text-transparent'}`}><Check size={10} strokeWidth={4} /></div>
                                 <div className="text-left">
@@ -390,6 +501,62 @@ const BulkOrderRequest = () => {
                         </div>
                     </motion.div>
                 )}
+                {formData.measurementMethod === 'custom-measurements' && (
+                    <motion.div
+                        key="custom-measurements"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="bg-purple-50/40 p-4 rounded-2xl border border-purple-100 space-y-3"
+                    >
+                        <div className="flex items-center justify-between">
+                            <p className="text-[10.5px] font-black text-[#843D9B] uppercase tracking-widest flex items-center gap-1.5">
+                                <Ruler size={13} />
+                                {selectedCategory ? `${selectedCategory.name} Measurements` : 'Garment Measurements'}
+                            </p>
+                            <span className="text-[10px] font-bold text-gray-400 uppercase">In Inches</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2.5">
+                            {activeMeasurementFields.map((field, idx) => {
+                                if (isHeadingField(field)) {
+                                    return (
+                                        <p key={field.key || idx} className="col-span-2 text-[10.5px] font-black text-gray-700 uppercase tracking-wider pt-1 border-b border-purple-100 pb-1">
+                                            {field.label}
+                                        </p>
+                                    );
+                                }
+                                const fKey = getFieldKey(field);
+                                return (
+                                    <div key={fKey || idx} className="space-y-1">
+                                        <label className="text-[10.5px] font-bold text-gray-600 block truncate">
+                                            {field.label || fKey}
+                                        </label>
+                                        <input
+                                            type="text"
+                                            placeholder={field.placeholder || 'e.g. 38'}
+                                            value={formData.customMeasurements?.[fKey] || ''}
+                                            onChange={(e) => {
+                                                const val = e.target.value;
+                                                setFormData((prev) => ({
+                                                    ...prev,
+                                                    customMeasurements: {
+                                                        ...(prev.customMeasurements || {}),
+                                                        [fKey]: val,
+                                                    },
+                                                }));
+                                                if (errors.customMeasurements) setErrors((prev) => ({ ...prev, customMeasurements: null }));
+                                            }}
+                                            className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-bold outline-none focus:border-[#843D9B]"
+                                        />
+                                    </div>
+                                );
+                            })}
+                        </div>
+                        {errors.customMeasurements && (
+                            <p className="text-[9.5px] text-error font-bold uppercase tracking-widest">{errors.customMeasurements}</p>
+                        )}
+                    </motion.div>
+                )}
                 {formData.measurementMethod === 'custom-sheet' && (
                     <motion.div
                         key="upload"
@@ -402,7 +569,7 @@ const BulkOrderRequest = () => {
                             {formData.measurementSheet ? <Check size={20} /> : <ImageIcon size={20} />}
                         </div>
                         <div>
-                            <p className="text-[12.5px] font-black uppercase text-gray-900 tracking-tight">{formData.measurementSheet || 'Upload Digital Sheet'}</p>
+                            <p className="text-[12.5px] font-black uppercase text-gray-900 tracking-tight">{measurementSheetName || (formData.measurementSheet ? 'Sheet Uploaded' : 'Upload Digital Sheet')}</p>
                             <p className="text-[9.5px] text-gray-400 font-medium">CSV, Excel or PDF accepted</p>
                         </div>
                         <label className="inline-block px-6 py-2 bg-gray-900 text-white rounded-xl text-[10.5px] font-black uppercase cursor-pointer transition-all hover:bg-black active:scale-95">

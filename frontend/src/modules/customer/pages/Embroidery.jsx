@@ -8,6 +8,16 @@ import { getPendingEmbroidery, setPendingEmbroidery } from '../utils/pendingEmbr
 
 import { ArrowLeft, Sparkles, Scissors, ShoppingBag, CheckCircle2, ChevronRight, Info, Loader2, Feather } from 'lucide-react';
 
+// Used until the admin-managed content loads (or if it fails to load)
+const DEFAULT_CONFIG = {
+    title: 'Embroidery Hub',
+    subtitle: 'Custom Art for your outfits',
+    policyTitle: 'Pricing Policy',
+    policySubtitle: 'Standard rates per outfit',
+    policyText: 'Embellishment prices are indicative and may vary based on the length and density of the work. Our master will provide a final quote upon fabric inspection.',
+    showPolicy: true,
+};
+
 const EmbroideryPage = () => {
     const navigate = useNavigate();
     // { categoryId: [design] } — restored from the session so coming back keeps the picks
@@ -17,6 +27,7 @@ const EmbroideryPage = () => {
         return acc;
     }, {}));
     const [categories, setCategories] = useState([]);
+    const [config, setConfig] = useState(DEFAULT_CONFIG);
     const [isLoading, setIsLoading] = useState(true);
     const [detailDesign, setDetailDesign] = useState(null);
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
@@ -24,32 +35,11 @@ const EmbroideryPage = () => {
     useEffect(() => {
         const fetchAddons = async () => {
             try {
-                const res = await api.get('/style-addons?isActive=true&addonType=embroidery');
+                // Page text, sections (order/subtitle set by admin) and their designs
+                const res = await api.get('/style-addons/embroidery-hub');
                 if (res.data.success) {
-                    // Group add-ons by category
-                    const grouped = res.data.data.reduce((acc, addon) => {
-                        const cat = addon.category || 'General';
-                        if (!acc[cat]) {
-                            acc[cat] = {
-                                id: cat.toLowerCase().replace(/\s+/g, '-'),
-                                name: cat,
-                                description: `Premium ${cat} additions & finishes`,
-                                designs: []
-                            };
-                        }
-                        acc[cat].designs.push({
-                            id: addon._id,
-                            name: addon.name,
-                            price: addon.price,
-                            image: addon.image,
-                            description: addon.description,
-                            referenceImages: addon.referenceImages,
-                            categoryId: cat.toLowerCase().replace(/\s+/g, '-'),
-                            category: cat
-                        });
-                        return acc;
-                    }, {});
-                    setCategories(Object.values(grouped).sort((a, b) => a.name.localeCompare(b.name)));
+                    setConfig({ ...DEFAULT_CONFIG, ...res.data.data.config });
+                    setCategories(res.data.data.categories || []);
                 }
             } catch (error) {
                 console.error('Failed to fetch embellishments:', error);
@@ -98,8 +88,8 @@ const EmbroideryPage = () => {
                             <ArrowLeft size={22} className="text-gray-900" />
                         </button>
                         <div>
-                            <h1 className="text-lg font-black text-gray-900 leading-none">Embroidery Hub</h1>
-                            <p className="text-[11.5px] text-primary font-bold uppercase tracking-widest mt-1">Custom Art for your outfits</p>
+                            <h1 className="text-lg font-black text-gray-900 leading-none">{config.title}</h1>
+                            {config.subtitle && <p className="text-[11.5px] text-primary font-bold uppercase tracking-widest mt-1">{config.subtitle}</p>}
                         </div>
                     </div>
                     <div className="w-10 h-10 rounded-2xl bg-[#843D9B] flex items-center justify-center text-[#E2C17D] shadow-lg shadow-[#843D9B]/20">
@@ -120,7 +110,7 @@ const EmbroideryPage = () => {
                             <div className="flex justify-between items-end px-2">
                                 <div>
                                     <h3 className="text-sm font-black text-gray-900 uppercase tracking-widest">{category.name}</h3>
-                                    <p className="text-[11.5px] text-gray-400 font-bold">{category.description}</p>
+                                    {category.description && <p className="text-[11.5px] text-gray-400 font-bold">{category.description}</p>}
                                 </div>
                                 {selectedDesigns[category.id]?.length > 0 && (
                                     <span className="text-[11.5px] font-black text-primary bg-indigo-50 px-2 py-0.5 rounded-full uppercase">
@@ -173,20 +163,20 @@ const EmbroideryPage = () => {
                 )}
 
                 {/* Info Card */}
-                <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 mb-10">
+                {config.showPolicy && <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100 mb-10">
                     <div className="flex items-center gap-3 mb-4">
                         <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-primary">
                             <Info size={18} />
                         </div>
                         <div>
-                            <h3 className="text-xs font-black text-gray-900 uppercase tracking-widest">Pricing Policy</h3>
-                            <p className="text-[11.5px] text-gray-400 font-bold">Standard rates per outfit</p>
+                            <h3 className="text-xs font-black text-gray-900 uppercase tracking-widest">{config.policyTitle}</h3>
+                            {config.policySubtitle && <p className="text-[11.5px] text-gray-400 font-bold">{config.policySubtitle}</p>}
                         </div>
                     </div>
-                    <p className="text-[12.5px] text-gray-500 font-medium leading-relaxed">
-                        Embellishment prices are indicative and may vary based on the length and density of the work. Our master will provide a final quote upon fabric inspection.
+                    <p className="text-[12.5px] text-gray-500 font-medium leading-relaxed whitespace-pre-line">
+                        {config.policyText}
                     </p>
-                </div>
+                </div>}
             </div>
 
 

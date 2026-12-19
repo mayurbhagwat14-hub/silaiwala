@@ -3,6 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, Plus, Edit2, Trash2, Sparkles, Tag, ToggleLeft, ToggleRight, Image } from 'lucide-react';
 import api from '../../../utils/api';
 import { toast } from 'react-hot-toast';
+import EmbroideryCategoriesPanel from '../components/embroidery/EmbroideryCategoriesPanel';
+import EmbroideryHubContentPanel from '../components/embroidery/EmbroideryHubContentPanel';
+
+const TABS = [
+    { key: 'designs', label: 'Designs' },
+    { key: 'categories', label: 'Categories' },
+    { key: 'content', label: 'Page Content' }
+];
 
 const AdminEmbroideryAddons = () => {
     const [addons, setAddons] = useState([]);
@@ -13,27 +21,33 @@ const AdminEmbroideryAddons = () => {
     const [editingAddon, setEditingAddon] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isImageUploading, setIsImageUploading] = useState(false);
+    const [activeTab, setActiveTab] = useState('designs');
 
     const [formData, setFormData] = useState({
         name: '',
         description: '',
         image: '',
         category: '',
+        sortOrder: 0,
         referenceImages: { left: '', right: '', front: '', back: '' }
     });
 
     const [isCreatingCategory, setIsCreatingCategory] = useState(false);
     const [newCategoryName, setNewCategoryName] = useState('');
-    const [categoryOptions, setCategoryOptions] = useState([]);
+    // Embroidery Hub sections (own collection, not garment categories)
+    const [embroideryCategories, setEmbroideryCategories] = useState([]);
+    const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
+    const categoryOptions = embroideryCategories.map(c => c.name);
 
     const fetchCategories = async () => {
+        setIsCategoriesLoading(true);
         try {
-            const res = await api.get('/products/categories?type=garment');
-            if (res.data.success) {
-                setCategoryOptions(res.data.data.map(c => c.name));
-            }
+            const res = await api.get('/style-addons/embroidery-categories');
+            if (res.data.success) setEmbroideryCategories(res.data.data);
         } catch (error) {
             console.error('Failed to fetch categories:', error);
+        } finally {
+            setIsCategoriesLoading(false);
         }
     };
 
@@ -87,7 +101,7 @@ const AdminEmbroideryAddons = () => {
     const openAddModal = () => {
         setEditingAddon(null);
         setFormData({ 
-            name: '', description: '', price: '', image: '', category: '',
+            name: '', description: '', price: '', image: '', category: '', sortOrder: 0,
             referenceImages: { left: '', right: '', front: '', back: '' }
         });
         setIsCreatingCategory(false);
@@ -103,6 +117,7 @@ const AdminEmbroideryAddons = () => {
             price: addon.price,
             image: addon.image,
             category: addon.category,
+            sortOrder: addon.sortOrder || 0,
             referenceImages: addon.referenceImages || { left: '', right: '', front: '', back: '' }
         });
         setIsCreatingCategory(false);
@@ -124,14 +139,13 @@ const AdminEmbroideryAddons = () => {
         
         setIsSubmitting(true);
         try {
-            // If dynamically creating a category, hit the category endpoint first
+            // A new name typed in the form becomes an Embroidery Hub category
             if (isCreatingCategory) {
-                try {
-                    await api.post('/admin/categories', { name: finalCategory, type: 'garment' });
-                    // Refresh categories list silently
-                    fetchCategories();
-                } catch (catError) {
-                    console.error('Category creation error (may already exist):', catError);
+                const existing = embroideryCategories.find(c => c.name.toLowerCase() === finalCategory.toLowerCase());
+                if (existing) {
+                    finalCategory = existing.name;
+                } else {
+                    await api.post('/style-addons/embroidery-categories', { name: finalCategory });
                 }
             }
 
@@ -140,6 +154,7 @@ const AdminEmbroideryAddons = () => {
                     ...formData,
                     category: finalCategory,
                     price: Number(formData.price),
+                    sortOrder: Number(formData.sortOrder) || 0,
                     addonType: 'embroidery'
                 });
                 toast.success('Style add-on updated');
@@ -148,12 +163,14 @@ const AdminEmbroideryAddons = () => {
                     ...formData,
                     category: finalCategory,
                     price: Number(formData.price),
+                    sortOrder: Number(formData.sortOrder) || 0,
                     addonType: 'embroidery'
                 });
                 toast.success('Style add-on created');
             }
             setIsModalOpen(false);
             fetchAddons();
+            fetchCategories();
         } catch (error) {
             console.error('Failed to save style addon:', error);
             toast.error(error.response?.data?.message || 'Failed to save');
@@ -168,6 +185,7 @@ const AdminEmbroideryAddons = () => {
             await api.delete(`/style-addons/${id}`);
             toast.success('Style add-on deleted');
             fetchAddons();
+            fetchCategories();
         } catch (error) {
             console.error('Failed to delete:', error);
             toast.error('Failed to delete');
@@ -199,15 +217,36 @@ const AdminEmbroideryAddons = () => {
             <div className="flex justify-between items-start">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Embroidery Add-ons</h1>
-                    <p className="text-xs text-gray-500 font-medium mt-1">Manage embroidery designs and placements</p>
+                    <p className="text-xs text-gray-500 font-medium mt-1">Everything on the customer Embroidery Hub: designs, sections and page text</p>
                 </div>
-                <button
+                {activeTab === 'designs' && <button
                     onClick={openAddModal}
                     className="flex items-center gap-2 px-4 py-2.5 bg-[#843D9B] text-white text-xs font-semibold rounded-xl hover:bg-[#6B2F7E] shadow-lg shadow-[#843D9B]/20 transition-all uppercase tracking-wider"
                 >
                     <Plus size={16} /> Add Add-on
-                </button>
+                </button>}
             </div>
+
+            {/* Tabs */}
+            <div className="flex gap-1 bg-gray-50 p-1 rounded-xl w-fit">
+                {TABS.map(t => (
+                    <button
+                        key={t.key}
+                        onClick={() => setActiveTab(t.key)}
+                        className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${activeTab === t.key ? 'bg-white text-[#843D9B] shadow-sm' : 'text-gray-500 hover:text-gray-900'}`}
+                    >
+                        {t.label}
+                    </button>
+                ))}
+            </div>
+
+            {activeTab === 'categories' && (
+                <EmbroideryCategoriesPanel categories={embroideryCategories} isLoading={isCategoriesLoading} onChanged={() => { fetchCategories(); fetchAddons(); }} />
+            )}
+
+            {activeTab === 'content' && <EmbroideryHubContentPanel />}
+
+            {activeTab === 'designs' && <>
 
             {/* Controls */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
@@ -327,6 +366,7 @@ const AdminEmbroideryAddons = () => {
                     </div>
                 )}
             </div>
+            </>}
 
             {/* Add/Edit Modal */}
             <AnimatePresence>
@@ -361,7 +401,7 @@ const AdminEmbroideryAddons = () => {
                                         type="text"
                                         value={formData.name}
                                         onChange={e => setFormData({ ...formData, name: e.target.value })}
-                                        placeholder="e.g. Collar Design, Side Slit, Piping"
+                                        placeholder="e.g. Stone Work, Zari Border"
                                         className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 outline-none focus:border-[#843D9B] transition-colors shadow-sm"
                                     />
                                 </div>
@@ -394,7 +434,7 @@ const AdminEmbroideryAddons = () => {
                                                 type="text"
                                                 value={newCategoryName}
                                                 onChange={e => setNewCategoryName(e.target.value)}
-                                                placeholder="e.g. Blouse, Suit"
+                                                placeholder="e.g. Bead / Decorative Work"
                                                 className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 outline-none focus:border-[#843D9B] transition-colors shadow-sm"
                                             />
                                         ) : (
@@ -421,6 +461,18 @@ const AdminEmbroideryAddons = () => {
                                         placeholder="Describe the style enhancement..."
                                         className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 outline-none focus:border-[#843D9B] transition-colors shadow-sm resize-none"
                                     />
+                                </div>
+
+                                <div>
+                                    <label className="block text-[11.5px] font-semibold uppercase text-gray-500 tracking-wider mb-1.5">Display Order</label>
+                                    <input
+                                        type="number"
+                                        value={formData.sortOrder}
+                                        onChange={e => setFormData({ ...formData, sortOrder: e.target.value })}
+                                        placeholder="0"
+                                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 outline-none focus:border-[#843D9B] transition-colors shadow-sm"
+                                    />
+                                    <p className="text-[11px] text-gray-400 mt-1">Lower numbers show first within the category.</p>
                                 </div>
 
                                 <div>

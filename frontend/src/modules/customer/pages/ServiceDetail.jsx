@@ -3,7 +3,8 @@ import { getPendingEmbroidery, clearPendingEmbroidery } from '../utils/pendingEm
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useRequireAuth } from '../../../hooks/useRequireAuth';
 import OrderFlowStepper from '../components/OrderFlowStepper';
-import { ArrowLeft, ChevronDown, ChevronUp, ChevronRight, Clock, ShoppingBag, Ruler, CheckCircle2, ShieldCheck, Info, Tag, Scissors, Wand2, MapPin, X, Upload, Camera, Image as ImageIcon, Loader2, Shirt, SlidersHorizontal, Eye, Pencil, Maximize2, ClipboardList } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ChevronUp, ChevronRight, Clock, ShoppingBag, Ruler, CheckCircle2, ShieldCheck, Info, Tag, Scissors, MapPin, X, Upload, Camera, Image as ImageIcon, Loader2, Shirt, SlidersHorizontal, Eye, Pencil, Maximize2, ClipboardList } from 'lucide-react';
+import ProgressiveImage from '../../../shared/components/ProgressiveImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../../utils/cn';
 import ServiceHero from '../components/service-detail/ServiceHero';
@@ -1204,31 +1205,6 @@ const ServiceDetail = () => {
         });
     };
 
-    // Add-ons shown inline: category add-ons + active catalog embellishments for this category (same as the add-on sheet)
-    const addonCategoryName = String(serviceData?.category?.name || '').toLowerCase().trim();
-    const inlineAddons = (() => {
-        const list = [];
-        (serviceData?.category?.styleAddons || []).filter((a) => a?.name?.trim()).forEach((item, i) => {
-            list.push({
-                _id: item._id || `cat_addon_${i}_${String(item.name).toLowerCase().trim().replace(/[^a-z0-9]/g, '')}`,
-                name: item.name,
-                price: item.price || 0,
-                description: item.description || '',
-                image: item.image || '',
-                category: serviceData?.category?.name || 'Service Custom',
-                _source: 'schema',
-            });
-        });
-        (catalogCustomizations || []).forEach((a) => {
-            if (a?.addonType !== 'embellishment' || a.isActive === false) return;
-            const cat = String(a.category || '').toLowerCase().trim();
-            const universal = !cat || ['all', 'universal', 'all services', 'all categories'].includes(cat);
-            const matches = universal || (addonCategoryName && (cat === addonCategoryName || addonCategoryName.includes(cat) || cat.includes(addonCategoryName)));
-            if (!matches || list.some((x) => String(x.name).toLowerCase().trim() === String(a.name).toLowerCase().trim())) return;
-            list.push({ ...a, _source: 'catalog' });
-        });
-        return list;
-    })();
 
     return (
         <div className="min-h-screen overflow-x-clip bg-white pb-40 font-sans">
@@ -1490,7 +1466,7 @@ const ServiceDetail = () => {
                                             >
                                                 <div className="aspect-[3/4] bg-[#F6EEFA]">
                                                     {style.image ? (
-                                                        <img src={style.image} alt={styleName} className="h-full w-full object-cover" />
+                                                        <ProgressiveImage src={style.image} alt={styleName} width={120} height={160} className="h-full w-full" />
                                                     ) : (
                                                         <span className="flex h-full w-full items-center justify-center text-[#C9A8D8]"><Shirt size={28} /></span>
                                                     )}
@@ -1760,60 +1736,6 @@ const ServiceDetail = () => {
                 <section className="animate-in fade-in slide-in-from-bottom-6 duration-700">
                     <DeliverySelector selected={deliveryType} onSelect={setDeliveryType} />
                 </section>
-
-                {/* 4.5 Add-ons (optional) — admin style add-ons as a checklist */}
-                {inlineAddons.length > 0 && (
-                    <section className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
-                        <div className="mb-2 flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2.5">
-                                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
-                                    <Wand2 size={18} />
-                                </span>
-                                <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">
-                                    Add-Ons <span className="text-[13px] font-medium text-gray-400">(Optional)</span>
-                                </h3>
-                            </div>
-                            {inlineAddons.length > 4 && (
-                                <button
-                                    type="button"
-                                    onClick={() => setIsAddonModalOpen(true)}
-                                    className="shrink-0 text-[13.5px] font-semibold text-[#6A2385]"
-                                >
-                                    View All
-                                </button>
-                            )}
-                        </div>
-                        <div className="divide-y divide-[#F3ECF7]">
-                            {inlineAddons.slice(0, 4).map((addon) => {
-                                const checked = selectedAddons.some((a) => a._id === addon._id || (a.name && a.name === addon.name));
-                                return (
-                                    <label key={addon._id} className="flex cursor-pointer items-center gap-3 py-2.5">
-                                        <input
-                                            type="checkbox"
-                                            checked={checked}
-                                            onChange={() => setSelectedAddons((prev) => (checked
-                                                ? prev.filter((a) => a._id !== addon._id && a.name !== addon.name)
-                                                : [...prev, addon]))}
-                                            className="h-[18px] w-[18px] shrink-0 cursor-pointer rounded accent-[#6A2385]"
-                                        />
-                                        <span className="min-w-0 flex-1">
-                                            <span className="block truncate text-[14.5px] font-semibold text-[#1A1523]">{addon.name}</span>
-                                            {addon.description && <span className="block truncate text-[12.5px] text-gray-500">{addon.description}</span>}
-                                        </span>
-                                        <span className={`shrink-0 text-[14.5px] font-bold ${Number(addon.price) > 0 ? 'text-[#5A1A78]' : 'text-emerald-600'}`}>
-                                            {Number(addon.price) > 0 ? `+₹${Number(addon.price)}` : 'FREE'}
-                                        </span>
-                                    </label>
-                                );
-                            })}
-                        </div>
-                        {selectedAddons.filter((a) => !inlineAddons.slice(0, 4).some((x) => x._id === a._id || x.name === a.name)).length > 0 && (
-                            <p className="mt-1 text-[12.5px] text-gray-500">
-                                Also selected: {selectedAddons.filter((a) => !inlineAddons.slice(0, 4).some((x) => x._id === a._id || x.name === a.name)).map((a) => a.name).join(', ')}
-                            </p>
-                        )}
-                    </section>
-                )}
 
                 {/* 5. Order summary for this garment */}
                 <section className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">

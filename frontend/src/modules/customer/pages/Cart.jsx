@@ -150,7 +150,7 @@ const CartPage = () => {
     }
 
     return (
-        <div className="min-h-screen bg-white pb-32 font-sans relative">
+        <div className="min-h-screen bg-white pb-8 font-sans relative">
             <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between pt-safe">
                 <div className="flex items-center gap-3">
                     <button
@@ -283,25 +283,6 @@ const CartPage = () => {
                 </div>
             </div>
 
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100 pb-safe z-40">
-                <button
-                    onClick={handleCheckout}
-                    disabled={isCheckoutLoading || isLoadingPricing}
-                    className="w-full py-3.5 rounded-xl bg-[#843D9B] text-white text-sm font-bold shadow-lg hover:bg-[#6B2F7E] active:scale-95 transition-all flex items-center justify-between px-6 disabled:opacity-70 disabled:cursor-not-allowed"
-                >
-                    <div className="text-left">
-                        <p className="text-[11.5px] text-white/70 uppercase font-bold tracking-wider mb-0.5">
-                            Estimated Total
-                        </p>
-                        <p className="text-sm font-black text-white">
-                            {isLoadingPricing ? '…' : `₹${finalTotal.toLocaleString('en-IN')}`}
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-2 text-white">
-                        {isCheckoutLoading ? 'Wait...' : 'Checkout'}
-                    </div>
-                </button>
-            </div>
         </div>
     );
 };

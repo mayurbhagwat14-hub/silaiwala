@@ -5,7 +5,7 @@ const StyleAddon = require("../../../models/StyleAddon.js");
 // @access  Admin
 exports.createStyleAddon = async (req, res) => {
     try {
-        const { name, description, price, image, category, referenceImages, addonType, customizationType } = req.body;
+        const { name, description, price, image, category, referenceImages, addonType, customizationType, sortOrder } = req.body;
         
         const addon = await StyleAddon.create({
             name,
@@ -15,7 +15,8 @@ exports.createStyleAddon = async (req, res) => {
             category: category || 'All',
             referenceImages,
             addonType: addonType || 'embellishment',
-            customizationType: customizationType || 'neck'
+            customizationType: customizationType || 'neck',
+            sortOrder: Number(sortOrder) || 0
         });
 
         res.status(201).json({
@@ -81,7 +82,8 @@ exports.updateStyleAddon = async (req, res) => {
             'referenceImages',
             'isActive',
             'addonType',
-            'customizationType'
+            'customizationType',
+            'sortOrder'
         ];
         const updates = {};
         for (const key of allowed) {

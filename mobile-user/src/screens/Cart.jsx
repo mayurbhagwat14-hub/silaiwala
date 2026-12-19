@@ -157,7 +157,7 @@ const CartPage = () => {
                     </Box>
                 </Box>
             </Box>
-            <Scroll className="flex-1" contentClassName="pb-32">
+            <Scroll className="flex-1" contentClassName="pb-8">
 
             <Box className="max-w-4xl mx-auto p-4 flex flex-col lg:flex-row gap-6 animate-in fade-in duration-300">
                 <Box className="flex-1 space-y-4">
@@ -239,21 +239,6 @@ const CartPage = () => {
             </Box>
 
                         </Scroll>
-<Box className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100 pb-safe z-40">
-                <Btn onPress={handleCheckout} disabled={isCheckoutLoading || isLoadingPricing} className="w-full py-3.5 rounded-xl bg-[#843D9B] text-white text-sm font-bold shadow-lg hover:bg-[#6B2F7E] active:scale-95 transition-all flex items-center justify-between px-6 disabled:opacity-70 disabled:cursor-not-allowed">
-                    <Box className="text-left">
-                        <Txt className="text-[10px] text-white/70 uppercase font-bold tracking-wider mb-0.5">
-                            Estimated Total
-                        </Txt>
-                        <Txt className="text-sm font-black text-white">
-                            {isLoadingPricing ? '…' : `₹${finalTotal.toLocaleString('en-IN')}`}
-                        </Txt>
-                    </Box>
-                    <Box className="flex items-center gap-2 text-white">
-                        {isCheckoutLoading ? 'Wait...' : 'Checkout'}
-                    </Box>
-                </Btn>
-            </Box>
         </Box></Screen>;
 };
 export default CartPage;

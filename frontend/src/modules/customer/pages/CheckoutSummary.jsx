@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { resolveRazorpayKey, createRazorpayInstance } from '../../../utils/razorpay';
 import useOnlinePayment from '../../../shared/hooks/useOnlinePayment';
-import { ArrowLeft, ArrowRight, Lock, ShieldCheck, MapPin, Package, Loader2, FileText, ShoppingBag, Truck, Calendar, Home, Headphones, Heart, ShoppingCart, ChevronRight, ChevronUp, Gift } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Lock, ShieldCheck, MapPin, Package, Loader2, FileText, ShoppingBag, Truck, Calendar, Home, Headphones, ShoppingCart, ChevronRight, ChevronUp, Gift } from 'lucide-react';
 import OrderFlowStepper from '../components/OrderFlowStepper';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
@@ -718,9 +718,6 @@ const CheckoutSummary = () => {
                                 : isServiceCheckout ? 'Check details and confirm your stitching order' : 'Check your details and confirm your order'}
                         </p>
                     </div>
-                    <button onClick={() => navigate('/user/wishlist')} aria-label="Wishlist" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#6A2385] hover:bg-[#F6EEFA] cursor-pointer">
-                        <Heart size={21} />
-                    </button>
                     <button onClick={() => navigate('/user/cart')} aria-label="Cart" className="relative -mr-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#6A2385] hover:bg-[#F6EEFA] cursor-pointer">
                         <ShoppingCart size={21} />
                         {cartItems.length > 0 && (
