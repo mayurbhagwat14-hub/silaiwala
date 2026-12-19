@@ -8,6 +8,7 @@ import { getToken } from '../../utils/auth';
 export const VISIT_TIME_SLOTS = ['10:00 AM', '12:00 PM', '2:00 PM', '4:00 PM', '6:00 PM'];
 
 export const VISIT_STATUS = {
+    awaiting_payment: { label: 'Payment Pending', tone: 'amber', hint: 'Pay the visit charge to send your request' },
     pending: { label: 'Requested', tone: 'amber', hint: 'Admin will assign an executive soon' },
     assigned: { label: 'Executive Assigned', tone: 'violet', hint: 'Your executive will start on the visit day' },
     on_the_way: { label: 'On The Way', tone: 'blue', hint: 'Your executive is coming — track live' },

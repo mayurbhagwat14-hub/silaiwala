@@ -255,7 +255,7 @@ const CustomerMembership = () => {
                                 <Box className="p-1 border-x border-white/10">
                                     <I icon={Percent} size={16} className="mx-auto text-amber-300 mb-1" />
                                     <Txt className="text-[9px] font-bold text-gray-200 uppercase tracking-tight">Discount</Txt>
-                                    <Txt className="text-[11px] font-black">{activePlan.discountPercentage ? `${activePlan.discountPercentage}% OFF` : 'Standard'}</Txt>
+                                    <Txt className="text-[11px] font-black">{activePlan.discountPercentage ? `Up to ${activePlan.discountPercentage}% OFF` : 'Standard'}</Txt>
                                 </Box>
                                 <Box className="p-1">
                                     <I icon={Zap} size={16} className="mx-auto text-amber-300 mb-1" />
@@ -357,7 +357,7 @@ const CustomerMembership = () => {
                                                 <I icon={Truck} size={12} /> Free Delivery
                                             </Txt>}
                                         {plan.discountPercentage > 0 && <Txt className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-purple-50 text-[#843D9B] border border-purple-200/60 rounded-lg">
-                                                <I icon={Percent} size={12} /> {plan.discountPercentage}% Stitching Off
+                                                <I icon={Percent} size={12} /> Up to {plan.discountPercentage}% off (max: platform fee)
                                             </Txt>}
                                         {plan.prioritySupport && <Txt className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200/60 rounded-lg">
                                                 <I icon={Zap} size={12} /> Priority Support

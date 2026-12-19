@@ -352,6 +352,17 @@ const orderSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
+    // Customer membership discount applied at checkout (capped at platformFee). With
+    // tailorEarning + platformFee − membershipDiscount + gstAmount + deliveryFee
+    // + measurementVisitFee + fabricAmount − discountAmount it recomposes totalAmount.
+    membershipDiscount: {
+      type: Number,
+      default: 0
+    },
+    fabricAmount: {
+      type: Number,
+      default: 0
+    },
     acceptedAt: Date,
     assignedAt: Date,
     deliveryAcceptedAt: Date,

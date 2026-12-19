@@ -805,6 +805,7 @@ const AdminSubscriptions = () => {
                                                             placeholder="e.g. 10"
                                                             className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm font-semibold"
                                                         />
+                                                        <p className="mt-1 text-[11px] text-gray-500">Applied on stitching + add-ons, but never more than the platform fee, so the customer never pays below the tailor's price.</p>
                                                     </div>
                                                     <div className="flex flex-col justify-center space-y-2">
                                                         <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-gray-700">

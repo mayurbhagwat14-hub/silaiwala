@@ -180,7 +180,13 @@ const VisitDrawer = ({ visitId, onClose, onChanged }) => {
                                     <div className="flex flex-wrap gap-1.5">{visit.interests.map((i) => <span key={i} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">{i}</span>)}</div>
                                 )}
                                 {visit.notes && <p className="rounded-xl bg-gray-50 p-3 text-gray-600">{visit.notes}</p>}
-                                <p>Visit charge: <b>{visit.visitCharge > 0 ? formatINR(visit.visitCharge) : 'Free'}</b>{visit.visitChargePayment?.method && visit.visitChargePayment.method !== 'waived' && <span className="text-emerald-600"> · collected by {visit.visitChargePayment.method.toUpperCase()}</span>}</p>
+                                <p>Visit charge: <b>{visit.visitCharge > 0 ? formatINR(visit.visitCharge) : 'Free'}</b>{visit.visitChargePayment?.status === 'refunded' ? (
+                                    <span className="text-sky-600"> · paid online, refunded to wallet</span>
+                                ) : visit.visitChargePayment?.method === 'online' ? (
+                                    <span className="text-emerald-600"> · paid online</span>
+                                ) : ['cash', 'upi'].includes(visit.visitChargePayment?.method) ? (
+                                    <span className="text-emerald-600"> · collected by {visit.visitChargePayment.method.toUpperCase()}</span>
+                                ) : null}</p>
                             </div>
                         </Panel>
 

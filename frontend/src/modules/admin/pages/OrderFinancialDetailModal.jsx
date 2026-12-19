@@ -72,18 +72,47 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                 <h3 className="text-[11.5px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Value Breakdown</h3>
                                 
                                 <div className="space-y-3">
+                                    {/* Same order as checkout; rows add up to the total */}
                                     <div className="flex justify-between text-sm font-bold text-gray-600">
-                                        <span>Base Order Amount</span>
-                                        <span>₹{data.breakdown.orderAmount}</span>
+                                        <span>Tailor Price (stitching + add-ons)</span>
+                                        <span>₹{data.breakdown.tailorPrice}</span>
+                                    </div>
+                                    {data.breakdown.fabricAmount > 0 && (
+                                        <div className="flex justify-between text-sm font-bold text-gray-600">
+                                            <span>Fabric</span>
+                                            <span>₹{data.breakdown.fabricAmount}</span>
+                                        </div>
+                                    )}
+                                    {data.breakdown.visitFee > 0 && (
+                                        <div className="flex justify-between text-sm font-bold text-gray-600">
+                                            <span>Home Visit Fee</span>
+                                            <span>₹{data.breakdown.visitFee}</span>
+                                        </div>
+                                    )}
+                                    <div className="flex justify-between text-sm font-bold text-gray-600">
+                                        <span>Platform Fee</span>
+                                        <span>₹{data.breakdown.platformFee}</span>
+                                    </div>
+                                    {data.breakdown.membershipDiscount > 0 && (
+                                        <div className="flex justify-between text-sm font-bold text-green-600">
+                                            <span>Membership Discount</span>
+                                            <span>-₹{data.breakdown.membershipDiscount}</span>
+                                        </div>
+                                    )}
+                                    <div className="flex justify-between text-sm font-bold text-red-500">
+                                        <span>GST ({data.breakdown.gstPercentage}%)</span>
+                                        <span>₹{data.breakdown.gstAmount}</span>
                                     </div>
                                     <div className="flex justify-between text-sm font-bold text-gray-600">
                                         <span>Delivery Fee</span>
                                         <span>₹{data.breakdown.deliveryFee}</span>
                                     </div>
-                                    <div className="flex justify-between text-sm font-bold text-red-500">
-                                        <span>GST ({data.breakdown.gstPercentage}%)</span>
-                                        <span>₹{data.breakdown.gstAmount}</span>
-                                    </div>
+                                    {data.breakdown.adjustment !== undefined && data.breakdown.adjustment !== 0 && (
+                                        <div className="flex justify-between text-sm font-bold text-amber-600">
+                                            <span title="Older order: membership discount / fabric were not stored separately">Membership / other adjustment</span>
+                                            <span>{data.breakdown.adjustment < 0 ? '-' : '+'}₹{Math.abs(data.breakdown.adjustment)}</span>
+                                        </div>
+                                    )}
                                     {data.breakdown.discountAmount > 0 && (
                                         <div className="flex justify-between text-sm font-bold text-green-600">
                                             <span>Discount {data.breakdown.couponCode && `(${data.breakdown.couponCode})`}</span>

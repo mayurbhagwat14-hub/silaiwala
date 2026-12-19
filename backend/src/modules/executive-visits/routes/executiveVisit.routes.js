@@ -27,6 +27,8 @@ router.patch("/partner/:id/complete", authorize("measurement_executive"), c.exec
 router.post("/", authorize("customer"), c.createVisit);
 router.get("/me", authorize("customer"), c.getMyVisits);
 router.patch("/:id/cancel", authorize("customer"), c.cancelVisit);
+router.post("/:id/pay/razorpay", authorize("customer"), c.createVisitPaymentOrder);
+router.post("/:id/pay/verify", authorize("customer"), c.verifyVisitPayment);
 router.get("/:id", authorize("customer", "measurement_executive", "admin", "support_agent"), c.getVisit);
 
 module.exports = router;

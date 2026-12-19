@@ -496,6 +496,24 @@ exports.getOrderFinancials = async (req, res) => {
 
     const baseAmount = (order.totalAmount || 0) - (order.gstAmount || 0) - (order.deliveryFee || 0);
 
+    // Line-by-line bill that recomposes totalAmount exactly (same formula as checkout):
+    // tailor price + fabric + visit fee + platform fee − membership discount + GST + delivery − coupon
+    const r = (n) => Math.round(Number(n) || 0);
+    const lines = {
+      tailorPrice: r(order.tailorEarning),
+      fabricAmount: r(order.fabricAmount),
+      visitFee: r(order.measurementVisitFee),
+      platformFee: r(order.platformFee),
+      membershipDiscount: r(order.membershipDiscount),
+      gstAmount: r(order.gstAmount),
+      deliveryFee: r(order.deliveryFee),
+      discountAmount: r(order.discountAmount),
+    };
+    const recomposed = lines.tailorPrice + lines.fabricAmount + lines.visitFee + lines.platformFee
+      - lines.membershipDiscount + lines.gstAmount + lines.deliveryFee - lines.discountAmount;
+    // Older orders did not store membership discount / fabric separately: show the gap as one line
+    const adjustment = r(order.totalAmount) - recomposed;
+
     res.status(200).json({
       success: true,
       data: {
@@ -523,6 +541,8 @@ exports.getOrderFinancials = async (req, res) => {
           discountAmount: order.discountAmount || 0,
           couponCode: order.couponCode || null,
           totalAmount: order.totalAmount || 0,
+          ...lines,
+          adjustment,
         },
 
         // Distribution

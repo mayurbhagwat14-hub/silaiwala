@@ -9,6 +9,7 @@ import AddressForm from '../components/checkout/address/AddressForm';
 import { apiError, dateFromToday, formatDate, formatINR, isCancelError, TONE_CLASSES } from '../utils/bridal';
 import { VISIT_STATUS, VISIT_TIME_SLOTS } from '../../../shared/utils/executiveVisit';
 import { safeBack } from '../../../utils/navigation';
+import { payVisitCharge } from '../utils/visitPayment';
 
 const Section = ({ title, right, children }) => (
     <section>
@@ -86,7 +87,7 @@ const ExecutiveVisitRequest = () => {
     const dates = useMemo(() => Array.from({ length: 10 }, (_, i) => dateFromToday(i)), []);
     const selectedAddress = addresses?.find((a) => a._id === form.addressId);
     const addressPinned = selectedAddress?.location?.coordinates?.length === 2;
-    const openVisits = myVisits.filter((v) => ['pending', 'assigned', 'on_the_way', 'arrived'].includes(v.status));
+    const openVisits = myVisits.filter((v) => ['awaiting_payment', 'pending', 'assigned', 'on_the_way', 'arrived'].includes(v.status));
 
     const toggleInterest = (name) =>
         set('interests', form.interests.includes(name) ? form.interests.filter((n) => n !== name) : [...form.interests, name]);
@@ -107,8 +108,21 @@ const ExecutiveVisitRequest = () => {
         setIsSubmitting(true);
         try {
             const res = await api.post('/executive-visits', form);
-            toast.success('Request sent! Admin will assign an executive.');
-            navigate(`/user/executive-visit/${res.data.data._id}`, { replace: true });
+            const visit = res.data.data;
+            if (res.data.paymentRequired) {
+                // Visit charge is paid now; the request reaches admin only after payment
+                let paid = null;
+                try {
+                    paid = await payVisitCharge(visit, { name: form.contactName, phone: form.contactPhone });
+                } catch (payErr) {
+                    toast.error(apiError(payErr, payErr?.message || 'Payment could not be completed'));
+                }
+                if (paid) toast.success('Payment received! Admin will assign an executive.');
+                else toast('Request saved. Pay the visit charge within 30 minutes to confirm it.', { icon: '⏳' });
+            } else {
+                toast.success('Request sent! Admin will assign an executive.');
+            }
+            navigate(`/user/executive-visit/${visit._id}`, { replace: true });
         } catch (e) {
             toast.error(apiError(e, 'Could not send the request'));
         } finally {
@@ -138,7 +152,7 @@ const ExecutiveVisitRequest = () => {
                         <li className="flex items-center gap-2"><Truck size={14} /> Track them live when they start</li>
                     </ul>
                     <p className="mt-4 inline-block rounded-full bg-white/15 px-3 py-1 text-[13px] font-semibold">
-                        Visit charge: {config.visitCharge > 0 ? `${formatINR(config.visitCharge)} (pay at visit)` : 'Free'}
+                        Visit charge: {config.visitCharge > 0 ? `${formatINR(config.visitCharge)} (pay online to book)` : 'Free'}
                     </p>
                 </div>
 
@@ -250,7 +264,7 @@ const ExecutiveVisitRequest = () => {
                 <div className="mx-auto max-w-xl">
                     <button type="button" disabled={isSubmitting || isLoading} onClick={submit} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#6A2A8C] py-3.5 text-[16px] font-semibold text-white disabled:opacity-60">
                         {isSubmitting && <Loader2 size={18} className="animate-spin" />}
-                        Request Visit{config.visitCharge > 0 ? ` · ${formatINR(config.visitCharge)}` : ''}
+                        {config.visitCharge > 0 ? `Pay ${formatINR(config.visitCharge)} & Request Visit` : 'Request Visit'}
                     </button>
                 </div>
             </div>

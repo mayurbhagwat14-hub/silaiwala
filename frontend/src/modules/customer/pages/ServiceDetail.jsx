@@ -1745,7 +1745,29 @@ const ServiceDetail = () => {
                         </span>
                         <h3 className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Order Summary</h3>
                     </div>
-                    <div className="space-y-1.5 text-[14px] text-[#2A1F33]">
+                    {/* Server bill when available: every row comes from the same price summary as the
+                        total, so the rows always add up to it (fees, GST, membership discount, delivery) */}
+                    {bill ? (
+                        <div className="space-y-1.5 text-[14px] text-[#2A1F33]">
+                            <div className="flex justify-between gap-3">
+                                <span className="truncate">{otherBasketItems.length > 0 ? `Stitching (${otherBasketItems.length + 1} outfits)` : `${serviceData.title} (Stitching)`}</span>
+                                <span className="shrink-0">₹{bill.base.toLocaleString('en-IN')}</span>
+                            </div>
+                            {bill.addons > 0 && <div className="flex justify-between gap-3"><span>Styles &amp; customizations</span><span>₹{bill.addons.toLocaleString('en-IN')}</span></div>}
+                            {bill.fabric > 0 && <div className="flex justify-between gap-3"><span>Fabric</span><span>₹{bill.fabric.toLocaleString('en-IN')}</span></div>}
+                            {bill.visit > 0 && <div className="flex justify-between gap-3"><span>Home Visit</span><span>₹{bill.visit.toLocaleString('en-IN')}</span></div>}
+                            {bill.platformFee > 0 && <div className="flex justify-between gap-3 text-gray-600"><span>Platform fee</span><span>₹{bill.platformFee.toLocaleString('en-IN')}</span></div>}
+                            {bill.discount > 0 && <div className="flex justify-between gap-3 text-emerald-700"><span>Membership discount</span><span>-₹{bill.discount.toLocaleString('en-IN')}</span></div>}
+                            <div className="flex justify-between gap-3 text-gray-600"><span>GST ({bill.gst}%)</span><span>₹{bill.taxes.toLocaleString('en-IN')}</span></div>
+                            {(bill.delivery > 0 || hasOrderDelivery) && (
+                                <div className="flex justify-between gap-3 text-gray-600">
+                                    <span>Delivery</span>
+                                    <span className={bill.delivery > 0 ? '' : 'font-semibold text-emerald-600'}>{bill.delivery > 0 ? `₹${bill.delivery.toLocaleString('en-IN')}` : 'FREE'}</span>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="space-y-1.5 text-[14px] text-[#2A1F33]">
                         <div className="flex justify-between gap-3"><span className="truncate">{serviceData.title} (Stitching)</span><span className="shrink-0">₹{basePrice.toLocaleString('en-IN')}</span></div>
                         {Object.entries(selectedCustomizations || {})
                             .filter(([, c]) => c && c.enabled && Number(c.price) > 0)
@@ -1763,8 +1785,9 @@ const ServiceDetail = () => {
                         {otherBasketItems.length > 0 && (
                             <div className="flex justify-between gap-3 text-[#6A2385]"><span>Other basket items ({otherBasketItems.length})</span><span>₹{otherBasketTotal.toLocaleString('en-IN')}</span></div>
                         )}
-                        <div className="flex justify-between gap-3 text-gray-500"><span>Platform fee &amp; GST</span><span>Included in total</span></div>
-                    </div>
+                            <div className="flex justify-between gap-3 text-gray-500"><span>Platform fee, GST &amp; delivery</span><span>Calculating…</span></div>
+                        </div>
+                    )}
                     <div className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#F8F1FB] to-[#F1E4F7] px-3 py-2.5">
                         <span className="text-[15.5px] font-bold text-[#5A1A78]">Total Estimated Price</span>
                         <span className="text-[19.5px] font-bold text-[#5A1A78]">₹{grandTotal.toLocaleString('en-IN')}</span>

@@ -223,9 +223,12 @@ async function computeCheckoutPricing(items, deliveryAddress, isCartCheckout, se
 
   // Membership discount (on stitching + addons). Applied BEFORE GST so tax is charged
   // on the discounted value, not on money the customer never pays.
-  const membershipDiscount = customerMembership?.discountPercentage
+  // Capped at the platform fee: the discount comes out of the platform's own share, so
+  // the customer never pays less than the tailor's price (tailorEarning = base + addons).
+  const rawMembershipDiscount = customerMembership?.discountPercentage
     ? Math.round((totalBase + totalAddons) * (Number(customerMembership.discountPercentage) / 100))
     : 0;
+  const membershipDiscount = Math.min(rawMembershipDiscount, platformFeeAmount);
 
   const taxableAmount = Math.max(
     0,
@@ -382,11 +385,15 @@ async function enrichOrderItemsForPricing(items, options = {}) {
     const tailorCoordinates =
       tailorProfile?.location?.coordinates || item.serviceDetails?.tailorCoordinates;
 
+    // Each garment is stitched (and its add-ons / fabric supplied) once per piece; the
+    // tailor app shows (price + add-ons) × quantity, so charge the same here.
+    const qty = Math.min(50, Math.max(1, Math.floor(Number(item.quantity) || 1)));
+
     enriched.push({
       pricing: {
-        base: basePrice,
-        addons: addonsTotal,
-        fabric: fabricPrice,
+        base: basePrice * qty,
+        addons: addonsTotal * qty,
+        fabric: fabricPrice * qty,
         tailorAtHome: Number(item.pricing?.tailorAtHome) || 0,
       },
       configuration: {

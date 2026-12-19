@@ -7,10 +7,14 @@ const mongoose = require("mongoose");
  * shared with customer + admin), verifies the customer's visit OTP on arrival,
  * then places stitching / bridal orders on the customer's behalf.
  *
- * pending → assigned → on_the_way → arrived → completed
- *         ↘ rejected (admin)   ↘ cancelled (customer, before arrival)
+ * awaiting_payment → pending → assigned → on_the_way → arrived → completed
+ *  (visit charge,     ↘ rejected (admin)   ↘ cancelled (customer, before arrival)
+ *   paid online)       an online-paid charge is refunded to the wallet on reject / cancel
+ *
+ * awaiting_payment is skipped when the visit charge is 0. Admins and executives never
+ * see a request until it leaves awaiting_payment.
  */
-const STATUSES = ["pending", "assigned", "on_the_way", "arrived", "completed", "rejected", "cancelled"];
+const STATUSES = ["awaiting_payment", "pending", "assigned", "on_the_way", "arrived", "completed", "rejected", "cancelled"];
 const OPEN_STATUSES = ["pending", "assigned", "on_the_way", "arrived"];
 const TIME_SLOTS = ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM"];
 
@@ -43,9 +47,16 @@ const executiveVisitSchema = new mongoose.Schema(
 
     visitCharge: { type: Number, default: 0, min: 0 }, // locked when requested
     visitChargePayment: {
-      method: { type: String, enum: ["cash", "upi", "waived", null], default: null },
+      // online = paid in the app at booking; cash / upi = collected by the executive (older visits)
+      method: { type: String, enum: ["online", "cash", "upi", "waived", null], default: null },
+      status: { type: String, enum: ["unpaid", "paid", "refunded"], default: "unpaid" },
+      razorpayOrderId: String,
+      paymentId: String,
+      paidAt: Date,
+      refundedAt: Date,
       confirmedAt: Date,
     },
+    executiveEarningCredited: { type: Boolean, default: false },
 
     status: { type: String, enum: STATUSES, default: "pending", index: true },
     executive: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null, index: true },

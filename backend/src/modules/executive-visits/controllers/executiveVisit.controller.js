@@ -7,6 +7,7 @@ const Settings = require("../../../models/Settings.js");
 const User = require("../../../models/User.js");
 const Order = require("../../../models/Order.js");
 const BridalBooking = require("../../../models/BridalBooking.js");
+const WalletTransaction = require("../../../models/WalletTransaction.js");
 const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
@@ -20,6 +21,8 @@ const isId = (v) => mongoose.Types.ObjectId.isValid(String(v || ""));
 const isAdmin = (user) => ADMIN_ROLES.includes(user?.role);
 const clean = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const newOtp = () => String(crypto.randomInt(1000, 10000));
+
+const UNPAID_EXPIRY_MS = 30 * 60 * 1000; // unpaid requests are dropped after 30 minutes
 
 const getVisitCharge = async () => {
   const settings = await Settings.getSettings();
@@ -73,6 +76,156 @@ const present = (visitDoc, viewer, otp) => {
   return v;
 };
 
+// ─── Visit charge money ──────────────────────────────────────────────────────
+
+const isPaidOnline = (visit) =>
+  visit?.visitChargePayment?.method === "online" && visit?.visitChargePayment?.status === "paid";
+
+/**
+ * Return an online-paid visit charge to the customer's wallet (once per visit).
+ * Returns the amount credited, 0 when nothing was due.
+ */
+const refundVisitChargeToWallet = async (visit, reason) => {
+  const amount = Math.round(Number(visit?.visitCharge) || 0);
+  if (amount <= 0 || !isPaidOnline(visit)) return 0;
+
+  // Claim the refund so two parallel calls can't both credit
+  const claimed = await ExecutiveVisit.findOneAndUpdate(
+    { _id: visit._id, "visitChargePayment.method": "online", "visitChargePayment.status": "paid" },
+    {
+      $set: { "visitChargePayment.status": "refunded", "visitChargePayment.refundedAt": new Date() },
+      $push: { timeline: { status: visit.status, message: `₹${amount} visit charge refunded to wallet`, by: "system" } },
+    },
+    { returnDocument: "after" }
+  );
+  if (!claimed) return 0;
+
+  try {
+    await WalletTransaction.create({
+      user: visit.customer?._id || visit.customer,
+      amount,
+      type: "credit",
+      category: "refund",
+      paymentId: `MEV-REFUND-${visit._id}`,
+      description: `Visit charge for ${visit.requestId} refunded (${reason})`,
+    });
+  } catch (e) {
+    if (e?.code === 11000) return 0; // already credited
+    throw e;
+  }
+  await Customer.updateOne({ user: visit.customer?._id || visit.customer }, { $inc: { walletBalance: amount } });
+  visit.visitChargePayment.status = "refunded";
+  visit.visitChargePayment.refundedAt = claimed.visitChargePayment.refundedAt;
+
+  await sendNotification({
+    recipient: visit.customer?._id || visit.customer,
+    type: "WALLET_CREDIT",
+    title: "Visit charge refunded",
+    message: `₹${amount} for ${visit.requestId} has been added to your wallet.`,
+    data: { visitId: visit._id, targetUrl: `/user/executive-visit/${visit._id}` },
+  }).catch(() => {});
+  return amount;
+};
+
+/** Pay the executive the online-collected visit charge (once per visit). */
+const creditExecutiveForVisit = async (visit) => {
+  const amount = Math.round(Number(visit.visitCharge) || 0);
+  if (amount <= 0 || !visit.executive || !isPaidOnline(visit)) return 0;
+  const claimed = await ExecutiveVisit.findOneAndUpdate(
+    { _id: visit._id, executiveEarningCredited: { $ne: true } },
+    { $set: { executiveEarningCredited: true } }
+  );
+  if (!claimed) return 0;
+  try {
+    await WalletTransaction.create({
+      user: visit.executive,
+      amount,
+      type: "credit",
+      category: "executive_earnings",
+      paymentId: `MEV-EARN-${visit._id}`,
+      description: `Home visit payout for ${visit.requestId}`,
+    });
+  } catch (e) {
+    if (e?.code === 11000) return 0;
+    throw e;
+  }
+  await MeasurementExecutive.updateOne({ user: visit.executive }, { $inc: { walletBalance: amount, totalEarned: amount } });
+  visit.executiveEarningCredited = true;
+  return amount;
+};
+
+const notifyAdminsOfNewVisit = async (visit) => {
+  await sendNotification({
+    recipient: "admins",
+    type: "EXECUTIVE_VISIT_REQUEST",
+    title: "New Measurement Executive Request",
+    message: `${visit.requestId}: ${visit.contactName}, ${visit.address?.city || ""} — ${visit.preferredDate} ${visit.preferredTimeSlot}. Assign an executive.`,
+    data: { visitId: visit._id, targetUrl: "/admin/executive-visits" },
+  });
+  emitVisit(visit, "visit_updated");
+};
+
+/**
+ * Mark a Razorpay payment for a visit charge as received (client verify and webhook).
+ * Payment for a request that was closed meanwhile goes straight back to the wallet.
+ * Returns the visit, or null when no visit uses this Razorpay order.
+ */
+const applyVisitPayment = async ({ razorpayOrderId, razorpayPaymentId, customerId }) => {
+  const match = { "visitChargePayment.razorpayOrderId": razorpayOrderId };
+  if (customerId) match.customer = customerId;
+
+  const visit = await ExecutiveVisit.findOneAndUpdate(
+    { ...match, status: "awaiting_payment", "visitChargePayment.status": "unpaid" },
+    {
+      $set: {
+        status: "pending",
+        "visitChargePayment.method": "online",
+        "visitChargePayment.status": "paid",
+        "visitChargePayment.paymentId": razorpayPaymentId,
+        "visitChargePayment.paidAt": new Date(),
+      },
+      $push: { timeline: { status: "pending", message: "Visit charge paid online. Waiting for an executive to be assigned.", by: "customer" } },
+    },
+    { returnDocument: "after" }
+  );
+  if (visit) {
+    await notifyAdminsOfNewVisit(visit);
+    return visit;
+  }
+
+  const existing = await ExecutiveVisit.findOne(match);
+  if (!existing) return null;
+  if (existing.visitChargePayment?.paymentId === razorpayPaymentId) return existing; // retried verify / webhook
+
+  // Paid after the request was closed (expired / cancelled): record it, then refund
+  if (existing.visitChargePayment?.status === "unpaid") {
+    const recorded = await ExecutiveVisit.findOneAndUpdate(
+      { _id: existing._id, "visitChargePayment.status": "unpaid" },
+      {
+        $set: {
+          "visitChargePayment.method": "online",
+          "visitChargePayment.status": "paid",
+          "visitChargePayment.paymentId": razorpayPaymentId,
+          "visitChargePayment.paidAt": new Date(),
+        },
+      },
+      { returnDocument: "after" }
+    );
+    if (recorded) await refundVisitChargeToWallet(recorded, "request was already closed");
+    return recorded || existing;
+  }
+
+  // A second, different payment on an already-paid visit: flag it for a manual refund
+  await sendNotification({
+    recipient: "admins",
+    type: "EXECUTIVE_VISIT_PAYMENT_MISMATCH",
+    title: "Visit payment needs attention",
+    message: `Extra payment ${razorpayPaymentId} received for ${existing.requestId}. Check and refund if needed.`,
+    data: { visitId: existing._id, targetUrl: "/admin/executive-visits" },
+  }).catch(() => {});
+  return existing;
+};
+
 // ─── Customer ────────────────────────────────────────────────────────────────
 
 /**
@@ -107,8 +260,20 @@ exports.createVisit = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Pin this address on the map so the executive can find you", 400));
   }
 
-  const open = await ExecutiveVisit.countDocuments({ customer: req.user.id, status: { $in: OPEN_STATUSES } });
+  // Drop this customer's requests that were never paid
+  await ExecutiveVisit.updateMany(
+    { customer: req.user.id, status: "awaiting_payment", createdAt: { $lt: new Date(Date.now() - UNPAID_EXPIRY_MS) } },
+    {
+      $set: { status: "cancelled", cancellationReason: "Visit charge not paid within 30 minutes" },
+      $push: { timeline: { status: "cancelled", message: "Visit charge not paid within 30 minutes", by: "system" } },
+    }
+  );
+
+  const open = await ExecutiveVisit.countDocuments({ customer: req.user.id, status: { $in: [...OPEN_STATUSES, "awaiting_payment"] } });
   if (open >= 2) return next(new ErrorResponse("You already have open visit requests. Wait for them to finish.", 400));
+
+  const visitCharge = await getVisitCharge();
+  const needsPayment = visitCharge > 0;
 
   const visit = await ExecutiveVisit.create({
     customer: req.user.id,
@@ -129,20 +294,109 @@ exports.createVisit = asyncHandler(async (req, res, next) => {
     preferredTimeSlot,
     interests: (Array.isArray(interests) ? interests : []).map((i) => clean(i, 60)).filter(Boolean).slice(0, 10),
     notes: clean(notes, 1000) || undefined,
-    visitCharge: await getVisitCharge(),
-    timeline: [{ status: "pending", message: "Visit requested", by: "customer" }],
+    visitCharge,
+    status: needsPayment ? "awaiting_payment" : "pending",
+    visitChargePayment: needsPayment ? { status: "unpaid" } : { method: "waived", status: "unpaid" },
+    timeline: [{
+      status: needsPayment ? "awaiting_payment" : "pending",
+      message: needsPayment ? `Visit requested — pay ₹${visitCharge} to confirm` : "Visit requested",
+      by: "customer",
+    }],
   });
 
-  await sendNotification({
-    recipient: "admins",
-    type: "EXECUTIVE_VISIT_REQUEST",
-    title: "New Measurement Executive Request",
-    message: `${visit.requestId}: ${name}, ${addr.city} — ${preferredDate} ${preferredTimeSlot}. Assign an executive.`,
-    data: { visitId: visit._id, targetUrl: "/admin/executive-visits" },
-  });
-  emitVisit(visit, "visit_updated");
+  // Admins only hear about it once it is paid (or free)
+  if (!needsPayment) await notifyAdminsOfNewVisit(visit);
 
-  res.status(201).json({ success: true, data: present(visit, "customer") });
+  res.status(201).json({ success: true, data: present(visit, "customer"), paymentRequired: needsPayment });
+});
+
+/**
+ * @desc    Razorpay order for the visit charge
+ * @route   POST /api/v1/executive-visits/:id/pay/razorpay
+ * @access  Customer
+ */
+exports.createVisitPaymentOrder = asyncHandler(async (req, res, next) => {
+  if (!isId(req.params.id)) return next(new ErrorResponse("Visit not found", 404));
+  const visit = await ExecutiveVisit.findOne({ _id: req.params.id, customer: req.user.id });
+  if (!visit) return next(new ErrorResponse("Visit not found", 404));
+  if (visit.status !== "awaiting_payment" || visit.visitChargePayment?.status !== "unpaid") {
+    return next(new ErrorResponse("This visit is not waiting for payment", 400));
+  }
+  if (Date.now() - new Date(visit.createdAt).getTime() > UNPAID_EXPIRY_MS) {
+    visit.status = "cancelled";
+    visit.cancellationReason = "Visit charge not paid within 30 minutes";
+    pushTimeline(visit, "cancelled", visit.cancellationReason, "system");
+    await visit.save();
+    return next(new ErrorResponse("This request expired. Please book the visit again.", 400));
+  }
+  const amount = Math.round(Number(visit.visitCharge) || 0);
+  if (amount < 1) return next(new ErrorResponse("No visit charge is due", 400));
+
+  const razorpay = require("../../../config/razorpay.js");
+  const paise = amount * 100;
+
+  // Reuse the open order so a second tap doesn't orphan a payment made on the first one
+  const existingId = visit.visitChargePayment?.razorpayOrderId;
+  if (existingId) {
+    try {
+      const prev = await razorpay.orders.fetch(existingId);
+      if (prev && prev.amount === paise && ["created", "attempted"].includes(prev.status)) {
+        return res.status(200).json({ success: true, data: { ...prev, key: process.env.RAZORPAY_KEY_ID } });
+      }
+    } catch (e) {
+      console.warn("ExecutiveVisit: could not fetch previous Razorpay order:", e?.error?.description || e?.message);
+    }
+  }
+
+  let order;
+  try {
+    order = await razorpay.orders.create({
+      amount: paise,
+      currency: "INR",
+      receipt: `visit_${visit.requestId}`.slice(0, 40),
+      notes: { executiveVisitPayment: "1", visitId: String(visit._id), requestId: visit.requestId },
+    });
+  } catch (e) {
+    console.error("ExecutiveVisit Razorpay order failed:", e?.error || e?.message);
+    return next(new ErrorResponse("Could not start payment. Please try again.", 502));
+  }
+
+  visit.visitChargePayment.razorpayOrderId = order.id;
+  await visit.save();
+  res.status(200).json({ success: true, data: { ...order, key: process.env.RAZORPAY_KEY_ID } });
+});
+
+/**
+ * @desc    Verify the visit charge payment → request goes to admin
+ * @route   POST /api/v1/executive-visits/:id/pay/verify
+ * @access  Customer
+ */
+exports.verifyVisitPayment = asyncHandler(async (req, res, next) => {
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    return next(new ErrorResponse("Payment details missing", 400));
+  }
+  if (!isId(req.params.id)) return next(new ErrorResponse("Visit not found", 404));
+
+  const expected = crypto
+    .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET || "")
+    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+    .digest("hex");
+  const sigOk =
+    typeof razorpay_signature === "string" &&
+    razorpay_signature.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(razorpay_signature), Buffer.from(expected));
+  if (!sigOk) return next(new ErrorResponse("Invalid payment signature", 400));
+
+  const owned = await ExecutiveVisit.exists({ _id: req.params.id, customer: req.user.id, "visitChargePayment.razorpayOrderId": razorpay_order_id });
+  if (!owned) return next(new ErrorResponse("Payment does not belong to this visit", 400));
+
+  const visit = await applyVisitPayment({ razorpayOrderId: razorpay_order_id, razorpayPaymentId: razorpay_payment_id, customerId: req.user.id });
+  if (!visit) return next(new ErrorResponse("Visit not found", 404));
+  if (visit.visitChargePayment?.status === "refunded") {
+    return next(new ErrorResponse("This request had already closed, so the payment was added to your wallet.", 409));
+  }
+  res.status(200).json({ success: true, data: present(visit, "customer") });
 });
 
 /**
@@ -152,7 +406,7 @@ exports.createVisit = asyncHandler(async (req, res, next) => {
  */
 exports.getMyVisits = asyncHandler(async (req, res) => {
   const visits = await ExecutiveVisit.find({ customer: req.user.id })
-    .select("requestId status preferredDate preferredTimeSlot address.city interests placedOrders visitCharge createdAt")
+    .select("requestId status preferredDate preferredTimeSlot address.city interests placedOrders visitCharge visitChargePayment.status visitChargePayment.method createdAt")
     .sort({ createdAt: -1 })
     .lean();
   res.status(200).json({ success: true, count: visits.length, data: visits });
@@ -185,7 +439,7 @@ exports.cancelVisit = asyncHandler(async (req, res, next) => {
   if (!isId(req.params.id)) return next(new ErrorResponse("Visit not found", 404));
   const reason = clean(req.body?.reason, 500) || "Cancelled by customer";
   const visit = await ExecutiveVisit.findOneAndUpdate(
-    { _id: req.params.id, customer: req.user.id, status: { $in: ["pending", "assigned", "on_the_way"] } },
+    { _id: req.params.id, customer: req.user.id, status: { $in: ["awaiting_payment", "pending", "assigned", "on_the_way"] } },
     {
       $set: { status: "cancelled", cancellationReason: reason },
       $push: { timeline: { status: "cancelled", message: reason, by: "customer" } },
@@ -193,6 +447,8 @@ exports.cancelVisit = asyncHandler(async (req, res, next) => {
     { returnDocument: "after" }
   );
   if (!visit) return next(new ErrorResponse("This visit can no longer be cancelled", 400));
+
+  const refunded = await refundVisitChargeToWallet(visit, "cancelled by customer");
 
   if (visit.executive) {
     await sendNotification({
@@ -207,11 +463,11 @@ exports.cancelVisit = asyncHandler(async (req, res, next) => {
     recipient: "admins",
     type: "EXECUTIVE_VISIT_CANCELLED",
     title: "Executive Visit Cancelled",
-    message: `${visit.requestId} was cancelled by the customer.`,
+    message: `${visit.requestId} was cancelled by the customer.${refunded ? ` ₹${refunded} refunded to wallet.` : ""}`,
     data: { visitId: visit._id, targetUrl: "/admin/executive-visits" },
   });
   emitVisit(visit, "visit_updated");
-  res.status(200).json({ success: true, data: present(visit, "customer") });
+  res.status(200).json({ success: true, data: present(visit, "customer"), refunded });
 });
 
 // ─── Admin ───────────────────────────────────────────────────────────────────
@@ -223,9 +479,10 @@ exports.cancelVisit = asyncHandler(async (req, res, next) => {
  */
 exports.adminGetVisits = asyncHandler(async (req, res) => {
   const { status, search } = req.query;
-  const filter = {};
+  // Unpaid requests stay hidden from admins until the customer pays
+  const filter = { status: { $ne: "awaiting_payment" } };
   if (status === "open") filter.status = { $in: OPEN_STATUSES };
-  else if (ExecutiveVisit.STATUSES.includes(status)) filter.status = status;
+  else if (ExecutiveVisit.STATUSES.includes(status) && status !== "awaiting_payment") filter.status = status;
   const q = clean(search, 60);
   if (q) {
     const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
@@ -234,7 +491,7 @@ exports.adminGetVisits = asyncHandler(async (req, res) => {
 
   const [visits, countsAgg] = await Promise.all([
     populateVisit(ExecutiveVisit.find(filter).sort({ createdAt: -1 }).limit(200)).lean(),
-    ExecutiveVisit.aggregate([{ $group: { _id: "$status", n: { $sum: 1 } } }]),
+    ExecutiveVisit.aggregate([{ $match: { status: { $ne: "awaiting_payment" } } }, { $group: { _id: "$status", n: { $sum: 1 } } }]),
   ]);
   const counts = Object.fromEntries(countsAgg.map((c) => [c._id, c.n]));
   res.status(200).json({ success: true, counts, data: visits.map((v) => present(v, "admin")) });
@@ -382,12 +639,14 @@ exports.adminReject = asyncHandler(async (req, res, next) => {
   );
   if (!visit) return next(new ErrorResponse("Visit changed meanwhile — refresh and try again", 409));
 
+  const refunded = await refundVisitChargeToWallet(visit, "request declined");
+
   await Promise.all([
     sendNotification({
       recipient: visit.customer,
       type: "EXECUTIVE_VISIT_REJECTED",
       title: "Visit Request Declined",
-      message: `${visit.requestId}: ${reason}`,
+      message: `${visit.requestId}: ${reason}${refunded ? ` ₹${refunded} has been refunded to your wallet.` : ""}`,
       data: { visitId: visit._id, targetUrl: `/user/executive-visit/${visit._id}` },
     }),
     before.executive &&
@@ -645,13 +904,21 @@ exports.executiveComplete = asyncHandler(async (req, res, next) => {
   if (!visit) return;
   const { paymentMethod, paymentConfirmed, note } = req.body;
 
-  if (visit.visitCharge > 0) {
+  const paidOnline = isPaidOnline(visit);
+  if (paidOnline) {
+    // Customer already paid in the app — nothing to collect; the executive is paid to their wallet below
+    visit.visitChargePayment.confirmedAt = new Date();
+  } else if (visit.visitCharge > 0) {
+    // Older requests booked before online payment: executive collects it
     if (!["cash", "upi"].includes(paymentMethod) || paymentConfirmed !== true) {
       return next(new ErrorResponse(`Collect the visit charge of ₹${visit.visitCharge} and confirm it first`, 400));
     }
-    visit.visitChargePayment = { method: paymentMethod, confirmedAt: new Date() };
+    visit.visitChargePayment.method = paymentMethod;
+    visit.visitChargePayment.status = "paid";
+    visit.visitChargePayment.confirmedAt = new Date();
   } else {
-    visit.visitChargePayment = { method: "waived", confirmedAt: new Date() };
+    visit.visitChargePayment.method = "waived";
+    visit.visitChargePayment.confirmedAt = new Date();
   }
 
   visit.status = "completed";
@@ -660,10 +927,20 @@ exports.executiveComplete = asyncHandler(async (req, res, next) => {
   pushTimeline(
     visit,
     "completed",
-    `Visit completed — ${visit.placedOrders.length} order(s) placed${visit.visitCharge > 0 ? `, ₹${visit.visitCharge} collected by ${paymentMethod}` : ""}`,
+    `Visit completed — ${visit.placedOrders.length} order(s) placed${
+      paidOnline ? `, ₹${visit.visitCharge} paid online` : visit.visitCharge > 0 ? `, ₹${visit.visitCharge} collected by ${paymentMethod}` : ""
+    }`,
     "executive"
   );
   await visit.save();
+
+  if (paidOnline) {
+    try {
+      await creditExecutiveForVisit(visit);
+    } catch (e) {
+      console.error(`ExecutiveVisit ${visit.requestId}: executive payout failed:`, e.message);
+    }
+  }
 
   await Promise.all([
     sendNotification({
@@ -688,3 +965,4 @@ exports.executiveComplete = asyncHandler(async (req, res, next) => {
 });
 
 exports.getVisitCharge = getVisitCharge;
+exports.applyVisitPayment = applyVisitPayment;

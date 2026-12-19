@@ -339,7 +339,9 @@ const CompleteSheet = ({ open, onClose, visit, onDone }) => {
     const [confirmed, setConfirmed] = useState(false);
     const [note, setNote] = useState('');
     const [saving, setSaving] = useState(false);
-    const charge = visit?.visitCharge || 0;
+    // Charge already paid by the customer in the app → nothing to collect
+    const paidOnline = visit?.visitChargePayment?.method === 'online' && visit?.visitChargePayment?.status === 'paid';
+    const charge = paidOnline ? 0 : visit?.visitCharge || 0;
     const canSubmit = charge === 0 || (method && confirmed);
 
     const submit = async () => {
@@ -378,6 +380,8 @@ const CompleteSheet = ({ open, onClose, visit, onDone }) => {
                             </label>
                         )}
                     </div>
+                ) : paidOnline ? (
+                    <p className="rounded-xl bg-emerald-50 p-3 text-[14px] text-emerald-700">Customer already paid {formatINR(visit.visitCharge)} online. Don't collect any money — it will be added to your wallet when you complete the visit.</p>
                 ) : (
                     <p className="rounded-xl bg-emerald-50 p-3 text-[14px] text-emerald-700">No visit charge for this visit.</p>
                 )}
@@ -472,7 +476,7 @@ const HomeVisitDetail = () => {
                     )}
                     {visit.notes && <p className="rounded-xl bg-gray-50 p-3 text-gray-600">{visit.notes}</p>}
                     {visit.adminNote && <p className="rounded-xl bg-amber-50 p-3 text-amber-800">Admin: {visit.adminNote}</p>}
-                    <p className="text-gray-600">Visit charge: <b>{visit.visitCharge > 0 ? formatINR(visit.visitCharge) : 'Free'}</b></p>
+                    <p className="text-gray-600">Visit charge: <b>{visit.visitCharge > 0 ? formatINR(visit.visitCharge) : 'Free'}</b>{visit.visitChargePayment?.method === 'online' && visit.visitChargePayment?.status === 'paid' && <span className="font-semibold text-emerald-600"> · paid online, don't collect</span>}</p>
                     {!closed && (
                         <a href={mapsDirectionsUrl(visit.address)} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-semibold text-[#6A2A8C]"><Navigation size={15} /> Directions <ExternalLink size={12} /></a>
                     )}
@@ -531,7 +535,7 @@ const HomeVisitDetail = () => {
 
                 {visit.status === 'completed' && (
                     <p className="rounded-xl bg-emerald-50 p-3 text-center text-[14px] font-semibold text-emerald-700">
-                        Visit completed{visit.visitChargePayment?.method && visit.visitChargePayment.method !== 'waived' ? ` · ${formatINR(visit.visitCharge)} by ${visit.visitChargePayment.method.toUpperCase()}` : ''}
+                        Visit completed{visit.visitChargePayment?.method === 'online' ? ` · ${formatINR(visit.visitCharge)} paid online (added to your wallet)` : visit.visitChargePayment?.method && visit.visitChargePayment.method !== 'waived' ? ` · ${formatINR(visit.visitCharge)} by ${visit.visitChargePayment.method.toUpperCase()}` : ''}
                     </p>
                 )}
                 {['rejected', 'cancelled'].includes(visit.status) && (

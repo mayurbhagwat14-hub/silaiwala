@@ -267,7 +267,7 @@ const CustomerMembership = () => {
                                 <div className="p-1 border-x border-white/10">
                                     <Percent size={16} className="mx-auto text-amber-300 mb-1" />
                                     <p className="text-[10.5px] font-bold text-gray-200 uppercase tracking-tight">Discount</p>
-                                    <p className="text-[12.5px] font-black">{activePlan.discountPercentage ? `${activePlan.discountPercentage}% OFF` : 'Standard'}</p>
+                                    <p className="text-[12.5px] font-black">{activePlan.discountPercentage ? `Up to ${activePlan.discountPercentage}% OFF` : 'Standard'}</p>
                                 </div>
                                 <div className="p-1">
                                     <Zap size={16} className="mx-auto text-amber-300 mb-1" />
@@ -392,7 +392,7 @@ const CustomerMembership = () => {
                                         )}
                                         {plan.discountPercentage > 0 && (
                                             <span className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 bg-purple-50 text-[#843D9B] border border-purple-200/60 rounded-lg">
-                                                <Percent size={12} /> {plan.discountPercentage}% Stitching Off
+                                                <Percent size={12} /> Up to {plan.discountPercentage}% off (max: platform fee)
                                             </span>
                                         )}
                                         {plan.prioritySupport && (

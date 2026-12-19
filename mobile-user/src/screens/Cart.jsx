@@ -186,6 +186,11 @@ const CartPage = () => {
                                         <Txt>₹{Math.round(pricing.platformFee).toLocaleString('en-IN')}</Txt>
                                     </Box>}
 
+                                {pricing.membershipDiscount > 0 && <Box className="flex justify-between text-xs">
+                                        <Txt className="font-semibold text-emerald-700">Membership Discount</Txt>
+                                        <Txt className="font-semibold text-emerald-700">-₹{Math.round(pricing.membershipDiscount).toLocaleString('en-IN')}</Txt>
+                                    </Box>}
+
                                 <Box className="flex justify-between text-xs text-gray-600">
                                     <Txt>GST ({pricing.gstPercentage}%)</Txt>
                                     <Txt>₹{Math.round(pricing.taxes).toLocaleString('en-IN')}</Txt>

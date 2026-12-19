@@ -10,6 +10,7 @@ import {
 } from '../../../shared/utils/executiveVisit';
 import VisitLiveMap from '../../../shared/components/VisitLiveMap';
 import { VisitStatusPill } from './ExecutiveVisitRequest';
+import { payVisitCharge } from '../utils/visitPayment';
 
 const Card = ({ className = '', children }) => <div className={`rounded-2xl bg-white p-4 ring-1 ring-[#F0E6F6] ${className}`}>{children}</div>;
 
@@ -20,6 +21,7 @@ const ExecutiveVisitDetail = () => {
     const [liveLocation, setLiveLocation] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [isCancelling, setIsCancelling] = useState(false);
+    const [isPaying, setIsPaying] = useState(false);
 
     const load = useCallback(async () => {
         try {
@@ -40,13 +42,30 @@ const ExecutiveVisitDetail = () => {
         onLocation: (d) => setLiveLocation({ latitude: d.latitude, longitude: d.longitude, updatedAt: d.updatedAt }),
     });
 
+    const pay = async () => {
+        setIsPaying(true);
+        try {
+            const paid = await payVisitCharge(visit);
+            if (paid) {
+                setVisit((v) => ({ ...v, ...paid }));
+                toast.success('Payment received! Admin will assign an executive.');
+            }
+        } catch (e) {
+            if (!isCancelError(e)) toast.error(apiError(e, e?.message || 'Payment could not be completed'));
+            load();
+        } finally {
+            setIsPaying(false);
+        }
+    };
+
     const cancel = async () => {
-        if (!window.confirm('Cancel this visit request?')) return;
+        const paidOnline = visit?.visitChargePayment?.method === 'online' && visit?.visitChargePayment?.status === 'paid';
+        if (!window.confirm(paidOnline ? `Cancel this visit request? ${formatINR(visit.visitCharge)} will be refunded to your wallet.` : 'Cancel this visit request?')) return;
         setIsCancelling(true);
         try {
             const res = await api.patch(`/executive-visits/${id}/cancel`, {});
             setVisit((v) => ({ ...v, ...res.data.data }));
-            toast.success('Visit cancelled');
+            toast.success(res.data.refunded ? `Visit cancelled · ${formatINR(res.data.refunded)} refunded to wallet` : 'Visit cancelled');
         } catch (e) {
             toast.error(apiError(e, 'Could not cancel'));
         } finally {
@@ -102,6 +121,17 @@ const ExecutiveVisitDetail = () => {
                         </div>
                     )}
                 </Card>
+
+                {visit.status === 'awaiting_payment' && (
+                    <Card className="ring-amber-200">
+                        <p className="text-[15.5px] font-bold">Pay {formatINR(visit.visitCharge)} to confirm your visit</p>
+                        <p className="mt-1 text-[13.5px] text-gray-600">Your request goes to our team only after the visit charge is paid. Unpaid requests are cancelled after 30 minutes. If we can't take the visit, the money comes back to your wallet.</p>
+                        <button type="button" disabled={isPaying} onClick={pay} className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#6A2A8C] py-3 text-[15px] font-semibold text-white disabled:opacity-60">
+                            {isPaying && <Loader2 size={17} className="animate-spin" />}
+                            Pay {formatINR(visit.visitCharge)}
+                        </button>
+                    </Card>
+                )}
 
                 {visit.visitOtp && (
                     <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[#6A2A8C] to-[#8E44AD] p-4 text-white">
@@ -166,7 +196,15 @@ const ExecutiveVisitDetail = () => {
                     {visit.notes && <p className="rounded-xl bg-gray-50 p-3 text-[13.5px] text-gray-600">{visit.notes}</p>}
                     <p className="border-t border-gray-100 pt-2.5 text-[13.5px]">
                         Visit charge: <strong>{visit.visitCharge > 0 ? formatINR(visit.visitCharge) : 'Free'}</strong>
-                        {visit.visitChargePayment?.method && visit.visitChargePayment.method !== 'waived' && <span className="text-emerald-600"> · paid by {visit.visitChargePayment.method.toUpperCase()}</span>}
+                        {visit.visitChargePayment?.status === 'refunded' ? (
+                            <span className="text-sky-600"> · refunded to wallet</span>
+                        ) : visit.visitChargePayment?.method === 'online' && visit.visitChargePayment?.status === 'paid' ? (
+                            <span className="text-emerald-600"> · paid online</span>
+                        ) : ['cash', 'upi'].includes(visit.visitChargePayment?.method) ? (
+                            <span className="text-emerald-600"> · paid by {visit.visitChargePayment.method.toUpperCase()}</span>
+                        ) : visit.status === 'awaiting_payment' ? (
+                            <span className="text-amber-600"> · not paid yet</span>
+                        ) : null}
                     </p>
                 </Card>
 
@@ -187,7 +225,7 @@ const ExecutiveVisitDetail = () => {
                     </Card>
                 )}
 
-                {['pending', 'assigned', 'on_the_way'].includes(visit.status) && (
+                {['awaiting_payment', 'pending', 'assigned', 'on_the_way'].includes(visit.status) && (
                     <button type="button" disabled={isCancelling} onClick={cancel} className="w-full rounded-2xl py-3 text-[14.5px] font-semibold text-rose-600 ring-1 ring-rose-200 disabled:opacity-60">
                         {isCancelling ? 'Cancelling…' : 'Cancel request'}
                     </button>

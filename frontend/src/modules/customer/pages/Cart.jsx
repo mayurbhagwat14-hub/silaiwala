@@ -214,6 +214,13 @@ const CartPage = () => {
                                     </div>
                                 )}
 
+                                {pricing.membershipDiscount > 0 && (
+                                    <div className="flex justify-between text-xs font-semibold text-emerald-700">
+                                        <span>Membership Discount</span>
+                                        <span>-₹{Math.round(pricing.membershipDiscount).toLocaleString('en-IN')}</span>
+                                    </div>
+                                )}
+
                                 <div className="flex justify-between text-xs text-gray-600">
                                     <span>GST ({pricing.gstPercentage}%)</span>
                                     <span>₹{Math.round(pricing.taxes).toLocaleString('en-IN')}</span>

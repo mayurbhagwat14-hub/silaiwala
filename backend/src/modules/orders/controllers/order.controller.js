@@ -1023,6 +1023,20 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       return res.status(200).send("OK");
     }
 
+    // "Call Tailor at Home" visit charge (executive home visit)
+    if (notes.executiveVisitPayment) {
+      try {
+        await require("../../executive-visits/controllers/executiveVisit.controller.js").applyVisitPayment({
+          razorpayOrderId: razorpay_order_id,
+          razorpayPaymentId: razorpay_payment_id,
+        });
+      } catch (err) {
+        console.error("[webhook] Failed to apply executive visit payment:", err.message);
+        return res.status(500).send("Retry");
+      }
+      return res.status(200).send("OK");
+    }
+
     // Store checkout paid as one group
     if (notes.checkoutGroup) {
       const anyOrder = await Order.findOne({ checkoutGroup: String(notes.checkoutGroup) }).select("customer").lean();
@@ -1676,6 +1690,8 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
     platformFee,
     gstAmount,
     gstPercentage: gstPct,
+    membershipDiscount: Math.round(Number(serverPricing.membershipDiscount) || 0),
+    fabricAmount: Math.round(Number(serverPricing.fabric) || 0),
     transactionId,
     discountAmount,
     couponCode: appliedPromoDoc ? appliedPromoDoc.code : undefined,
