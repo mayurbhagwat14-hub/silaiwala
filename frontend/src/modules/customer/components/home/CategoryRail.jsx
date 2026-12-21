@@ -1,11 +1,10 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShoppingBag, LayoutGrid } from 'lucide-react';
+import { PenTool } from 'lucide-react';
 import { DressFormIcon, AlterationIcon, LehengaIcon, FlowerIcon } from './ServiceIcons';
 
-const BagIcon = ({ size }) => <ShoppingBag size={size} strokeWidth={1.4} />;
-const MoreIcon = ({ size }) => <LayoutGrid size={size} strokeWidth={1.4} />;
+const CustomIcon = ({ size }) => <PenTool size={size} strokeWidth={1.4} />;
 
 /** Quick shortcuts under the hero — horizontal slider, ~4.5 visible on a phone. */
 const ITEMS = [
@@ -13,8 +12,7 @@ const ITEMS = [
     { label: 'Alteration', icon: AlterationIcon, to: '/user/alteration' },
     { label: 'Bridal\nWear', icon: LehengaIcon, to: '/user/bridal' },
     { label: 'Embroidery', icon: FlowerIcon, to: '/user/embroidery' },
-    { label: 'Shop', icon: BagIcon, to: '/user/store', badge: 'New' },
-    { label: 'More', icon: MoreIcon, to: '/user/what-we-offer' },
+    { label: 'Custom', icon: CustomIcon, to: '/user/custom-design' },
 ];
 
 const CategoryRail = () => {
