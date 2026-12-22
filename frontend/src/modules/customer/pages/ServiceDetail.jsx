@@ -1209,7 +1209,7 @@ const ServiceDetail = () => {
     return (
         <div className="min-h-screen overflow-x-clip bg-white pb-40 font-sans">
             {/* 1. Header: back, title, basket */}
-            <div className="sticky top-0 z-40 border-b border-[#F1EAF6] bg-white/95 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur">
+            <div className="sticky top-0 z-40 border-b border-[#F1EAF6] bg-white/95 px-4 py-3 backdrop-blur">
                 <div className="mx-auto flex max-w-2xl items-center gap-2">
                     <button
                         onClick={() => safeBack(navigate, '/user/services')}

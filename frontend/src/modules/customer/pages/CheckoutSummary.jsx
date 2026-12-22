@@ -705,7 +705,7 @@ const CheckoutSummary = () => {
                 </div>
             )}
             {/* 1. Header */}
-            <div className="sticky top-0 z-40 border-b border-[#F1EAF6] bg-white/95 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur">
+            <div className="sticky top-0 z-40 border-b border-[#F1EAF6] bg-white/95 px-4 py-3 backdrop-blur">
                 <div className="mx-auto flex max-w-xl items-center gap-2">
                     <button onClick={() => safeBack(navigate, '/user/checkout/address')} aria-label="Back" className="-ml-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#1A1523] hover:bg-[#F6EEFA] cursor-pointer">
                         <ArrowLeft size={22} />

@@ -591,7 +591,7 @@ const BridalBooking = () => {
 
     return (
         <div className="min-h-screen bg-white pb-32 font-sans text-[#1E1529]">
-            <header className="sticky top-0 z-40 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
+            <header className="sticky top-0 z-40 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 backdrop-blur">
                 <div className="flex items-center gap-3">
                     <button type="button" onClick={back} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]"><ArrowLeft size={21} /></button>
                     <div className="min-w-0 flex-1">

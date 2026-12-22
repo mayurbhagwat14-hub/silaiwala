@@ -268,7 +268,7 @@ const OrderTracking = () => {
     if (isLoading) {
         return (
             <div className="min-h-screen bg-white pb-12 font-sans text-gray-900">
-                <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3 pb-4 pt-safe pt-8 flex items-center gap-3">
+                <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3.5 flex items-center gap-3">
                     <div className="w-9 h-9 rounded-full bg-gray-200 animate-pulse shrink-0"></div>
                     <div className="flex-1 space-y-2">
                         <div className="h-4 bg-gray-200 rounded animate-pulse w-32"></div>

@@ -105,7 +105,7 @@ const Dashboard = () => {
 
     return (
         <PullToRefresh onRefresh={async () => { await Promise.all([fetchDashboard(), loadLists(), loadUnread()]); }}>
-            <div className="mx-auto min-h-full w-full max-w-md bg-white px-4 pb-28 pt-app-navbar md:max-w-2xl md:pb-10">
+            <div className="mx-auto min-h-full w-full max-w-md bg-white px-4 pb-28 pt-app-navbar md:max-w-2xl md:pb-10 md:pt-0">
                 {/* Greeting */}
                 <div className="flex items-center gap-3">
                     {photo ? (
@@ -163,11 +163,11 @@ const Dashboard = () => {
                 <div className="mt-5 grid grid-cols-3 gap-2.5">
                     <button type="button" onClick={() => navigate('/executive/requests')} className="rounded-2xl bg-white p-3 text-left shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6]">
                         <p className="text-[13.5px] text-gray-500">Today</p>
-                        <p className="mt-1 text-[24px] font-bold leading-none">{todays.length} <span className="text-[14.5px] font-semibold">Visits</span></p>
+                        <p className="mt-1 text-[24px] font-bold leading-none">{stats?.todayVisits ?? todays.length} <span className="text-[14.5px] font-semibold">Visits</span></p>
                     </button>
                     <button type="button" onClick={() => navigate('/executive/requests')} className="rounded-2xl bg-[#FFF1E8] p-3 text-left ring-1 ring-[#FBE3D3]">
                         <p className="flex items-center gap-1 text-[13.5px] font-medium text-[#E0662B]"><Clock3 size={12} strokeWidth={2.4} /> Pending</p>
-                        <p className="mt-1 text-[24px] font-bold leading-none text-[#D8521A]">{stats?.totalPending || 0}</p>
+                        <p className="mt-1 text-[24px] font-bold leading-none text-[#D8521A]">{(stats?.totalPending || 0) + (stats?.totalAccepted || 0)}</p>
                     </button>
                     <button type="button" onClick={() => navigate('/executive/history')} className="rounded-2xl bg-[#EAF8EF] p-3 text-left ring-1 ring-[#D3F0DD]">
                         <p className="text-[13.5px] font-medium text-emerald-700">Completed</p>
@@ -184,7 +184,7 @@ const Dashboard = () => {
                     <div>
                         <p className="text-[16.5px] font-bold">Your Assignments</p>
                         <p className="mt-0.5 text-[13.5px] text-[#4B3A57]">
-                            {todays.length} appointment{todays.length === 1 ? '' : 's'} today
+                            {(stats?.todayVisits ?? todays.length)} appointment{(stats?.todayVisits ?? todays.length) === 1 ? '' : 's'} today
                         </p>
                         <p className="mt-2.5 flex items-center gap-1 text-[14px] font-semibold text-[#6A2A8C]">
                             View Schedule <ArrowRight size={14} />

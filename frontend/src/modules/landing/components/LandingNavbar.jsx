@@ -87,7 +87,7 @@ const LandingNavbar = () => {
   return (
     <header
       className="fixed inset-x-0 top-0 z-50 px-3 sm:px-5"
-      style={{ fontFamily: SANS, paddingTop: 'calc(env(safe-area-inset-top, 0px) + 10px)' }}
+      style={{ fontFamily: SANS, paddingTop: '10px' }}
     >
       <nav
         aria-label="Main"

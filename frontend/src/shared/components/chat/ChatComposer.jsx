@@ -85,7 +85,7 @@ const VoiceNote = ({ url, duration, mine }) => {
 const Lightbox = ({ url, onClose }) =>
     createPortal(
         <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/90 p-4" onClick={onClose} role="dialog" aria-modal="true">
-            <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-[max(env(safe-area-inset-top),16px)] flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white">
+            <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white">
                 <X size={22} />
             </button>
             <img src={url} alt="" className="max-h-full max-w-full rounded-lg object-contain" onClick={(e) => e.stopPropagation()} />

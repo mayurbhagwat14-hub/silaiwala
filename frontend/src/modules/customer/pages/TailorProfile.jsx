@@ -301,7 +301,7 @@ const TailorProfile = () => {
                     <p className="mt-1.5 line-clamp-1 text-[24px] font-semibold leading-tight" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>{name}</p>
                 </div>
 
-                <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+                <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3">
                     <button onClick={() => safeBack(navigate, '/user/tailors')} aria-label="Back" className="flex h-10 w-10 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm active:scale-90">
                         <ArrowLeft size={22} />
                     </button>

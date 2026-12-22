@@ -613,7 +613,7 @@ const ProfileSettings = ({ page = null }) => {
     if (pageMeta) {
         return (
             <div className="min-h-full bg-white flex flex-col font-sans pb-24">
-                <header className="sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-[#1E1529] backdrop-blur md:static md:border-0 md:bg-transparent md:px-8 md:pt-6">
+                <header className="sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur md:static md:border-0 md:bg-transparent md:px-8 md:pt-6">
                     <button
                         type="button"
                         onClick={() => navigate('/partner/settings')}
@@ -638,7 +638,7 @@ const ProfileSettings = ({ page = null }) => {
         <div className="min-h-full bg-white flex flex-col font-sans selection:bg-[#843D9B] selection:text-white pb-20">
 
             {/* ── MOBILE HEADER ── */}
-            <div className="md:hidden sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-[#1E1529] backdrop-blur">
+            <div className="md:hidden sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
                 <button onClick={() => safeBack(navigate, '/partner')} aria-label="Go back" className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9] transition-colors">
                     <ArrowLeft size={21} />
                 </button>

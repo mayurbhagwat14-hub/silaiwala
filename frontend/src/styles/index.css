@@ -100,11 +100,11 @@ body {
 
 /* Safe Area for Mobile Notch */
 .pt-safe {
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: 0px;
 }
 
 .pt-app-navbar {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    padding-top: 12px;
 }
 
 .pb-safe {

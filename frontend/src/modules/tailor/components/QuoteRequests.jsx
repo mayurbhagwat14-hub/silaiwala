@@ -502,7 +502,7 @@ const QuoteRequests = ({ kind, endpoint, idField, title, subtitle, noun, emptyIc
             {/* Fullscreen photo */}
             {fullscreenImage && (
                 <div className="fixed inset-0 z-[400] flex items-center justify-center bg-black/90 p-4" onClick={() => setFullscreenImage(null)}>
-                    <button type="button" aria-label="Close photo" onClick={() => setFullscreenImage(null)} className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] rounded-full bg-black/50 p-2 text-white">
+                    <button type="button" aria-label="Close photo" onClick={() => setFullscreenImage(null)} className="absolute right-4 top-4 rounded-full bg-black/50 p-2 text-white">
                         <X size={24} />
                     </button>
                     <img src={fullscreenImage} alt="Full size" className="max-h-[90vh] max-w-full rounded-lg object-contain" onClick={(e) => e.stopPropagation()} />

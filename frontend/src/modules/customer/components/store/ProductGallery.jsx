@@ -55,7 +55,7 @@ const Lightbox = ({ images, alt, index, onIndexChange, onClose }) => {
 
     return createPortal(
         <div className="fixed inset-0 z-[400] flex flex-col bg-black" role="dialog" aria-modal="true" aria-label="Photo viewer">
-            <div className="flex items-center justify-between px-3 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] text-white">
+            <div className="flex items-center justify-between px-3 pb-2 pt-3 text-white">
                 <span className="rounded-full bg-white/10 px-3 py-1 text-[13.5px] font-semibold">{index + 1} / {images.length}</span>
                 <button type="button" onClick={onClose} aria-label="Close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 active:scale-95">
                     <X size={20} />

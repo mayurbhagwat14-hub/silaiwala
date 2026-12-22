@@ -78,7 +78,7 @@ const LayoutContent = () => {
             <div className="relative flex w-0 flex-1 flex-col overflow-hidden">
                 <NewMeasurementRequestAlert />
 
-                <main ref={mainRef} className="relative flex-1 overflow-y-auto md:px-8 md:py-6">
+                <main ref={mainRef} className="relative flex-1 overflow-y-auto md:px-8 md:py-4">
                     <Outlet />
                 </main>
 

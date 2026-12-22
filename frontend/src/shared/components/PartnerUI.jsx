@@ -4,7 +4,7 @@
  */
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import { ArrowLeft, User, Loader2, X } from 'lucide-react';
@@ -22,11 +22,9 @@ export const ME_COLORS = {
 /** Top bar: back arrow + title (+ optional right slot) */
 export const PageHeader = ({ title, onBack, right = null, backTo }) => {
     const navigate = useNavigate();
-    const { pathname } = useLocation();
-    const isDelivery = pathname.startsWith('/delivery');
     const handleBack = onBack || (() => (backTo ? navigate(backTo) : safeBack(navigate)));
     return (
-        <header className={`sticky top-0 z-30 mb-3 flex items-center gap-3 bg-white/95 px-4 ${isDelivery ? 'py-3.5' : 'pt-app-navbar pb-4'} backdrop-blur md:static md:mb-4 md:bg-transparent md:px-0`}>
+        <header className="sticky top-0 z-30 mb-3 flex items-center gap-3 bg-white/95 px-4 py-3.5 backdrop-blur md:static md:mb-4 md:bg-transparent md:px-0 md:py-0">
             <button
                 type="button"
                 onClick={handleBack}
@@ -191,7 +189,7 @@ export const Sheet = ({ open, onClose, title, subtitle, icon: Icon, children, fo
                         transition={{ type: 'tween', ease: 'easeOut', duration: 0.25 }}
                         className="fixed inset-0 z-[300] flex flex-col bg-white"
                     >
-                        <header className="flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white px-4 pb-3.5 pt-[max(env(safe-area-inset-top),14px)]">
+                        <header className="flex shrink-0 items-center gap-3 border-b border-[#F3ECF7] bg-white px-4 py-3.5">
                             <button
                                 type="button"
                                 onClick={onClose}

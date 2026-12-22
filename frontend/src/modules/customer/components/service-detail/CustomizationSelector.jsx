@@ -11,6 +11,7 @@ import {
     ChevronLeft
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { getImageUrl } from '../../../../utils/imageUrl';
 
 // --- Premium Tailored SVG Icons in Theme Color ---
 
@@ -109,6 +110,12 @@ const CUSTOMIZATION_SLOTS = [
         Icon: LiningIcon,
         description: 'Mulmul, cotton, butter crepe, or satin inner lining'
     },
+    {
+        key: 'other',
+        label: 'Other Customizations',
+        Icon: Sparkles,
+        description: 'Extra garment detailing, fit notes, and custom preferences'
+    },
 ];
 
 const SLOT_SUGGESTIONS = {
@@ -121,10 +128,10 @@ const SLOT_SUGGESTIONS = {
 };
 
 const matchesCategory = (addonCat, serviceCat) => {
-    if (!addonCat || addonCat === 'All') return true;
+    const aCat = String(addonCat || '').toLowerCase().trim();
+    if (!aCat || aCat === 'all' || aCat === 'universal' || aCat === 'all services' || aCat === 'all categories') return true;
     if (!serviceCat) return true;
-    const aCat = addonCat.toLowerCase().trim();
-    const sCat = serviceCat.toLowerCase().trim();
+    const sCat = String(serviceCat).toLowerCase().trim();
     return sCat.includes(aCat) || aCat.includes(sCat);
 };
 
@@ -135,8 +142,10 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
             // 1. Garment type filters (Top-only vs Bottom-only)
             if (categoryName) {
                 const cat = categoryName.toLowerCase();
-                const isBottomOnly = ['pant', 'trouser', 'salwar', 'palazzo', 'skirt', 'pyjama', 'pajama', 'churidar', 'sharara', 'garara', 'lower', 'bottom', 'jeans'].some(b => cat.includes(b));
-                const isTopOnly = ['blouse', 'top', 'shirt', 'crop top', 'croptop', 'vest', 'jacket', 'waistcoat'].some(t => cat.includes(t));
+                const hasTop = ['suit', 'kurti', 'kurta', 'dress', 'gown', 'anarkali', 'lehenga', 'choli', 'blouse', 'shirt', 'top', 'sherwani', 'blazer', 'crop top', 'croptop', 'vest', 'jacket', 'waistcoat'].some(t => cat.includes(t));
+                const hasBottom = ['pant', 'trouser', 'salwar', 'palazzo', 'skirt', 'pyjama', 'pajama', 'churidar', 'sharara', 'garara', 'lower', 'bottom', 'jeans'].some(b => cat.includes(b));
+                const isBottomOnly = hasBottom && !hasTop;
+                const isTopOnly = ['blouse', 'top', 'shirt', 'crop top', 'croptop', 'vest', 'jacket', 'waistcoat'].some(t => cat.includes(t)) && !hasBottom;
 
                 if (isBottomOnly && (slot.key === 'neck' || slot.key === 'sleeve')) return false;
                 if (isTopOnly && slot.key === 'bottom') return false;
@@ -206,7 +215,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                 [slotKey]: {
                     name: option.name,
                     price: Number(option.price) || 0,
-                    refImage: option.image || '',
+                    refImage: option.image ? getImageUrl(option.image) : '',
                     addonId: option._id,
                     enabled: true,
                     isCustom: false,
@@ -354,7 +363,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                         aria-label={`View ${opt.name}`}
                                                     >
                                                         {opt.image ? (
-                                                            <img src={opt.image} alt={opt.name} className="h-full w-full object-cover" />
+                                                            <img src={getImageUrl(opt.image)} alt={opt.name} className="h-full w-full object-cover" />
                                                         ) : (
                                                             <span className="flex h-full w-full items-center justify-center text-[19.5px] font-bold text-[#C9A8D8]">
                                                                 {(opt.name || '?').charAt(0).toUpperCase()}
@@ -442,7 +451,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                 initial={{ scale: 0.94 }}
                                 animate={{ scale: 1 }}
                                 exit={{ scale: 0.94 }}
-                                src={opt.image}
+                                src={getImageUrl(opt.image)}
                                 alt={opt.name}
                                 onClick={(e) => e.stopPropagation()}
                                 className="max-h-[68vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
@@ -615,7 +624,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                         <div className="flex items-center gap-3 min-w-0">
                                             {currentSlotData.refImage ? (
                                                 <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-white/30 shrink-0 bg-white/20">
-                                                    <img src={currentSlotData.refImage} alt={currentSlotData.name} className="w-full h-full object-cover" />
+                                                    <img src={getImageUrl(currentSlotData.refImage)} alt={currentSlotData.name} className="w-full h-full object-cover" />
                                                 </div>
                                             ) : (
                                                 <div className="w-12 h-12 rounded-xl border-2 border-white/30 shrink-0 bg-white/20 flex items-center justify-center">
@@ -670,7 +679,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                         {opt.image ? (
                                                             <div className="aspect-[4/3] w-full bg-gray-100 overflow-hidden relative">
                                                                 <img
-                                                                    src={opt.image}
+                                                                    src={getImageUrl(opt.image)}
                                                                     alt={opt.name}
                                                                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                                 />

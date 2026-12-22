@@ -180,7 +180,7 @@ const GarmentForm = ({ initialData, categories, onClose, onSubmitSuccess }) => {
             <div className="bg-white w-full h-full md:h-auto max-w-4xl rounded-none md:rounded-[2.5rem] md:shadow-2xl flex flex-col overflow-hidden md:max-h-[90vh] animate-in fade-in md:zoom-in-95 duration-300 md:duration-500">
                 
                 {/* Modal Header */}
-                <div className="px-4 md:px-8 pt-[max(1rem,env(safe-area-inset-top))] md:pt-8 pb-3 md:pb-4 flex items-center justify-between gap-3 border-b border-gray-100/60 shrink-0">
+                <div className="px-4 md:px-8 pt-4 md:pt-8 pb-3 md:pb-4 flex items-center justify-between gap-3 border-b border-gray-100/60 shrink-0">
                     <div>
                         <h4 className="text-xl md:text-2xl font-black text-[#843D9B] tracking-tight leading-none">
                             {initialData ? 'Update Garment' : 'Add New Garment'}

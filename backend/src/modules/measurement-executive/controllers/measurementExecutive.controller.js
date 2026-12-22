@@ -1396,9 +1396,14 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
   }
 
   const WalletTransaction = require("../../../models/WalletTransaction.js");
+  const ExecutiveVisit = require("../../../models/ExecutiveVisit.js");
+  const BridalBooking = require("../../../models/BridalBooking.js");
   const execObjectId = new mongoose.Types.ObjectId(req.user.id);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
-  const [pendingRequests, totalAccepted, completedToday, totalCompleted, earningsAgg] =
+  const [pendingRequests, acceptedRequests, completedToday, totalCompletedReq, execVisits, bridalVisits, earningsAgg] =
     await Promise.all([
       // Same visibility rule as the Requests list: hide unpaid-advance / cancelled orders
       MeasurementRequest.find({
@@ -1406,13 +1411,12 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
           { executive: req.user.id, status: "assigned" },
           { executive: null, status: "pending", $or: [{ broadcastCandidates: req.user.id }, { broadcastCandidates: { $size: 0 } }] }
         ]
-      }).populate("order", "status advancePaymentAmount advancePaymentStatus paymentStatus").select("order").lean(),
+      }).populate("order", "status advancePaymentAmount advancePaymentStatus paymentStatus scheduledDate").select("order scheduledDate createdAt").lean(),
       // Active visits whose order still exists (deleted orders can't be finished)
       MeasurementRequest.find({
         executive: req.user.id,
         status: { $in: ["accepted", "otp_sent", "otp_verified", "measurements_uploaded"] },
-      }).populate("order", "status").select("order").lean()
-        .then((rows) => rows.filter((r) => r.order && r.order.status !== "cancelled").length),
+      }).populate("order", "status scheduledDate").select("order scheduledDate createdAt").lean(),
       MeasurementRequest.countDocuments({
         executive: req.user.id,
         status: "completed",
@@ -1422,6 +1426,16 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
         executive: req.user.id,
         status: "completed",
       }),
+      ExecutiveVisit.find({ executive: req.user.id })
+        .select("status preferredDate updatedAt createdAt")
+        .lean(),
+      BridalBooking.find({
+        executive: req.user.id,
+        measurementMode: "home_visit",
+        status: { $nin: ["cancelled", "rejected"] },
+      })
+        .select("homeVisit updatedAt createdAt")
+        .lean(),
       // Actual visit-fee credits (same amount the customer was charged)
       WalletTransaction.aggregate([
         { $match: { user: execObjectId, type: "credit", category: "executive_earnings" } },
@@ -1437,16 +1451,42 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
       ]),
     ]);
 
-  const totalPending = pendingRequests.filter((r) => {
+  const validPendingReqs = pendingRequests.filter((r) => {
     if (!r.order) return false; // order deleted
-
     if (r.order.status === "cancelled") return false;
     const advancePending =
       r.order.advancePaymentAmount > 0 &&
       r.order.advancePaymentStatus !== "paid" &&
       r.order.paymentStatus !== "paid";
     return !advancePending;
-  }).length;
+  });
+  const validAcceptedReqs = acceptedRequests.filter((r) => r.order && r.order.status !== "cancelled");
+
+  const activeExecVisits = execVisits.filter((v) => ["assigned", "on_the_way", "arrived"].includes(v.status));
+  const completedExecVisits = execVisits.filter((v) => v.status === "completed");
+  const completedExecToday = completedExecVisits.filter((v) => v.updatedAt && new Date(v.updatedAt) >= today).length;
+
+  const activeBridalVisits = bridalVisits.filter((b) => b.homeVisit?.status !== "completed");
+  const completedBridalVisits = bridalVisits.filter((b) => b.homeVisit?.status === "completed");
+  const completedBridalToday = completedBridalVisits.filter((b) => b.updatedAt && new Date(b.updatedAt) >= today).length;
+
+  const isSameDay = (val) => {
+    if (!val) return false;
+    if (typeof val === "string" && val.slice(0, 10) === todayStr) return true;
+    const d = new Date(val);
+    return !Number.isNaN(d.getTime()) && d >= today && d < tomorrow;
+  };
+
+  const todayVisits =
+    validPendingReqs.filter((r) => isSameDay(r.scheduledDate || r.order?.scheduledDate || r.createdAt)).length +
+    validAcceptedReqs.filter((r) => isSameDay(r.scheduledDate || r.order?.scheduledDate || r.createdAt)).length +
+    activeExecVisits.filter((v) => isSameDay(v.preferredDate || v.createdAt)).length +
+    activeBridalVisits.filter((b) => isSameDay(b.homeVisit?.date || b.createdAt)).length;
+
+  const totalPending = validPendingReqs.length + activeExecVisits.length + activeBridalVisits.length;
+  const totalAccepted = validAcceptedReqs.length;
+  const totalCompleted = totalCompletedReq + completedExecVisits.length + completedBridalVisits.length;
+  const totalCompletedToday = completedToday + completedExecToday + completedBridalToday;
   const todayEarnings = Math.round(earningsAgg[0]?.today || 0);
   const totalEarnings = Math.round(earningsAgg[0]?.total || profile?.totalEarned || 0);
 
@@ -1459,11 +1499,12 @@ exports.getDashboardStats = asyncHandler(async (req, res, next) => {
         weekEarnings: Math.round(earningsAgg[0]?.week || 0),
         monthEarnings: Math.round(earningsAgg[0]?.month || 0),
         totalEarnings,
+        todayVisits,
         totalPending,
         totalAccepted,
-        completedToday,
+        completedToday: totalCompletedToday,
         totalCompleted,
-        totalMeasurements: profile?.totalMeasurements || 0,
+        totalMeasurements: profile?.totalMeasurements || totalCompleted,
       },
     },
   });
