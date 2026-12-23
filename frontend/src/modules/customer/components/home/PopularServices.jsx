@@ -38,6 +38,7 @@ export const SectionHeader = ({ title, to, icon: Icon, subtitle }) => (
 const PopularServices = () => {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [failedIds, setFailedIds] = useState(() => new Set());
 
     useEffect(() => {
         let active = true;
@@ -86,12 +87,13 @@ const PopularServices = () => {
                         className="group flex w-[104px] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_8px_20px_-14px_rgba(42,15,56,0.6)] ring-1 ring-[#EFE8F4] sm:w-[150px]"
                     >
                         <span className="relative block h-[116px] overflow-hidden bg-gradient-to-br from-[#843D9B] to-[#4A1560] sm:h-[160px]">
-                            {c.image ? (
+                            {c.image && !failedIds.has(c._id) ? (
                                 <img
                                     src={c.image}
-                                    alt=""
+                                    alt={c.name}
                                     loading="lazy"
-                                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                    onError={() => setFailedIds((prev) => new Set(prev).add(c._id))}
+                                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                                 />
                             ) : (
                                 <span className="flex h-full items-center justify-center text-4xl font-semibold text-white/30">
