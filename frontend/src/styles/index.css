@@ -111,6 +111,12 @@ body {
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Prevent Google Identity Services button iframe from clipping on mobile/flex containers */
+iframe[src*="accounts.google.com/gsi/button"] {
+    min-height: 44px !important;
+    max-width: 100% !important;
+}
+
 /* Hide Scrollbar globally */
 ::-webkit-scrollbar {
     display: none !important;

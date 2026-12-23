@@ -351,7 +351,7 @@ const Login = () => {
                                 <div className="w-full border-t border-white/30"></div>
                             </div>
 
-                            <div className="flex justify-center w-full min-h-[46px]">
+                            <div className="flex justify-center items-center w-full min-h-[48px]" style={{ colorScheme: 'light' }}>
                                 <GoogleOAuthProvider clientId={googleClientId}>
                                     <GoogleLogin
                                         onSuccess={handleGoogleSuccess}
@@ -359,6 +359,7 @@ const Login = () => {
                                         shape="pill"
                                         theme="outline"
                                         size="large"
+                                        width="280"
                                     />
                                 </GoogleOAuthProvider>
                             </div>
