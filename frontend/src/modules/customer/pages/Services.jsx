@@ -7,6 +7,7 @@ import ServicesGrid from '../components/services/ServicesGrid';
 import TrustBenefits from '../components/services/TrustBenefits';
 import useCheckoutStore from '../../../store/checkoutStore';
 import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 
 const Services = () => {
     const location = useLocation();
@@ -156,9 +157,7 @@ const Services = () => {
                                             }}
                                         >
                                             <div className="w-9 h-11 rounded-lg overflow-hidden bg-white/20 shrink-0">
-                                                {img ? (
-                                                    <img src={img} alt="" className="w-full h-full object-cover" />
-                                                ) : null}
+                                                <SafeImg src={img} resolve={false} alt="" className="w-full h-full object-cover" hideOnError />
                                             </div>
                                             <div className="min-w-0">
                                                 <p className="text-[12.5px] font-bold truncate">

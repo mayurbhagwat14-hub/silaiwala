@@ -17,6 +17,7 @@ import CouponOfferSection from '../components/checkout/summary/CouponOfferSectio
 import ServiceReviewCard, { ReviewCard } from '../components/checkout/summary/ServiceReviewCard';
 import MeasurementSchedulePicker from '../components/checkout/summary/MeasurementSchedulePicker';
 import { formatCheckoutAddress, splitAdvanceRemaining } from '../../../utils/checkoutBilling';
+import SafeImg from '../../../components/Common/SafeImg';
 
 import useOrderStore from '../../../store/orderStore';
 import { safeBack } from '../../../utils/navigation';
@@ -799,7 +800,7 @@ const CheckoutSummary = () => {
                                 return (
                                     <div key={item.cartId} className="flex gap-4 items-center">
                                         <div className="w-16 h-20 bg-[#F6EEFA] rounded-2xl overflow-hidden ring-1 ring-[#EFE8F4] shrink-0">
-                                            <img src={imageSrc} alt={title} className="w-full h-full object-cover" />
+                                            <SafeImg src={imageSrc} resolve={false} alt={title} fallbackText={title} className="w-full h-full object-cover" />
                                         </div>
                                         <div className="flex-1">
                                             <h4 className="text-sm font-bold text-gray-900 line-clamp-1">{title}</h4>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Send, Loader2, Info, BadgeCheck, Ruler, Truck, MessageCircle } from 'lucide-react';
 import api from '../../../utils/api';
+import SafeImg from '../../../components/Common/SafeImg';
 import useSocketStore from '../../../store/socketStore';
 import ChatComposer, { ChatAttachments } from '../../../shared/components/chat/ChatComposer';
 
@@ -26,11 +27,12 @@ const timeOf = (value) => new Date(value).toLocaleTimeString('en-IN', { hour: '2
 
 const TailorAvatar = ({ tailor, size = 40 }) => (
     <span style={{ width: size, height: size }} className="flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F3E9F9] font-bold text-[#6A2A8C]">
-        {tailor?.profileImage ? (
-            <img src={tailor.profileImage} alt="" className="h-full w-full object-cover" />
-        ) : (
-            (tailor?.shopName || 'T').charAt(0).toUpperCase()
-        )}
+        <SafeImg
+            src={tailor?.profileImage}
+            alt=""
+            className="h-full w-full object-cover"
+            fallback={(tailor?.shopName || 'T').charAt(0).toUpperCase()}
+        />
     </span>
 );
 

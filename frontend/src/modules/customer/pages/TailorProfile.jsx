@@ -11,6 +11,7 @@ import useBrandingStore from '../../../store/brandingStore';
 import useLocationStore from '../../../store/locationStore';
 import api from '../../../utils/api';
 import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 import toast from 'react-hot-toast';
 
 const SANS = "'Plus Jakarta Sans', sans-serif";
@@ -490,7 +491,7 @@ const TailorProfile = () => {
                             <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
                                 {portfolio.map((p) => (
                                     <button key={p.id} type="button" onClick={() => window.open(p.image, '_blank')} className="w-[104px] shrink-0 overflow-hidden rounded-xl ring-1 ring-[#EFE8F4]" title={p.title}>
-                                        <img src={p.image} alt={p.title || 'Work sample'} className="aspect-[4/5] w-full object-cover" />
+                                        <SafeImg src={p.image} resolve={false} alt={p.title || 'Work sample'} fallbackText={p.title || 'W'} className="aspect-[4/5] w-full object-cover" />
                                     </button>
                                 ))}
                             </div>

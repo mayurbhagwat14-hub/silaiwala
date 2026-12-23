@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../../../utils/api';
 import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 import { SectionHeader } from './PopularServices';
 
 const titleCase = (str) => String(str).trim().toLowerCase().replace(/(^|[\s/&(-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
@@ -37,13 +38,18 @@ const storeLink = (type, tile) => {
 };
 
 const TileImage = ({ tile, className }) => (
-    tile.image ? (
-        <img src={tile.image} alt="" loading="lazy" className={`h-full w-full object-cover ${className || ''}`} />
-    ) : (
-        <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#843D9B] to-[#4A1560] text-2xl font-semibold text-white/40">
-            {tile.name.charAt(0)}
-        </span>
-    )
+    <SafeImg
+        src={tile.image}
+        resolve={false}
+        alt=""
+        loading="lazy"
+        className={`h-full w-full object-cover ${className || ''}`}
+        fallback={
+            <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#843D9B] to-[#4A1560] text-2xl font-semibold text-white/40">
+                {tile.name.charAt(0)}
+            </span>
+        }
+    />
 );
 
 export const ReadymadeCollections = () => {

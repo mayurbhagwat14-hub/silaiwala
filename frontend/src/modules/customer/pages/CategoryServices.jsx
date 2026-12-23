@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Star, Clock, MapPin, Loader2, Users, Filter, ChevronDown, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../../utils/api';
+import SafeImg from '../../../components/Common/SafeImg';
 import SafeImage from '../../../components/Common/SafeImage';
 import BottomNav from '../components/BottomNav';
 import { isBridalCategory } from '../utils/bridal';
@@ -152,11 +153,11 @@ const CategoryServices = () => {
                     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-center gap-4">
                         {category.image && (
                             <div className="h-14 w-14 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden shrink-0">
-                                <img
+                                <SafeImg
                                     src={category.image}
                                     alt={category.name}
+                                    fallbackText={category.name}
                                     className="w-full h-full object-cover"
-                                    onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800'; }}
                                 />
                             </div>
                         )}
@@ -210,11 +211,11 @@ const CategoryServices = () => {
                                 <div className="flex">
                                     {/* Service Image */}
                                     <div className="relative w-28 sm:w-36 shrink-0 overflow-hidden bg-gray-50">
-                                        <img
-                                            src={service.image || 'https://images.unsplash.com/photo-1556760544-74c6974b89e0?w=400'}
+                                        <SafeImg
+                                            src={service.image}
                                             alt={service.title}
+                                            fallbackText={service.title}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                            onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800'; }}
                                         />
                                         {index === 0 && sortBy === 'price_low' && (
                                             <div className="absolute top-2 left-2 bg-primary text-white text-[9.5px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
@@ -244,17 +245,16 @@ const CategoryServices = () => {
                                             {service.tailor && (
                                                 <div className="flex items-center gap-2 mt-1.5">
                                                     <div className="h-5 w-5 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden shrink-0">
-                                                        {service.tailor.user?.profileImage ? (
-                                                            <img
-                                                                src={service.tailor.user.profileImage}
-                                                                alt=""
-                                                                className="w-full h-full object-cover"
-                                                            />
-                                                        ) : (
-                                                            <span className="text-[9.5px] font-bold text-gray-500">
-                                                                {service.tailor.shopName?.[0] || '?'}
-                                                            </span>
-                                                        )}
+                                                        <SafeImg
+                                                            src={service.tailor.user?.profileImage}
+                                                            alt=""
+                                                            className="w-full h-full object-cover"
+                                                            fallback={
+                                                                <span className="text-[9.5px] font-bold text-gray-500">
+                                                                    {service.tailor.shopName?.[0] || '?'}
+                                                                </span>
+                                                            }
+                                                        />
                                                     </div>
                                                     <span className="text-[12.5px] font-bold text-gray-600 truncate">
                                                         {service.tailor.shopName || 'Tailor Partner'}

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import SafeImg from '../../../components/Common/SafeImg';
 
 const TrendingCategories = () => {
     const navigate = useNavigate();
@@ -46,11 +47,13 @@ const TrendingCategories = () => {
                         onClick={() => handleCategoryClick(item.name)}
                         className="aspect-[3/4] rounded-2xl overflow-hidden relative group cursor-pointer shadow-sm border border-gray-100 hover:shadow-md transition-all"
                     >
-                        <img
+                        <SafeImg
                             src={item.image}
+                            resolve={false}
                             alt={item.name}
                             loading="lazy"
                             decoding="async"
+                            fallbackText={item.name}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end justify-center pb-2.5 px-1">

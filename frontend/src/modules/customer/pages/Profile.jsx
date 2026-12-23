@@ -15,6 +15,7 @@ import api from '../../../utils/api';
 import useBrandingStore from '../../../store/brandingStore';
 import { formatOrderItemsTitle, getItemImage } from '../../../utils/orderItems';
 import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 import PartnerThemePicker from '../../../shared/components/PartnerThemePicker';
 import { THEME_OPTIONS, usePartnerTheme } from '../../../shared/utils/partnerTheme';
 
@@ -171,13 +172,17 @@ const ProfilePage = () => {
                 {activeOrder && (
                     <div className="mb-6 bg-white rounded-2xl p-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-gray-100 flex items-center justify-between gap-3 relative overflow-hidden">
                         <div className="w-14 h-14 bg-gray-100 rounded-xl shrink-0 overflow-hidden relative">
-                            {getImageUrl(getItemImage(activeOrder.items?.[0])) ? (
-                                <img src={getImageUrl(getItemImage(activeOrder.items[0]))} alt="Order" className="w-full h-full object-cover" />
-                            ) : (
-                                <div className="w-full h-full flex items-center justify-center text-gray-300">
-                                    <Package size={24} />
-                                </div>
-                            )}
+                            <SafeImg
+                                src={getImageUrl(getItemImage(activeOrder.items?.[0]))}
+                                resolve={false}
+                                alt="Order"
+                                className="w-full h-full object-cover"
+                                fallback={
+                                    <div className="w-full h-full flex items-center justify-center text-gray-300">
+                                        <Package size={24} />
+                                    </div>
+                                }
+                            />
                             {(activeOrder.items?.length || 0) > 1 && (
                                 <span className="absolute bottom-0 right-0 bg-primary text-white text-[9.5px] font-black px-1 rounded-tl">
                                     {activeOrder.items.length}

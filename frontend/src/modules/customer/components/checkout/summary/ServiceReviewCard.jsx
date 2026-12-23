@@ -7,6 +7,7 @@ import {
 import { safeBack } from '../../../../../utils/navigation';
 import api from '../../../../../utils/api';
 import SafeImage from '../../../../../components/Common/SafeImage';
+import SafeImg from '../../../../../components/Common/SafeImg';
 import AboutShopModal from './AboutShopModal';
 import {
     NecklineIcon, SleeveIcon, BottomIcon, EmbroideryIcon, LaceIcon, LiningIcon,
@@ -143,7 +144,7 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                         className="relative h-[118px] w-[100px] shrink-0 overflow-hidden rounded-2xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]"
                         aria-label="View photo"
                     >
-                        {service.image && <img src={service.image} alt={service.title} className="h-full w-full object-cover" />}
+                        <SafeImg src={service.image} resolve={false} alt={service.title} fallbackText={service.title} className="h-full w-full object-cover" />
                         <span className="absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#1A1523] shadow">
                             <Search size={13} />
                         </span>
@@ -231,14 +232,18 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
             {/* Fabric */}
             <ReviewCard icon={Layers} title="Fabric Details" onEdit={editService}>
                 <div className="flex items-center gap-3.5">
-                    {fabricImage ? (
-                        <img src={fabricImage} alt={fabricName} className="h-[64px] w-[88px] shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]" />
-                    ) : (
-                        <span className="relative h-[64px] w-[88px] shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#C27BD8] via-[#8E3FA8] to-[#5A1A78]">
-                            <span className="absolute -left-4 top-2 h-16 w-28 rotate-12 rounded-[50%] bg-white/15" />
-                            <span className="absolute -right-6 bottom-0 h-12 w-24 -rotate-12 rounded-[50%] bg-black/10" />
-                        </span>
-                    )}
+                    <SafeImg
+                        src={fabricImage}
+                        resolve={false}
+                        alt={fabricName}
+                        className="h-[64px] w-[88px] shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]"
+                        fallback={
+                            <span className="relative h-[64px] w-[88px] shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#C27BD8] via-[#8E3FA8] to-[#5A1A78]">
+                                <span className="absolute -left-4 top-2 h-16 w-28 rotate-12 rounded-[50%] bg-white/15" />
+                                <span className="absolute -right-6 bottom-0 h-12 w-24 -rotate-12 rounded-[50%] bg-black/10" />
+                            </span>
+                        }
+                    />
                     <div className="min-w-0 flex-1">
                         <p className="truncate text-[15.5px] font-bold text-[#1A1523]">{fabricName}</p>
                         <p className="text-[13.5px] text-[#4B4453]">{fabricSub}</p>

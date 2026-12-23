@@ -6,6 +6,7 @@ import {
 import toast from 'react-hot-toast';
 import api from '../../../../utils/api';
 import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 import useAuthStore from '../../../../store/authStore';
 
 const SANS = "'Plus Jakarta Sans', sans-serif";
@@ -63,10 +64,12 @@ const TrustStrip = () => {
 const DoorstepPromo = () => (
     <section className="px-4 md:px-6">
         <Link to="/user/executive-visit" className={`relative flex h-[112px] items-center overflow-hidden bg-gradient-to-r from-[#F8F1FB] to-[#EFE2F7] ${CARD}`}>
-            <img
+            <SafeImg
                 src="/images/home/banner-perfect-fit.jpg"
+                resolve={false}
                 alt=""
                 loading="lazy"
+                hideOnError
                 className="absolute inset-y-0 left-0 h-full w-[40%] object-cover"
                 style={{ WebkitMaskImage: 'linear-gradient(90deg,#000 60%,transparent)', maskImage: 'linear-gradient(90deg,#000 60%,transparent)' }}
             />
@@ -115,7 +118,7 @@ const TrendingDesigns = () => {
                         className="w-[92px] shrink-0 overflow-hidden rounded-xl ring-1 ring-[#EFE8F4]"
                         title={[d.title, d.shop].filter(Boolean).join(' · ')}
                     >
-                        <img src={d.image} alt={d.title || 'Design'} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                        <SafeImg src={d.image} resolve={false} alt={d.title || 'Design'} loading="lazy" fallbackText={d.title || 'D'} className="aspect-[4/5] w-full object-cover" />
                     </Link>
                 ))}
             </div>
@@ -143,13 +146,17 @@ const CustomerLove = () => {
                     return (
                         <div key={r._id} className={`w-[230px] shrink-0 p-3 ${CARD}`}>
                             <div className="flex items-center gap-2.5">
-                                {photo ? (
-                                    <img src={photo} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
-                                ) : (
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#843D9B] to-[#4A1560] text-[14.5px] font-semibold text-white">
-                                        {String(r.name || 'C').charAt(0).toUpperCase()}
-                                    </span>
-                                )}
+                                <SafeImg
+                                    src={photo}
+                                    resolve={false}
+                                    alt=""
+                                    className="h-9 w-9 shrink-0 rounded-full object-cover"
+                                    fallback={
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#843D9B] to-[#4A1560] text-[14.5px] font-semibold text-white">
+                                            {String(r.name || 'C').charAt(0).toUpperCase()}
+                                        </span>
+                                    }
+                                />
                                 <div className="min-w-0">
                                     <p className="truncate text-[14.5px] font-bold text-[#1A1523]">{r.name}</p>
                                     <p className="flex items-center gap-1.5">

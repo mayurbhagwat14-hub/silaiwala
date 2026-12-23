@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 // Icons in /icons/explore are pre-cropped to the same round size so every tile matches.
 const TILES = [
@@ -27,7 +28,7 @@ const ExploreMore = () => (
                     className="group flex w-[66px] shrink-0 snap-start flex-col items-center gap-2"
                 >
                     <span className="block h-[62px] w-[62px] rounded-full shadow-[0_8px_18px_-10px_rgba(90,31,110,0.55)] ring-2 ring-white transition-transform duration-200 group-active:scale-90 group-hover:-translate-y-0.5">
-                        <img src={t.image} alt="" loading="lazy" width="62" height="62" className="h-full w-full rounded-full" />
+                        <SafeImg src={t.image} alt="" resolve={false} loading="lazy" width="62" height="62" fallbackText={t.label} className="h-full w-full rounded-full object-cover" />
                     </span>
                     <span className="line-clamp-2 text-center text-[13px] font-medium leading-tight text-gray-700 group-hover:text-[#843D9B]">
                         {t.label}

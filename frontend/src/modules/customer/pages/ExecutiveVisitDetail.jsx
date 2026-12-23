@@ -4,6 +4,7 @@ import { ArrowLeft, CalendarDays, ChevronRight, Crown, KeyRound, Loader2, MapPin
 import toast from 'react-hot-toast';
 import api from '../../../utils/api';
 import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 import { apiError, formatDate, formatINR, isCancelError } from '../utils/bridal';
 import {
     VISIT_STATUS, VISIT_STEPS, addressLine, useVisitSocket, visitStepIndex,
@@ -148,7 +149,7 @@ const ExecutiveVisitDetail = () => {
                 {exec && !closed && (
                     <Card className="flex items-center gap-3">
                         <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#F3E9F9] text-[#6A2A8C]">
-                            {exec.profileImage ? <img src={getImageUrl(exec.profileImage)} alt="" className="h-full w-full object-cover" /> : <User size={22} />}
+                            <SafeImg src={exec.profileImage} alt="" className="h-full w-full object-cover" fallback={<User size={22} />} />
                         </span>
                         <div className="min-w-0 flex-1">
                             <p className="truncate text-[15.5px] font-semibold">{exec.name}</p>

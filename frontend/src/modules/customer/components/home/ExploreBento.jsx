@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { HomeSection, SectionTitle } from './homeUi';
 import { SERIF, EASE } from './homeTokens';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 const pop = {
   hidden: { opacity: 0, y: 24, scale: 0.97 },
@@ -20,10 +21,12 @@ const PhotoTile = ({ title, accent, caption, image, imagePos = 'center', onClick
     onClick={onClick}
     className={`group relative overflow-hidden rounded-[24px] bg-[#EFE6F3] text-left shadow-[0_18px_36px_-24px_rgba(42,15,56,0.75)] ${className}`}
   >
-    <img
+    <SafeImg
       src={image}
+      resolve={false}
       alt=""
       loading="lazy"
+      hideOnError
       className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.1s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
       style={{ objectPosition: imagePos }}
     />
