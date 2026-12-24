@@ -8,6 +8,7 @@ import { safeBack } from '../../../../../utils/navigation';
 import api from '../../../../../utils/api';
 import SafeImage from '../../../../../components/Common/SafeImage';
 import SafeImg from '../../../../../components/Common/SafeImg';
+import { getImageUrl } from '../../../../../utils/imageUrl';
 import AboutShopModal from './AboutShopModal';
 import {
     NecklineIcon, SleeveIcon, BottomIcon, EmbroideryIcon, LaceIcon, LiningIcon,
@@ -140,11 +141,11 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                 <div className="flex gap-3.5">
                     <button
                         type="button"
-                        onClick={() => service.image && window.open(service.image, '_blank')}
+                        onClick={() => getImageUrl(service.image) && window.open(getImageUrl(service.image), '_blank')}
                         className="relative h-[118px] w-[100px] shrink-0 overflow-hidden rounded-2xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]"
                         aria-label="View photo"
                     >
-                        <SafeImg src={service.image} resolve={false} alt={service.title} fallbackText={service.title} className="h-full w-full object-cover" />
+                        <SafeImg src={service.image} alt={service.title} fallbackText={service.title} className="h-full w-full object-cover" />
                         <span className="absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#1A1523] shadow">
                             <Search size={13} />
                         </span>
@@ -234,7 +235,6 @@ const ServiceReviewCard = ({ service, config, pricing, onRemove }) => {
                 <div className="flex items-center gap-3.5">
                     <SafeImg
                         src={fabricImage}
-                        resolve={false}
                         alt={fabricName}
                         className="h-[64px] w-[88px] shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]"
                         fallback={

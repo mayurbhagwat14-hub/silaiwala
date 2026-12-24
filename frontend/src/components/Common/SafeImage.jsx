@@ -1,59 +1,44 @@
-import React, { useState, useEffect } from 'react';
-import { ImageOff, Loader2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Image as ImageIcon } from 'lucide-react';
+import { cn } from '../../utils/cn';
+import { getImageUrl } from '../../utils/imageUrl';
 
-const SafeImage = ({ src, alt, className, fallback = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800' }) => {
-    const [imgSrc, setImgSrc] = useState(null);
-    const [error, setError] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
+/**
+ * Photo in a box with a loading shimmer. When there is no photo (or it fails to load)
+ * it tries `fallback`, then shows a plain tile with the first letter of `alt`.
+ * It never shows a stock photo in place of a real person or product.
+ */
+const SafeImage = ({ src, alt = '', className, fallback = '' }) => {
+    const candidates = [getImageUrl(src), getImageUrl(fallback)].filter(Boolean);
+    const [failed, setFailed] = useState([]);
+    const [loadedSrc, setLoadedSrc] = useState('');
 
-    useEffect(() => {
-        if (!src) {
-            setImgSrc(fallback);
-            setIsLoading(false);
-            return;
-        }
-
-        // Reset state when src changes
-        setIsLoading(true);
-        setError(false);
-        setImgSrc(src);
-    }, [src, fallback]);
-
-    const handleError = () => {
-        if (!error) {
-            setImgSrc(fallback);
-            setError(true);
-        }
-    };
-
-    const handleLoad = () => {
-        setIsLoading(false);
-    };
+    const current = candidates.find((url) => !failed.includes(url));
+    const initial = String(alt || '').trim().charAt(0).toUpperCase();
 
     return (
-        <div className={`relative overflow-hidden ${className}`}>
-            {isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center bg-gray-50 animate-pulse">
-                    <Loader2 size={16} className="text-gray-200 animate-spin" />
-                </div>
-            )}
-            
-            {imgSrc && (
-                <img
-                    src={imgSrc}
-                    alt={alt}
-                    className={`w-full h-full object-cover transition-opacity duration-300 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
-                    onError={handleError}
-                    onLoad={handleLoad}
-                    loading="lazy"
-                />
-            )}
-
-            {error && !imgSrc && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-50 text-gray-300">
-                    <ImageOff size={24} />
-                    <span className="text-[9.5px] font-bold uppercase mt-1">Failed to load</span>
-                </div>
+        <div className={cn('relative overflow-hidden', className)}>
+            {current ? (
+                <>
+                    {loadedSrc !== current && <span aria-hidden="true" className="absolute inset-0 animate-pulse bg-[#F3EEF6]" />}
+                    <img
+                        key={current}
+                        src={current}
+                        alt={alt}
+                        loading="lazy"
+                        className={cn('h-full w-full object-cover transition-opacity duration-300', loadedSrc === current ? 'opacity-100' : 'opacity-0')}
+                        onLoad={() => setLoadedSrc(current)}
+                        onError={() => setFailed((list) => [...list, current])}
+                    />
+                </>
+            ) : (
+                <span
+                    role={alt ? 'img' : undefined}
+                    aria-label={alt || undefined}
+                    className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F4EBF9] to-[#E6D6F2] font-bold text-[#843D9B]/60"
+                >
+                    {initial || <ImageIcon size={20} strokeWidth={1.6} />}
+                </span>
             )}
         </div>
     );

@@ -103,12 +103,14 @@ const MyReviews = () => {
                                     <div className="flex-1">
                                         <div className="flex items-center gap-1 mb-2">
                                             {renderStars(review.rating)}
-                                            <span className="ml-2 text-[11.5px] font-black text-gray-400">{review.rating.toFixed(1)}</span>
+                                            <span className="ml-2 text-[11.5px] font-black text-gray-400">{Number(review.rating || 0).toFixed(1)}</span>
                                         </div>
 
-                                        <p className="text-sm text-gray-800 font-medium leading-relaxed mb-4 italic">
-                                            "{review.comment}"
-                                        </p>
+                                        {review.comment && (
+                                            <p className="text-sm text-gray-800 font-medium leading-relaxed mb-4 italic">
+                                                "{review.comment}"
+                                            </p>
+                                        )}
 
                                         {/* Meta Information */}
                                         <div className="flex flex-wrap items-center gap-4 border-t border-gray-50 pt-4 mt-2">

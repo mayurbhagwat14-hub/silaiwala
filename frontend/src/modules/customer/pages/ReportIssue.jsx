@@ -4,6 +4,7 @@ import { ChevronLeft, Camera, X, Loader2, Send } from 'lucide-react';
 import api from '../../../utils/api';
 import { toast } from 'react-hot-toast';
 
+import SafeImg from '../../../components/Common/SafeImg';
 import { compressImage } from '../../../utils/imageCompression';
 import { safeBack } from '../../../utils/navigation';
 
@@ -128,7 +129,7 @@ const ReportIssue = () => {
                         <div className="grid grid-cols-3 gap-3 mb-3">
                             {imageUrls.map((url, i) => (
                                 <div key={i} className="relative aspect-square rounded-2xl overflow-hidden bg-gray-100 group">
-                                    <img src={url} alt={`Upload ${i}`} className="w-full h-full object-cover" />
+                                    <SafeImg src={url} alt={`Upload ${i}`} className="w-full h-full object-cover" />
                                     <button
                                         type="button"
                                         onClick={() => removeImage(i)}

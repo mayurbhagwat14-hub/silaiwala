@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 // --- Premium Tailored SVG Icons in Theme Color ---
 
@@ -363,7 +364,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                         aria-label={`View ${opt.name}`}
                                                     >
                                                         {opt.image ? (
-                                                            <img src={getImageUrl(opt.image)} alt={opt.name} className="h-full w-full object-cover" />
+                                                            <SafeImg src={opt.image} fallbackText={opt.name} alt={opt.name} className="h-full w-full object-cover" />
                                                         ) : (
                                                             <span className="flex h-full w-full items-center justify-center text-[19.5px] font-bold text-[#C9A8D8]">
                                                                 {(opt.name || '?').charAt(0).toUpperCase()}
@@ -624,7 +625,7 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                         <div className="flex items-center gap-3 min-w-0">
                                             {currentSlotData.refImage ? (
                                                 <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-white/30 shrink-0 bg-white/20">
-                                                    <img src={getImageUrl(currentSlotData.refImage)} alt={currentSlotData.name} className="w-full h-full object-cover" />
+                                                    <SafeImg src={currentSlotData.refImage} fallbackText={currentSlotData.name} alt={currentSlotData.name} className="w-full h-full object-cover" />
                                                 </div>
                                             ) : (
                                                 <div className="w-12 h-12 rounded-xl border-2 border-white/30 shrink-0 bg-white/20 flex items-center justify-center">
@@ -678,8 +679,9 @@ const CustomizationSelector = ({ categoryName = '', catalogAddons = [], selected
                                                         {/* Option Image Container */}
                                                         {opt.image ? (
                                                             <div className="aspect-[4/3] w-full bg-gray-100 overflow-hidden relative">
-                                                                <img
-                                                                    src={getImageUrl(opt.image)}
+                                                                <SafeImg
+                                                                    src={opt.image}
+                                                                    fallbackText={opt.name}
                                                                     alt={opt.name}
                                                                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                                 />

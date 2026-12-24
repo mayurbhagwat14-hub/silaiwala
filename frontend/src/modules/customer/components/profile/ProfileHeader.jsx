@@ -1,21 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Camera, QrCode, Bell, Settings, Edit3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SOCKET_URL } from '../../../../config/constants';
+import { getImageUrl } from '../../../../utils/imageUrl';
 import useBrandingStore from '../../../../store/brandingStore';
 
 const ProfileHeader = ({ user, stats }) => {
     const [imgError, setImgError] = useState(false);
     const appName = useBrandingStore(state => state.appName);
 
-    const getProfileImageSrc = (raw) => {
-        if (!raw || typeof raw !== 'string' || raw === 'default_profile.png') return null;
-        if (raw.startsWith('http') || raw.startsWith('data:')) return raw;
-        const base = SOCKET_URL || 'http://localhost:5000';
-        return `${base.replace(/\/$/, '')}/${raw.replace(/^\//, '')}`;
-    };
+    const imgSrc = getImageUrl(user?.profileImage);
+    useEffect(() => setImgError(false), [imgSrc]);
 
-    const imgSrc = getProfileImageSrc(user?.profileImage);
+    // Share of the basic details the customer has filled in
+    const details = [user?.name && user.name !== 'Customer', user?.email, user?.phone || user?.phoneNumber, imgSrc];
+    const complete = Math.round((details.filter(Boolean).length / details.length) * 100);
 
     // Format phone
     const formattedPhone = (() => {
@@ -73,10 +71,10 @@ const ProfileHeader = ({ user, stats }) => {
                     <div className="flex flex-col items-end justify-center shrink-0 w-[100px] md:w-[110px]">
                         <div className="w-full flex justify-between items-center mb-1">
                             <span className="text-[9.5px] md:text-[10.5px] font-medium text-gray-500">Profile Complete</span>
-                            <span className="text-[10.5px] md:text-[11.5px] font-bold text-[#1E1529]">85%</span>
+                            <span className="text-[10.5px] md:text-[11.5px] font-bold text-[#1E1529]">{complete}%</span>
                         </div>
                         <div className="w-full h-1.5 bg-[#EEE2F6] rounded-full mb-2.5 overflow-hidden">
-                            <div className="h-full bg-[#6A2A8C] rounded-full w-[85%]"></div>
+                            <div className="h-full bg-[#6A2A8C] rounded-full" style={{ width: `${complete}%` }}></div>
                         </div>
                         <Link to="/user/profile/edit" className="w-full py-1.5 px-2 flex items-center justify-center gap-1.5 border border-[#D9C4E6] rounded-lg text-[#6A2A8C] hover:bg-[#F5EEF9] active:scale-95 transition-all">
                             <Edit3 size={10} />

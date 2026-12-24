@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import SafeImg from '../../../../components/Common/SafeImg';
 import { X, Calendar, Clock, MapPin, Store, IndianRupee, FileText } from 'lucide-react';
 
 const STATUS_STYLES = {
@@ -31,6 +32,9 @@ const Row = ({ icon: Icon, label, children }) => (
  */
 const RequestDetailsSheet = ({ open, onClose, title, requestId, request, paymentStatus, footer }) => {
     const [activeImg, setActiveImg] = useState(0);
+
+    // Another request opened: start from its first photo
+    useEffect(() => setActiveImg(0), [request?._id]);
 
     useEffect(() => {
         if (!open) return undefined;
@@ -76,7 +80,7 @@ const RequestDetailsSheet = ({ open, onClose, title, requestId, request, payment
                     {images.length > 0 && (
                         <div className="mb-4">
                             <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gray-50 ring-1 ring-gray-100">
-                                <img src={images[activeImg]} alt={`${title} ${activeImg + 1}`} className="h-full w-full object-cover" />
+                                <SafeImg src={images[activeImg] || images[0]} alt={`${title} ${activeImg + 1}`} className="h-full w-full object-cover" />
                             </div>
                             {images.length > 1 && (
                                 <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto">
@@ -87,7 +91,7 @@ const RequestDetailsSheet = ({ open, onClose, title, requestId, request, payment
                                             onClick={() => setActiveImg(i)}
                                             className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 ${i === activeImg ? 'border-[#6A2385]' : 'border-transparent'}`}
                                         >
-                                            <img src={src} alt="" className="h-full w-full object-cover" />
+                                            <SafeImg src={src} alt="" className="h-full w-full object-cover" />
                                         </button>
                                     ))}
                                 </div>

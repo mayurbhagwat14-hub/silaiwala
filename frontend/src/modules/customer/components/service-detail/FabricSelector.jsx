@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Scissors, ShoppingBag, ChevronRight, X, Loader2, Layers, Check } from 'lucide-react';
 import { cn } from '../../../../utils/cn';
 import api from '../../../../utils/api';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, tailor }) => {
     const [showFabricPicker, setShowFabricPicker] = useState(false);
@@ -84,7 +85,7 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
             {selectedFabric && selected === 'platform' ? (
                 <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#FBF7FD] p-3 ring-1 ring-[#E4D6EC] animate-in fade-in slide-in-from-top-2">
                     <div className="w-12 h-12 rounded-lg overflow-hidden border border-gray-200">
-                        <img src={selectedFabric.image} alt={selectedFabric.name} className="w-full h-full object-cover" />
+                        <SafeImg src={selectedFabric.image || selectedFabric.images?.[0]} fallbackText={selectedFabric.name} alt={selectedFabric.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1">
                         <p className="text-[11.5px] text-gray-500 uppercase font-bold tracking-tight">Selected Fabric</p>
@@ -169,7 +170,7 @@ const FabricSelector = ({ selected, onSelect, selectedFabric, onSelectFabric, ta
                                             )}
                                         >
                                             <div className="aspect-square rounded-xl overflow-hidden mb-2 border border-gray-50">
-                                                <img src={fabric.image || fabric.images?.[0]} alt={fabric.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                                <SafeImg src={fabric.image || fabric.images?.[0]} fallbackText={fabric.name} alt={fabric.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                             </div>
                                             <h4 className="text-[12.5px] font-bold text-gray-800 truncate">{fabric.name}</h4>
                                             <p className="text-[11.5px] font-bold text-primary">₹{fabric.price}</p>

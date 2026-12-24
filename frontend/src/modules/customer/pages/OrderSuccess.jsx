@@ -21,6 +21,7 @@ import { Link, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import useCheckoutStore from '../../../store/checkoutStore';
 import useCartStore from '../../../store/cartStore';
 import api from '../../../utils/api';
+import SafeImg from '../../../components/Common/SafeImg';
 import toast from 'react-hot-toast';
 import confetti from 'canvas-confetti';
 
@@ -142,11 +143,11 @@ const OrderSuccess = () => {
     // Resolve Tailor Info
     const tailor = orderDetails?.tailor || state.tailor || {};
     const shopName = tailor.shopName || 'Tailor Partner';
-    const rating = tailor.rating || 4.8;
-    const totalReviews = tailor.totalReviews || 320;
-    const experience = tailor.experienceInYears || 8;
+    const totalReviews = Number(tailor.totalReviews) || 0;
+    const rating = totalReviews > 0 ? Number(tailor.rating) || 0 : 0;
+    const experience = Number(tailor.experienceInYears) || 0;
     const tailorProfileId = tailor.tailorProfileId || tailor._id || tailor.id || '';
-    const profileImage = tailor.profileImage || tailor.image || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop';
+    const profileImage = tailor.profileImage || tailor.user?.profileImage || tailor.image;
 
     // Order number formatting
     const displayOrderNumber = orderDetails?.orderId || displayOrderNum || (activeOrderId ? `${isAlteration ? 'ALT' : isCustomDesign ? 'DES' : 'ORD'}-${String(activeOrderId).slice(-8).toUpperCase()}` : 'ORD-459CC94A');
@@ -305,12 +306,11 @@ const OrderSuccess = () => {
                     </h3>
                     <div className="w-full bg-white rounded-3xl p-3.5 sm:p-4 shadow-sm border border-gray-100 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                            <img
+                            <SafeImg
                                 src={profileImage}
+                                alt={shopName}
+                                fallbackText={shopName}
                                 className="w-12 h-12 sm:w-13 sm:h-13 rounded-full object-cover border-2 border-primary/10 shadow-2xs shrink-0"
-                                onError={(e) => {
-                                    e.target.src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop';
-                                }}
                             />
                             <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
@@ -320,7 +320,10 @@ const OrderSuccess = () => {
                                     <BadgeCheck size={18} className="text-primary fill-primary shrink-0 stroke-white" />
                                 </div>
                                 <p className="text-xs text-gray-500 font-medium truncate mt-0.5">
-                                    <span className="text-amber-500 font-bold">★ {rating}</span> ({totalReviews}) • {experience}+ Years Exp.
+                                    {rating > 0
+                                        ? <><span className="text-amber-500 font-bold">★ {rating.toFixed(1)}</span> ({totalReviews})</>
+                                        : 'New on the platform'}
+                                    {experience > 0 && ` • ${experience}+ Years Exp.`}
                                 </p>
                             </div>
                         </div>

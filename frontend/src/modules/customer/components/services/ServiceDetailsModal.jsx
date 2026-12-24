@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { X, Star, Clock, CheckCircle2, Tag, Scissors, Loader2, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../../../utils/api';
-import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
     const navigate = useNavigate();
@@ -34,7 +34,6 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
     if (!isOpen || !service) return null;
 
     const data = details || service;
-    const imageUrl = getImageUrl(data.image) || 'https://placehold.co/400x500/e6e8f0/843d9b?text=Service';
     const categoryName =
         typeof data.category === 'object' ? data.category?.name : data.category;
     const tailorName =
@@ -65,14 +64,11 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="relative aspect-[4/3] bg-gray-100 shrink-0">
-                            <img
-                                src={imageUrl}
+                            <SafeImg
+                                src={data.image}
+                                fallbackText={data.title}
                                 alt={data.title}
                                 className="w-full h-full object-cover"
-                                onError={(e) => {
-                                    e.target.onerror = null;
-                                    e.target.src = 'https://placehold.co/400x500/e6e8f0/843d9b?text=Service';
-                                }}
                             />
                             <button
                                 type="button"
@@ -222,8 +218,8 @@ const ServiceDetailsModal = ({ service, isOpen, onClose, onBookNow }) => {
                                         {styles.map((style) => (
                                             <div key={style.name} className="rounded-xl border border-gray-100 overflow-hidden bg-gray-50">
                                                 {style.image ? (
-                                                    <img
-                                                        src={getImageUrl(style.image)}
+                                                    <SafeImg
+                                                        src={style.image}
                                                         alt={style.name}
                                                         className="w-full aspect-square object-cover"
                                                         onError={(e) => { e.target.style.display = 'none'; }}

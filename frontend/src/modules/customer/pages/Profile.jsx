@@ -55,6 +55,8 @@ const LegalLinks = () => {
     );
 };
 
+const FINISHED_STATUSES = ['delivered', 'product-delivered', 'order-completed', 'cancelled', 'failed-delivery', 'returned'];
+
 const ProfilePage = () => {
     const navigate = useNavigate();
     const logout = useAuthStore(state => state.logout);
@@ -85,8 +87,8 @@ const ProfilePage = () => {
             try {
                 const res = await api.get('/orders/my-orders');
                 if (isMounted && res.data?.success && res.data?.data) {
-                    const active = res.data.data.find(o => !['delivered', 'cancelled', 'returned'].includes(o.orderStatus?.toLowerCase()));
-                    if (active) setActiveOrder(active);
+                    const active = res.data.data.find(o => !FINISHED_STATUSES.includes(String(o.status || '').toLowerCase()));
+                    setActiveOrder(active || null);
                 }
             } catch (e) {
                 // Ignore silent failure
@@ -200,12 +202,18 @@ const ProfilePage = () => {
                                 <div className="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
                                     <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
                                 </div>
-                                <span className="text-[11.5px] font-bold text-primary">{activeOrder.orderStatus || activeOrder.status || 'Processing'}</span>
+                                <span className="text-[11.5px] font-bold text-primary">{String(activeOrder.status || 'processing').replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())}</span>
                             </div>
                         </div>
                         <div className="shrink-0 flex flex-col items-end">
-                            <span className="text-[9.5px] text-gray-400 font-bold mb-1 uppercase tracking-wider">ETA</span>
-                            <span className="text-[11.5px] font-bold text-gray-700 mb-2">Tomorrow, 10:30 AM</span>
+                            {activeOrder.expectedDeliveryDate && (
+                                <>
+                                    <span className="text-[9.5px] text-gray-400 font-bold mb-1 uppercase tracking-wider">ETA</span>
+                                    <span className="text-[11.5px] font-bold text-gray-700 mb-2">
+                                        {new Date(activeOrder.expectedDeliveryDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                    </span>
+                                </>
+                            )}
                             <Link to={`/user/orders/${activeOrder._id}/track`} className="bg-primary hover:bg-primary-dark text-white px-3 py-1.5 rounded-lg text-[11.5px] font-bold flex items-center gap-1 transition-colors">
                                 <MapPin size={10} /> Track Order
                             </Link>

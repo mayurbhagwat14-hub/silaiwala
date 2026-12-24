@@ -2,22 +2,17 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { cn } from '../../../utils/cn';
+import SafeImg from '../../../components/Common/SafeImg';
 
 const DesignDetailModal = ({ design, isSelected, onToggle, onClose }) => {
-    if (!design) return null;
-
-    const allImages = [design.image];
-    
-    // Add valid reference images
-    if (design.referenceImages) {
-        if (design.referenceImages.left) allImages.push(design.referenceImages.left);
-        if (design.referenceImages.right) allImages.push(design.referenceImages.right);
-        if (design.referenceImages.front) allImages.push(design.referenceImages.front);
-        if (design.referenceImages.back) allImages.push(design.referenceImages.back);
-    }
-
     const [activeImageIndex, setActiveImageIndex] = useState(0);
     const scrollRef = React.useRef(null);
+
+    if (!design) return null;
+
+    const refs = design.referenceImages || {};
+    const photos = [design.image, refs.left, refs.right, refs.front, refs.back].filter(Boolean);
+    const allImages = photos.length > 0 ? photos : [''];
 
     // Handle scroll to update index
     const handleScroll = (e) => {
@@ -73,8 +68,9 @@ const DesignDetailModal = ({ design, isSelected, onToggle, onClose }) => {
                     >
                         {allImages.map((img, idx) => (
                             <div key={idx} className="w-full h-full flex-shrink-0 snap-center">
-                                <img 
-                                    src={img} 
+                                <SafeImg 
+                                    src={img}
+                                    fallbackText={design.name} 
                                     alt={`${design.name} view ${idx + 1}`} 
                                     className="w-full h-full object-cover"
                                 />
@@ -103,7 +99,7 @@ const DesignDetailModal = ({ design, isSelected, onToggle, onClose }) => {
                                     activeImageIndex === idx ? "border-[#843D9B] shadow-md" : "border-transparent opacity-70 hover:opacity-100"
                                 )}
                             >
-                                <img src={img} alt={`View ${idx+1}`} className="w-full h-full object-cover" />
+                                <SafeImg src={img} alt={`View ${idx+1}`} className="w-full h-full object-cover" />
                             </button>
                         ))}
                     </div>

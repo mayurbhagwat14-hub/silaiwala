@@ -54,9 +54,10 @@ exports.getProfile = asyncHandler(async (req, res, next) => {
   }
   
   // Calculate Stats
-  const [totalOrders, pendingOrders] = await Promise.all([
+  const [totalOrders, pendingOrders, reviewsGiven] = await Promise.all([
     Order.countDocuments({ customer: req.user.id }),
-    Order.countDocuments({ customer: req.user.id, status: { $in: ["pending", "accepted", "in-progress"] } })
+    Order.countDocuments({ customer: req.user.id, status: { $in: ["pending", "accepted", "in-progress"] } }),
+    require("../../../models/Review.js").countDocuments({ user: req.user.id })
   ]);
 
   const referralsCount = await Customer.countDocuments({ referredBy: req.user.id });
@@ -71,6 +72,8 @@ exports.getProfile = asyncHandler(async (req, res, next) => {
       stats: {
         totalOrders,
         pendingOrders,
+        reviewsGiven,
+        savedDesigns: customerProfile?.wishlist?.length || 0,
         rewardPoints: customerProfile?.walletBalance || 0,
         savedAmount: customerProfile?.referralEarnings || 0,
         referredCount: customerProfile?.referredCount || 0

@@ -260,7 +260,7 @@ const OrdersPage = () => {
 
                 {/* Orders list */}
                 <div className="mb-5 px-4 pt-1 md:px-6 lg:px-8">
-                    {isLoading ? (
+                    {isLoading && !orders?.length ? (
                         <div className="flex flex-col items-center justify-center py-20 text-center opacity-60">
                             <div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#843D9B] border-t-transparent" />
                             <p className="text-xs font-bold uppercase tracking-wider text-gray-500">Loading {tabLabel}...</p>

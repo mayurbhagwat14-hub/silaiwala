@@ -1,4 +1,5 @@
 import React from 'react';
+import SafeImg from '../../../../components/Common/SafeImg';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 
 const CartItem = ({ item, onUpdateQuantity, onRemove }) => {
@@ -6,8 +7,9 @@ const CartItem = ({ item, onUpdateQuantity, onRemove }) => {
         <div className="flex gap-4 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm animate-in slide-in-from-bottom-2">
             {/* Image */}
             <div className="w-20 h-24 shrink-0 rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
-                <img
-                    src={(item.images && item.images.length > 0) ? item.images[0] : item.image}
+                <SafeImg
+                    src={item.images?.[0] || item.image}
+                    fallbackText={item.title}
                     alt={item.title}
                     className="w-full h-full object-cover"
                 />

@@ -6,7 +6,7 @@ import {
 import { safeBack } from '../../../utils/navigation';
 import toast from 'react-hot-toast';
 import api from '../../../utils/api';
-import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 import { isHeadingField } from '../../../utils/measurementFields';
 import useUserStore from '../../../store/userStore';
 import AddressForm from '../components/checkout/address/AddressForm';
@@ -17,7 +17,6 @@ import {
 
 const DRAFT_KEY = 'bridal-booking-draft';
 const STEPS = ['Outfits', 'Measurements', 'Trial & Delivery', 'Review'];
-const PLACEHOLDER = 'https://placehold.co/300x380/f3e9f9/6a2a8c?text=Bridal';
 
 const loadDraft = () => {
     try {
@@ -287,7 +286,7 @@ const BridalBooking = () => {
                             return (
                                 <Card key={`${l.outfitId}-${idx}`} className="p-3">
                                     <div className="flex gap-3">
-                                        <img src={getImageUrl(l.outfit.images?.[0]) || PLACEHOLDER} alt={l.outfit.name} className="h-20 w-16 shrink-0 rounded-xl object-cover" />
+                                        <SafeImg src={l.outfit.images?.[0]} alt={l.outfit.name} className="h-20 w-16 shrink-0 rounded-xl object-cover" />
                                         <div className="min-w-0 flex-1">
                                             <div className="flex items-start justify-between gap-2">
                                                 <p className="truncate text-[15.5px] font-bold">{l.outfit.name}</p>
@@ -317,7 +316,7 @@ const BridalBooking = () => {
                                         <button type="button" onClick={() => setFabricSheetFor(idx)} className="mt-2 flex w-full items-center gap-2.5 rounded-xl bg-[#FBF7FD] p-2 text-left ring-1 ring-[#E3D0F0]">
                                             {l.fabric ? (
                                                 <>
-                                                    <img src={getImageUrl(l.fabric.image) || PLACEHOLDER} alt="" className="h-10 w-10 rounded-lg object-cover" />
+                                                    <SafeImg src={l.fabric.image} alt="" className="h-10 w-10 rounded-lg object-cover" />
                                                     <span className="min-w-0 flex-1">
                                                         <span className="block truncate text-[13.5px] font-bold">{l.fabric.name}</span>
                                                         <span className="block truncate text-[12px] text-gray-500">{l.fabric.tailor?.shopName} · +{formatINR(l.fabric.price)} each</span>
@@ -346,7 +345,7 @@ const BridalBooking = () => {
                             return (
                                 <Card key={o._id} className={`overflow-hidden ${selected ? 'ring-2 ring-[#6A2A8C]' : ''}`}>
                                     <div className="relative aspect-[3/4] bg-[#F6F2F9]">
-                                        <img src={getImageUrl(o.images?.[0]) || PLACEHOLDER} alt={o.name} className="h-full w-full object-cover" onError={(e) => { e.currentTarget.src = PLACEHOLDER; }} />
+                                        <SafeImg src={o.images?.[0]} alt={o.name} className="h-full w-full object-cover" />
                                         {selected && <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#6A2A8C] text-white"><Check size={14} strokeWidth={3} /></span>}
                                     </div>
                                     <div className="p-2.5">
@@ -548,7 +547,7 @@ const BridalBooking = () => {
                 <Card className="divide-y divide-[#F3ECF7]">
                     {lines.map((l, idx) => (
                         <div key={`${l.outfitId}-${idx}`} className="flex items-center gap-3 p-3">
-                            <img src={getImageUrl(l.outfit.images?.[0]) || PLACEHOLDER} alt="" className="h-12 w-10 rounded-lg object-cover" />
+                            <SafeImg src={l.outfit.images?.[0]} alt="" className="h-12 w-10 rounded-lg object-cover" />
                             <div className="min-w-0 flex-1">
                                 <p className="truncate text-[14.5px] font-bold">{l.outfit.name} <span className="font-medium text-gray-400">× {l.quantity}</span></p>
                                 <p className="truncate text-[12.5px] text-gray-500">{l.fabricSource === 'tailor' ? `Fabric: ${l.fabric?.name}` : 'Own fabric (pickup)'}</p>
@@ -648,7 +647,7 @@ const BridalBooking = () => {
                             return (
                                 <button key={f._id} type="button" onClick={() => { patchCart(fabricSheetFor, { fabricSource: 'tailor', fabricId: f._id }); setFabricSheetFor(null); }}
                                     className={`overflow-hidden rounded-2xl text-left ${on ? 'ring-2 ring-[#6A2A8C]' : 'ring-1 ring-[#F0E6F6]'}`}>
-                                    <img src={getImageUrl(f.image) || PLACEHOLDER} alt={f.name} className="aspect-square w-full object-cover" />
+                                    <SafeImg src={f.image} alt={f.name} className="aspect-square w-full object-cover" />
                                     <span className="block p-2">
                                         <span className="block truncate text-[13.5px] font-bold">{f.name}</span>
                                         <span className="block truncate text-[12px] text-gray-500">{f.tailor?.shopName}</span>

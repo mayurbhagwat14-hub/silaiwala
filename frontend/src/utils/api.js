@@ -16,34 +16,7 @@ const api = axios.create({
     withCredentials: true,
 });
 
-// Map to store active requests
-const activeRequests = new Map();
-
-// Helper to generate a unique key for each request
-const getRequestKey = (config) => {
-    if (!config) return '';
-    let paramsCopy = null;
-    if (config.params) {
-        const { _t, ...rest } = config.params;
-        if (Object.keys(rest).length > 0) {
-            paramsCopy = rest;
-        }
-    }
-    const paramsStr = paramsCopy ? JSON.stringify(paramsCopy) : '';
-    const method = config.method ? config.method.toLowerCase() : 'get';
-    return `${method}:${config.url}:${paramsStr}`;
-};
-
-const clearActiveRequest = (config) => {
-    if (config && config.method?.toLowerCase() === 'get') {
-        const requestKey = getRequestKey(config);
-        if (activeRequests.get(requestKey) === config._controller) {
-            activeRequests.delete(requestKey);
-        }
-    }
-};
-
-// Request interceptor for adding JWT token and handling cancellation
+// Request interceptor for adding JWT token
 api.interceptors.request.use(
     (config) => {
         // Prevent Mobile WebView / HTTP caching for GET requests
@@ -58,19 +31,8 @@ api.interceptors.request.use(
                 config.headers['Expires'] = '0';
             }
             config.params = { ...config.params, _t: Date.now() };
-
-            // Cancel previous pending request if it exists (ONLY FOR GET REQUESTS)
-            const requestKey = getRequestKey(config);
-            if (activeRequests.has(requestKey)) {
-                const controller = activeRequests.get(requestKey);
-                controller.abort("Cancelled by a new request");
-            }
-
-            // Create new AbortController for this request (ONLY FOR GET REQUESTS)
-            const controller = new AbortController();
-            config.signal = controller.signal;
-            config._controller = controller;
-            activeRequests.set(requestKey, controller);
+            // Identical GETs are NOT cancelled: two sections of a page often need the same data
+            // (orders, settings, categories), and aborting one left it empty or loading forever.
         }
 
         // Global fix for FormData boundary issues
@@ -99,17 +61,12 @@ api.interceptors.request.use(
     }
 );
 
-// Response interceptor for handling global errors and clearing active requests
+// Response interceptor for handling global errors
 api.interceptors.response.use(
     (response) => {
-        clearActiveRequest(response.config);
         return response;
     },
     (error) => {
-        if (error.config) {
-            clearActiveRequest(error.config);
-        }
-
         if (axios.isCancel(error)) {
             // Silently handle cancellation, it's expected behavior
         }

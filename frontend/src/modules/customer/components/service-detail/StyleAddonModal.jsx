@@ -3,7 +3,7 @@ import { X, Check, Search, Plus, Wand2, Info, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../../../utils/api';
 import { cn } from '../../../../utils/cn';
-import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 /**
  * Style Add-ons sources:
@@ -209,8 +209,9 @@ const StyleAddonModal = ({
                                         )}
                                     >
                                         {addon.image ? (
-                                            <img
-                                                src={getImageUrl(addon.image)}
+                                            <SafeImg
+                                                src={addon.image}
+                                                fallbackText={addon.name}
                                                 alt={addon.name}
                                                 className="w-14 h-14 rounded-xl object-cover shrink-0"
                                             />

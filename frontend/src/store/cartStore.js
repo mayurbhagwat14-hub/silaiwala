@@ -20,7 +20,7 @@ const useCartStore = create(
                         const baseData = item.product || item.service || {};
                         return {
                             ...baseData,
-                            title: item.isCustomDesign ? "Custom Design" : (item.isAlteration ? "Custom Alteration" : baseData.title),
+                            title: item.isCustomDesign ? "Custom Design" : (item.isAlteration ? "Custom Alteration" : (baseData.title || baseData.name || 'Item')),
                             price: (item.isAlteration || item.isCustomDesign) ? 0 : (item.price || baseData.basePrice || baseData.price || 0),
                             id: baseData._id || item._id,
                             productId: item.product ? item.product._id : undefined,

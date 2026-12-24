@@ -3,6 +3,7 @@ import { Star, MapPin, ChevronRight, BadgeCheck, Sparkles, Store, Scissors, Slid
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import useTailorStore from '../../../store/tailorStore';
+import { getImageUrl } from '../../../utils/imageUrl';
 import useLocationStore from '../../../store/locationStore';
 import { useRequireAuth } from '../../../hooks/useRequireAuth';
 import { HomeSection } from './home/homeUi';
@@ -80,7 +81,7 @@ const TailorCard = ({ tailor, index, onOpen }) => {
         className="group block overflow-hidden rounded-[24px] bg-white ring-1 ring-[#EEECF1] shadow-[0_14px_30px_-22px_rgba(20,16,26,0.5)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]"
       >
         <div className="relative h-44 overflow-hidden bg-[#F4EEF8] sm:h-48">
-          <ShopPhoto src={tailor.user?.profileImage} name={name} />
+          <ShopPhoto src={getImageUrl(tailor.user?.profileImage)} name={name} />
           {specialities[0] && (
             <span className="absolute left-3 top-3 max-w-[60%] truncate rounded-full bg-black/55 px-3 py-1 text-[12.5px] font-semibold text-white backdrop-blur-sm">
               {specialities[0]}

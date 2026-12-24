@@ -24,6 +24,7 @@ import useAddressStore from '../../../store/userStore';
 import { calculateDistance } from '../../../utils/distance';
 import api from '../../../utils/api';
 import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 import { sanitizeMeasurementFields } from '../../../utils/measurementFields';
 import { safeBack } from '../../../utils/navigation';
 
@@ -1486,7 +1487,7 @@ const ServiceDetail = () => {
                             {/* Upload own design */}
                             {selectedStyle?.isCustom && selectedStyle.image ? (
                                 <div className="flex items-center gap-3 rounded-2xl bg-[#FBF7FD] p-3 ring-[1.5px] ring-[#CBA8DD]">
-                                    <img src={selectedStyle.image} alt="Your design" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                                    <SafeImg src={selectedStyle.image} alt="Your design" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
                                     <div className="min-w-0 flex-1">
                                         <p className="text-[14.5px] font-bold text-[#1A1523]">Your Design Uploaded</p>
                                         <p className="text-[13px] text-gray-500">The tailor will stitch it like this photo</p>
@@ -1529,14 +1530,14 @@ const ServiceDetail = () => {
                     const styleList = (serviceData?.selectedStyles && serviceData.selectedStyles.length > 0)
                         ? serviceData.selectedStyles
                         : serviceData?.category?.styles || [];
-                    const previewImg = selectedStyle?.image || getImageUrl(serviceData.image);
+                    const previewImg = getImageUrl(selectedStyle?.image) || getImageUrl(serviceData.image);
                     const thumbs = styleList.filter((st) => st.image && (st.name || st) !== selectedStyle?.name).slice(0, 3);
                     return (
                         <section className="rounded-[20px] bg-white p-3 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
                             <div className="flex gap-3">
                                 <div className="relative h-[112px] w-[88px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]">
                                     {previewImg ? (
-                                        <img src={previewImg} alt={selectedStyle?.name || serviceData.title} className="h-full w-full object-cover" />
+                                        <SafeImg src={previewImg} fallbackText={serviceData.title} alt={selectedStyle?.name || serviceData.title} className="h-full w-full object-cover" />
                                     ) : (
                                         <span className="flex h-full items-center justify-center text-[#C9A8D8]"><Shirt size={28} /></span>
                                     )}
@@ -1562,7 +1563,7 @@ const ServiceDetail = () => {
                                                     className="h-9 w-9 shrink-0 overflow-hidden rounded-lg ring-1 ring-[#EFE8F4] hover:ring-[#B98FCF]"
                                                     title={st.name || st}
                                                 >
-                                                    <img src={st.image} alt={st.name || st} className="h-full w-full object-cover" />
+                                                    <SafeImg src={st.image} fallbackText={st.name} alt={st.name || st} className="h-full w-full object-cover" />
                                                 </button>
                                             ))}
                                         </div>

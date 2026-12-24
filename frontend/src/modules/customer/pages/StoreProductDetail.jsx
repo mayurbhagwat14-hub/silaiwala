@@ -33,6 +33,7 @@ const StoreProductDetail = () => {
     const [selectedColor, setSelectedColor] = useState(null);
     const [toast, setToast] = useState(null);
     const [productData, setProductData] = useState(null);
+    const [loadFailed, setLoadFailed] = useState(false);
     const [specsOpen, setSpecsOpen] = useState(false);
     const appName = useBrandingStore((state) => state.appName);
 
@@ -42,6 +43,8 @@ const StoreProductDetail = () => {
 
     useEffect(() => {
         window.scrollTo(0, 0);
+        setProductData(null);
+        setLoadFailed(false);
         const fetchProduct = async () => {
             try {
                 const res = await api.get(`/products/${id}`);
@@ -49,7 +52,9 @@ const StoreProductDetail = () => {
                     setProductData(res.data.data);
                 }
             } catch (error) {
+                if (error?.name === 'CanceledError' || error?.code === 'ERR_CANCELED') return;
                 console.error('Error fetching product details:', error);
+                setLoadFailed(true);
                 showToast('Failed to load product details', 'error');
             }
         };
@@ -64,8 +69,8 @@ const StoreProductDetail = () => {
     if (!productData) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-white">
-                <div className="w-8 h-8 rounded-full border-2 border-primary border-r-transparent animate-spin" />
-                <p className="text-gray-500 font-bold text-sm">Loading Product...</p>
+                {!loadFailed && <div className="w-8 h-8 rounded-full border-2 border-primary border-r-transparent animate-spin" />}
+                <p className="text-gray-500 font-bold text-sm">{loadFailed ? 'This product is not available right now.' : 'Loading Product...'}</p>
                 <Link to="/user/store" className="text-primary underline text-sm font-bold">
                     Return to Store
                 </Link>
@@ -82,8 +87,9 @@ const StoreProductDetail = () => {
         originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
     const estStitching = Number(productData.category?.basePrice) || 499;
     const totalPrice = price + estStitching;
-    const rating = Number(productData.rating || productData.ratings || 4.5) || 4.5;
-    const reviewCount = productData.reviews || productData.numReviews || '120+';
+    // `reviews` is a list of review documents, so only its count can be shown
+    const reviewCount = Number(productData.numOfReviews) || productData.reviews?.length || 0;
+    const rating = reviewCount > 0 ? Number(productData.ratings) || 0 : 0;
     const storeName =
         productData.tailor?.shopName ||
         productData.storeName ||
@@ -95,9 +101,6 @@ const StoreProductDetail = () => {
         productData.images?.length > 0
             ? productData.images
             : [productData.image].filter(Boolean);
-    if (images.length === 0) {
-        images.push('https://placehold.co/600x800/e6e8f0/843d9b?text=Product');
-    }
 
     const specEntries = [
         { label: 'Fabric', value: productData.fabric },
@@ -224,8 +227,8 @@ const StoreProductDetail = () => {
                 badge={
                     <div className="bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
                     <Star size={11} className="fill-amber-400 text-amber-400" />
-                    <span className="text-[12.5px] font-black text-gray-900">{rating.toFixed(1)}</span>
-                    <span className="text-[10.5px] font-semibold text-gray-400">· {reviewCount}</span>
+                    <span className="text-[12.5px] font-black text-gray-900">{rating > 0 ? rating.toFixed(1) : 'New'}</span>
+                    {reviewCount > 0 && <span className="text-[10.5px] font-semibold text-gray-400">· {reviewCount}</span>}
                 </div>
                 }
             />

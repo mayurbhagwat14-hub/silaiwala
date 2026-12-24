@@ -8,6 +8,7 @@ import {
 import { safeBack } from '../../../utils/navigation';
 import api from '../../../utils/api';
 import toast from 'react-hot-toast';
+import SafeImg from '../../../components/Common/SafeImg';
 import SafeImage from '../../../components/Common/SafeImage';
 import useAddressStore from '../../../store/userStore';
 
@@ -603,7 +604,7 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                         <h3 className="text-[17px] font-bold text-[#1A1523]" style={{ fontFamily: SANS }}>Request Summary</h3>
                     </div>
                     <div className="flex gap-3">
-                        {images[0] && <img src={images[0]} alt="Garment" className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]" />}
+                        {images[0] && <SafeImg src={images[0]} alt="Garment" className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]" />}
                         <div className="min-w-0 flex-1">
                             <p className="text-[15.5px] font-bold text-[#1A1523]">Alteration Request</p>
                             <p className="mt-0.5 line-clamp-2 text-[13.5px] text-gray-500">{description}</p>
@@ -625,7 +626,7 @@ const RequestSubmitted = ({ data, onBack, navigate }) => {
                         <div className="mt-3 flex gap-2">
                             {images.slice(1, 4).map((src, i) => (
                                 <div key={src} className="relative h-14 w-14 overflow-hidden rounded-xl ring-1 ring-[#EFE8F4]">
-                                    <img src={src} alt={`Garment ${i + 2}`} className="h-full w-full object-cover" />
+                                    <SafeImg src={src} alt={`Garment ${i + 2}`} className="h-full w-full object-cover" />
                                     {i === 2 && extra > 0 && (
                                         <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-[14.5px] font-bold text-white">+{extra}</span>
                                     )}

@@ -5,6 +5,7 @@ import { ArrowRight, ShieldCheck, Truck, Award } from 'lucide-react';
 import api from '../../../../utils/api';
 import { BANNER_LOCATIONS, resolveBannerImageUrl } from '../../../../utils/bannerImage';
 import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 const SERIF = "'Playfair Display', Georgia, serif";
 
@@ -80,8 +81,10 @@ const HomeHero = () => {
                         className="absolute inset-0"
                     >
                         {/* Photo fills the right side and fades into the lavender on the left */}
-                        <img
+                        <SafeImg
+                            key={slide._id}
                             src={bannerImage(slide)}
+                            hideOnError
                             alt=""
                             draggable={false}
                             className="absolute inset-y-0 right-0 h-full w-[62%] select-none object-cover object-[50%_18%]"

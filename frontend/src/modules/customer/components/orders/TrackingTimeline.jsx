@@ -110,8 +110,8 @@ const TrackingTimeline = ({ states = [], currentIndex = 0 }) => {
                                             isCurrent && "text-[#843D9B]",
                                             isFuture && "text-gray-300"
                                         )}>
-                                            {state.completed && state.time ? (
-                                                state.time
+                                            {state.completed ? (
+                                                state.time || (isCurrent ? "Now" : "Done")
                                             ) : (
                                                 <span className="flex items-center gap-1 text-gray-300">
                                                     <Clock size={10} /> Pending

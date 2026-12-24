@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../../utils/cn';
 import api from '../../../utils/api';
+import SafeImg from '../../../components/Common/SafeImg';
 import DesignDetailModal from '../components/DesignDetailModal';
 import { getPendingEmbroidery, setPendingEmbroidery } from '../utils/pendingEmbroidery';
 
@@ -120,7 +121,7 @@ const EmbroideryPage = () => {
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
-                                {category.designs.map((design) => {
+                                {(category.designs || []).map((design) => {
                                     const isSelected = selectedDesigns[category.id]?.find(d => d.id === design.id);
                                     return (
                                         <motion.div
@@ -136,7 +137,7 @@ const EmbroideryPage = () => {
                                             )}
                                         >
                                             <div className="aspect-[4/3] relative">
-                                                <img src={design.image} alt={design.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                                <SafeImg src={design.image} fallbackText={design.name} alt={design.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                                                 {isSelected && (
                                                     <div className="absolute top-3 right-3 bg-primary text-white p-1 rounded-full shadow-lg">

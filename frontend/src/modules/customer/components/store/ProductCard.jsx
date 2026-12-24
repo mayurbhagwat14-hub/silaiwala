@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Heart, ShoppingCart, Star } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { cn } from '../../../../utils/cn';
 import useWishlistStore from '../../../../store/wishlistStore';
-import { getImageUrl } from '../../../../utils/imageUrl';
 import SafeImage from '../../../../components/Common/SafeImage';
 import { useRequireAuth } from '../../../../hooks/useRequireAuth';
 
@@ -10,6 +10,11 @@ const ProductCard = ({ product, onAddClick }) => {
     const [isHovered, setIsHovered] = useState(false);
     const { toggleWishlist, isInWishlist } = useWishlistStore(state => state);
     const { requireAuth } = useRequireAuth();
+    const navigate = useNavigate();
+    const title = product.title || product.name;
+    const reviewCount = Number(product.numOfReviews) || 0;
+    // Lists without their own quick-add sheet (wishlist, featured) open the product page
+    const openProduct = () => (onAddClick ? onAddClick(product) : navigate(`/user/store/product/${product._id || product.id}`));
     const isWishlisted = isInWishlist(product._id || product.id);
 
     const currentPrice = Number(product.price) || 0;
@@ -19,7 +24,7 @@ const ProductCard = ({ product, onAddClick }) => {
             className="group relative bg-white border border-slate-100/90 rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg transition-all duration-300 flex flex-col cursor-pointer"
             onClick={(e) => {
                 e.preventDefault();
-                onAddClick && onAddClick(product);
+                openProduct();
             }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -43,13 +48,12 @@ const ProductCard = ({ product, onAddClick }) => {
             {/* Image Container */}
             <div className="relative aspect-[4/3] sm:aspect-square overflow-hidden bg-slate-50">
                 <SafeImage
-                    src={getImageUrl(product.image || product.images?.[0])}
-                    alt={product.name}
+                    src={product.image || product.images?.[0]}
+                    alt={title}
                     className={cn(
                         "object-cover w-full h-full transition-transform duration-700 ease-out",
                         isHovered ? "scale-105" : "scale-100"
                     )}
-                    fallback="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400&auto=format&fit=crop&q=80"
                 />
             </div>
 
@@ -57,23 +61,23 @@ const ProductCard = ({ product, onAddClick }) => {
             <div className="p-3 flex-1 flex flex-col justify-between bg-white">
                 <div>
                     {/* Rating Line */}
-                    {product.rating && (
+                    {reviewCount > 0 && (
                         <div className="flex items-center gap-1 mb-1">
                             <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                            <span className="text-xs font-bold text-slate-800">{product.rating}</span>
-                            <span className="text-[11.5px] font-semibold text-slate-400">({product.ratingCount || 0})</span>
+                            <span className="text-xs font-bold text-slate-800">{Number(product.ratings || 0).toFixed(1)}</span>
+                            <span className="text-[11.5px] font-semibold text-slate-400">({reviewCount})</span>
                         </div>
                     )}
 
                     {/* Product Name */}
                     <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-1 mb-0.5 tracking-tight group-hover:text-[#843D9B] transition-colors">
-                        {product.name}
+                        {title}
                     </h3>
                     
-                    {/* Width / Details Subtitle */}
-                    {product.width && (
+                    {/* Fabric / category subtitle */}
+                    {(product.fabric || product.category?.name) && (
                         <p className="text-[11.5px] font-semibold text-slate-400 tracking-tight mb-2">
-                            {product.width}
+                            {product.fabric || product.category?.name}
                         </p>
                     )}
                 </div>
@@ -81,15 +85,15 @@ const ProductCard = ({ product, onAddClick }) => {
                 {/* Bottom Price & Circular Cart Button */}
                 <div className="flex items-center justify-between pt-1 border-t border-slate-100 mt-auto">
                     <div className="flex items-baseline gap-0.5">
-                        <span className="text-sm sm:text-base font-black text-[#843D9B]">₹{currentPrice}</span>
-                        <span className="text-[11.5px] font-bold text-slate-400">/m</span>
+                        <span className="text-sm sm:text-base font-black text-[#843D9B]">₹{currentPrice.toLocaleString('en-IN')}</span>
+                        {product.productType === 'fabric' && <span className="text-[11.5px] font-bold text-slate-400">/m</span>}
                     </div>
                     
                     <button 
                         onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            onAddClick && onAddClick(product);
+                            openProduct();
                         }}
                         className="w-8 h-8 rounded-full bg-[#843D9B] text-white flex items-center justify-center hover:bg-[#843D9B] active:scale-95 transition-all shadow-sm cursor-pointer"
                     >

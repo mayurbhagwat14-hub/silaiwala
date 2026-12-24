@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Send, AlertCircle, Loader2, Image as ImageIcon } from 'lucide-react';
 import api from '../../../utils/api';
+import SafeImg from '../../../components/Common/SafeImg';
 import { toast } from 'react-hot-toast';
 import useAuthStore from '../../../store/authStore';
 import useSocketStore from '../../../store/socketStore';
@@ -102,7 +103,7 @@ const IssueDetails = () => {
                         {issue.issueId ? `${issue.issueId} - ` : ''}{issue.tailor?.shopName || 'Tailor'}
                     </h1>
                     <p className="text-[11.5px] font-bold text-gray-500 uppercase tracking-wider">
-                        Status: <span className="text-primary">{issue.status.replace(/_/g, ' ')}</span>
+                        Status: <span className="text-primary">{String(issue.status || 'pending').replace(/_/g, ' ')}</span>
                     </p>
                 </div>
             </div>
@@ -116,7 +117,7 @@ const IssueDetails = () => {
                     {issue.images?.length > 0 && (
                         <div className="flex gap-3 overflow-x-auto mt-4 pb-2 snap-x">
                             {issue.images.map((img, i) => (
-                                <img key={i} src={img} alt="Issue" className="w-24 h-24 rounded-2xl object-cover border border-gray-200 shrink-0 shadow-sm snap-center" />
+                                <SafeImg key={i} src={img} alt="Issue" className="w-24 h-24 rounded-2xl object-cover border border-gray-200 shrink-0 shadow-sm snap-center" />
                             ))}
                         </div>
                     )}
@@ -151,7 +152,7 @@ const IssueDetails = () => {
                             <div key={i} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                                 <div className={`max-w-[85%] rounded-3xl p-4 shadow-sm ${isMe ? 'bg-primary text-white rounded-br-sm shadow-primary/10' : 'bg-white border border-gray-100 text-gray-900 rounded-bl-sm'}`}>
                                     {msg.imageUrl && (
-                                        <img src={msg.imageUrl} alt="attachment" className="w-full h-auto rounded-xl mb-3" />
+                                        <SafeImg src={msg.imageUrl} alt="attachment" className="min-h-24 w-full h-auto rounded-xl mb-3" />
                                     )}
                                     {msg.message && <p className="text-[14.5px] font-medium leading-relaxed">{msg.message}</p>}
                                     <p className={`text-[10.5px] font-bold mt-2 tracking-wider uppercase ${isMe ? 'text-white/70' : 'text-gray-400'}`}>

@@ -74,7 +74,7 @@ export function getItemLabel(item) {
 }
 
 export function getItemImage(item) {
-  if (!item) return FASHION_FALLBACKS.default;
+  if (!item) return '';
 
   // 1. Direct image properties
   const direct = (
@@ -115,6 +115,9 @@ export function getItemImage(item) {
     }
   }
 
+  // Alterations / custom designs show the customer's own photo or a plain tile, never a stock garment
+  if (item.isAlteration || item.isCustomDesign) return '';
+
   // 4. Smart Fashion garment fallback
   const label = (
     item.service?.title ||
@@ -130,7 +133,7 @@ export function getItemImage(item) {
     }
   }
 
-  return FASHION_FALLBACKS.default;
+  return '';
 }
 
 /**

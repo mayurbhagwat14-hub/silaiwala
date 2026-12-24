@@ -4,6 +4,7 @@ import { ArrowLeft, Sparkles, ShoppingBag, CheckCircle2, ChevronRight, Info, Loa
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../../utils/cn';
 import api from '../../../utils/api';
+import SafeImg from '../../../components/Common/SafeImg';
 import DesignDetailModal from '../components/DesignDetailModal';
 
 const Embellishments = () => {
@@ -143,8 +144,9 @@ const Embellishments = () => {
                                             className="relative w-full aspect-[4/5] bg-[#3c1e2f] rounded-3xl overflow-hidden cursor-pointer shadow-lg shadow-gray-200/50 group"
                                         >
                                             {category.designs[0] && (
-                                                <img 
-                                                    src={category.designs[0].image} 
+                                                <SafeImg 
+                                                    src={category.designs[0].image}
+                                                    fallbackText={category.name} 
                                                     alt={category.name} 
                                                     className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-out" 
                                                 />
@@ -197,8 +199,9 @@ const Embellishments = () => {
                                                         isSelected ? "ring-2 ring-[#CEAA69]" : ""
                                                     )}
                                                 >
-                                                    <img 
-                                                        src={design.image} 
+                                                    <SafeImg 
+                                                        src={design.image}
+                                                        fallbackText={design.name} 
                                                         alt={design.name} 
                                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100" 
                                                     />

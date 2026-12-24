@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { cn } from '../../utils/cn';
+import { getImageUrl } from '../../utils/imageUrl';
 import { cloudinaryUrl, isCloudinaryUrl } from '../../utils/cloudinaryImage';
 
 /**
@@ -9,8 +10,10 @@ import { cloudinaryUrl, isCloudinaryUrl } from '../../utils/cloudinaryImage';
  *
  * width/height are the display size in CSS px; the image is fetched at 2x for sharp screens.
  */
-const ProgressiveImage = ({ src, alt = '', width, height, className, imgClassName }) => {
+const ProgressiveImage = ({ src: rawSrc, alt = '', width, height, className, imgClassName }) => {
+    const src = getImageUrl(rawSrc);
     const imgRef = useRef(null);
+    const [failed, setFailed] = useState(false);
     const [loaded, setLoaded] = useState(false);
     const [useOriginal, setUseOriginal] = useState(false);
 
@@ -27,6 +30,7 @@ const ProgressiveImage = ({ src, alt = '', width, height, className, imgClassNam
     useEffect(() => {
         setLoaded(false);
         setUseOriginal(false);
+        setFailed(false);
     }, [src]);
 
     // Already in the browser cache: onLoad may have fired before React attached it
@@ -34,6 +38,14 @@ const ProgressiveImage = ({ src, alt = '', width, height, className, imgClassNam
         const img = imgRef.current;
         if (img?.complete && img.naturalWidth > 0) setLoaded(true);
     }, [fullSrc]);
+
+    if (!src || failed) {
+        return (
+            <div className={cn('flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#F4EBF9] to-[#E6D6F2] text-2xl font-bold uppercase text-[#843D9B]/50', className)}>
+                {String(alt || '').trim().charAt(0)}
+            </div>
+        );
+    }
 
     return (
         <div className={cn('relative overflow-hidden bg-[#F6EEFA]', className)}>
@@ -54,7 +66,7 @@ const ProgressiveImage = ({ src, alt = '', width, height, className, imgClassNam
                 loading="lazy"
                 decoding="async"
                 onLoad={() => setLoaded(true)}
-                onError={() => { if (cloud && !useOriginal) setUseOriginal(true); }}
+                onError={() => { if (cloud && !useOriginal) setUseOriginal(true); else setFailed(true); }}
                 className={cn('relative h-full w-full object-cover transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0', imgClassName)}
             />
         </div>

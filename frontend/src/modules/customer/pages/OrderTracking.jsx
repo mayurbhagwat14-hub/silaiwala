@@ -32,6 +32,7 @@ import {
     orderHasTailorAtHome,
 } from '../../../utils/orderItems';
 import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 
 const CUSTOMIZATION_SLOT_LABELS = {
     neck: 'Neck Design',
@@ -101,6 +102,22 @@ const getNormalizedAddons = (item) => {
         description: a.description || '',
         category: a.category || ''
     }));
+};
+
+/** Real rating only: people without reviews show as new instead of a made-up score. */
+const RatingLine = ({ rating, count }) => {
+    const value = Number(rating) || 0;
+    const total = Number(count) || 0;
+    if (!value || !total) return <span className="text-xs font-semibold text-gray-400">No ratings yet</span>;
+    return (
+        <>
+            {[1, 2, 3, 4, 5].map((star) => (
+                <Star key={star} size={12} className={star <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'fill-gray-200 text-gray-200'} />
+            ))}
+            <span className="text-gray-900 ml-1 text-xs">{value.toFixed(1)}</span>
+            <span className="text-gray-400 font-normal text-[11.5px]">({total})</span>
+        </>
+    );
 };
 
 const OrderTracking = () => {
@@ -426,8 +443,8 @@ const OrderTracking = () => {
         : formatOrderItemsTitle(orderItems, { fallback: 'Custom Garment Order' });
     
     const imageUrl = isBulk
-        ? (order.referenceImages?.[0] || '/logo.png')
-        : (getImageUrl(getItemImage(orderItems[0])) || '/logo.png');
+        ? order.referenceImages?.[0]
+        : getItemImage(orderItems[0]);
 
     // Arrival Date Calculation
     const getArrivalDate = () => {
@@ -527,6 +544,8 @@ const OrderTracking = () => {
             'stitching',
             'finishing',
             'quality-check',
+            'completed',
+            'ready',
             'ready-for-pickup',
             'ready-for-delivery',
             'delivery-assigned',
@@ -554,7 +573,7 @@ const OrderTracking = () => {
 
         const timeStr = historyEntry 
             ? new Date(historyEntry.timestamp || historyEntry.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) 
-            : (isCompleted ? new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : null);
+            : null;
 
         return { completed: isCompleted, time: timeStr };
     };
@@ -712,7 +731,7 @@ const OrderTracking = () => {
                 <div className="bg-white rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-sm flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3.5 min-w-0 flex-1">
                         <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gray-50 border border-gray-100 shrink-0">
-                            <img src={imageUrl} alt={serviceTitle} className="w-full h-full object-cover" />
+                            <SafeImg src={imageUrl} fallbackText={serviceTitle} alt={serviceTitle} className="w-full h-full object-cover" />
                         </div>
                         <div className="min-w-0 flex-1">
                             <h3 className="text-sm font-black text-gray-900 truncate leading-tight">{serviceTitle}</h3>
@@ -1114,7 +1133,7 @@ const OrderTracking = () => {
                             {!isBulk && orderItems.length > 0 ? (
                                 <div className="space-y-3">
                                     {orderItems.map((item, idx) => {
-                                        const itemImg = getImageUrl(getItemImage(item)) || '/logo.png';
+                                        const itemImg = getItemImage(item);
                                         const label = getItemLabel(item);
                                         const linePrice = Number(item.price) || 0;
                                         const selectedStyle = item.selectedStyle || item.configuration?.selectedStyle;
@@ -1124,7 +1143,7 @@ const OrderTracking = () => {
                                                 <div className="flex items-center justify-between gap-3">
                                                     <div className="flex items-center gap-3 min-w-0">
                                                         <div className="w-14 h-14 bg-white rounded-xl overflow-hidden border border-gray-100 shrink-0 shadow-2xs">
-                                                            <img src={itemImg} alt={label} className="w-full h-full object-cover" />
+                                                            <SafeImg src={itemImg} fallbackText={label} alt={label} className="w-full h-full object-cover" />
                                                         </div>
                                                         <div className="min-w-0">
                                                             <h4 className="text-xs sm:text-sm font-black text-gray-900 leading-tight truncate">
@@ -1167,11 +1186,11 @@ const OrderTracking = () => {
                                                         <p className="text-xs font-black text-gray-900">{selectedStyle.name || 'Custom Design'}</p>
                                                         {selectedStyle.image && (
                                                             <div className="relative group max-w-full overflow-hidden rounded-xl border border-purple-200 shadow-xs bg-white mt-1">
-                                                                <img 
+                                                                <SafeImg 
                                                                     src={selectedStyle.image} 
                                                                     alt="Style Reference" 
                                                                     className="w-full max-h-48 object-contain cursor-pointer transition-transform duration-300 hover:scale-105"
-                                                                    onClick={() => window.open(selectedStyle.image, '_blank')}
+                                                                    onClick={() => window.open(getImageUrl(selectedStyle.image), '_blank')}
                                                                 />
                                                                 <div className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[10.5px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
                                                                     Click to expand 🔍
@@ -1191,7 +1210,7 @@ const OrderTracking = () => {
                                 <div className="flex items-center justify-between gap-3">
                                     <div className="flex items-center gap-3 min-w-0">
                                         <div className="w-12 h-12 bg-gray-50 rounded-xl overflow-hidden border border-gray-100 shrink-0">
-                                            <img src={imageUrl} alt={serviceTitle} className="w-full h-full object-cover" />
+                                            <SafeImg src={imageUrl} fallbackText={serviceTitle} alt={serviceTitle} className="w-full h-full object-cover" />
                                         </div>
                                         <div className="min-w-0">
                                             <h4 className="text-xs sm:text-sm font-black text-gray-900 leading-tight truncate">{serviceTitle}</h4>
@@ -1228,11 +1247,11 @@ const OrderTracking = () => {
                                                     {/* Left Thumbnail */}
                                                     <div className="relative shrink-0">
                                                         {addon.image ? (
-                                                            <img
+                                                            <SafeImg
                                                                 src={addon.image}
                                                                 alt={addon.name}
                                                                 className="w-12 h-12 rounded-xl object-cover border border-purple-100 bg-white cursor-pointer shadow-2xs hover:opacity-95"
-                                                                onClick={() => window.open(addon.image, '_blank')}
+                                                                onClick={() => window.open(getImageUrl(addon.image), '_blank')}
                                                             />
                                                         ) : (
                                                             <div className="w-12 h-12 rounded-xl bg-purple-100/80 text-[#843D9B] flex items-center justify-center text-lg font-black">
@@ -1303,11 +1322,11 @@ const OrderTracking = () => {
                                                     {/* Left Image */}
                                                     <div className="relative shrink-0">
                                                         {cust.refImage ? (
-                                                            <img
+                                                            <SafeImg
                                                                 src={cust.refImage}
                                                                 alt={cust.name}
                                                                 className="w-12 h-12 rounded-xl object-cover border border-purple-100 bg-white cursor-pointer shadow-2xs hover:opacity-95"
-                                                                onClick={() => window.open(cust.refImage, '_blank')}
+                                                                onClick={() => window.open(getImageUrl(cust.refImage), '_blank')}
                                                             />
                                                         ) : (
                                                             <div className="w-12 h-12 rounded-xl bg-purple-100/80 text-[#843D9B] flex items-center justify-center text-lg font-black">
@@ -1448,8 +1467,9 @@ const OrderTracking = () => {
 
                                         <div className="flex items-center gap-3">
                                             <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 border-2 border-[#843D9B] shrink-0">
-                                                <img 
-                                                    src={tailorInfo.profileImage || '/logo.png'} 
+                                                <SafeImg 
+                                                    src={tailorInfo.profileImage}
+                                                    fallbackText={tailorInfo.shopName || 'T'} 
                                                     alt={tailorInfo.shopName || 'Tailor Partner'} 
                                                     className="w-full h-full object-cover" 
                                                 />
@@ -1463,13 +1483,7 @@ const OrderTracking = () => {
                                                     <span>Verified Provider</span>
                                                 </div>
                                                 <div className="flex items-center gap-1 text-amber-500 text-[12.5px] font-black mt-1">
-                                                    {[1,2,3,4,5].map(star => (
-                                                        <Star key={star} size={12} className="fill-amber-400 text-amber-400" />
-                                                    ))}
-                                                    <span className="text-gray-900 ml-1 text-xs">{tailorInfo.rating || '4.8'}</span>
-                                                    {tailorInfo.totalRatings && (
-                                                        <span className="text-gray-400 font-normal text-[11.5px]">({tailorInfo.totalRatings})</span>
-                                                    )}
+                                                    <RatingLine rating={tailorInfo.rating} count={tailorInfo.totalReviews} />
                                                 </div>
                                             </div>
                                         </div>
@@ -1501,8 +1515,9 @@ const OrderTracking = () => {
 
                                         <div className="flex items-center gap-3">
                                             <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 border-2 border-[#843D9B] shrink-0">
-                                                <img 
-                                                    src={partnerInfo.profileImage || '/logo.png'} 
+                                                <SafeImg 
+                                                    src={partnerInfo.profileImage}
+                                                    fallbackText={partnerInfo.name || 'D'} 
                                                     alt={partnerInfo.name} 
                                                     className="w-full h-full object-cover" 
                                                 />
@@ -1516,13 +1531,7 @@ const OrderTracking = () => {
                                                     <span>Verified Partner</span>
                                                 </div>
                                                 <div className="flex items-center gap-1 text-amber-500 text-[12.5px] font-black mt-1">
-                                                    {[1,2,3,4,5].map(star => (
-                                                        <Star key={star} size={12} className="fill-amber-400 text-amber-400" />
-                                                    ))}
-                                                    <span className="text-gray-900 ml-1 text-xs">{partnerInfo.rating || '4.8'}</span>
-                                                    {partnerInfo.totalRatings && (
-                                                        <span className="text-gray-400 font-normal text-[11.5px]">({partnerInfo.totalRatings})</span>
-                                                    )}
+                                                    <RatingLine rating={partnerInfo.rating} count={partnerInfo.totalReviews} />
                                                 </div>
                                             </div>
                                         </div>

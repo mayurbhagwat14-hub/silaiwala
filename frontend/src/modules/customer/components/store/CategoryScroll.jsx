@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { ChevronRight, ChevronLeft, ArrowLeft, SlidersHorizontal } from 'lucide-react';
 import api from '../../../../utils/api';
-import { getImageUrl } from '../../../../utils/imageUrl';
 import SafeImage from '../../../../components/Common/SafeImage';
 
 const defaultMaterials = ["All", "Cotton", "Linen", "Silk", "Lawn"];
@@ -85,7 +84,6 @@ const CategoryScroll = ({ onSelectCategory, activeCategory, productType = 'store
                     {displayCategories.map((cat, idx) => {
                         const categoryName = typeof cat === 'string' ? cat : cat.name;
                         const isSelected = activeCategory === categoryName;
-                        const catImage = cat.image || "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=300&auto=format&fit=crop&q=80";
 
                         return (
                             <button
@@ -103,10 +101,9 @@ const CategoryScroll = ({ onSelectCategory, activeCategory, productType = 'store
                                         : 'border-slate-100 bg-slate-50 hover:border-[#843D9B]/40'
                                 }`}>
                                     <SafeImage
-                                        src={getImageUrl(catImage)}
+                                        src={cat.image}
                                         alt={categoryName}
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                        fallback="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=300&auto=format&fit=crop&q=80"
                                     />
                                 </div>
                                 <span className={`text-xs font-extrabold text-center whitespace-nowrap tracking-tight transition-colors capitalize ${

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Clock, CheckCircle2, Star, Loader2, Users, ArrowRight, X, Heart, Info, ChevronDown } from 'lucide-react';
 import { useNavigate, useLocation as useRouteLocation } from 'react-router-dom';
 import api from '../../../../utils/api';
+import SafeImg from '../../../../components/Common/SafeImg';
 import useUnifiedLocation from '../../../../shared/hooks/useUnifiedLocation';
 import useCheckoutStore, { resolveTailorId, resolveTailorName } from '../../../../store/checkoutStore';
 import ServiceDetailsModal from './ServiceDetailsModal';
@@ -46,11 +47,11 @@ const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
             className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden group hover:shadow-md hover:border-primary/30 transition-all duration-300 flex flex-row sm:flex-col h-full cursor-pointer"
         >
             <div className="relative w-2/5 sm:w-full aspect-[4/5] sm:aspect-[4/3] overflow-hidden bg-gray-100 shrink-0">
-                <img
-                    src={service.image || 'https://placehold.co/400x500/e6e8f0/843d9b?text=Service'}
+                <SafeImg
+                    src={service.image}
+                    fallbackText={service.title}
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/400x500/e6e8f0/843d9b?text=Service'; }}
                 />
                 <button
                     className="absolute top-2 right-2 p-1.5 bg-white/90 backdrop-blur-sm rounded-full shadow-sm text-gray-400 hover:text-red-500 transition-colors z-10"
@@ -189,11 +190,11 @@ const CategoryCompareSection = ({ categories }) => {
                         className={`bg-white rounded-2xl border border-gray-100 shadow-sm p-3 text-center hover:shadow-md transition-all flex flex-col items-center cursor-pointer group ${isExpanded ? 'w-full' : 'flex-shrink-0 w-24 sm:w-28 snap-start'}`}
                     >
                         <div className="h-14 w-14 sm:h-16 sm:w-16 mb-2 overflow-hidden shrink-0 rounded bg-gray-50">
-                            <img
-                                src={cat.image || 'https://placehold.co/150x150/e6e8f0/843d9b?text=Cat'}
+                            <SafeImg
+                                src={cat.image}
+                                fallbackText={cat.name}
                                 alt={cat.name}
                                 className="w-full h-full object-contain group-hover:scale-105 transition-transform"
-                                onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/150x150/e6e8f0/843d9b?text=Cat'; }}
                             />
                         </div>
                         <span className="text-[11.5px] sm:text-[12.5px] font-black text-gray-900 mb-1 line-clamp-1 w-full">

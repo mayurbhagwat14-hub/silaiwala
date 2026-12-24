@@ -7,7 +7,7 @@ import { ChevronRight, Package, X } from 'lucide-react';
 import useOrderStore from '../../../store/orderStore';
 import useAuthStore from '../../../store/authStore';
 import { formatOrderItemsTitle, getItemImage } from '../../../utils/orderItems';
-import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 
 const FINISHED = ['delivered', 'product-delivered', 'order-completed', 'cancelled', 'failed-delivery', 'returned'];
 const DISMISS_KEY = 'home-active-order-dismissed';
@@ -60,8 +60,7 @@ const ActiveOrderBanner = () => {
 
     const items = order.items || [];
     const title = formatOrderItemsTitle(items, { fallback: 'Custom stitching order' });
-    const rawImg = getItemImage(items[0]);
-    const image = rawImg ? getImageUrl(rawImg) : '';
+    const image = getItemImage(items[0]);
     const outForDelivery = String(order.status).toLowerCase() === 'out-for-delivery';
 
     const dismiss = (e) => {
@@ -91,7 +90,7 @@ const ActiveOrderBanner = () => {
                         className="flex cursor-pointer items-center gap-3 rounded-2xl bg-white p-2.5 pr-2 shadow-[0_12px_30px_-10px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE6F4]"
                     >
                         <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F6EEFA] text-[#6A2385]">
-                            {image ? <img src={image} alt="" className="h-full w-full object-cover" /> : <Package size={22} />}
+                            <SafeImg src={image} alt="" className="h-full w-full object-cover" fallback={<Package size={22} />} />
                             {items.length > 1 && (
                                 <span className="absolute bottom-0 right-0 rounded-tl-md bg-black/70 px-1 text-[10.5px] font-bold text-white">{items.length}</span>
                             )}

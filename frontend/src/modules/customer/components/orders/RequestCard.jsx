@@ -4,7 +4,7 @@ import React from 'react';
 import {
     ChevronRight, ArrowRight, Calendar, Store, Send, ReceiptText, Wallet, Scissors, Clock, Check, XCircle,
 } from 'lucide-react';
-import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 import OrderStepper from './OrderStepper';
 
 const STEPS = [
@@ -28,8 +28,6 @@ export const requestState = (quotationStatus, paid) => {
     return { label: 'Awaiting quote', icon: Clock, cls: 'bg-amber-50 text-amber-700', current: 1 };
 };
 
-const PLACEHOLDER = 'https://placehold.co/400x500/f3e9f9/6a2385?text=Design';
-
 const RequestCard = ({ image, title, displayId, createdAt, tailorName, price, state, note, onOpen, children }) => {
     const BadgeIcon = state.icon;
     const date = createdAt
@@ -47,11 +45,11 @@ const RequestCard = ({ image, title, displayId, createdAt, tailorName, price, st
             >
                 {/* Image */}
                 <div className="relative h-[96px] w-[84px] shrink-0 overflow-hidden rounded-[14px] bg-[#F6EEFA]">
-                    <img
-                        src={(image && getImageUrl(image)) || PLACEHOLDER}
+                    <SafeImg
+                        src={image}
+                        fallbackText={title}
                         alt={title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        onError={(e) => { e.target.onerror = null; e.target.src = PLACEHOLDER; }}
                     />
                 </div>
 

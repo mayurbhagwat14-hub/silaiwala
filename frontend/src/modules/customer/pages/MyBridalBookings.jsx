@@ -3,11 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronRight, Crown, Loader2, Plus } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../../utils/api';
-import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 import { BRIDAL_STATUS, TONE_CLASSES, apiError, formatDate, formatINR, isCancelError } from '../utils/bridal';
 import { safeBack } from '../../../utils/navigation';
 
-const PLACEHOLDER = 'https://placehold.co/120x150/f3e9f9/6a2a8c?text=Bridal';
 
 const MyBridalBookings = () => {
     const navigate = useNavigate();
@@ -51,7 +50,7 @@ const MyBridalBookings = () => {
                         const count = b.items?.reduce((s, i) => s + (i.quantity || 1), 0) || 0;
                         return (
                             <button key={b._id} type="button" onClick={() => navigate(`/user/bridal/bookings/${b._id}`)} className="flex w-full gap-3 rounded-2xl bg-white p-3.5 text-left ring-1 ring-[#F0E6F6]">
-                                <img src={getImageUrl(b.items?.[0]?.outfitImage) || PLACEHOLDER} alt="" className="h-20 w-16 shrink-0 rounded-xl object-cover" />
+                                <SafeImg src={b.items?.[0]?.outfitImage} alt="" className="h-20 w-16 shrink-0 rounded-xl object-cover" />
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center justify-between gap-2">
                                         <p className="truncate text-[15px] font-bold">{b.bookingId}</p>

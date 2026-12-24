@@ -1843,6 +1843,8 @@ exports.getMyOrders = asyncHandler(async (req, res, next) => {
     .populate("items.service", "title image")
     .populate("items.product", "name image images")
     .populate("items.selectedFabric", "name image images")
+    .populate("items.alterationRef", "description images")
+    .populate("items.customDesignRef", "description images")
     .select('+pickupDeliveryOtp +dropoffDeliveryOtp')
     .sort("-createdAt")
     .lean();
@@ -1915,6 +1917,8 @@ exports.getOrderDetails = asyncHandler(async (req, res, next) => {
     .populate("items.service", "title image")
     .populate("items.product", "name image images")
     .populate("items.selectedFabric", "name image images")
+    .populate("items.alterationRef", "description images")
+    .populate("items.customDesignRef", "description images")
     .lean();
 
   if (!order) {
@@ -1940,9 +1944,9 @@ exports.getOrderDetails = asyncHandler(async (req, res, next) => {
       if (typeof order.tailor === 'object') {
         order.tailor.shopName = tailorDoc.shopName || order.tailor.shopName || null;
         delete order.tailor.name;
-        order.tailor.rating = tailorDoc.rating || 4.8;
-        order.tailor.totalReviews = tailorDoc.totalReviews || 120;
-        order.tailor.experienceInYears = tailorDoc.experienceInYears || 5;
+        order.tailor.rating = tailorDoc.rating || 0;
+        order.tailor.totalReviews = tailorDoc.totalReviews || 0;
+        order.tailor.experienceInYears = tailorDoc.experienceInYears || 0;
         order.tailor.tailorProfileId = tailorDoc._id;
         // Shop address — the customer needs it for fabric self drop-off
         if (tailorDoc.location?.address) {

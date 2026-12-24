@@ -3,7 +3,7 @@ import { X, Star, Clock, CheckCircle2, ShieldCheck, MapPin, ArrowRight, Sparkles
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { calculateDistance } from '../../../../utils/distance';
-import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 
 const SelectTailorModal = ({
     isOpen,
@@ -103,14 +103,11 @@ const SelectTailorModal = ({
                         <div className="p-4 sm:p-5 border-b border-gray-100 bg-gradient-to-r from-purple-50/60 via-white to-pink-50/40 relative">
                             <div className="flex items-center gap-3">
                                 <div className="w-14 h-14 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 shadow-sm shrink-0">
-                                    <img
-                                        src={getImageUrl(serviceGroup.image) || 'https://placehold.co/150x150/e6e8f0/843d9b?text=Service'}
+                                    <SafeImg
+                                        src={serviceGroup.image}
+                                        fallbackText={serviceGroup.title}
                                         alt={serviceGroup.title}
                                         className="w-full h-full object-cover"
-                                        onError={(e) => {
-                                            e.target.onerror = null;
-                                            e.target.src = 'https://placehold.co/150x150/e6e8f0/843d9b?text=Service';
-                                        }}
                                     />
                                 </div>
                                 <div className="flex-1 min-w-0">
@@ -223,13 +220,11 @@ const SelectTailorModal = ({
                                                 {/* Tailor Avatar */}
                                                 <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/10 to-purple-100 flex items-center justify-center overflow-hidden shrink-0 border border-primary/10">
                                                     {tailor.tailorImage ? (
-                                                        <img
+                                                        <SafeImg
                                                             src={tailor.tailorImage}
+                                                            fallbackText={tailor.tailorName}
                                                             alt={tailor.tailorName}
                                                             className="w-full h-full object-cover"
-                                                            onError={(e) => {
-                                                                e.target.style.display = 'none';
-                                                            }}
                                                         />
                                                     ) : (
                                                         <span className="text-base font-black text-primary">

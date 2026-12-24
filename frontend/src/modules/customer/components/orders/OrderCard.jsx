@@ -4,12 +4,10 @@ import {
     ChevronRight, ArrowRight, Calendar, Layers, Gem, Zap, Sparkles, Check, Clock, Truck, Scissors,
     ShieldCheck, PackageCheck, XCircle, Ruler, ShoppingBag, Loader, Package,
 } from 'lucide-react';
-import { getImageUrl } from '../../../../utils/imageUrl';
+import SafeImg from '../../../../components/Common/SafeImg';
 import ReviewModal from './ReviewModal';
 import OrderStepper from './OrderStepper';
 import { formatOrderItemsTitle, getItemImage, getItemLabel, getOrderItemCount } from '../../../../utils/orderItems';
-
-const DEFAULT_GARMENT_IMAGE = 'https://res.cloudinary.com/dfpnrwpib/image/upload/v1790608227/tailor_platform/z9cukm3gosnibmiv3ysk.jpg';
 
 const DONE = ['delivered', 'product-delivered', 'order-completed'];
 
@@ -94,19 +92,18 @@ const OrderCard = ({ order }) => {
         ? new Date(order.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
         : 'Date Unknown';
 
-    const itemRawImg = getItemImage(items[0]);
-    const mainImage = (itemRawImg && getImageUrl(itemRawImg)) || DEFAULT_GARMENT_IMAGE;
+    const mainImage = getItemImage(items[0]);
 
     return (
         <div className="group rounded-[18px] bg-white p-3 shadow-[0_6px_20px_-14px_rgba(42,15,56,0.35)] ring-1 ring-[#EFE8F4] transition-shadow hover:shadow-[0_10px_26px_-14px_rgba(42,15,56,0.45)]">
             <Link to={trackUrl} className="flex gap-3">
                 {/* Image */}
                 <div className="relative h-[96px] w-[84px] shrink-0 overflow-hidden rounded-[14px] bg-[#F6EEFA]">
-                    <img
+                    <SafeImg
                         src={mainImage}
+                        fallbackText={serviceTitle}
                         alt={serviceTitle}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        onError={(e) => { e.target.onerror = null; e.target.src = DEFAULT_GARMENT_IMAGE; }}
                     />
                     {items.length > 1 && (
                         <span className="absolute bottom-1 right-1 rounded-md bg-black/70 px-1.5 py-0.5 text-[10.5px] font-semibold text-white">

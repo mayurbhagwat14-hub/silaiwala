@@ -3,14 +3,13 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, Check, CheckCircle2, Loader2, MapPin, Phone, Ruler, Scissors, Shirt, Truck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../../utils/api';
-import { getImageUrl } from '../../../utils/imageUrl';
+import SafeImg from '../../../components/Common/SafeImg';
 import { createRazorpayInstance, resolveRazorpayKey } from '../../../utils/razorpay';
 import useOnlinePayment from '../../../shared/hooks/useOnlinePayment';
 import {
     BRIDAL_PROGRESS, BRIDAL_STATUS, TONE_CLASSES, apiError, formatDate, formatINR, isCancelError, progressIndex,
 } from '../utils/bridal';
 
-const PLACEHOLDER = 'https://placehold.co/120x150/f3e9f9/6a2a8c?text=Bridal';
 
 const Row = ({ label, children }) => (
     <p className="flex justify-between gap-3 text-[14px]"><span className="text-gray-500">{label}</span><span className="text-right font-semibold">{children}</span></p>
@@ -201,7 +200,7 @@ const BridalBookingDetail = () => {
                                 <div key={`${m.role}-${m.person._id}`} className="flex items-center gap-3">
                                     <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F3E9F9] text-[#6A2A8C]">
                                         {m.person.profileImage && !m.person.profileImage.includes('default')
-                                            ? <img src={getImageUrl(m.person.profileImage)} alt="" className="h-full w-full object-cover" />
+                                            ? <SafeImg src={m.person.profileImage} fallbackText={m.person.name} alt="" className="h-full w-full object-cover" />
                                             : <m.icon size={18} />}
                                     </span>
                                     <div className="min-w-0 flex-1">
@@ -238,7 +237,7 @@ const BridalBookingDetail = () => {
                     <div className="divide-y divide-[#F3ECF7]">
                         {booking.items.map((it) => (
                             <div key={it._id} className="flex gap-3 py-2.5 first:pt-0 last:pb-0">
-                                <img src={getImageUrl(it.outfitImage) || PLACEHOLDER} alt="" className="h-16 w-[52px] shrink-0 rounded-lg object-cover" />
+                                <SafeImg src={it.outfitImage} alt="" className="h-16 w-[52px] shrink-0 rounded-lg object-cover" />
                                 <div className="min-w-0 flex-1">
                                     <p className="truncate text-[14.5px] font-bold">{it.outfitName} <span className="font-medium text-gray-400">× {it.quantity}</span></p>
                                     <p className="truncate text-[12.5px] text-gray-500">{it.fabricSource === 'tailor' ? `Fabric: ${it.fabricName}` : 'Own fabric (pickup)'}</p>
