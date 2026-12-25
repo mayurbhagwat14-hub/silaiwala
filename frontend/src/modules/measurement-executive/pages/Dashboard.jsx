@@ -4,15 +4,15 @@ import PullToRefresh from 'react-simple-pull-to-refresh';
 import toast from 'react-hot-toast';
 import {
     Bell, Clock3, CalendarDays, ArrowRight, CalendarCheck, Ruler, Presentation,
-    Headset, LayoutGrid, AlertCircle, ChevronRight, MapPin, Home,
+    Headset, LayoutGrid, AlertCircle, ChevronRight, MapPin,
 } from 'lucide-react';
 import useMeasurementStore from '../store/measurementExecutiveStore';
 import api from '../../../shared/utils/api';
 import { openAdminWhatsApp } from '../../../utils/whatsapp';
 import { Card, Loading, Avatar, PrimaryButton } from '../components/ui';
-import BridalJobsCard from '../../../shared/components/BridalJobsCard';
+import JobTypePill from '../components/JobTypePill';
 import {
-    ACTIVE_STATUSES, isForToday, timeLabel, formatShortAddress, imageUrl, orderNo,
+    bySchedule, isForToday, isOngoingJob, jobPath, timeLabel, formatShortAddress, imageUrl, refLabel,
 } from '../utils/format';
 
 const Tile = ({ icon: Icon, label, onClick }) => (
@@ -53,7 +53,8 @@ const Dashboard = () => {
         () => [...lists.active, ...lists.pending].filter(isForToday),
         [lists]
     );
-    const activeTask = lists.active[0] || null;
+    const activeTask = lists.active.find(isOngoingJob) || null;
+    const nextTask = activeTask || [...lists.active].sort(bySchedule)[0] || null;
 
     if (loading && !profile) return <Loading label="Loading dashboard…" />;
 
@@ -96,7 +97,7 @@ const Dashboard = () => {
     }
 
     const openTakeMeasurement = () => {
-        if (activeTask) navigate(`/executive/requests/${activeTask._id}`);
+        if (nextTask) navigate(jobPath(nextTask));
         else {
             toast('No accepted visit yet — pick one from your appointments.', { icon: '📋' });
             navigate('/executive/requests');
@@ -142,23 +143,6 @@ const Dashboard = () => {
                     </button>
                 </div>
 
-                <BridalJobsCard
-                    className="mt-4"
-                    endpoint="/bridal/partner/executive/visits"
-                    isActive={(v) => v.visit?.status !== 'completed'}
-                    to="/executive/bridal-visits"
-                    label="Bridal home visits"
-                />
-
-                <BridalJobsCard
-                    className="mt-3"
-                    endpoint="/executive-visits/partner/list"
-                    isActive={(v) => ['assigned', 'on_the_way', 'arrived'].includes(v.status)}
-                    to="/executive/visits"
-                    label="Customer home visits"
-                    icon={Home}
-                />
-
                 {/* Stats */}
                 <div className="mt-5 grid grid-cols-3 gap-2.5">
                     <button type="button" onClick={() => navigate('/executive/requests')} className="rounded-2xl bg-white p-3 text-left shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6]">
@@ -197,14 +181,15 @@ const Dashboard = () => {
 
                 {/* Ongoing visit */}
                 {activeTask && (
-                    <Card className="mt-4 flex items-center gap-3 p-3.5" onClick={() => navigate(`/executive/requests/${activeTask._id}`)}>
+                    <Card className="mt-4 flex items-center gap-3 p-3.5" onClick={() => navigate(jobPath(activeTask))}>
                         <span className="relative flex h-2.5 w-2.5 shrink-0">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                         </span>
                         <div className="min-w-0 flex-1">
+                            <JobTypePill type={activeTask.jobType} className="mb-1.5" />
                             <p className="text-[12.5px] font-semibold text-emerald-600">Ongoing visit · {timeLabel(activeTask)}</p>
-                            <p className="truncate text-[15.5px] font-bold">{activeTask.customer?.name || 'Customer'} <span className="font-medium text-gray-400">#{orderNo(activeTask)}</span></p>
+                            <p className="truncate text-[15.5px] font-bold">{activeTask.customer?.name || 'Customer'} <span className="font-medium text-gray-400">{refLabel(activeTask)}</span></p>
                             <p className="flex items-center gap-1 truncate text-[13.5px] text-gray-500"><MapPin size={12} className="shrink-0" />{formatShortAddress(activeTask.customerAddress)}</p>
                         </div>
                         <ChevronRight size={18} className="shrink-0 text-gray-400" />

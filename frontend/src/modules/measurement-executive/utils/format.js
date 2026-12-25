@@ -11,6 +11,55 @@ export const TIME_SLOTS = [
 export const ACTIVE_STATUSES = ['accepted', 'otp_sent', 'otp_verified', 'measurements_uploaded'];
 export const NEW_STATUSES = ['pending', 'assigned'];
 
+/** The kinds of request an executive gets. All use the same cards; only the name differs. */
+export const JOB_TYPES = {
+    tailor_at_home: { label: 'Tailor at Home', path: (id) => `/executive/requests/${id}` },
+    home_visit: { label: 'Home Visit', path: (id) => `/executive/visits/${id}` },
+    bridal_visit: { label: 'Bridal Home Visit', path: (id) => `/executive/bridal-visits/${id}` },
+};
+export const jobTypeLabel = (type) => (JOB_TYPES[type] || JOB_TYPES.tailor_at_home).label;
+export const jobPath = (job) => (JOB_TYPES[job.jobType] || JOB_TYPES.tailor_at_home).path(job._id);
+export const historyPath = (job) => `/executive/history/${job.jobType}/${job._id}`;
+
+/** Still waiting for accept / decline (admin-assigned visits never need it) */
+export const isNewJob = (job) => job.jobType === 'tailor_at_home' && NEW_STATUSES.includes(job.status);
+/** Being worked on right now (an assigned visit counts only once the trip has started) */
+export const isOngoingJob = (job) =>
+    job.jobType === 'tailor_at_home' ? ACTIVE_STATUSES.includes(job.status) : ['on_the_way', 'arrived'].includes(job.status);
+
+/** Measurement request / home visit / bridal visit → one shape for the appointment cards */
+export const fromRequest = (r) => ({ ...r, jobType: 'tailor_at_home' });
+export const fromHomeVisit = (v) => ({
+    _id: v._id,
+    jobType: 'home_visit',
+    status: v.status,
+    reference: v.requestId,
+    customer: { name: v.contactName, profileImage: v.customer?.profileImage },
+    customerAddress: v.address,
+    scheduledDate: v.preferredDate,
+    scheduledTimeSlot: v.preferredTimeSlot,
+    services: v.interests || [],
+});
+export const fromBridalVisit = (b) => ({
+    _id: b._id,
+    jobType: 'bridal_visit',
+    status: 'scheduled',
+    reference: b.bookingId,
+    customer: { name: b.customer?.name },
+    customerAddress: b.address,
+    scheduledDate: b.visit?.date,
+    scheduledTimeSlot: b.visit?.timeSlot,
+    services: (b.items || []).map((i) => i.outfitName),
+});
+
+/** "10:00 AM" → minutes since midnight, ASAP first */
+const slotMinutes = (job) => {
+    const m = timeLabel(job).match(/(\d+):(\d+)\s*(AM|PM)/i);
+    return m ? (Number(m[1]) % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + Number(m[2]) : -1;
+};
+export const bySchedule = (a, b) =>
+    (requestDay(a) || '').localeCompare(requestDay(b) || '') || slotMinutes(a) - slotMinutes(b);
+
 /** Local date as YYYY-MM-DD (same format the customer checkout stores) */
 export const toDateStr = (d = new Date()) => {
     const y = d.getFullYear();
@@ -97,6 +146,7 @@ export const orderNo = (req) => req?.order?.orderId || req?.orderIdStr || req?.r
 
 /** "Order #ORD-1A2B" — or "Request #MR-…" when the order record no longer exists */
 export const refLabel = (req) => {
+    if (req?.reference) return `${req.jobType === 'bridal_visit' ? 'Booking' : 'Request'} #${req.reference}`;
     const orderId = req?.order?.orderId || req?.orderIdStr;
     if (orderId) return `Order #${orderId}`;
     return req?.requestId ? `Request #${req.requestId}` : 'Order';
@@ -126,6 +176,12 @@ export const statusMeta = (status) => {
             return { label: 'New Request', tone: 'amber' };
         case 'accepted':
             return { label: 'Accepted', tone: 'purple' };
+        case 'scheduled':
+            return { label: 'Scheduled', tone: 'purple' };
+        case 'on_the_way':
+            return { label: 'On The Way', tone: 'purple' };
+        case 'arrived':
+            return { label: 'In Progress', tone: 'purple' };
         case 'measurements_uploaded':
         case 'otp_sent':
             return { label: 'Awaiting OTP', tone: 'amber' };

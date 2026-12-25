@@ -84,6 +84,17 @@ const executiveVisitSchema = new mongoose.Schema(
         reference: String, // ORD-xxxx / SZW-REQ-xxxx
         title: String,
         amount: Number,
+        // What was measured for each garment, kept on the visit as the executive's own record
+        items: [
+          {
+            _id: false,
+            title: String,
+            quantity: Number,
+            measurements: { type: mongoose.Schema.Types.Mixed, default: {} },
+            measurementLayout: { type: Array, default: [] }, // field labels + headings
+            notes: String,
+          },
+        ],
         placedAt: { type: Date, default: Date.now },
       },
     ],

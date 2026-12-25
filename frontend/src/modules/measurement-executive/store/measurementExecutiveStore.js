@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import axios from 'axios';
 import api from '../../../shared/utils/api';
+import { fromBridalVisit, fromHomeVisit, fromRequest } from '../utils/format';
 
 const useMeasurementStore = create((set, get) => ({
     profile: null,
@@ -167,14 +168,25 @@ const useMeasurementStore = create((set, get) => ({
         return res.data?.data;
     },
 
-    /** New + active + completed requests in one go (Appointments / Home / History) */
+    /** Every job type (Tailor at Home, Home Visit, Bridal) as one new / active / completed list */
     fetchAllRequests: async () => {
-        const get = (status) =>
-            api.get(`/measurement-executive/requests?status=${status}`)
-                .then((r) => r.data?.data || [])
-                .catch(() => []);
-        const [pending, active, completed] = await Promise.all([get('pending'), get('active'), get('completed')]);
-        return { pending, active, completed };
+        const list = (url) => api.get(url).then((r) => r.data?.data || []).catch(() => []);
+        const [pending, active, visits, bridals, history] = await Promise.all([
+            list('/measurement-executive/requests?status=pending'),
+            list('/measurement-executive/requests?status=active'),
+            list('/executive-visits/partner/list'),
+            list('/bridal/partner/executive/visits'),
+            list('/measurement-executive/history'),
+        ]);
+        return {
+            pending: pending.map(fromRequest),
+            active: [
+                ...active.map(fromRequest),
+                ...visits.filter((v) => ['assigned', 'on_the_way', 'arrived'].includes(v.status)).map(fromHomeVisit),
+                ...bridals.filter((b) => b.visit?.status !== 'completed').map(fromBridalVisit),
+            ],
+            completed: history.filter((j) => j.status === 'completed'),
+        };
     },
 
     // Upload

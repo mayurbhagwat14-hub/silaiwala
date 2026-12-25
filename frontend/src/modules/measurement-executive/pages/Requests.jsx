@@ -5,8 +5,11 @@ import toast from 'react-hot-toast';
 import { Filter, MapPin, ChevronRight, CalendarX2, Check } from 'lucide-react';
 import useMeasurementStore from '../store/measurementExecutiveStore';
 import { PageHeader, Screen, Card, Avatar, Pill, Loading, EmptyState } from '../components/ui';
+import JobTypePill from '../components/JobTypePill';
+import HistoryCard from '../components/HistoryCard';
 import {
-    NEW_STATUSES, isForToday, timeLabel, dayLabel, requestDay, todayStr, formatShortAddress, serviceLabel, orderNo, refLabel, imageUrl, statusMeta,
+    isForToday, timeLabel, dayLabel, requestDay, todayStr, formatShortAddress, serviceLabel, refLabel, imageUrl, statusMeta,
+    bySchedule, historyPath, isNewJob, jobPath,
 } from '../utils/format';
 
 const FILTERS = [
@@ -16,12 +19,14 @@ const FILTERS = [
 ];
 
 const AppointmentCard = ({ req, showDay, onOpen, onAccept, onDecline, busy }) => {
-    const isNew = NEW_STATUSES.includes(req.status);
+    const isNew = isNewJob(req);
     const overdue = Boolean(requestDay(req) && requestDay(req) < todayStr());
-    const service = serviceLabel(req.order);
-    const meta = statusMeta(req.status);
+    const service = req.services ? req.services.join(' · ') : serviceLabel(req.order);
+    // "assigned" is a new request only for Tailor at Home; an admin-assigned visit is already theirs
+    const meta = statusMeta(req.status === 'assigned' && !isNew ? 'scheduled' : req.status);
     return (
         <Card className="p-3.5">
+            <JobTypePill type={req.jobType} className="mb-3" />
             <button type="button" onClick={onOpen} className="flex w-full items-start gap-3 text-left">
                 <Avatar src={imageUrl(req.customer?.profileImage)} name={req.customer?.name} size={40} />
                 <div className="min-w-0 flex-1">
@@ -93,14 +98,13 @@ const Requests = () => {
     const open = useMemo(() => {
         if (!lists) return [];
         let all = [...lists.active, ...lists.pending];
-        if (filter === 'new') all = all.filter((r) => NEW_STATUSES.includes(r.status));
-        if (filter === 'accepted') all = all.filter((r) => !NEW_STATUSES.includes(r.status));
+        if (filter === 'new') all = all.filter(isNewJob);
+        if (filter === 'accepted') all = all.filter((r) => !isNewJob(r));
         return all;
     }, [lists, filter]);
 
-    const byTime = (a, b) => (a.scheduledDate || '').localeCompare(b.scheduledDate || '') || timeLabel(a).localeCompare(timeLabel(b));
-    const today = open.filter(isForToday).sort(byTime);
-    const upcoming = open.filter((r) => !isForToday(r)).sort(byTime);
+    const today = open.filter(isForToday).sort(bySchedule);
+    const upcoming = open.filter((r) => !isForToday(r)).sort(bySchedule);
     const completed = lists?.completed || [];
 
     const shown = tab === 'today' ? today : tab === 'upcoming' ? upcoming : completed;
@@ -200,18 +204,20 @@ const Requests = () => {
                                 title={tab === 'completed' ? 'No completed visits yet' : `No ${tab === 'today' ? "appointments today" : 'upcoming appointments'}`}
                                 subtitle="Stay online to receive new measurement requests."
                             />
+                        ) : tab === 'completed' ? (
+                            shown.map((job) => <HistoryCard key={`${job.jobType}-${job._id}`} job={job} onOpen={() => navigate(historyPath(job))} />)
                         ) : (
                             shown.map((req) => (
                                 <AppointmentCard
-                                    key={req._id}
+                                    key={`${req.jobType}-${req._id}`}
                                     req={req}
                                     showDay={tab === 'upcoming'}
                                     busy={busyId === req._id}
                                     onOpen={() => (
                                         // Pool requests (not yet claimed) have no detail access until accepted
-                                        NEW_STATUSES.includes(req.status) && !req.executive
+                                        isNewJob(req) && !req.executive
                                             ? toast('Accept the visit to open its details.', { icon: '👆' })
-                                            : navigate(`/executive/requests/${req._id}`)
+                                            : navigate(jobPath(req))
                                     )}
                                     onAccept={() => handleAccept(req)}
                                     onDecline={() => handleDecline(req)}

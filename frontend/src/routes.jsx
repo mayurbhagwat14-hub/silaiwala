@@ -95,7 +95,6 @@ import { NotificationProvider as CustomerNotificationProvider } from './modules/
 const DeliveryDashboard = React.lazy(() => import('./modules/delivery/pages/Dashboard/DeliveryDashboard'));
 const DeliveryBridalJobs = React.lazy(() => import('./modules/delivery/pages/BridalJobs'));
 const MEBridalVisits = React.lazy(() => import('./modules/measurement-executive/pages/BridalVisits'));
-const MEHomeVisits = React.lazy(() => import('./modules/measurement-executive/pages/HomeVisits'));
 const MEHomeVisitDetail = React.lazy(() => import('./modules/measurement-executive/pages/HomeVisitDetail'));
 const ExecutiveVisitRequest = React.lazy(() => import('./modules/customer/pages/ExecutiveVisitRequest'));
 const ExecutiveVisitDetail = React.lazy(() => import('./modules/customer/pages/ExecutiveVisitDetail'));
@@ -133,6 +132,7 @@ const MERequestDetail = React.lazy(() => import('./modules/measurement-executive
 const MEProfile = React.lazy(() => import('./modules/measurement-executive/pages/Profile'));
 const MEWallet = React.lazy(() => import('./modules/measurement-executive/pages/Wallet'));
 const MEHistory = React.lazy(() => import('./modules/measurement-executive/pages/History'));
+const MEHistoryDetail = React.lazy(() => import('./modules/measurement-executive/pages/HistoryDetail'));
 const MEAvailability = React.lazy(() => import('./modules/measurement-executive/pages/Availability'));
 const METraining = React.lazy(() => import('./modules/measurement-executive/pages/Training'));
 const MENotifications = React.lazy(() => import('./modules/measurement-executive/pages/Notifications'));
@@ -403,12 +403,15 @@ const AppRoutes = () => {
                         <Route path="/executive/dashboard" element={<MEDashboard />} />
                         <Route path="/executive/requests" element={<MERequests />} />
                         <Route path="/executive/requests/:id" element={<MERequestDetail />} />
-                        <Route path="/executive/bridal-visits" element={<MEBridalVisits />} />
-                        <Route path="/executive/visits" element={<MEHomeVisits />} />
+                        {/* All job types share one list; old notification links land there */}
+                        <Route path="/executive/bridal-visits" element={<Navigate to="/executive/requests" replace />} />
+                        <Route path="/executive/bridal-visits/:id" element={<MEBridalVisits />} />
+                        <Route path="/executive/visits" element={<Navigate to="/executive/requests" replace />} />
                         <Route path="/executive/visits/:id" element={<MEHomeVisitDetail />} />
                         <Route path="/executive/wallet" element={<MEWallet />} />
                         <Route path="/executive/profile" element={<MEProfile />} />
                         <Route path="/executive/history" element={<MEHistory />} />
+                        <Route path="/executive/history/:type/:id" element={<MEHistoryDetail />} />
                         <Route path="/executive/availability" element={<MEAvailability />} />
                         <Route path="/executive/training" element={<METraining />} />
                         <Route path="/executive/notifications" element={<MENotifications />} />

@@ -454,19 +454,22 @@ const HomeVisitDetail = () => {
         }
     };
 
-    if (isLoading) return <Screen><PageHeader title="Home Visit" backTo="/executive/visits" /><Loading /></Screen>;
-    if (!visit) return <Screen><PageHeader title="Home Visit" backTo="/executive/visits" /><EmptyState title="Visit not found" /></Screen>;
+    if (isLoading) return <Screen><PageHeader title="Home Visit" backTo="/executive/requests" /><Loading /></Screen>;
+    if (!visit) return <Screen><PageHeader title="Home Visit" backTo="/executive/requests" /><EmptyState title="Visit not found" /></Screen>;
 
     const st = VISIT_STATUS[visit.status] || VISIT_STATUS.pending;
     const closed = ['completed', 'rejected', 'cancelled'].includes(visit.status);
 
     return (
         <Screen>
-            <PageHeader title={visit.requestId} backTo="/executive/visits" right={<Pill tone={TONE[st.tone]}>{st.label}</Pill>} />
+            <PageHeader title="Home Visit" backTo="/executive/requests" right={<Pill tone={TONE[st.tone]}>{st.label}</Pill>} />
             <div className="space-y-3 px-4 pb-10 md:px-0">
                 <Card className="space-y-2.5 p-4 text-[14px]">
                     <div className="flex items-center justify-between gap-3">
-                        <p className="text-[16px] font-bold">{visit.contactName}</p>
+                        <div className="min-w-0">
+                            <p className="truncate text-[16px] font-bold">{visit.contactName}</p>
+                            <p className="text-[13px] text-gray-500">Request #{visit.requestId}</p>
+                        </div>
                         {!closed && <a href={`tel:${visit.contactPhone}`} className="flex items-center gap-1.5 rounded-xl bg-[#6A2A8C] px-3 py-2 text-[13px] font-semibold text-white"><Phone size={14} /> Call</a>}
                     </div>
                     <p className="flex gap-2 text-gray-600"><MapPin size={16} className="mt-0.5 shrink-0 text-gray-400" /> {addressLine(visit.address)}</p>

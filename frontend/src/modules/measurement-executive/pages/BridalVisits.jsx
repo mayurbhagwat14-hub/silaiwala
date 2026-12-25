@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { CalendarDays, CheckCircle2, ChevronDown, Crown, MapPin, Phone, Ruler } from 'lucide-react';
 import api from '../../../utils/api';
 import { isHeadingField } from '../../../utils/measurementFields';
-import { Card, EmptyState, Loading, PageHeader, Pill, PrimaryButton, Screen, SegmentTabs } from '../components/ui';
+import { Card, EmptyState, Loading, PageHeader, Pill, PrimaryButton, Screen } from '../components/ui';
 import { apiError, formatDate, isCancelError } from '../../customer/utils/bridal';
 
 const VisitCard = ({ visit, onSaved }) => {
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState(visit.visit?.status !== 'completed');
     const [values, setValues] = useState(() => Object.fromEntries(visit.items.map((i) => [i._id, { ...(i.measurements || {}) }])));
     const [saving, setSaving] = useState(false);
     const done = visit.visit?.status === 'completed';
@@ -94,36 +95,32 @@ const VisitCard = ({ visit, onSaved }) => {
     );
 };
 
+/** One bridal home visit, opened from the appointments list */
 const BridalVisits = () => {
-    const [visits, setVisits] = useState([]);
+    const { id } = useParams();
+    const [visit, setVisit] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
-    const [tab, setTab] = useState('upcoming');
 
     const load = useCallback(async () => {
         try {
             const res = await api.get('/bridal/partner/executive/visits');
-            setVisits(res.data?.data || []);
+            setVisit((res.data?.data || []).find((v) => v._id === id) || null);
         } catch (e) {
             if (!isCancelError(e)) toast.error(apiError(e, 'Could not load visits'));
         } finally {
             setIsLoading(false);
         }
-    }, []);
+    }, [id]);
 
     useEffect(() => { load(); }, [load]);
 
-    const upcoming = visits.filter((v) => v.visit?.status !== 'completed');
-    const done = visits.filter((v) => v.visit?.status === 'completed');
-    const list = tab === 'upcoming' ? upcoming : done;
-
     return (
         <Screen>
-            <PageHeader title="Bridal Home Visits" backTo="/executive/dashboard" />
+            <PageHeader title="Bridal Home Visit" backTo="/executive/requests" />
             <div className="space-y-3 px-4 md:px-0">
-                <SegmentTabs tabs={[{ id: 'upcoming', label: `Upcoming (${upcoming.length})` }, { id: 'done', label: `Done (${done.length})` }]} value={tab} onChange={setTab} />
-                {isLoading ? <Loading /> : list.length === 0 ? (
-                    <EmptyState icon={Crown} title={tab === 'upcoming' ? 'No bridal visits' : 'Nothing completed yet'} subtitle="Bridal visits assigned by admin show up here." />
-                ) : list.map((v) => <VisitCard key={v._id} visit={v} onSaved={load} />)}
+                {isLoading ? <Loading /> : !visit ? (
+                    <EmptyState icon={Crown} title="Visit not found" subtitle="It may have been cancelled or given to another executive." />
+                ) : <VisitCard key={visit._id} visit={visit} onSaved={load} />}
             </div>
         </Screen>
     );

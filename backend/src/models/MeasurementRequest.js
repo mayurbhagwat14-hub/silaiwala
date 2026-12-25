@@ -100,6 +100,7 @@ const measurementRequestSchema = new mongoose.Schema(
     },
     // Executive tapped "Mark Arrival" at the customer's address
     arrivedAt: { type: Date, default: null },
+    completedAt: { type: Date, default: null },
     // Every time the executive moved the visit to another date / slot
     rescheduleHistory: [
       {

@@ -845,6 +845,7 @@ exports.executivePlaceOrder = asyncHandler(async (req, res, next) => {
       title: populated?.items?.[0]?.service?.title || clean(garmentType, 80) || "Stitching order",
       amount: order.totalAmount,
     };
+    entry.items = [{ title: entry.title, quantity: qty, measurements: m, measurementLayout: fields, notes: clean(notes, 300) || undefined }];
   } else if (kind === "bridal") {
     const { items, trialDate, trialTimeSlot, requestedDeliveryDate, notes } = req.body;
     if (!visit.addressId) return next(new ErrorResponse("Visit has no saved address to book against", 400));
@@ -868,6 +869,12 @@ exports.executivePlaceOrder = asyncHandler(async (req, res, next) => {
       reference: booking.bookingId,
       title: (booking.items || []).map((i) => i.outfitName).join(", ").slice(0, 120) || "Bridal booking",
       amount: booking.pricing?.totalAmount,
+      items: Array.from(booking.items || [], (i) => ({
+        title: i.outfitName,
+        quantity: i.quantity,
+        measurements: i.measurements || {},
+        measurementLayout: i.measurementFields || [],
+      })),
     };
   } else {
     return next(new ErrorResponse("Choose stitching or bridal", 400));

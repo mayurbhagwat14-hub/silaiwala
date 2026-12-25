@@ -28,97 +28,89 @@ import AddItemModal from "../components/executive/measurement-sheet/AddItemModal
 import CustomerDetailsModal from "../components/executive/measurement-sheet/CustomerDetailsModal";
 import OTPModal from "../components/executive/measurement-sheet/OTPModal";
 
+const standardFields = item =>
+  item?.type === 'bottom' || /pajama|pant|trouser|salwar|bottom|plazo|palazzo|skirt/i.test(item?.name || '')
+    ? STANDARD_BOTTOM_FIELDS
+    : STANDARD_KAMEEZ_FIELDS;
+
+/** Only values that were really entered (blank and 0 are left out) */
+const filledValues = (values = {}) => Object.fromEntries(Object.entries(values).filter(([, v]) => Number(v) > 0));
+
 // Standard 10 Kameez measurements matching the screenshot
 const STANDARD_KAMEEZ_FIELDS = [{
   key: 'shoulder',
   label: 'Shoulder',
-  defaultValue: '14.5',
   guideNumber: 1,
   instruction: 'Measure straight across the back from shoulder tip to shoulder tip.'
 }, {
   key: 'chest',
   label: 'Chest',
-  defaultValue: '36.0',
   guideNumber: 2,
   instruction: 'Measure around the fullest part of the chest keeping tape horizontal.'
 }, {
   key: 'bust',
   label: 'Bust',
-  defaultValue: '38.0',
   guideNumber: null,
   instruction: 'Measure around the fullest part of the bustline with arms down.'
 }, {
   key: 'waist',
   label: 'Waist',
-  defaultValue: '32.0',
   guideNumber: 4,
   instruction: 'Measure around the narrowest part of the natural waist.'
 }, {
   key: 'hip',
   label: 'Hip',
-  defaultValue: '40.0',
   guideNumber: 5,
   instruction: 'Measure around the widest part of the hips and buttocks.'
 }, {
   key: 'armhole',
   label: 'Armhole',
-  defaultValue: '17.0',
   guideNumber: null,
   instruction: 'Measure around the shoulder joint and armpit comfortably.'
 }, {
   key: 'sleeveLength',
   label: 'Sleeve Length',
-  defaultValue: '22.0',
   guideNumber: 6,
   instruction: 'Measure from shoulder bone along slightly bent arm to wrist.'
 }, {
   key: 'kameezLength',
   label: 'Kameez Length',
-  defaultValue: '46.0',
   guideNumber: 7,
   instruction: 'Measure from shoulder neck intersection down to desired hemline.'
 }, {
   key: 'neckWidth',
   label: 'Neck Width',
-  defaultValue: '3.0',
   guideNumber: 9,
   instruction: 'Measure horizontally across the base of the neck.'
 }, {
   key: 'neckDepth',
   label: 'Neck Depth',
-  defaultValue: '7.0',
   guideNumber: 10,
   instruction: 'Measure vertically from shoulder seam down to front neck point.'
 }];
 const STANDARD_BOTTOM_FIELDS = [{
   key: 'waist',
   label: 'Waist',
-  defaultValue: '32.0',
   instruction: 'Measure around natural waistline where trousers sit.'
 }, {
   key: 'hip',
   label: 'Hips',
-  defaultValue: '40.0',
   instruction: 'Measure around fullest circumference of hips.'
 }, {
   key: 'length',
   label: 'Full Length',
-  defaultValue: '39.0',
   instruction: 'Measure from waistline down to ankle or floor.'
 }, {
   key: 'inseam',
   label: 'Inseam',
-  defaultValue: '28.0',
   instruction: 'Measure from crotch seam down to inner ankle hem.'
 }, {
   key: 'thigh',
   label: 'Thigh Width',
-  defaultValue: '22.0',
   instruction: 'Measure around the fullest part of the upper thigh.'
 }, {
   key: 'bottom',
   label: 'Bottom Opening',
-  defaultValue: '14.0',
   instruction: 'Measure circumference of bottom pant cuff opening.'
 }];
 const RequestDetail = () => {
@@ -303,26 +295,6 @@ const RequestDetail = () => {
     loadDetail();
   }, [id]);
 
-  // Initialize default measurements for active items if empty
-  useEffect(() => {
-    setMeasurementsByItem(prev => {
-      const next = {
-        ...prev
-      };
-      items.forEach(item => {
-        if (!next[item.id]) {
-          const initial = {};
-          const fields = item.type === 'bottom' ? STANDARD_BOTTOM_FIELDS : STANDARD_KAMEEZ_FIELDS;
-          fields.forEach(f => {
-            initial[f.key] = f.defaultValue;
-          });
-          next[item.id] = initial;
-        }
-      });
-      return next;
-    });
-  }, [items]);
-
   // Socket connection
   const orderRoomId = request?.order?._id || request?.order;
   useEffect(() => {
@@ -453,6 +425,19 @@ const RequestDetail = () => {
 
   // Save & Continue (upload measurements & generate OTP)
   const handleSaveAndContinue = async () => {
+    for (const item of items) {
+      const filled = filledValues(measurementsByItem[item.id]);
+      if (!Object.keys(filled).length) {
+        setActiveTabId(item.id);
+        toast.error(`Enter measurements for ${item.name}`);
+        return;
+      }
+      const blank = standardFields(item).filter(f => !filled[f.key]).map(f => f.label);
+      if (blank.length && !(await confirm(`${item.name}: ${blank.join(', ')} not filled. Save without them?`, { ok: 'Save' }))) {
+        setActiveTabId(item.id);
+        return;
+      }
+    }
     setUploading(true);
     try {
       // Upload newly selected photos if any are File objects
@@ -479,12 +464,14 @@ const RequestDetail = () => {
       const allPhotoUrls = [...existingUrls, ...uploadedUrls];
 
       // Build payload
-      const primaryValues = measurementsByItem[items[0]?.id] || {};
+      const primaryValues = filledValues(measurementsByItem[items[0]?.id]);
       const itemsPayload = items.map((item, idx) => ({
         index: idx,
         title: item.name,
         categoryName: item.type,
-        values: measurementsByItem[item.id] || {}
+        values: filledValues(measurementsByItem[item.id]),
+        // Field names as shown to the executive, so custom points stay readable later
+        measurementLayout: [...standardFields(item), ...(customFieldsByItem[item.id] || [])].map(({ key, label }) => ({ type: 'field', key, label }))
       }));
       const formData = {
         ...primaryValues,
@@ -598,7 +585,7 @@ const RequestDetail = () => {
   }
   const activeItem = items.find(it => it.id === activeTabId) || items[0];
   const isBottomActive = activeItem?.type === 'bottom' || /pajama|pant|trouser|salwar|bottom|plazo|palazzo|skirt/i.test(activeItem?.name || '');
-  const activeFields = isBottomActive ? STANDARD_BOTTOM_FIELDS : STANDARD_KAMEEZ_FIELDS;
+  const activeFields = standardFields(activeItem);
   const activeCustomFields = customFieldsByItem[activeTabId] || [];
   const activeValues = measurementsByItem[activeTabId] || {};
   const itemHeading = (() => {

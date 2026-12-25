@@ -20,31 +20,37 @@ import { safeBack } from '../../../utils/navigation';
 
 // Standard Kameez / top measurements
 const STANDARD_KAMEEZ_FIELDS = [
-    { key: 'shoulder', label: 'Shoulder', defaultValue: '14.5' },
-    { key: 'chest', label: 'Chest', defaultValue: '36.0' },
-    { key: 'bust', label: 'Bust', defaultValue: '38.0' },
-    { key: 'waist', label: 'Waist', defaultValue: '32.0' },
-    { key: 'hip', label: 'Hip', defaultValue: '40.0' },
-    { key: 'armhole', label: 'Armhole', defaultValue: '17.0' },
-    { key: 'sleeveLength', label: 'Sleeve Length', defaultValue: '22.0' },
-    { key: 'kameezLength', label: 'Kurti Length', defaultValue: '46.0' },
-    { key: 'neckWidth', label: 'Neck Width', defaultValue: '3.0' },
-    { key: 'neckDepth', label: 'Neck Depth', defaultValue: '7.0' },
+    { key: 'shoulder', label: 'Shoulder' },
+    { key: 'chest', label: 'Chest' },
+    { key: 'bust', label: 'Bust' },
+    { key: 'waist', label: 'Waist' },
+    { key: 'hip', label: 'Hip' },
+    { key: 'armhole', label: 'Armhole' },
+    { key: 'sleeveLength', label: 'Sleeve Length' },
+    { key: 'kameezLength', label: 'Kurti Length' },
+    { key: 'neckWidth', label: 'Neck Width' },
+    { key: 'neckDepth', label: 'Neck Depth' },
 ];
 
 const STANDARD_BOTTOM_FIELDS = [
-    { key: 'waist', label: 'Waist', defaultValue: '32.0' },
-    { key: 'hip', label: 'Hips', defaultValue: '40.0' },
-    { key: 'length', label: 'Full Length', defaultValue: '39.0' },
-    { key: 'inseam', label: 'Inseam', defaultValue: '28.0' },
-    { key: 'thigh', label: 'Thigh Width', defaultValue: '22.0' },
-    { key: 'bottom', label: 'Bottom Opening', defaultValue: '14.0' },
+    { key: 'waist', label: 'Waist' },
+    { key: 'hip', label: 'Hips' },
+    { key: 'length', label: 'Full Length' },
+    { key: 'inseam', label: 'Inseam' },
+    { key: 'thigh', label: 'Thigh Width' },
+    { key: 'bottom', label: 'Bottom Opening' },
 ];
 
 const BOTTOM_RE = /pajama|pant|trouser|salwar|bottom|plazo|palazzo|skirt/i;
 
+const standardFields = (item) =>
+    item?.type === 'bottom' || BOTTOM_RE.test(item?.name || '') ? STANDARD_BOTTOM_FIELDS : STANDARD_KAMEEZ_FIELDS;
+
+/** Only values that were really entered (blank and 0 are left out) */
+const filledValues = (values = {}) => Object.fromEntries(Object.entries(values).filter(([, v]) => Number(v) > 0));
+
 const STEP_TITLES = {
-    visit: 'Visit Details',
+    visit: 'Tailor at Home',
     measure: 'Take Measurements',
     verify: 'Customer Verification',
     done: 'Measurement Completed',
@@ -165,20 +171,6 @@ const RequestDetail = () => {
         if (!profile) fetchDashboard();
     }, [profile, fetchDashboard]);
 
-    // Default values for every garment
-    useEffect(() => {
-        setMeasurementsByItem((prev) => {
-            const next = { ...prev };
-            items.forEach((item) => {
-                if (!next[item.id]) {
-                    const fields = item.type === 'bottom' ? STANDARD_BOTTOM_FIELDS : STANDARD_KAMEEZ_FIELDS;
-                    next[item.id] = Object.fromEntries(fields.map((f) => [f.key, f.defaultValue]));
-                }
-            });
-            return next;
-        });
-    }, [items]);
-
     // Live: customer confirmed on their phone
     const orderRef = request?.order?._id || request?.order;
     useEffect(() => {
@@ -286,6 +278,18 @@ const RequestDetail = () => {
 
     // Save & Next → upload measurements, send OTP, go to verification
     const handleSubmitMeasurements = async () => {
+        for (const item of items) {
+            const filled = filledValues(measurementsByItem[item.id]);
+            if (!Object.keys(filled).length) {
+                setActiveTabId(item.id);
+                return toast.error(`Enter measurements for ${item.name}`);
+            }
+            const blank = standardFields(item).filter((f) => !filled[f.key]).map((f) => f.label);
+            if (blank.length && !window.confirm(`${item.name}: ${blank.join(', ')} not filled. Save without them?`)) {
+                setActiveTabId(item.id);
+                return undefined;
+            }
+        }
         setUploading(true);
         try {
             const newFiles = referenceImages.filter((img) => img instanceof File);
@@ -303,11 +307,16 @@ const RequestDetail = () => {
                 index: idx,
                 title: item.name,
                 categoryName: item.type,
-                values: measurementsByItem[item.id] || {},
+                values: filledValues(measurementsByItem[item.id]),
+                // Field names as the executive saw them, so custom points stay readable later
+                measurementLayout: [
+                    ...standardFields(item),
+                    ...(customFieldsByItem[item.id] || []),
+                ].map(({ key, label }) => ({ type: 'field', key, label })),
             }));
 
             await uploadMeasurements(id, {
-                formData: { ...(measurementsByItem[items[0]?.id] || {}), __multi: items.length > 1, items: itemsPayload },
+                formData: { ...filledValues(measurementsByItem[items[0]?.id]), __multi: items.length > 1, items: itemsPayload },
                 notes,
                 photos: [...existingUrls, ...uploadedUrls],
                 unit: 'inches',
@@ -461,7 +470,7 @@ const RequestDetail = () => {
                     onSelectItem={setActiveTabId}
                     onAddItem={() => setAddItemOpen(true)}
                     heading={heading}
-                    fields={isBottom ? STANDARD_BOTTOM_FIELDS : STANDARD_KAMEEZ_FIELDS}
+                    fields={standardFields(activeItem)}
                     customFields={customFieldsByItem[activeTabId] || []}
                     values={measurementsByItem[activeTabId] || {}}
                     onChange={handleMeasurementChange}

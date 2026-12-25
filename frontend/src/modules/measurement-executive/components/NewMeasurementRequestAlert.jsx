@@ -7,6 +7,7 @@ import useMeasurementStore from '../store/measurementExecutiveStore';
 import api from '../../../shared/utils/api';
 import toast from 'react-hot-toast';
 
+import { jobTypeLabel } from '../utils/format';
 import { startRingtone, stopRingtone } from '../../../utils/audioAlert';
 
 const startAlertAudio = () => {
@@ -253,7 +254,7 @@ const NewMeasurementRequestAlert = () => {
 
         if (reqId) dismissedRequestsRef.current.add(reqId.toString());
 
-        // Home visits are assigned by admin — closing only silences the alert; the visit stays in Home Visits
+        // Home visits are assigned by admin — closing only silences the alert; the visit stays in My Appointments
         if (request.isHomeVisit) {
             stopAlertAudio();
             setRequest(null);
@@ -306,10 +307,10 @@ const NewMeasurementRequestAlert = () => {
                             </div>
                             <div>
                                 <h3 className="text-sm font-black text-white tracking-widest uppercase mb-0.5 animate-pulse">
-                                    {request.isHomeVisit ? 'Home Visit Assigned' : 'New Dispatch Request'}
+                                    {jobTypeLabel(request.isHomeVisit ? 'home_visit' : 'tailor_at_home')}
                                 </h3>
                                 <p className="text-[11.5px] font-bold text-purple-300 tracking-widest leading-none">
-                                    {request.isHomeVisit ? `VISIT CHARGE: ₹${request.earnings || 0}` : `EST. EARNINGS: ₹${request.earnings || 150}.00`}
+                                    NEW REQUEST · {request.isHomeVisit ? `VISIT CHARGE: ₹${request.earnings || 0}` : `EST. EARNINGS: ₹${request.earnings || 150}`}
                                 </p>
                             </div>
                         </div>

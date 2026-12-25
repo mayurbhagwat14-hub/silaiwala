@@ -21,6 +21,7 @@ const {
   markArrival,
   rescheduleRequest,
 } = require("../controllers/measurementExecutive.controller.js");
+const { getHistory, getHistoryDetail } = require("../controllers/executiveHistory.controller.js");
 const { protect, authorize } = require("../../../middlewares/auth.middleware.js");
 
 // All routes require authentication
@@ -52,6 +53,10 @@ router.get(
   authorize("measurement_executive"),
   getDashboardStats
 );
+
+// ── History (all job types) ──────────────────────────────────────────────────
+router.get("/history", authorize("measurement_executive"), getHistory);
+router.get("/history/:type/:id", authorize("measurement_executive"), getHistoryDetail);
 
 // ── Request Routes ───────────────────────────────────────────────────────────
 router.get(

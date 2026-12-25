@@ -290,9 +290,9 @@ exports.getMyRequests = asyncHandler(async (req, res, next) => {
   await attachTailorShopPrivacy(requests);
 
   const validRequests = requests.filter(r => {
-    // Order was deleted: an open visit can never be finished, so hide it. Completed ones stay
-    // in History (they are part of the executive's earnings record).
-    if (!r.order) return r.status === "completed";
+    // Completed visits always stay in History, whatever happened to the order later
+    if (r.status === "completed") return true;
+    if (!r.order) return false; // order was deleted: an open visit can never be finished
     if (r.order.status === "cancelled") return false;
     const isAdvancePending = (r.order.advancePaymentAmount > 0) && 
                             r.order.advancePaymentStatus !== 'paid' && 
@@ -1029,6 +1029,7 @@ exports.completeMeasurement = asyncHandler(async (req, res, next) => {
   }
 
   request.status = "completed";
+  request.completedAt = new Date();
   await request.save({ session });
 
   // Calculate and process payout for the Measurement Executive
