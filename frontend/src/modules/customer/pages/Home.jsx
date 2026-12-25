@@ -2,6 +2,7 @@ import React from 'react';
 import HomeHeader from '../components/HomeHeader';
 import HomeHero from '../components/home/HomeHero';
 import CategoryRail from '../components/home/CategoryRail';
+import HomeMembership from '../components/home/HomeMembership';
 import PopularServices from '../components/home/PopularServices';
 import { ReadymadeCollections, FabricStore } from '../components/home/ShopCollections';
 import FeaturedTailors from '../components/home/FeaturedTailors';
@@ -21,6 +22,9 @@ const Home = () => (
 
             {/* 3. Service shortcuts */}
             <CategoryRail />
+
+            {/* Membership (VIP club) banner */}
+            <HomeMembership />
 
             {/* 4. Admin service categories */}
             <PopularServices />
