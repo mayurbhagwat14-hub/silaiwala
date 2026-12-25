@@ -1,17 +1,17 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, LayoutGrid, CalendarDays, ShoppingBag, User } from 'lucide-react';
+import { Home, Store, CalendarDays, ShoppingBag, User } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 // Which routes light up each tab.
 const ACTIVE_MATCHERS = {
     '/user': (p) => p === '/user' || p === '/user/',
-    '/user/services': (p) =>
-        ['/user/services', '/user/what-we-offer', '/user/embellishments', '/user/embroidery', '/user/store', '/user/fabric'].some((r) =>
+    '/user/store': (p) => p.startsWith('/user/store') || p.startsWith('/user/fabric'),
+    '/user/tailors': (p) =>
+        ['/user/tailor', '/user/checkout', '/user/services', '/user/what-we-offer', '/user/embellishments', '/user/embroidery'].some((r) =>
             p.startsWith(r),
         ),
-    '/user/tailors': (p) => p.startsWith('/user/tailor') || p.startsWith('/user/checkout'),
     '/user/orders': (p) =>
         ['/user/orders', '/user/alteration', '/user/custom-design', '/user/bulk-order'].some((r) => p.startsWith(r)),
     '/user/profile': (p) =>
@@ -26,7 +26,7 @@ const isActivePath = (to, path) => (ACTIVE_MATCHERS[to] ? ACTIVE_MATCHERS[to](pa
 
 const ITEMS = [
     { to: '/user', icon: Home, label: 'Home' },
-    { to: '/user/services', icon: LayoutGrid, label: 'Categories' },
+    { to: '/user/store', icon: Store, label: 'Store' },
     { to: '/user/tailors', icon: CalendarDays, label: 'Book Service' },
     { to: '/user/orders', icon: ShoppingBag, label: 'Orders' },
     { to: '/user/profile', icon: User, label: 'Profile' },

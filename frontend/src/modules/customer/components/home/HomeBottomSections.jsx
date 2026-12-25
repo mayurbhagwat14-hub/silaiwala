@@ -63,7 +63,7 @@ const TrustStrip = () => {
 /** 2. Doorstep tailoring promo — opens "Call a Measurement Expert" (executive visits and books orders at home). */
 const DoorstepPromo = () => (
     <section className="px-4 md:px-6">
-        <Link to="/user/executive-visit" className={`relative flex h-[112px] items-center overflow-hidden bg-gradient-to-r from-[#F8F1FB] to-[#EFE2F7] ${CARD}`}>
+        <Link to="/user/executive-visit" className={`relative flex min-h-[112px] items-center overflow-hidden bg-gradient-to-r from-[#F8F1FB] to-[#EFE2F7] ${CARD}`}>
             <SafeImg
                 src="/images/home/banner-perfect-fit.jpg"
                 resolve={false}
@@ -73,7 +73,7 @@ const DoorstepPromo = () => (
                 className="absolute inset-y-0 left-0 h-full w-[40%] object-cover"
                 style={{ WebkitMaskImage: 'linear-gradient(90deg,#000 60%,transparent)', maskImage: 'linear-gradient(90deg,#000 60%,transparent)' }}
             />
-            <div className="relative ml-[38%] min-w-0 flex-1 pr-3">
+            <div className="relative ml-[38%] min-w-0 flex-1 py-3 pr-3">
                 <p className="flex items-center gap-1.5 text-[17.5px] font-bold text-[#5A1A78]" style={{ fontFamily: SANS }}>
                     <HomeIcon size={17} /> Doorstep Tailoring
                 </p>
