@@ -33,6 +33,7 @@ exports.getFinanceDashboard = async (req, res) => {
           totalDeliveryFees: { $sum: "$deliveryFee" },
           totalPlatformFees: { $sum: "$platformFee" },
           totalTailorEarnings: { $sum: "$tailorEarning" },
+          totalTailorCommission: { $sum: "$tailorCommissionAmount" },
           totalDeliveryEarnings: { $sum: "$deliveryPartnerEarning" },
           totalNetPlatformEarnings: { $sum: "$netPlatformEarning" },
           totalDiscounts: { $sum: "$discountAmount" },
@@ -47,6 +48,7 @@ exports.getFinanceDashboard = async (req, res) => {
       totalDeliveryFees: 0,
       totalPlatformFees: 0,
       totalTailorEarnings: 0,
+      totalTailorCommission: 0,
       totalDeliveryEarnings: 0,
       totalNetPlatformEarnings: 0,
       totalDiscounts: 0,
@@ -167,6 +169,7 @@ exports.getFinanceDashboard = async (req, res) => {
           totalDeliveryCharges: stats.totalDeliveryFees,
           totalPlatformCommission: stats.totalPlatformFees,
           totalTailorEarnings: stats.totalTailorEarnings,
+          totalTailorCommission: stats.totalTailorCommission,
           totalDeliveryEarnings: stats.totalDeliveryEarnings,
           totalDiscounts: stats.totalDiscounts,
           netPlatformEarnings: stats.totalNetPlatformEarnings,
@@ -214,6 +217,7 @@ exports.getFinancialStats = async (req, res) => {
           totalGST: { $sum: "$gstAmount" },
           totalDeliveryFees: { $sum: "$deliveryFee" },
           totalTailorEarnings: { $sum: "$tailorEarning" },
+          totalTailorCommission: { $sum: "$tailorCommissionAmount" },
           totalDeliveryEarnings: { $sum: "$deliveryPartnerEarning" },
           netPlatformEarnings: { $sum: "$netPlatformEarning" },
         },
@@ -226,6 +230,7 @@ exports.getFinancialStats = async (req, res) => {
       totalGST: 0,
       totalDeliveryFees: 0,
       totalTailorEarnings: 0,
+      totalTailorCommission: 0,
       totalDeliveryEarnings: 0,
       netPlatformEarnings: 0,
     };
@@ -283,7 +288,8 @@ exports.getFinancialStats = async (req, res) => {
 
     return {
         totalRevenue: stats.totalRevenue,
-        platformCommission: stats.totalPlatformFees,
+        platformCommission: stats.totalPlatformFees + stats.totalTailorCommission,
+        totalTailorCommission: stats.totalTailorCommission,
         totalGSTCollected: stats.totalGST,
         totalDeliveryCharges: stats.totalDeliveryFees,
         totalTailorEarnings: stats.totalTailorEarnings,
@@ -416,6 +422,7 @@ exports.getTransactions = async (req, res) => {
       platformFee: t.platformFee || 0,
       discountAmount: t.discountAmount || 0,
       tailorShare: t.tailorEarning || 0,
+      tailorCommission: t.tailorCommissionAmount || 0,
       deliveryShare: t.deliveryPartnerEarning || 0,
       netPlatformEarning: t.netPlatformEarning || t.platformFee || 0,
       // Payment info
@@ -500,7 +507,7 @@ exports.getOrderFinancials = async (req, res) => {
     // tailor price + fabric + visit fee + platform fee − membership discount + GST + delivery − coupon
     const r = (n) => Math.round(Number(n) || 0);
     const lines = {
-      tailorPrice: r(order.tailorEarning),
+      tailorPrice: r(order.tailorEarning) + r(order.tailorCommissionAmount),
       fabricAmount: r(order.fabricAmount),
       visitFee: r(order.measurementVisitFee),
       platformFee: r(order.platformFee),
@@ -548,6 +555,8 @@ exports.getOrderFinancials = async (req, res) => {
         // Distribution
         distribution: {
           tailorShare: order.tailorEarning || 0,
+          tailorCommission: order.tailorCommissionAmount || 0,
+          tailorCommissionPercentage: order.tailorCommissionPercentage ?? 0,
           deliveryPartnerShare: order.deliveryPartnerEarning || 0,
           platformRevenue: order.netPlatformEarning || 0,
         },

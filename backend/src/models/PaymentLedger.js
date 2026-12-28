@@ -76,6 +76,10 @@ const paymentLedgerSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    tailorCommissionAmount: {
+      type: Number,
+      default: 0,
+    },
     deliveryPartnerEarning: {
       type: Number,
       default: 0,

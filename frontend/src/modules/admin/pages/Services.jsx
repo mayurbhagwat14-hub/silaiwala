@@ -172,6 +172,7 @@ const AdminServices = () => {
     const [platformSettings, setPlatformSettings] = useState({
         stitchingCommission: 15,
         readymadeCommission: 10,
+        platformFee: 5,
         basePickupFee: 40,
         perKmCharge: 8
     });
@@ -228,8 +229,9 @@ const AdminServices = () => {
             if (res.data?.data) {
                 const s = res.data.data;
                 setPlatformSettings({
-                    stitchingCommission: s.walletConfig?.platformFeePercentage ?? s.commissions?.stitchingPercentage ?? 15,
+                    stitchingCommission: s.commissions?.stitchingPercentage ?? 15,
                     readymadeCommission: s.commissions?.readymadePercentage ?? 10,
+                    platformFee: s.walletConfig?.platformFeePercentage ?? 5,
                     basePickupFee: s.deliveryRates?.baseFee ?? 40,
                     perKmCharge: s.deliveryRates?.perKmRate ?? 8
                 });
@@ -337,10 +339,15 @@ const AdminServices = () => {
             return toast.error('Value must be a valid non-negative number');
         }
 
+        const isPercentage = ['stitchingCommission', 'readymadeCommission', 'platformFee'].includes(key);
+        if (isPercentage && numVal > 100) return toast.error('Percentage cannot be more than 100');
+
         try {
             let payload = {};
             if (key === 'stitchingCommission') {
-                payload = { walletConfig: { platformFeePercentage: numVal }, commissions: { stitchingPercentage: numVal } };
+                payload = { commissions: { stitchingPercentage: numVal } };
+            } else if (key === 'platformFee') {
+                payload = { walletConfig: { platformFeePercentage: numVal } };
             } else if (key === 'readymadeCommission') {
                 payload = { commissions: { readymadePercentage: numVal } };
             } else if (key === 'basePickupFee') {
@@ -916,14 +923,14 @@ const AdminServices = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden flex flex-col">
                                 <div className="p-5 border-b border-gray-100 bg-gray-50/50">
-                                    <h3 className="text-sm font-black text-gray-900 tracking-tight">Platform Commission</h3>
-                                    <p className="text-[11.5px] text-gray-500 font-medium mt-0.5">Global commission rates per order type</p>
+                                    <h3 className="text-sm font-black text-gray-900 tracking-tight">Tailor Commission & Platform Fee</h3>
+                                    <p className="text-[11.5px] text-gray-500 font-medium mt-0.5">Commission is deducted from the tailor. A tailor's own rate or plan rate overrides it. Applies to new orders.</p>
                                 </div>
                                 <div className="p-5 space-y-4">
                                     <div className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-bold text-gray-900">Stitching Services</p>
-                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Applied to tailor orders</p>
+                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Default commission on stitching orders</p>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span className="text-lg font-black text-primary">{platformSettings.stitchingCommission}%</span>
@@ -938,12 +945,27 @@ const AdminServices = () => {
                                     <div className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
                                         <div>
                                             <p className="text-xs font-bold text-gray-900">Readymade Store</p>
-                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Applied to marketplace vendors</p>
+                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Default commission on ready-made orders</p>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span className="text-lg font-black text-primary">{platformSettings.readymadeCommission}%</span>
                                             <button 
                                                 onClick={() => handleEditSetting('readymadeCommission', platformSettings.readymadeCommission, 'Readymade Store Commission (%)')}
+                                                className="text-[11.5px] font-bold text-primary hover:underline cursor-pointer"
+                                            >
+                                                Edit
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
+                                        <div>
+                                            <p className="text-xs font-bold text-gray-900">Customer Platform Fee</p>
+                                            <p className="text-[11.5px] text-gray-500 mt-0.5">Added to the customer's bill, not taken from the tailor</p>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <span className="text-lg font-black text-primary">{platformSettings.platformFee}%</span>
+                                            <button 
+                                                onClick={() => handleEditSetting('platformFee', platformSettings.platformFee, 'Customer Platform Fee (%)')}
                                                 className="text-[11.5px] font-bold text-primary hover:underline cursor-pointer"
                                             >
                                                 Edit

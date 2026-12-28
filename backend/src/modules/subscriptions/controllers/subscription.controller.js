@@ -3,6 +3,7 @@ const Tailor = require("../../../models/Tailor.js");
 const Customer = require("../../../models/Customer.js");
 const User = require("../../../models/User.js");
 const Settings = require("../../../models/Settings.js");
+const { resolveTailorCommission } = require("../../../utils/earningsEngine.js");
 const LoyaltyPointTransaction = require("../../../models/LoyaltyPointTransaction.js");
 const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
@@ -49,7 +50,8 @@ async function activatePlan(audience, userId, plan) {
     const expiry = nextExpiry(tailor.activePlan, tailor.planExpiryDate, plan);
     tailor.activePlan = plan._id;
     tailor.planExpiryDate = expiry;
-    if (plan.commissionPercentage !== undefined) tailor.commissionPercentage = plan.commissionPercentage;
+    // Kept apart from the tailor's own rate, which applies again when the plan ends
+    tailor.planCommissionPercentage = plan.commissionPercentage ?? undefined;
     await tailor.save();
     return expiry;
   }
@@ -125,7 +127,7 @@ exports.applySubscriptionPayment = applySubscriptionPayment;
 exports.expireEndedPlans = async () => {
   const now = new Date();
   const [t, c] = await Promise.all([
-    Tailor.updateMany({ activePlan: { $ne: null }, planExpiryDate: { $lt: now } }, { $set: { activePlan: null } }),
+    Tailor.updateMany({ activePlan: { $ne: null }, planExpiryDate: { $lt: now } }, { $set: { activePlan: null }, $unset: { planCommissionPercentage: 1 } }),
     Customer.updateMany({ activeCustomerPlan: { $ne: null }, customerPlanExpiryDate: { $lt: now } }, { $set: { activeCustomerPlan: null } }),
   ]);
   return (t.modifiedCount || 0) + (c.modifiedCount || 0);
@@ -720,7 +722,7 @@ exports.getMyTailorPlan = asyncHandler(async (req, res, next) => {
       // Plan that ran out (still shown so the tailor knows what to renew)
       expiredPlan: !plan && tailor.activePlan && expiry ? { name: tailor.activePlan.name, expiredOn: expiry } : null,
       daysLeft: plan ? Math.max(0, Math.ceil((expiry - now) / 86400000)) : 0,
-      commissionPercentage: tailor.commissionPercentage ?? null,
+      commissionPercentage: resolveTailorCommission(tailor, await Settings.getSettings()).stitching,
       usage: {
         ordersThisMonth,
         maxOrdersPerMonth: plan ? plan.maxOrdersPerMonth : null, // -1 = unlimited

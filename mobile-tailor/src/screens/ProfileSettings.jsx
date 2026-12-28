@@ -321,7 +321,7 @@ const ProfileSettings = () => {
                             <Txt>1. By using {appName}, you agree to fulfill all accepted orders within the specified deadline.</Txt>
                             <Txt>2. {formData.shopName} is responsible for the fabric quality if provided by the shop.</Txt>
                             <Txt>3. Payments are processed every Friday for completed orders.</Txt>
-                            <Txt>4. Platform commission is fixed at 12% per transaction.</Txt>
+                            <Txt>4. Platform commission is deducted from each order at the rate set for your shop.</Txt>
                         </Scroll>
                     </Box>;
       case 'privacy':

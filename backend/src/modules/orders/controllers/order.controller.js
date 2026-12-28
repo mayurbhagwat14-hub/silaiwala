@@ -161,6 +161,7 @@ const recordPaymentLedger = async (order, { paymentType, totalPaid, razorpay_pay
       discountAmount: order.discountAmount || 0,
       couponCode: order.couponCode || null,
       tailorEarning: order.tailorEarning || 0,
+      tailorCommissionAmount: order.tailorCommissionAmount || 0,
       deliveryPartnerEarning: order.deliveryPartnerEarning || 0,
       netPlatformEarning: order.netPlatformEarning || 0,
       totalPaid: Math.round(Number(totalPaid) || 0),
@@ -286,6 +287,12 @@ exports.createRazorpayOrder = asyncHandler(async (req, res, next) => {
  * Caller owns the transaction (start / commit / abort).
  */
 async function applyVerifiedPayment(order, { paymentType, razorpay_payment_id, razorpay_order_id, session }) {
+    // Alteration / custom design orders are paid before their first save, so the commission
+    // must be locked here, before the tailor's wallet is credited.
+    if (order.isNew && order.tailorCommissionPercentage == null) {
+       await require("../../../utils/earningsEngine.js").lockTailorCommission(order);
+    }
+
     if (paymentType === 'advance') {
        order.advancePaymentStatus = "paid";
        order.advancePaymentId = razorpay_payment_id;
@@ -346,8 +353,8 @@ async function applyVerifiedPayment(order, { paymentType, razorpay_payment_id, r
        try {
            const tailorProfile = await Tailor.findOne({ user: order.tailor });
            if (tailorProfile) {
-               const { computeTailorMerchandise } = require("../../../utils/earningsEngine.js");
-               const tailorTotalEarning = computeTailorMerchandise(order);
+               const { computeTailorPayout, commissionNote } = require("../../../utils/earningsEngine.js");
+               const tailorTotalEarning = computeTailorPayout(order);
                // Credit the tailor the same fraction the customer actually paid as advance
                const orderTotal = Number(order.totalAmount) || 0;
                const paidFraction = orderTotal > 0
@@ -364,7 +371,7 @@ user: order.tailor,
                    type: "credit",
                    category: "advance_payment",
                    order: order._id,
-                   description: `Advance payment received for order ${order.orderId}`
+                   description: `Advance payment received for order ${order.orderId}${commissionNote(order)}`
 }], { session });
                console.log(`Credited ₹${tailorAdvanceAmount} advance to Tailor ${order.tailor}`);
            }
@@ -387,8 +394,8 @@ user: order.tailor,
        order.remainingPaymentId = razorpay_payment_id;
        
        // Keep checkout-locked platformFee; only snapshot partner/platform nets
-       const { computeTailorMerchandise, computeDeliveryBudget, computePlatformNet } = require("../../../utils/earningsEngine.js");
-       const tailorEarning = computeTailorMerchandise(order);
+       const { computeTailorPayout, computeDeliveryBudget, computePlatformNet } = require("../../../utils/earningsEngine.js");
+       const tailorEarning = computeTailorPayout(order);
        const deliveryBudget = computeDeliveryBudget(order);
        order.tailorEarning = Math.max(tailorEarning, 0);
        order.deliveryPartnerEarning = deliveryBudget;
@@ -464,8 +471,8 @@ user: order.tailor,
        try {
            const tailorProfile = await Tailor.findOne({ user: order.tailor });
            if (tailorProfile) {
-               const { computeTailorMerchandise, computeDeliveryBudget, computePlatformNet } = require("../../../utils/earningsEngine.js");
-               const tailorShare = computeTailorMerchandise(order);
+               const { computeTailorPayout, computeDeliveryBudget, computePlatformNet, commissionNote } = require("../../../utils/earningsEngine.js");
+               const tailorShare = computeTailorPayout(order);
                const deliveryBudget = computeDeliveryBudget(order);
                order.tailorEarning = tailorShare;
                order.deliveryPartnerEarning = deliveryBudget;
@@ -478,7 +485,7 @@ user: order.tailor,
                    type: 'credit',
                    category: 'advance_payment',
                    order: order._id,
-                   description: `Full payment (tailor share) for order ${order.orderId}`
+                   description: `Full payment (tailor share) for order ${order.orderId}${commissionNote(order)}`
                  }], { session });
                  tailorProfile.walletBalance = (tailorProfile.walletBalance || 0) + tailorShare;
                  await tailorProfile.save({ session });
@@ -511,8 +518,8 @@ user: order.tailor,
        if (!order.acceptedAt) order.acceptedAt = new Date();
        
        // Keep checkout-locked platformFee; snapshot nets only
-       const { computeTailorMerchandise, computeDeliveryBudget, computePlatformNet } = require("../../../utils/earningsEngine.js");
-       const tailorEarning = computeTailorMerchandise(order);
+       const { computeTailorPayout, computeDeliveryBudget, computePlatformNet } = require("../../../utils/earningsEngine.js");
+       const tailorEarning = computeTailorPayout(order);
        const deliveryBudget = computeDeliveryBudget(order);
        order.tailorEarning = Math.max(tailorEarning, 0);
        order.deliveryPartnerEarning = deliveryBudget;
@@ -1684,9 +1691,7 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
     dropoffDeliveryCost: serverPricing.dropoffDeliveryCost || 0,
     // Locked visit fee: customer charge = measurement executive payout
     measurementVisitFee: Math.round(Number(serverPricing.tailorAtHome) || 0),
-    tailorEarning: Math.round(
-      (Number(serverPricing.base) || 0) + (Number(serverPricing.addons) || 0)
-    ),
+    // tailorEarning + commission are set by the Order pre-save hook (locked commission rate)
     platformFee,
     gstAmount,
     gstPercentage: gstPct,

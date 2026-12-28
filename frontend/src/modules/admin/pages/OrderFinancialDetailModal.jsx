@@ -147,10 +147,20 @@ const OrderFinancialDetailModal = ({ orderId, onClose }) => {
                                         <span className="text-sm font-black text-green-600">₹{data.distribution.deliveryPartnerShare}</span>
                                     </div>
 
+                                    {data.distribution.tailorCommission > 0 && (
+                                        <div className="flex justify-between items-center p-3 bg-white rounded-xl border border-gray-100">
+                                            <div>
+                                                <p className="text-xs font-black text-gray-900">Tailor Commission ({data.distribution.tailorCommissionPercentage}%)</p>
+                                                <p className="text-[11.5px] text-gray-500 font-bold">Deducted from tailor price, included in platform revenue</p>
+                                            </div>
+                                            <span className="text-sm font-black text-primary">₹{data.distribution.tailorCommission}</span>
+                                        </div>
+                                    )}
+
                                     <div className="flex justify-between items-center p-3 bg-primary text-white rounded-xl shadow-lg">
                                         <div>
                                             <p className="text-xs font-black text-white">Net Platform Revenue</p>
-                                            <p className="text-[11.5px] text-primary-100 font-bold uppercase">Platform Fee (₹{data.breakdown.platformFee}) + GST (₹{data.breakdown.gstAmount})</p>
+                                            <p className="text-[11.5px] text-primary-100 font-bold uppercase">{data.distribution.tailorCommission > 0 && `Commission (₹${data.distribution.tailorCommission}) + `}Platform Fee (₹{data.breakdown.platformFee}) + GST (₹{data.breakdown.gstAmount})</p>
                                         </div>
                                         <span className="text-lg font-black text-white">₹{data.distribution.platformRevenue}</span>
                                     </div>

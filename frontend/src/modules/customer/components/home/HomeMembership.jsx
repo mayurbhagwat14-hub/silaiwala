@@ -28,7 +28,7 @@ const HomeMembership = () => {
 
     if (!state.show) return null;
     return (
-        <section className="mt-5 px-4 md:px-6">
+        <section className="px-4 md:px-6">
             <MembershipBanner membership={state.membership} />
         </section>
     );

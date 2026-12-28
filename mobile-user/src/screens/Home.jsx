@@ -15,6 +15,8 @@ import TrendingCategories from '../components/customer/TrendingCategories';
 import ActiveOrderBanner from '../components/customer/ActiveOrderBanner';
 import PopularTailors from '../components/customer/PopularTailors';
 import TrustSection from '../components/customer/TrustSection';
+import DoorstepPromo from '../components/customer/DoorstepPromo';
+import HomeMembership from '../components/customer/HomeMembership';
 import WhyChooseUs from '../components/customer/WhyChooseUs';
 import ReferEarnBanner from '../components/customer/ReferEarnBanner';
 import BottomNav from '../components/customer/BottomNav';
@@ -74,6 +76,8 @@ const Home = () => {
           )}
           <PopularTailors />
           <TrustSection />
+          <DoorstepPromo />
+          <HomeMembership />
           <WhyChooseUs />
           <ReferEarnBanner />
         </Box>

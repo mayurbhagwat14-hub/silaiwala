@@ -8,6 +8,7 @@ import api from '../../../../utils/api';
 import { getImageUrl } from '../../../../utils/imageUrl';
 import SafeImg from '../../../../components/Common/SafeImg';
 import useAuthStore from '../../../../store/authStore';
+import HomeMembership from './HomeMembership';
 
 const SANS = "'Plus Jakarta Sans', sans-serif";
 const CARD = 'rounded-[18px] bg-white shadow-[0_8px_22px_-16px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]';
@@ -307,6 +308,7 @@ const HomeBottomSections = () => (
     <div className="mt-6 space-y-6">
         <TrustStrip />
         <DoorstepPromo />
+        <HomeMembership />
         <TrendingDesigns />
         <CustomerLove />
         <TailorAtHomePromo />

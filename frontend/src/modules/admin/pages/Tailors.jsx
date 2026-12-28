@@ -27,6 +27,19 @@ const shiprocketFormValid = (f) =>
     /^[1-9]\d{5}$/.test(String(f.pincode || '')) &&
     String(f.address || '').length >= 10 && /\d/.test(f.address);
 
+const COMMISSION_SOURCE = {
+    own: 'Rate set for this tailor',
+    plan: 'Rate from the active subscription plan',
+    default: 'Global default (Services → Pricing & Commissions)',
+};
+
+/** Rates come resolved from the server, so this always shows what new orders are charged */
+const commissionView = (c) => ({
+    commission: !c ? '—' : c.stitching === c.readymade ? `${c.stitching}%` : `${c.stitching}% / ${c.readymade}% ready-made`,
+    commissionRaw: c?.stitching ?? '',
+    commissionSource: c?.source || 'default',
+});
+
 const AdminTailors = () => {
     const [selectedTab, setSelectedTab] = useState('All Tailors');
     const [selectedTailor, setSelectedTailor] = useState(null);
@@ -72,8 +85,7 @@ const AdminTailors = () => {
                 // Real rating only: tailors with no reviews (new / pending) have none yet
                 rating: (t.profile?.totalReviews > 0 && t.profile?.rating > 0) ? Number(t.profile.rating).toFixed(1) : null,
                 reviewCount: t.profile?.totalReviews || 0,
-                commission: t.profile?.commissionPercentage !== undefined ? `${t.profile.commissionPercentage}%` : '20%',
-                commissionRaw: t.profile?.commissionPercentage !== undefined ? t.profile.commissionPercentage : 20,
+                ...commissionView(t.commission),
                 status: t.isActive ? 'Approved' : (t.isVerified ? 'Suspended' : 'Pending'),
                 email: t.email,
                 phone: t.phoneNumber,
@@ -142,23 +154,20 @@ const AdminTailors = () => {
         }
     };
 
-    const handleEditCommission = async () => {
-        if (!selectedTailor || !newCommission) return;
+    /** @param {number|null} value null = follow the global default */
+    const handleEditCommission = async (value) => {
+        if (!selectedTailor) return;
+        if (value !== null && !(value >= 0 && value <= 100)) return toast.error('Enter a percentage from 0 to 100');
         
         setIsUpdatingCommission(true);
         try {
-            await api.put(`/admin/tailors/${selectedTailor.id}/commission`, {
-                commissionPercentage: Number(newCommission)
+            const res = await api.put(`/admin/tailors/${selectedTailor.id}/commission`, {
+                commissionPercentage: value
             });
             
             toast.success('Commission updated successfully');
             
-            // Update local state to reflect change immediately
-            setSelectedTailor(prev => ({
-                ...prev,
-                commission: `${newCommission}%`,
-                commissionRaw: Number(newCommission)
-            }));
+            setSelectedTailor(prev => ({ ...prev, ...commissionView(res.data.commission) }));
             
             setIsEditCommissionModalOpen(false);
             fetchData();
@@ -541,7 +550,7 @@ const AdminTailors = () => {
                                         <div className="flex justify-between items-center pb-4 border-b border-gray-50">
                                             <div>
                                                 <p className="text-xs font-bold text-gray-600">Platform Commission</p>
-                                                <p className="text-[11.5px] text-gray-400 font-medium">Percentage taken per order</p>
+                                                <p className="text-[11.5px] text-gray-400 font-medium">{COMMISSION_SOURCE[selectedTailor.commissionSource]}</p>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <span className="text-lg font-black text-gray-900">{selectedTailor.commission}</span>
@@ -756,7 +765,7 @@ const AdminTailors = () => {
                             className="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden flex flex-col p-6"
                         >
                             <h3 className="text-lg font-black text-gray-900 mb-2">Edit Commission</h3>
-                            <p className="text-xs text-gray-500 font-medium mb-6">Set the percentage taken per order for {selectedTailor?.name}</p>
+                            <p className="text-xs text-gray-500 font-medium mb-6">Set the percentage taken per order for {selectedTailor?.name}. Applies to new orders only.</p>
                             
                             <div className="relative mb-6">
                                 <input 
@@ -771,6 +780,16 @@ const AdminTailors = () => {
                                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">%</span>
                             </div>
                             
+                            {selectedTailor?.commissionSource !== 'default' && (
+                                <button
+                                    onClick={() => handleEditCommission(null)}
+                                    disabled={isUpdatingCommission}
+                                    className="self-start mb-4 text-xs font-bold text-primary hover:underline disabled:opacity-50"
+                                >
+                                    Use global default instead
+                                </button>
+                            )}
+
                             <div className="flex gap-3 mt-2">
                                 <button 
                                     onClick={() => setIsEditCommissionModalOpen(false)}
@@ -780,8 +799,8 @@ const AdminTailors = () => {
                                     Cancel
                                 </button>
                                 <button 
-                                    onClick={handleEditCommission}
-                                    disabled={isUpdatingCommission || !newCommission}
+                                    onClick={() => handleEditCommission(Number(newCommission))}
+                                    disabled={isUpdatingCommission || newCommission === ''}
                                     className="flex-1 py-3 bg-primary text-white hover:bg-primary-dark transition-colors text-xs font-black uppercase tracking-widest rounded-xl disabled:opacity-50 flex justify-center items-center gap-2 shadow-lg shadow-primary/20"
                                 >
                                     {isUpdatingCommission ? 'Saving...' : 'Save'}

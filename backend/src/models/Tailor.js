@@ -94,9 +94,21 @@ const tailorSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // Commission set by admin for this tailor only. Unset = admin's global default
+    // (Settings.commissions). See resolveTailorCommission in utils/earningsEngine.js.
     commissionPercentage: {
       type: Number,
-      default: 20,
+      min: 0,
+      max: 100
+    },
+    // True once admin sets the rate. Older profiles carry an automatic 20 without this flag.
+    commissionIsCustom: {
+      type: Boolean,
+      default: false
+    },
+    // Rate that came with the current subscription plan; valid until planExpiryDate
+    planCommissionPercentage: {
+      type: Number,
       min: 0,
       max: 100
     },

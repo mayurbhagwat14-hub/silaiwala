@@ -37,6 +37,7 @@ export default {
   "/icons/service_icon_1.png": require("../../assets/web/icons/service_icon_1.png"),
   "/icons/service_icon_2.png": require("../../assets/web/icons/service_icon_2.png"),
   "/icons/service_icon_3.png": require("../../assets/web/icons/service_icon_3.png"),
+  "/images/home/banner-perfect-fit.jpg": require("../../assets/web/images/home/banner-perfect-fit.jpg"),
   "/images/measurement_model_back.png": require("../../assets/web/images/measurement_model_back.png"),
   "/images/measurement_model_front.png": require("../../assets/web/images/measurement_model_front.png"),
   "/logo.png": require("../../assets/web/logo.png"),

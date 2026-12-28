@@ -265,12 +265,16 @@ exports.getAllUsers = async (req, res) => {
       const userIds = users.map(u => u._id);
       
       const profiles = await Tailor.find({ user: { $in: userIds } }).lean();
+      const { resolveTailorCommission } = require("../../../utils/earningsEngine.js");
+      const settings = await Settings.getSettings();
 
       const data = users.map(user => {
         const profile = profiles.find(p => p.user?.toString() === user._id.toString());
         return {
           ...user,
-          profile: profile || null
+          profile: profile || null,
+          // The rates new orders will actually be charged
+          commission: resolveTailorCommission(profile, settings)
         };
       });
 
@@ -612,13 +616,17 @@ exports.updateTailorCommission = async (req, res) => {
     const { id } = req.params;
     const { commissionPercentage } = req.body;
 
-    if (commissionPercentage === undefined || commissionPercentage < 0 || commissionPercentage > 100) {
+    // null = remove the tailor's own rate and follow the global default
+    const useDefault = commissionPercentage === null;
+    if (!useDefault && (typeof commissionPercentage !== "number" || !(commissionPercentage >= 0 && commissionPercentage <= 100))) {
       return res.status(400).json({ success: false, message: "Invalid commission percentage" });
     }
 
     const tailor = await Tailor.findOneAndUpdate(
       { user: id },
-      { commissionPercentage },
+      useDefault
+        ? { $set: { commissionIsCustom: false }, $unset: { commissionPercentage: 1, planCommissionPercentage: 1 } }
+        : { $set: { commissionPercentage, commissionIsCustom: true }, $unset: { planCommissionPercentage: 1 } },
       { new: true }
     );
 
@@ -627,7 +635,7 @@ exports.updateTailorCommission = async (req, res) => {
     }
 
     await invalidateCache("cache:tailors:*");
-    res.status(200).json({ success: true, message: "Commission updated successfully", data: tailor });
+    res.status(200).json({ success: true, message: "Commission updated successfully", data: tailor, commission: require("../../../utils/earningsEngine.js").resolveTailorCommission(tailor, await Settings.getSettings()) });
   } catch (error) {
     console.error("Error in updateTailorCommission:", error);
     res.status(500).json({ success: false, message: error.message });
@@ -1074,6 +1082,15 @@ exports.updateOrderStatus = async (req, res) => {
     // Handle Tailor Assignment Logic
     if (tailor && tailor !== oldOrder.tailor?.toString()) {
       updateData.tailor = tailor;
+      // New tailor, new commission rate; once anything is paid the original terms stay
+      if (!oldOrder.isRework && oldOrder.paymentStatus !== "paid" && oldOrder.advancePaymentStatus !== "paid") {
+        const { lockTailorCommission } = require("../../../utils/earningsEngine.js");
+        const repriced = { tailor, items: oldOrder.items };
+        await lockTailorCommission(repriced);
+        updateData.tailorCommissionPercentage = repriced.tailorCommissionPercentage;
+        updateData.tailorCommissionAmount = repriced.tailorCommissionAmount;
+        updateData.tailorEarning = repriced.tailorEarning;
+      }
       if (oldOrder.status === 'pending') {
           updateData.status = oldOrder.fabricPickupRequired ? 'fabric-ready-for-pickup' : 'accepted';
       }
@@ -1860,7 +1877,7 @@ exports.getFinancialStats = async (req, res) => {
     const orders = await Order.find({ paymentStatus: "paid" });
     
     const totalRevenue = orders.reduce((acc, o) => acc + (o.totalAmount || 0), 0);
-    const platformCommission = orders.reduce((acc, o) => acc + (o.platformFee || 0), 0);
+    const platformCommission = orders.reduce((acc, o) => acc + (o.platformFee || 0) + (o.tailorCommissionAmount || 0), 0);
     
     const pendingPayoutsDoc = await Payout.find({ status: "pending" });
     const pendingPayouts = pendingPayoutsDoc.reduce((acc, p) => acc + (p.amount || 0), 0);
@@ -2195,7 +2212,7 @@ exports.generateReport = async (req, res) => {
         summary = {
             totalOrders: sales.length,
             totalRevenue: sales.reduce((acc, o) => acc + o.totalAmount, 0),
-            commission: sales.reduce((acc, o) => acc + (o.platformFee || 0), 0),
+            commission: sales.reduce((acc, o) => acc + (o.platformFee || 0) + (o.tailorCommissionAmount || 0), 0),
         };
         reportData = sales.map(o => ({
             orderId: o.orderId,

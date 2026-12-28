@@ -257,6 +257,7 @@ const FinanceDashboardOverview = ({ data }) => {
 
                         <div className="flex-1 space-y-3">
                             {[
+                                { label: 'Tailor Commission', value: formatCurrency(summary.totalTailorCommission || 0), color: 'bg-amber-500' },
                                 { label: 'Platform Fee Collected', value: formatCurrency(summary.totalPlatformCommission), color: 'bg-purple-500' },
                                 { label: 'Delivery Charges Collected', value: formatCurrency(summary.totalDeliveryCharges), color: 'bg-green-500' },
                                 { label: 'GST Collected', value: formatCurrency(summary.totalGSTCollected), color: 'bg-red-500' },

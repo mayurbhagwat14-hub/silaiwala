@@ -65,9 +65,11 @@ const settingsSchema = new mongoose.Schema(
       /** Order subtotal (₹) above which customer delivery fee is waived */
       freeDeliveryMinOrder: { type: Number, default: 999 },
     },
+    // Default commission deducted from tailors (used when a tailor has no rate of their own).
+    // Not the customer's platform fee: that is walletConfig.platformFeePercentage.
     commissions: {
-      stitchingPercentage: { type: Number, default: 15 },
-      readymadePercentage: { type: Number, default: 10 },
+      stitchingPercentage: { type: Number, default: 15, min: 0, max: 100 },
+      readymadePercentage: { type: Number, default: 10, min: 0, max: 100 },
     },
     deliveryRates: {
       baseFee: { type: Number, default: 20 },
@@ -79,7 +81,7 @@ const settingsSchema = new mongoose.Schema(
     },
     walletConfig: {
       advancePercentage: { type: Number, default: 30 },
-      platformFeePercentage: { type: Number, default: 5 },
+      platformFeePercentage: { type: Number, default: 5, min: 0, max: 100 },
       minDeliveryFee: { type: Number, default: 20 },
       withdrawalApprovalRequired: { type: Boolean, default: true },
     },

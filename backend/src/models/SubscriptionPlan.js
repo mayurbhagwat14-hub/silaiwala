@@ -21,9 +21,11 @@ const subscriptionPlanSchema = new mongoose.Schema(
       type: String,
       default: "N/A",
     },
+    /** Rate actually charged per order while a tailor is on this plan (unset = tailor's own rate) */
     commissionPercentage: {
       type: Number,
-      default: 0,
+      min: 0,
+      max: 100,
     },
     features: [
       {

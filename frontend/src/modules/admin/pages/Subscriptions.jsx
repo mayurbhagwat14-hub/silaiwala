@@ -18,7 +18,7 @@ const AdminSubscriptions = () => {
         name: '',
         price: '',
         billingCycle: 'Monthly',
-        commissionRange: '',
+        commissionPercentage: '',
         features: '',
         isPopular: false,
         theme: 'basic',
@@ -115,7 +115,7 @@ const AdminSubscriptions = () => {
                 name: plan.name,
                 price: plan.price,
                 billingCycle: plan.billingCycle || 'Monthly',
-                commissionRange: plan.commissionRange || '',
+                commissionPercentage: plan.commissionPercentage ?? '',
                 features: plan.features?.join(', ') || '',
                 isPopular: plan.isPopular ?? false,
                 theme: plan.theme || 'basic',
@@ -136,7 +136,7 @@ const AdminSubscriptions = () => {
                 name: '',
                 price: '',
                 billingCycle: 'Monthly',
-                commissionRange: '',
+                commissionPercentage: '',
                 features: '',
                 isPopular: false,
                 theme: 'basic',
@@ -180,7 +180,9 @@ const AdminSubscriptions = () => {
             const payload = {
                 ...formData,
                 price: Number(formData.price) || 0,
-                commissionRange: isCustomer ? 'N/A' : (formData.commissionRange || 'N/A'),
+                commissionPercentage: isCustomer ? undefined : Number(formData.commissionPercentage),
+                // Text shown to tailors always matches the rate that is charged
+                commissionRange: isCustomer ? 'N/A' : `${Number(formData.commissionPercentage)}%`,
                 maxOrdersPerMonth: isCustomer ? -1 : Number(formData.maxOrdersPerMonth),
                 sortOrder: Number(formData.sortOrder) || 0,
                 pointsPrice: Number(formData.pointsPrice) || 0,
@@ -515,7 +517,7 @@ const AdminSubscriptions = () => {
                                     <div className="grid grid-cols-2 gap-4 mb-6">
                                         <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
                                             <p className="text-[11.5px] uppercase tracking-wider font-bold text-gray-500 mb-1">Commission</p>
-                                            <p className="font-semibold text-gray-900 text-sm">{plan.commissionRange}</p>
+                                            <p className="font-semibold text-gray-900 text-sm">{plan.commissionPercentage != null ? `${plan.commissionPercentage}%` : "Tailor's own rate"}</p>
                                         </div>
                                         <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
                                             <p className="text-[11.5px] uppercase tracking-wider font-bold text-gray-500 mb-1">Order Limit</p>
@@ -764,11 +766,14 @@ const AdminSubscriptions = () => {
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="block text-sm font-bold text-gray-700 mb-1.5">Commission Range (e.g. 15% - 20%)</label>
+                                                <label className="block text-sm font-bold text-gray-700 mb-1.5">Commission per Order (%)</label>
                                                 <input
-                                                    type="text"
-                                                    name="commissionRange"
-                                                    value={formData.commissionRange}
+                                                    type="number"
+                                                    min="0"
+                                                    max="100"
+                                                    step="any"
+                                                    name="commissionPercentage"
+                                                    value={formData.commissionPercentage}
                                                     onChange={handleInputChange}
                                                     className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
                                                     required={formData.audience === 'tailor'}

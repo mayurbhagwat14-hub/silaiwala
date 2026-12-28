@@ -353,7 +353,7 @@ const orderSchema = new mongoose.Schema(
       default: 0
     },
     // Customer membership discount applied at checkout (capped at platformFee). With
-    // tailorEarning + platformFee − membershipDiscount + gstAmount + deliveryFee
+    // tailorEarning + tailorCommissionAmount + platformFee − membershipDiscount + gstAmount + deliveryFee
     // + measurementVisitFee + fabricAmount − discountAmount it recomposes totalAmount.
     membershipDiscount: {
       type: Number,
@@ -383,7 +383,19 @@ const orderSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // Tailor's take-home: stitching + add-ons − platform commission
     tailorEarning: {
+      type: Number,
+      default: 0,
+    },
+    // Commission rate locked when the order is placed (null = order from before commission)
+    tailorCommissionPercentage: {
+      type: Number,
+      default: null,
+      min: 0,
+      max: 100,
+    },
+    tailorCommissionAmount: {
       type: Number,
       default: 0,
     },
@@ -490,6 +502,17 @@ orderSchema.virtual('reportedIssue', {
   localField: '_id',
   foreignField: 'originalOrder',
   justOne: true
+});
+
+// Lock the tailor's commission on every new order, whichever flow creates it, and again if the
+// order moves to another tailor before anything is paid. Rework orders are free: no commission.
+orderSchema.pre('save', async function() {
+  if (this.isRework) return;
+  const unpaid = this.paymentStatus !== 'paid' && this.advancePaymentStatus !== 'paid';
+  const needsLock = this.isNew ? this.tailorCommissionPercentage == null : this.isModified('tailor') && unpaid;
+  if (!needsLock) return;
+  const { lockTailorCommission } = require("../utils/earningsEngine.js");
+  await lockTailorCommission(this);
 });
 
 orderSchema.post('save', async function(doc) {

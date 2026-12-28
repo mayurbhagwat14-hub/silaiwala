@@ -1,6 +1,7 @@
 const WalletTransaction = require("../models/WalletTransaction.js");
 const Tailor = require("../models/Tailor.js");
 const Order = require("../models/Order.js");
+const Settings = require("../models/Settings.js");
 const mongoose = require("mongoose");
 
 /**
@@ -21,6 +22,63 @@ function computeTailorMerchandise(order) {
       return sum + (base + addons) * qty;
     }, 0)
   );
+}
+
+/**
+ * Platform commission on the tailor's price (₹). Uses the rate locked on the order, never the
+ * tailor's current rate. Orders from before commission existed have no rate, so it is 0.
+ */
+function computeTailorCommission(order) {
+  const pct = Math.min(100, Math.max(0, Number(order?.tailorCommissionPercentage) || 0));
+  return Math.round(computeTailorMerchandise(order) * (pct / 100));
+}
+
+/** What the tailor actually receives: merchandise − platform commission. */
+function computeTailorPayout(order) {
+  return computeTailorMerchandise(order) - computeTailorCommission(order);
+}
+
+const LEGACY_DEFAULT_COMMISSION = 20;
+
+/**
+ * The commission rates that apply to a tailor right now. Order of priority:
+ * plan rate (while the plan runs) → rate set by admin for this tailor → global default.
+ * An admin edit clears the plan rate, so the latest admin decision always wins.
+ * @returns {{ stitching: number, readymade: number, source: "plan"|"own"|"default" }}
+ */
+function resolveTailorCommission(profile, settings) {
+  const planRate = profile?.planCommissionPercentage;
+  if (planRate != null && profile.planExpiryDate && new Date(profile.planExpiryDate) > new Date()) {
+    return { stitching: planRate, readymade: planRate, source: "plan" };
+  }
+  const own = profile?.commissionPercentage;
+  // 20 without the flag was filled in automatically on older profiles, nobody chose it
+  if (own != null && (profile.commissionIsCustom || own !== LEGACY_DEFAULT_COMMISSION)) {
+    return { stitching: own, readymade: own, source: "own" };
+  }
+  return {
+    stitching: settings?.commissions?.stitchingPercentage ?? 15,
+    readymade: settings?.commissions?.readymadePercentage ?? 10,
+    source: "default",
+  };
+}
+
+/**
+ * Lock the tailor's current commission rate on the order (order creation / tailor change).
+ * Later changes to the tailor's rate only affect new orders. Mutates the order, does not save.
+ */
+async function lockTailorCommission(order) {
+  const profile = await Tailor.findOne({ user: order.tailor?._id || order.tailor })
+    .select("commissionPercentage commissionIsCustom planCommissionPercentage planExpiryDate");
+  if (profile) {
+    const rates = resolveTailorCommission(profile, await Settings.getSettings());
+    const isReadymade = order.items?.length > 0 && order.items.every((i) => i.product && !i.service);
+    order.tailorCommissionPercentage = isReadymade ? rates.readymade : rates.stitching;
+  } else {
+    order.tailorCommissionPercentage = 0; // platform's own order (no tailor profile)
+  }
+  order.tailorCommissionAmount = computeTailorCommission(order);
+  order.tailorEarning = computeTailorPayout(order);
 }
 
 /**
@@ -68,6 +126,11 @@ function computePhaseDeliveryEarning(order, phase) {
   return budget > 0 ? budget : Math.round(Number(order.deliveryFee) || 0);
 }
 
+/** Suffix for wallet entries, so the tailor sees why the credit is below their price. */
+function commissionNote(order) {
+  return computeTailorCommission(order) > 0 ? ` (after ${order.tailorCommissionPercentage}% platform commission)` : "";
+}
+
 /** Match any prior wallet credit for the same delivery phase (status + complete APIs). */
 function phaseDeliveryTxQuery(orderId, partnerId, phase) {
   const isPickup = phase === "pickup" || phase === "fabric-delivered";
@@ -84,11 +147,11 @@ function phaseDeliveryTxQuery(orderId, partnerId, phase) {
 
 /**
  * Residual platform money after partner payouts.
- * Includes: platformFee + GST + fabric + customer delivery − coupon − free-delivery subsidy.
+ * Includes: tailor commission + platformFee + GST + fabric + customer delivery − coupon − free-delivery subsidy.
  */
 function computePlatformNet(order) {
   const total = Math.round(Number(order.totalAmount) || 0);
-  const tailor = computeTailorMerchandise(order);
+  const tailor = computeTailorPayout(order);
   const delivery = computeDeliveryBudget(order);
   const measurement = Math.round(
     Number(order.measurementVisitFee) ||
@@ -126,7 +189,7 @@ const distributeEarnings = async (orderId) => {
     const { tailor } = order;
     const deliveryBudget = computeDeliveryBudget(order);
 
-    let tailorShare = computeTailorMerchandise(order);
+    let tailorShare = computeTailorPayout(order);
 
     // Deduct advance already credited to tailor wallet
     let tailorAdvanceReceived = 0;
@@ -175,7 +238,7 @@ const distributeEarnings = async (orderId) => {
               type: "credit",
               category: "order_earnings",
               order: orderId,
-              description: `Final settlement for order ${order.orderId}`,
+              description: `Final settlement for order ${order.orderId}${commissionNote(order)}`,
             },
           ],
           { session }
@@ -183,7 +246,8 @@ const distributeEarnings = async (orderId) => {
       }
     }
 
-    const totalTailorEarning = computeTailorMerchandise(order);
+    const totalTailorEarning = computeTailorPayout(order);
+    const tailorCommission = computeTailorCommission(order);
     const measurementBudget = Math.round(
       Number(order.measurementVisitFee) ||
         Number(order.measurementExecutiveEarning) ||
@@ -192,6 +256,7 @@ const distributeEarnings = async (orderId) => {
     const platformNet = computePlatformNet(order);
 
     order.tailorEarning = totalTailorEarning;
+    order.tailorCommissionAmount = tailorCommission;
     order.deliveryPartnerEarning = deliveryBudget;
     order.actualDeliveryCost = order.actualDeliveryCost || deliveryBudget;
     order.measurementExecutiveEarning =
@@ -203,7 +268,7 @@ const distributeEarnings = async (orderId) => {
     await order.save({ session });
     await session.commitTransaction();
     console.log(
-      `Earnings distributed for order ${order.orderId}: tailor=₹${totalTailorEarning}, delivery=₹${deliveryBudget}, measurement=₹${measurementBudget}, platformFee=₹${order.platformFee || 0}, platformNet=₹${platformNet}`
+      `Earnings distributed for order ${order.orderId}: tailor=₹${totalTailorEarning}, commission=₹${tailorCommission}, delivery=₹${deliveryBudget}, measurement=₹${measurementBudget}, platformFee=₹${order.platformFee || 0}, platformNet=₹${platformNet}`
     );
   } catch (error) {
     await session.abortTransaction();
@@ -217,6 +282,11 @@ const distributeEarnings = async (orderId) => {
 module.exports = {
   distributeEarnings,
   computeTailorMerchandise,
+  computeTailorCommission,
+  computeTailorPayout,
+  lockTailorCommission,
+  resolveTailorCommission,
+  commissionNote,
   computeDeliveryBudget,
   computePhaseDeliveryEarning,
   computePlatformNet,

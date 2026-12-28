@@ -23,7 +23,7 @@ const AlterationCard = ({ alteration, onPaymentSuccess }) => {
             try {
                 const res = await api.get('/cms/settings');
                 if (res.data.success) {
-                    if (res.data.data?.walletConfig?.platformFeePercentage) setPlatformFeePercentage(res.data.data.walletConfig.platformFeePercentage);
+                    if (res.data.data?.walletConfig?.platformFeePercentage != null) setPlatformFeePercentage(res.data.data.walletConfig.platformFeePercentage);
                     if (res.data.data?.deliveryRates) setDeliveryRates(res.data.data.deliveryRates);
                     if (res.data.data?.pricing?.gstPercentage !== undefined) setGstPercentage(res.data.data.pricing.gstPercentage);
                 }

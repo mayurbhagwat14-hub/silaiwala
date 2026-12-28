@@ -2158,7 +2158,7 @@ exports.completeDeliveryFlow = asyncHandler(async (req, res, next) => {
          // Fallback only for legacy orders missing the field
          const Settings = require("../../../models/Settings.js");
          const settings = await Settings.getSettings();
-         const platformFeePct = settings?.walletConfig?.platformFeePercentage || 5;
+         const platformFeePct = settings?.walletConfig?.platformFeePercentage ?? 5;
          const { computeTailorMerchandise } = require("../../../utils/earningsEngine.js");
          const baseForFee = computeTailorMerchandise(order);
          order.platformFee = Math.round(baseForFee * (platformFeePct / 100));

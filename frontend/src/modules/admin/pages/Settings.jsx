@@ -453,14 +453,14 @@ const AdminSettings = () => {
                                         <p className="text-[11.5px] text-gray-400 font-medium mt-1">Minimum advance payment for orders.</p>
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-bold text-gray-700 mb-1.5">Platform Fee (%)</label>
+                                        <label className="block text-xs font-bold text-gray-700 mb-1.5">Customer Platform Fee (%)</label>
                                         <input 
                                             type="number" 
                                             value={settings.walletConfig?.platformFeePercentage ?? 5} 
                                             onChange={(e) => updateNestedSetting('walletConfig', 'platformFeePercentage', Number(e.target.value))}
                                             className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900 outline-none focus:border-primary transition-colors shadow-sm" 
                                         />
-                                        <p className="text-[11.5px] text-gray-400 font-medium mt-1">Platform fee deducted from vendor earnings.</p>
+                                        <p className="text-[11.5px] text-gray-400 font-medium mt-1">Added to the customer's bill. Tailor commission is set in Services → Pricing & Commissions.</p>
                                     </div>
                                 </div>
                                 <div className={`mt-6 flex items-center justify-between p-6 rounded-2xl border transition-all ${settings.walletConfig?.withdrawalApprovalRequired ? 'bg-primary/5 border-primary/20 shadow-inner' : 'bg-gray-50 border-gray-100'}`}>
