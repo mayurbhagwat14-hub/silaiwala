@@ -766,7 +766,7 @@ const Orders = () => {
                                     <div className="flex-1 min-w-0">
                                         <div className="flex justify-between items-start gap-2">
                                             <h4 className="text-[16.5px] font-bold text-gray-900 leading-snug truncate">{item.service?.title || item.product?.name || getItemLabel(item)}</h4>
-                                            <p className="text-[16.5px] font-bold text-gray-900 shrink-0">₹{Math.round(((Number(item.price) || 0) + (item.styleAddons || []).reduce((s, a) => s + (Number(a?.price) || 0), 0)) * (Number(item.quantity) || 1))}</p>
+                                            <p className="text-[16.5px] font-bold text-gray-900 shrink-0">₹{Math.round(((Number(item.price) || 0) + (item.styleAddons || []).reduce((s, a) => s + (Number(a?.price) || 0), 0) + Object.values(item.customizations || {}).reduce((s, c) => s + (c?.enabled ? Number(c.price) || 0 : 0), 0)) * (Number(item.quantity) || 1))}</p>
                                         </div>
                                         <p className="text-[12.5px] text-gray-400 mt-0.5 font-medium">
                                             {item.product && !item.service

@@ -433,6 +433,16 @@ const orderSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // Set when a paid order is cancelled (utils/orderRefund.js)
+    refund: {
+      status: { type: String, enum: ["awaiting_admin", "done"] },
+      paidAmount: Number,
+      amount: Number,
+      tailorDeducted: Number,
+      reason: String,
+      by: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+      at: Date,
+    },
     earningsSettled: {
       type: Boolean,
       default: false,

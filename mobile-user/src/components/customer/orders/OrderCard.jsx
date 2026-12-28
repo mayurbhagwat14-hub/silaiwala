@@ -120,6 +120,12 @@ const OrderCard = ({
                 </Box>
             </Btn>
 
+            {(order.status || '').toLowerCase() === 'cancelled' && order.refund?.status && !(order.refund.status === 'done' && !order.refund.amount) && <Box className="mt-2.5 pt-2.5 border-t border-gray-100">
+                    <Txt className="text-[11px] font-semibold text-gray-600">
+                        {order.refund.status === 'done' ? `₹${order.refund.amount} refunded to your wallet` : 'Your refund is under review'}
+                    </Txt>
+                </Box>}
+
             {/* Leave Review Action Button (Only when delivered) */}
             {['delivered', 'product-delivered', 'order-completed'].includes((order.status || '').toLowerCase()) && !order.isReviewed && <Box className="mt-2.5 pt-2.5 border-t border-gray-100 flex justify-end">
                     <Btn onPress={e => {

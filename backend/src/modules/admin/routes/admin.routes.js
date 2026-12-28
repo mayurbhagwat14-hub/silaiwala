@@ -20,6 +20,8 @@ const {
   getAllOrders,
   getOrderById,
   updateOrderStatus,
+  getOrderRefund,
+  refundCancelledOrder,
   createBanner,
   getAllBanners,
   updateBanner,
@@ -162,6 +164,8 @@ router.post("/deliveries/:id/cod-deposit/status", updateDepositStatus);
 router.get("/orders", getAllOrders);
 router.get("/orders/:id", getOrderById);
 router.put("/orders/:id/status", updateOrderStatus);
+router.get("/orders/:id/refund", getOrderRefund);
+router.post("/orders/:id/refund", refundCancelledOrder);
 
 // Offline Customers (walk-in / admin-only — separate from User/Customer)
 router.get("/offline-customers/lookup", lookupOfflineCustomerByPhone);

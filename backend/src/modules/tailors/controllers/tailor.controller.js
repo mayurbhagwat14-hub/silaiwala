@@ -539,10 +539,15 @@ exports.getEarningsData = asyncHandler(async (req, res, next) => {
   const EARNING_CATEGORIES = ["advance_payment", "order_earnings", "referral_bonus"];
   const creditMatch = {
     user: tailorId,
-    type: "credit",
-    category: { $in: EARNING_CATEGORIES },
+    // Money taken back for a cancelled order (debit, category "refund") lowers the earnings
+    $or: [
+      { type: "credit", category: { $in: EARNING_CATEGORIES } },
+      { type: "debit", category: "refund" },
+    ],
     createdAt: { $gte: threshold },
   };
+
+  const signedAmount = { $cond: [{ $eq: ["$type", "debit"] }, { $multiply: ["$amount", -1] }, "$amount"] };
 
   const [earnings, byCategory] = await Promise.all([
     WalletTransaction.aggregate([
@@ -550,7 +555,7 @@ exports.getEarningsData = asyncHandler(async (req, res, next) => {
       {
         $group: {
           _id: { $dateToString: { format: groupByFormat, date: "$createdAt" } },
-          revenue: { $sum: "$amount" },
+          revenue: { $sum: signedAmount },
           count: { $sum: 1 }
         }
       },
@@ -558,7 +563,7 @@ exports.getEarningsData = asyncHandler(async (req, res, next) => {
     ]),
     WalletTransaction.aggregate([
       { $match: creditMatch },
-      { $group: { _id: "$category", total: { $sum: "$amount" } } }
+      { $group: { _id: "$category", total: { $sum: signedAmount } } }
     ]),
   ]);
 
@@ -566,7 +571,7 @@ exports.getEarningsData = asyncHandler(async (req, res, next) => {
   const periodTotal = Math.round(earnings.reduce((acc, curr) => acc + curr.revenue, 0));
   const catTotal = (cat) => Math.round(byCategory.find((c) => c._id === cat)?.total || 0);
   const breakdown = {
-    orderEarnings: catTotal("advance_payment") + catTotal("order_earnings"),
+    orderEarnings: catTotal("advance_payment") + catTotal("order_earnings") + catTotal("refund"),
     incentives: catTotal("referral_bonus"),
     bonus: 0,
   };
@@ -991,9 +996,22 @@ exports.updateOrderStatus = asyncHandler(async (req, res, next) => {
   }
 
   const { transitionOrder } = require("../../../utils/orderStateMachine.js");
+  const previousStatus = order.status;
   transitionOrder(order, status, message || `Order status updated to ${status}`, status === 'accepted');
 
   await order.save();
+
+  if (["delivered", "product-delivered", "order-completed"].includes(order.status) && order.paymentStatus === "paid") {
+    try {
+      await require("../../../utils/earningsEngine.js").distributeEarnings(order._id);
+    } catch (settleErr) {
+      console.error("Failed to settle tailor earnings:", settleErr);
+    }
+  }
+
+  if (order.status === "cancelled" && previousStatus !== "cancelled") {
+    await require("../../../utils/orderRefund.js").handleCancelledOrder(order._id, previousStatus);
+  }
 
   // Emit the persisted status independently of notifications/assignment work.
   // A notification provider failure must never prevent Tailor/Customer UI sync.

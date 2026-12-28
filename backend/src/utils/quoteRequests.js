@@ -135,4 +135,159 @@ function buildOrderFromRequest(kind, doc, { finalTotal, deliveryFee, platformFee
   return order;
 }
 
-module.exports = { normalizeAddress, applyQuote, applyRejection, buildOrderFromRequest };
+const quoteModel = (kind) =>
+  kind === "alteration" ? require("../models/Alteration.js") : require("../models/CustomDesign.js");
+
+/**
+ * The bill for a quote, always computed on the server. Same formula the request cards show:
+ * quote + delivery (base + km) + platform fee + GST on (quote + platform fee).
+ */
+async function computeQuoteBill(kind, doc) {
+  const Tailor = require("../models/Tailor.js");
+  const Settings = require("../models/Settings.js");
+  const { getRoadDistanceKm } = require("./checkoutPricing.js");
+  const settings = await Settings.getSettings();
+  const tailor = await Tailor.findOne({ user: doc.tailor }).select("location").lean();
+
+  const [uLng, uLat] = doc.pickupAddress?.location?.coordinates || [];
+  const [tLng, tLat] = tailor?.location?.coordinates || [];
+  const distanceKm = await getRoadDistanceKm(tLat, tLng, uLat, uLng);
+  const baseFee = Number(settings.deliveryRates?.baseFee) || 0;
+  const perKm = Number(settings.deliveryRates?.perKmRate) || 0;
+
+  const quoteAmount = Math.round(Number(doc.quoteAmount) || 0);
+  const deliveryFee = distanceKm > 0 ? Math.round(baseFee + distanceKm * perKm) : Math.round(baseFee || 49);
+  const platformFee = Math.round(quoteAmount * ((settings.walletConfig?.platformFeePercentage ?? 5) / 100));
+  const gstPercentage = settings.pricing?.gstPercentage ?? 5;
+  const taxes = Math.round((quoteAmount + platformFee) * (gstPercentage / 100));
+  const total = quoteAmount + deliveryFee + platformFee + taxes;
+  // Alterations are paid in full, custom designs pay the admin's advance %
+  const advancePct = kind === "alteration" ? 100 : Number(settings.walletConfig?.advancePercentage) || 30;
+  return {
+    quoteAmount,
+    deliveryFee,
+    distanceKm,
+    platformFee,
+    taxes,
+    gstPercentage,
+    total,
+    advancePct,
+    dueNow: Math.round(total * (advancePct / 100)),
+  };
+}
+
+/** Open a Razorpay order for a quoted request and remember its bill. */
+async function createQuotePayment(kind, doc) {
+  const razorpay = require("../config/razorpay.js");
+  const bill = await computeQuoteBill(kind, doc);
+  if (bill.quoteAmount <= 0) throw new ErrorResponse("This request has no quote to pay", 400);
+  const rzpOrder = await razorpay.orders.create({
+    amount: bill.dueNow * 100, // paise
+    currency: "INR",
+    receipt: `${kind === "alteration" ? "alt" : "cdr"}_receipt_${crypto.randomBytes(5).toString("hex")}`,
+    notes: { quoteKind: kind, quoteId: String(doc._id) },
+  });
+  await quoteModel(kind).updateOne(
+    { _id: doc._id },
+    { $push: { paymentBills: { ...bill, razorpayOrderId: rzpOrder.id } } }
+  );
+  return { ...rzpOrder, key: process.env.RAZORPAY_KEY_ID, bill };
+}
+
+/** Bill of a Razorpay order opened before bills were stored: accept it only if it covers the amount due. */
+async function legacyQuoteBill(kind, doc, razorpay_order_id) {
+  const rzpOrder = await require("../config/razorpay.js").orders.fetch(razorpay_order_id);
+  const prefix = kind === "alteration" ? "alt_receipt_" : "cdr_receipt_";
+  const bill = await computeQuoteBill(kind, doc);
+  const paid = Number(rzpOrder?.amount || 0) / 100;
+  if (rzpOrder?.notes?.quoteId || !String(rzpOrder?.receipt || "").startsWith(prefix) || paid + 2 < bill.dueNow) {
+    return null;
+  }
+  return bill;
+}
+
+/**
+ * Turn a paid quote into an Order. Used by the app's verify call and by the Razorpay webhook,
+ * whichever comes first; the second one gets the same order back.
+ * The caller must already have checked the payment signature.
+ */
+async function applyQuotePayment(kind, docId, { razorpay_order_id, razorpay_payment_id }) {
+  const mongoose = require("mongoose");
+  const Model = quoteModel(kind);
+  const paymentType = kind === "alteration" ? "full" : "advance";
+  // Lazy: the order controller is large and loads many modules
+  const { applyVerifiedPayment, afterPaymentCommitted } = require("../modules/orders/controllers/order.controller.js");
+
+  for (let attempt = 1; ; attempt++) {
+    const session = await mongoose.startSession();
+    try {
+      session.startTransaction();
+      const doc = await Model.findById(docId).session(session);
+      if (!doc) throw new ErrorResponse("Request not found", 404);
+
+      const used = await Order.findOne({ razorpayOrderId: razorpay_order_id }).session(session);
+      if (used) {
+        await session.abortTransaction();
+        if (String(used._id) === String(doc.linkedOrderId)) return used;
+        throw new ErrorResponse("This payment has already been used", 400);
+      }
+
+      const bill =
+        (doc.paymentBills || []).find((b) => b.razorpayOrderId === razorpay_order_id) ||
+        (doc.paymentStatus === "paid" ? null : await legacyQuoteBill(kind, doc, razorpay_order_id));
+      if (!bill) throw new ErrorResponse("Payment does not match this request", 400);
+
+      if (doc.paymentStatus === "paid" || doc.quotationStatus === "rejected") {
+        await session.abortTransaction();
+        await require("./notification.js").sendNotification({
+          recipient: "admins",
+          type: "WALLET_PAYMENT_MISMATCH",
+          title: "Refund needed: extra payment",
+          message: `Payment ${razorpay_payment_id} (₹${bill.dueNow}) came for a request that is already ${doc.paymentStatus === "paid" ? "paid" : "declined"}. Refund it to the customer.`,
+          data: { targetUrl: "/admin/orders" },
+        }).catch(() => {});
+        throw new ErrorResponse("This request is no longer open for payment. Your money will be refunded.", 400);
+      }
+
+      doc.paymentStatus = "paid";
+      doc.quotationStatus = "accepted";
+      doc.quoteAmount = bill.quoteAmount; // the price the customer actually agreed to
+      const order = buildOrderFromRequest(kind, doc, {
+        finalTotal: bill.total,
+        deliveryFee: bill.deliveryFee,
+        platformFee: bill.platformFee,
+        taxes: bill.taxes,
+        advancePct: bill.advancePct,
+      });
+      order.gstPercentage = bill.gstPercentage;
+      order.deliveryDistance = bill.distanceKm || 0;
+      await applyVerifiedPayment(order, { paymentType, razorpay_payment_id, razorpay_order_id, session });
+      doc.linkedOrderId = order._id;
+      await doc.save({ session });
+      await session.commitTransaction();
+
+      await afterPaymentCommitted(order, paymentType);
+      return order;
+    } catch (err) {
+      if (session.inTransaction()) await session.abortTransaction();
+      // Verify call and webhook arrived together: look again, the other one has usually finished
+      if (attempt < 4 && err?.errorLabels?.includes?.("TransientTransactionError")) {
+        await new Promise((r) => setTimeout(r, 150 * attempt));
+        continue;
+      }
+      throw err;
+    } finally {
+      session.endSession();
+    }
+  }
+}
+
+module.exports = {
+  normalizeAddress,
+  applyQuote,
+  applyRejection,
+  buildOrderFromRequest,
+  computeQuoteBill,
+  createQuotePayment,
+  applyQuotePayment,
+};

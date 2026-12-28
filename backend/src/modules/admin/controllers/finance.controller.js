@@ -246,7 +246,7 @@ exports.getFinancialStats = async (req, res) => {
     // Refunds
     const refundAgg = await Order.aggregate([
       { $match: { paymentStatus: "refunded" } },
-      { $group: { _id: null, total: { $sum: "$totalAmount" } } },
+      { $group: { _id: null, total: { $sum: { $ifNull: ["$refund.amount", "$totalAmount"] } } } },
     ]);
     const refundsProcessed = refundAgg[0]?.total || 0;
 

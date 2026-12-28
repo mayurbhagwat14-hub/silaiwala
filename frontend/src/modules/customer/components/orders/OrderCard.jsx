@@ -147,7 +147,7 @@ const OrderCard = ({ order }) => {
                 </span>
                 {cancelled ? (
                     <span className="flex flex-1 items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-[13px] font-medium text-red-600">
-                        <XCircle size={13} /> {statusKey === 'cancelled' ? 'This order was cancelled' : 'Delivery attempt failed'}
+                        <XCircle size={13} /> {statusKey !== 'cancelled' ? 'Delivery attempt failed' : order.refund?.status === 'done' && order.refund.amount > 0 ? `Cancelled · ₹${order.refund.amount} refunded to wallet` : order.refund?.status === 'awaiting_admin' ? 'Cancelled · refund under review' : 'This order was cancelled'}
                     </span>
                 ) : (
                     <Stepper steps={productOnly ? PRODUCT_STEPS : STITCH_STEPS} current={current} />

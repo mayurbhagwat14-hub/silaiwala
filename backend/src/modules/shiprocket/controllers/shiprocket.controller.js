@@ -342,6 +342,7 @@ exports.webhookListener = asyncHandler(async (req, res, next) => {
   order.shiprocketDetails.currentStatus = currentStatus;
 
   let internalStatusUpdate = null;
+  const previousStatus = order.status;
 
   // Map Shiprocket status to internal status. Once the courier has the parcel it is on
   // its way to the customer, which the app shows as "Out for Delivery".
@@ -375,6 +376,18 @@ exports.webhookListener = asyncHandler(async (req, res, next) => {
   });
 
   await order.save();
+
+  if (internalStatusUpdate === "delivered" && order.paymentStatus === "paid") {
+    try {
+      await require("../../../utils/earningsEngine.js").distributeEarnings(order._id);
+    } catch (settleErr) {
+      console.error("Failed to settle tailor earnings:", settleErr);
+    }
+  }
+
+  if (internalStatusUpdate === "cancelled") {
+    await require("../../../utils/orderRefund.js").handleCancelledOrder(order._id, previousStatus);
+  }
 
   // Notify customer
   if (internalStatusUpdate) {

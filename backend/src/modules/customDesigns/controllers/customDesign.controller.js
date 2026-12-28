@@ -2,19 +2,10 @@ const CustomDesign = require("../../../models/CustomDesign.js");
 const crypto = require("crypto");
 const mongoose = require("mongoose");
 const Tailor = require("../../../models/Tailor.js");
-const Settings = require("../../../models/Settings.js");
 const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
-const razorpay = require("../../../config/razorpay.js");
-const { normalizeAddress, applyQuote, applyRejection, buildOrderFromRequest } = require("../../../utils/quoteRequests.js");
-
-const getAdvancePercentage = async (session = null) => {
-  const query = Settings.findOne();
-  if (session) query.session(session);
-  const adminSettings = (await query) || (await Settings.create({}));
-  return adminSettings.walletConfig?.advancePercentage || 30;
-};
+const { normalizeAddress, applyQuote, applyRejection, createQuotePayment, applyQuotePayment } = require("../../../utils/quoteRequests.js");
 
 /**
  * @desc    Submit a Custom Design Request from Cart
@@ -216,26 +207,11 @@ exports.createRazorpayCustomDesignOrder = asyncHandler(async (req, res, next) =>
     return next(new ErrorResponse("This custom design is already paid", 400));
   }
 
-  const finalTotal = req.body.finalTotal || customDesign.quoteAmount;
-
-  // Calculate Advance Amount
-  const advancePercentage = await getAdvancePercentage();
-  const advancePaymentAmount = Math.round(finalTotal * (advancePercentage / 100));
-
-  const options = {
-    amount: Math.round(advancePaymentAmount * 100), // amount in paise
-    currency: "INR",
-    receipt: `cdr_receipt_${crypto.randomBytes(5).toString("hex")}`,
-  };
-
   try {
-    const razorpayOrder = await razorpay.orders.create(options);
-    res.status(200).json({
-      success: true,
-      data: { ...razorpayOrder, key: process.env.RAZORPAY_KEY_ID },
-    });
+    res.status(200).json({ success: true, data: await createQuotePayment("customDesign", customDesign) });
   } catch (error) {
-    return next(new ErrorResponse("Razorpay order creation failed", 500));
+    console.error("Custom design payment could not be started:", error);
+    return next(error instanceof ErrorResponse ? error : new ErrorResponse("Razorpay order creation failed", 500));
   }
 });
 
@@ -245,7 +221,7 @@ exports.createRazorpayCustomDesignOrder = asyncHandler(async (req, res, next) =>
  * @access  Private (Customer)
  */
 exports.verifyCustomDesignPayment = asyncHandler(async (req, res, next) => {
-  const { razorpay_order_id, razorpay_payment_id, razorpay_signature, finalTotal, deliveryFee, platformFee, taxes } = req.body;
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
 
   const sign = razorpay_order_id + "|" + razorpay_payment_id;
   const expectedSign = crypto
@@ -257,53 +233,20 @@ exports.verifyCustomDesignPayment = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Invalid payment signature!", 400));
   }
 
-  // Lazy: the order controller is large and loads many modules
-  const { applyVerifiedPayment, afterPaymentCommitted } = require("../../orders/controllers/order.controller.js");
-
-  const session = await mongoose.startSession();
-  session.startTransaction();
+  const request = await CustomDesign.findById(req.params.id).select("customer").lean();
+  if (!request) return next(new ErrorResponse("Custom design not found", 404));
+  if (String(request.customer) !== req.user.id && req.user.role !== "admin") {
+    return next(new ErrorResponse("Not authorized to pay for this request", 403));
+  }
 
   let order;
   try {
-    const customDesign = await CustomDesign.findById(req.params.id).session(session);
-    if (!customDesign) {
-      await session.abortTransaction(); return next(new ErrorResponse("Custom Design not found", 404));
-    }
-
-    if (customDesign.customer.toString() !== req.user.id) {
-      await session.abortTransaction(); return next(new ErrorResponse("Not authorized to pay for this custom design", 403));
-    }
-
-    if (customDesign.paymentStatus === 'paid') {
-      await session.abortTransaction(); return next(new ErrorResponse("Already paid", 400));
-    }
-
-    customDesign.paymentStatus = 'paid';
-    customDesign.quotationStatus = 'accepted';
-
-    // Bridge the Custom Design into the main Order system. It runs through the same
-    // advance-payment pipeline as a regular stitching order with home measurement:
-    // status → measurement-requested, a MeasurementRequest is created and an executive is
-    // assigned; once the customer approves the measurements the fabric is picked up
-    // automatically. The tailor wallet and payment ledger are updated as usual.
-    const advancePct = await getAdvancePercentage(session);
-    order = buildOrderFromRequest("customDesign", customDesign, { finalTotal, deliveryFee, platformFee, taxes, advancePct });
-    await applyVerifiedPayment(order, { paymentType: "advance", razorpay_payment_id, razorpay_order_id, session });
-
-    customDesign.linkedOrderId = order._id;
-    await customDesign.save({ session });
-
-    await session.commitTransaction();
+    // The amounts come from the bill stored on the server, not from the app
+    order = await applyQuotePayment("customDesign", req.params.id, { razorpay_order_id, razorpay_payment_id });
   } catch (error) {
-    if (session.inTransaction()) await session.abortTransaction();
-    console.error("Custom Design payment verification failed:", error);
-    return next(new ErrorResponse("Payment processing failed", 500));
-  } finally {
-    session.endSession();
+    console.error("Custom design payment verification failed:", error);
+    return next(error instanceof ErrorResponse ? error : new ErrorResponse("Payment processing failed", 500));
   }
-
-  // Notifications, sockets and measurement-executive assignment run after commit
-  await afterPaymentCommitted(order, "advance");
 
   res.status(200).json({
     success: true,

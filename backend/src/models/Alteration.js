@@ -54,6 +54,22 @@ const alterationSchema = new mongoose.Schema(
       enum: ["pending", "paid", "refunded", "failed"],
       default: "pending",
     },
+    // Server-computed bill for each Razorpay order opened for this quote
+    paymentBills: [
+      {
+        _id: false,
+        razorpayOrderId: String,
+        quoteAmount: Number,
+        deliveryFee: Number,
+        distanceKm: Number,
+        platformFee: Number,
+        taxes: Number,
+        gstPercentage: Number,
+        total: Number,
+        advancePct: Number,
+        dueNow: Number,
+      },
+    ],
     pickupAddress: {
       receiverName: String,
       phone: String,

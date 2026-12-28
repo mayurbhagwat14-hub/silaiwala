@@ -111,6 +111,7 @@ const canPayForOrder = (order, user) => {
 /** True once the given payment stage has already been recorded (idempotency guard). */
 const isPaymentAlreadyApplied = (order, paymentType) => {
   if (!order) return false;
+  if (order.refund?.status === "done") return true; // cancelled and closed
   if (paymentType === "advance") {
     return order.advancePaymentStatus === "paid" || order.paymentStatus === "paid";
   }
@@ -362,8 +363,7 @@ async function applyVerifiedPayment(order, { paymentType, razorpay_payment_id, r
                  : getAdvancePct(await Settings.getSettings()) / 100;
                const tailorAdvanceAmount = Math.round(tailorTotalEarning * paidFraction);
 
-               tailorProfile.walletBalance = (tailorProfile.walletBalance || 0) + tailorAdvanceAmount;
-               await tailorProfile.save({ session });
+               await Tailor.updateOne({ user: order.tailor }, { $inc: { walletBalance: tailorAdvanceAmount } }, { session });
 
                await WalletTransaction.create([{
 user: order.tailor,
@@ -376,7 +376,9 @@ user: order.tailor,
                console.log(`Credited ₹${tailorAdvanceAmount} advance to Tailor ${order.tailor}`);
            }
        } catch (err) {
+           // Never record the payment without the tailor's share: roll back, Razorpay's webhook retries
            console.error("Failed to credit advance payment to Tailor:", err);
+           throw err;
        }
        // -----------------------------------------------
 
@@ -436,7 +438,11 @@ user: order.tailor,
        order.paymentId = razorpay_payment_id;
        order.razorpayOrderId = razorpay_order_id;
        order.paidAt = new Date();
-       if (order.isMeasurementHome) {
+       // A service order cancelled meanwhile stays cancelled and is refunded after the commit.
+       // Ready-made orders cancelled only for late payment are revived by the payment.
+       if (order.status === "cancelled" && !order.items.some((item) => item.product)) {
+           // keep cancelled
+       } else if (order.isMeasurementHome) {
            order.status = 'measurement-requested';
        } else if (order.items.some(item => item.fabricSource === 'customer')) {
            order.status = 'accepted';
@@ -487,12 +493,12 @@ user: order.tailor,
                    order: order._id,
                    description: `Full payment (tailor share) for order ${order.orderId}${commissionNote(order)}`
                  }], { session });
-                 tailorProfile.walletBalance = (tailorProfile.walletBalance || 0) + tailorShare;
-                 await tailorProfile.save({ session });
+                 await Tailor.updateOne({ user: order.tailor }, { $inc: { walletBalance: tailorShare } }, { session });
                }
            }
        } catch (walletErr) {
            console.error("Wallet credit error (Full Payment):", walletErr);
+           throw walletErr;
        }
 
        await recordPaymentLedger(order, {
@@ -508,7 +514,11 @@ user: order.tailor,
        order.paymentId = razorpay_payment_id;
        order.razorpayOrderId = razorpay_order_id;
        order.paidAt = new Date();
-       if (order.isMeasurementHome) {
+       // A service order cancelled meanwhile stays cancelled and is refunded after the commit.
+       // Ready-made orders cancelled only for late payment are revived by the payment.
+       if (order.status === "cancelled" && !order.items.some((item) => item.product)) {
+           // keep cancelled
+       } else if (order.isMeasurementHome) {
            order.status = 'measurement-requested';
        } else if (order.items.some(item => item.fabricSource === 'customer')) {
            order.status = 'accepted';
@@ -639,6 +649,22 @@ user: order.tailor,
  */
 async function afterPaymentCommitted(order, paymentType) {
     const isFinalPayment = paymentType === "remaining";
+
+    // Payment that arrived just after the order was cancelled
+    if (order.status === "cancelled") {
+      await require("../../../utils/orderRefund.js").handleCancelledOrder(order._id);
+      return;
+    }
+
+    // Balance paid online after the order was already delivered: settle the tailor now
+    if (order.paymentStatus === "paid" && ["delivered", "product-delivered", "order-completed"].includes(order.status)) {
+      try {
+        await require("../../../utils/earningsEngine.js").distributeEarnings(order._id);
+      } catch (settleErr) {
+        console.error("Failed to settle tailor earnings after final payment:", settleErr);
+      }
+    }
+
     const productIds = (order.items || []).filter((item) => item.product).map((item) => item.product?._id || item.product);
 
     if (productIds.length && !isFinalPayment) {
@@ -835,12 +861,20 @@ exports.verifyPayment = asyncHandler(async (req, res, next) => {
     return res.status(200).json({ success: true, message: "Payment already verified", data: existing });
   }
 
+  // One payment can settle one stage only
+  if ([existing.advancePaymentId, existing.remainingPaymentId, existing.paymentId].includes(razorpay_payment_id)) {
+    return next(new ErrorResponse("This payment has already been used for this order", 400));
+  }
+
   // Make sure the Razorpay order really is for THIS order and covers the amount due
   try {
     const rzpOrder = await razorpay.orders.fetch(razorpay_order_id);
     const notedOrder = rzpOrder?.notes?.orderObjectId;
-    if (notedOrder && String(notedOrder) !== String(existing._id)) {
+    if (String(notedOrder || "") !== String(existing._id)) {
       return next(new ErrorResponse("Payment does not belong to this order", 400));
+    }
+    if (rzpOrder.notes.paymentType && rzpOrder.notes.paymentType !== paymentType) {
+      return next(new ErrorResponse("This payment was made for a different part of the order", 400));
     }
     const paidRupees = Number(rzpOrder?.amount || 0) / 100;
     const dueRupees = expectedAmountForPayment(existing, paymentType);
@@ -1044,6 +1078,20 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       return res.status(200).send("OK");
     }
 
+    // Alteration / custom design quote
+    if (notes.quoteKind && notes.quoteId) {
+      try {
+        await require("../../../utils/quoteRequests.js").applyQuotePayment(notes.quoteKind, notes.quoteId, {
+          razorpay_order_id,
+          razorpay_payment_id,
+        });
+      } catch (err) {
+        console.error("[webhook] Failed to apply quote payment:", err.message);
+        if (!(err instanceof ErrorResponse)) return res.status(500).send("Retry");
+      }
+      return res.status(200).send("OK");
+    }
+
     // Store checkout paid as one group
     if (notes.checkoutGroup) {
       const anyOrder = await Order.findOne({ checkoutGroup: String(notes.checkoutGroup) }).select("customer").lean();
@@ -1093,6 +1141,18 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       } else if (order.paymentStatus !== "paid" && Math.abs((order.totalAmount || 0) - amount) < 1) {
         paymentType = "full";
       }
+    }
+
+    // Money for a stage that is already paid, or for a refunded order: give it back to the wallet
+    const knownPayment = [order.advancePaymentId, order.remainingPaymentId, order.paymentId].includes(razorpay_payment_id);
+    if (paymentType && !knownPayment && isPaymentAlreadyApplied(order, paymentType)) {
+      try {
+        await creditShortPaymentToWallet(order, { rupees: amount, razorpay_payment_id, extra: true });
+      } catch (err) {
+        console.error("[webhook] Failed to return an extra payment:", err);
+        return res.status(500).send("Retry");
+      }
+      return res.status(200).send("OK");
     }
 
     if (!paymentType || isPaymentAlreadyApplied(order, paymentType)) {
@@ -1383,6 +1443,7 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
 
   // 2. Optimization: Map items to ensure structure matches updated schema
   const StyleAddon = require("../../../models/StyleAddon.js");
+  const { cleanQuantity, customizationUnitPrice } = require("../../../utils/checkoutPricing.js");
   const formattedItems = [];
   const servicePriceById = new Map(ownedServices.map((s) => [String(s._id), s.basePrice]));
   for (const item of items) {
@@ -1487,18 +1548,18 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
           };
         } else if (typeof val === "object") {
           let cName = val.name || val.title || "";
-          let cPrice = Number(val.price) || 0;
+          // Exactly what the customer is charged for it, because the tailor is paid from this price
+          const cPrice = await customizationUnitPrice(val);
           let cImage = val.refImage || val.image || "";
           let cDesc = val.description || "";
           let cNotes = val.notes || "";
           let cAddonId = val.addonId || val._id || val.id;
 
-          if (cAddonId && mongoose.Types.ObjectId.isValid(cAddonId) && (!cImage || !cName || cPrice <= 0)) {
+          if (cAddonId && mongoose.Types.ObjectId.isValid(cAddonId) && (!cImage || !cName)) {
             try {
               const doc = await StyleAddon.findById(cAddonId).lean();
               if (doc) {
                 cName = cName || doc.name || "";
-                if (cPrice <= 0) cPrice = Number(doc.price) || 0;
                 cImage = cImage || doc.image || doc.referenceImages?.front || "";
                 cDesc = cDesc || doc.description || "";
               }
@@ -1527,9 +1588,9 @@ exports.createOrder = asyncHandler(async (req, res, next) => {
       fabricSource: item.fabricSource || item.configuration?.fabricSource || (validProduct ? 'platform' : 'customer'),
       deliveryType: item.deliveryType || item.configuration?.deliveryType || 'standard',
       selectedFabric: validFabric,
-      quantity: item.quantity || 1,
+      quantity: cleanQuantity(item.quantity),
       // Same base the customer was charged (checkoutPricing uses Service.basePrice first)
-      price: Number(servicePriceById.get(String(validService))) || Number(item.price) || Number(item.pricing?.base) || 0,
+      price: Number(servicePriceById.get(String(validService))) || Number(item.pricing?.base) || Number(item.price) || 0,
       measurements: rawMeasurements,
       selectedStyle: item.selectedStyle || null,
       styleAddons,

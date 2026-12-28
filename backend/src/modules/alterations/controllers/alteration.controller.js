@@ -5,8 +5,7 @@ const Tailor = require("../../../models/Tailor.js");
 const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
 const { sendNotification } = require("../../../utils/notification.js");
-const razorpay = require("../../../config/razorpay.js");
-const { normalizeAddress, applyQuote, applyRejection, buildOrderFromRequest } = require("../../../utils/quoteRequests.js");
+const { normalizeAddress, applyQuote, applyRejection, createQuotePayment, applyQuotePayment } = require("../../../utils/quoteRequests.js");
 
 /**
  * @desc    Submit an Alteration Request from Cart
@@ -208,22 +207,11 @@ exports.createRazorpayAlterationOrder = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("This alteration is already paid", 400));
   }
 
-  const finalTotal = req.body.finalTotal || alteration.quoteAmount;
-
-  const options = {
-    amount: Math.round(finalTotal * 100), // amount in paise
-    currency: "INR",
-    receipt: `alt_receipt_${crypto.randomBytes(5).toString("hex")}`,
-  };
-
   try {
-    const razorpayOrder = await razorpay.orders.create(options);
-    res.status(200).json({
-      success: true,
-      data: { ...razorpayOrder, key: process.env.RAZORPAY_KEY_ID },
-    });
+    res.status(200).json({ success: true, data: await createQuotePayment("alteration", alteration) });
   } catch (error) {
-    return next(new ErrorResponse("Razorpay order creation failed", 500));
+    console.error("Alteration payment could not be started:", error);
+    return next(error instanceof ErrorResponse ? error : new ErrorResponse("Razorpay order creation failed", 500));
   }
 });
 
@@ -233,7 +221,7 @@ exports.createRazorpayAlterationOrder = asyncHandler(async (req, res, next) => {
  * @access  Private (Customer)
  */
 exports.verifyAlterationPayment = asyncHandler(async (req, res, next) => {
-  const { razorpay_order_id, razorpay_payment_id, razorpay_signature, finalTotal, deliveryFee, platformFee, taxes } = req.body;
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
 
   const sign = razorpay_order_id + "|" + razorpay_payment_id;
   const expectedSign = crypto
@@ -245,49 +233,20 @@ exports.verifyAlterationPayment = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Invalid payment signature!", 400));
   }
 
-  // Lazy: the order controller is large and loads many modules
-  const { applyVerifiedPayment, afterPaymentCommitted } = require("../../orders/controllers/order.controller.js");
-
-  const session = await mongoose.startSession();
-  session.startTransaction();
+  const request = await Alteration.findById(req.params.id).select("customer").lean();
+  if (!request) return next(new ErrorResponse("Alteration not found", 404));
+  if (String(request.customer) !== req.user.id && req.user.role !== "admin") {
+    return next(new ErrorResponse("Not authorized to pay for this request", 403));
+  }
 
   let order;
   try {
-    const alteration = await Alteration.findById(req.params.id).session(session);
-    if (!alteration) {
-      await session.abortTransaction(); return next(new ErrorResponse("Alteration not found", 404));
-    }
-
-    if (alteration.customer.toString() !== req.user.id && req.user.role !== 'admin') {
-      await session.abortTransaction(); return next(new ErrorResponse("Not authorized to pay for this alteration", 403));
-    }
-
-    if (alteration.paymentStatus === 'paid') {
-      await session.abortTransaction(); return next(new ErrorResponse("Already paid", 400));
-    }
-
-    alteration.paymentStatus = 'paid';
-    alteration.quotationStatus = 'accepted';
-
-    // Bridge the Alteration into the main Order system. It runs through the same payment
-    // pipeline as any paid-in-full order: status → accepted, the customer then picks
-    // garment hand-off (self drop / delivery partner), tailor wallet + ledger are updated.
-    order = buildOrderFromRequest("alteration", alteration, { finalTotal, deliveryFee, platformFee, taxes });
-    await applyVerifiedPayment(order, { paymentType: "full", razorpay_payment_id, razorpay_order_id, session });
-
-    alteration.linkedOrderId = order._id;
-    await alteration.save({ session });
-
-    await session.commitTransaction();
+    // The amounts come from the bill stored on the server, not from the app
+    order = await applyQuotePayment("alteration", req.params.id, { razorpay_order_id, razorpay_payment_id });
   } catch (error) {
-    if (session.inTransaction()) await session.abortTransaction();
     console.error("Alteration payment verification failed:", error);
-    return next(new ErrorResponse("Payment processing failed", 500));
-  } finally {
-    session.endSession();
+    return next(error instanceof ErrorResponse ? error : new ErrorResponse("Payment processing failed", 500));
   }
-
-  await afterPaymentCommitted(order, "full");
 
   res.status(200).json({
     success: true,

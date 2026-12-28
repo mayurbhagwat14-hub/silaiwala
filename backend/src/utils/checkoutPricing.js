@@ -287,6 +287,23 @@ async function computeCheckoutPricing(items, deliveryAddress, isCartCheckout, se
   };
 }
 
+/** Pieces of one line. The same rule must price the order and store it. */
+const cleanQuantity = (q) => Math.min(50, Math.max(1, Math.floor(Number(q) || 1)));
+
+/**
+ * Price of one design option. The catalog price wins over whatever the client sent;
+ * options that are switched off (or are only a name) cost nothing.
+ */
+async function customizationUnitPrice(c) {
+  if (!c || typeof c !== "object" || !c.enabled) return 0;
+  const addonId = c.addonId || c._id || c.id;
+  if (addonId && mongoose.Types.ObjectId.isValid(addonId)) {
+    const doc = await require("../models/StyleAddon.js").findById(addonId).select("price").lean();
+    if (Number(doc?.price) > 0) return Number(doc.price);
+  }
+  return Math.max(0, Number(c.price) || 0);
+}
+
 /**
  * Build checkout-shaped items from POST /orders body for server-side repricing.
  */
@@ -337,7 +354,7 @@ async function enrichOrderItemsForPricing(items, options = {}) {
       }
     }
 
-    const addons = item.addons || item.configuration?.addons;
+    const addons = item.addons || item.styleAddons || item.configuration?.addons;
     let addonsTotal = 0;
     if (Array.isArray(addons) && addons.length > 0) {
       for (const a of addons) {
@@ -360,9 +377,7 @@ async function enrichOrderItemsForPricing(items, options = {}) {
     const custs = item.customizations || item.configuration?.customizations;
     if (custs && typeof custs === 'object') {
       for (const c of Object.values(custs)) {
-        if (c && c.enabled && Number(c.price) > 0) {
-          addonsTotal += Number(c.price);
-        }
+        addonsTotal += await customizationUnitPrice(c);
       }
     } else if (Number(item.pricing?.customizations) > 0) {
       addonsTotal += Number(item.pricing.customizations);
@@ -387,7 +402,7 @@ async function enrichOrderItemsForPricing(items, options = {}) {
 
     // Each garment is stitched (and its add-ons / fabric supplied) once per piece; the
     // tailor app shows (price + add-ons) × quantity, so charge the same here.
-    const qty = Math.min(50, Math.max(1, Math.floor(Number(item.quantity) || 1)));
+    const qty = cleanQuantity(item.quantity);
 
     enriched.push({
       pricing: {
@@ -426,8 +441,9 @@ async function repriceCartItems(items) {
   const priceById = new Map(products.map((p) => [String(p._id), Number(p.price) || 0]));
   return (items || []).map((item) => {
     const id = idOf(item);
-    if (id && priceById.has(id)) return { ...item, price: priceById.get(id) };
-    return item;
+    const quantity = cleanQuantity(item?.quantity);
+    if (id && priceById.has(id)) return { ...item, quantity, price: priceById.get(id) };
+    return { ...item, quantity };
   });
 }
 
@@ -467,5 +483,7 @@ module.exports = {
   getRoadDistanceKm,
   isHomeMeasurementItem,
   repriceCartItems,
+  cleanQuantity,
+  customizationUnitPrice,
 };
 

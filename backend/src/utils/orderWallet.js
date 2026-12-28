@@ -58,7 +58,7 @@ async function debitWalletForOrder(order, { amount, paymentType, paymentRef, ses
  * A split payment's Razorpay part arrived but the wallet part could not be taken:
  * credit the Razorpay part to the wallet (once per payment) so the customer loses nothing.
  */
-async function creditShortPaymentToWallet(order, { rupees, razorpay_payment_id }) {
+async function creditShortPaymentToWallet(order, { rupees, razorpay_payment_id, extra = false }) {
   const amt = Math.round(Number(rupees) || 0);
   if (amt <= 0 || !order) return;
   try {
@@ -69,7 +69,7 @@ async function creditShortPaymentToWallet(order, { rupees, razorpay_payment_id }
       category: "refund",
       order: order._id,
       paymentId: `SHORT-${razorpay_payment_id}`,
-      description: `Payment for order #${order.orderId} returned to wallet (wallet balance changed)`,
+      description: `Payment for order #${order.orderId} returned to wallet (${extra ? "nothing was due" : "wallet balance changed"})`,
     });
   } catch (e) {
     if (e?.code === 11000) return; // already credited
@@ -80,7 +80,9 @@ async function creditShortPaymentToWallet(order, { rupees, razorpay_payment_id }
     recipient: order.customer,
     type: "WALLET_CREDIT",
     title: "Payment added to your wallet",
-    message: `Your wallet balance changed during payment for order #${order.orderId}, so ₹${amt} was added to your wallet. Please pay again.`,
+    message: extra
+      ? `₹${amt} paid for order #${order.orderId} was not due, so it was added to your wallet.`
+      : `Your wallet balance changed during payment for order #${order.orderId}, so ₹${amt} was added to your wallet. Please pay again.`,
     data: { orderId: order._id, targetUrl: `/user/orders/${order._id}/track` },
   }).catch(() => {});
 }

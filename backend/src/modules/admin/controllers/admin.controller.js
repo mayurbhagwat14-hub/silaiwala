@@ -1069,6 +1069,10 @@ exports.updateOrderStatus = async (req, res) => {
       return res.status(404).json({ success: false, message: "Order not found" });
     }
 
+    if (oldOrder.refund?.status === "done" && ((status && status !== "cancelled") || (paymentStatus && paymentStatus !== "refunded"))) {
+      return res.status(400).json({ success: false, message: "This order was cancelled and refunded. It cannot be reopened." });
+    }
+
     let updateData = {};
     let trackingMessage = "";
 
@@ -1290,6 +1294,10 @@ exports.updateOrderStatus = async (req, res) => {
       }
     }
     
+    if (order && status === "cancelled" && oldOrder.status !== "cancelled") {
+      await require("../../../utils/orderRefund.js").handleCancelledOrder(order._id, oldOrder.status);
+    }
+
     if (order && status && status !== oldOrder.status) {
         // Earnings Distribution
         if (status === 'delivered') {
@@ -1335,6 +1343,43 @@ exports.updateOrderStatus = async (req, res) => {
   }
 };
 
+
+/** Refund figures for a cancelled order: GET /admin/orders/:id/refund */
+exports.getOrderRefund = async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.id);
+    if (!order) return res.status(404).json({ success: false, message: "Order not found" });
+    const { getRefundSummary } = require("../../../utils/orderRefund.js");
+    res.status(200).json({ success: true, data: await getRefundSummary(order) });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+/** Admin decides the refund of a cancelled order: POST /admin/orders/:id/refund { amount, tailorDeduction, reason } */
+exports.refundCancelledOrder = async (req, res) => {
+  try {
+    const { amount, tailorDeduction, reason } = req.body || {};
+    const valid = (v) => v !== null && v !== "" && Number.isInteger(Number(v));
+    if (!valid(amount) || !valid(tailorDeduction)) {
+      return res.status(400).json({ success: false, message: "Enter the refund and tailor amounts in whole rupees" });
+    }
+    const { refundOrder, getRefundSummary } = require("../../../utils/orderRefund.js");
+    const { order } = await refundOrder(req.params.id, {
+      amount: Number(amount),
+      tailorDeduction: Number(tailorDeduction),
+      reason,
+      by: req.user.id,
+    });
+    await invalidateCache("cache:admin:dashboard-stats");
+    await invalidateCache("cache:admin:finance-dashboard");
+    await invalidateCache("cache:admin:finance-stats");
+    res.status(200).json({ success: true, data: await getRefundSummary(order) });
+  } catch (error) {
+    if (!error.statusCode) console.error("Refund failed:", error);
+    res.status(error.statusCode || 500).json({ success: false, message: error.statusCode ? error.message : "Refund failed. No money was moved." });
+  }
+};
 
 // --- CMS & MARKETING (BANNERS) ---
 
@@ -1883,7 +1928,7 @@ exports.getFinancialStats = async (req, res) => {
     const pendingPayouts = pendingPayoutsDoc.reduce((acc, p) => acc + (p.amount || 0), 0);
     
     const refundedOrders = await Order.find({ paymentStatus: "refunded" });
-    const refundsProcessed = refundedOrders.reduce((acc, o) => acc + (o.totalAmount || 0), 0);
+    const refundsProcessed = refundedOrders.reduce((acc, o) => acc + (o.refund?.amount ?? o.totalAmount ?? 0), 0);
 
     // Weekly Revenue Trend (Last 7 days)
     const sevenDaysAgo = new Date();

@@ -120,9 +120,15 @@ exports.requestWithdrawal = asyncHandler(async (req, res, next) => {
     bankDetails: bankDetails || profile.bankDetails
   });
 
-  // Deduct from wallet immediately only after successful creation
-  profile.walletBalance -= amount;
-  await profile.save();
+  // Deduct in one step, so two requests at the same moment cannot both spend the same balance
+  const deducted = await profile.constructor.updateOne(
+    { _id: profile._id, walletBalance: { $gte: withdrawal.amount } },
+    { $inc: { walletBalance: -withdrawal.amount } }
+  );
+  if (!deducted.modifiedCount) {
+    await WithdrawalRequest.deleteOne({ _id: withdrawal._id });
+    return next(new ErrorResponse("Insufficient wallet balance", 400));
+  }
 
   // Log transaction
   await WalletTransaction.create({

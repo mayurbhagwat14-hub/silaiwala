@@ -8,6 +8,7 @@ import { io } from 'socket.io-client';
 import { SOCKET_URL } from '../../../config/constants';
 import { getToken } from '../../../utils/auth';
 import OrderTrackingTimeline from '../components/OrderTrackingTimeline';
+import OrderRefundPanel from '../components/OrderRefundPanel';
 import LiveDeliveryTracker from '../../../shared/components/LiveDeliveryTracker';
 import { shouldShowDeliveryWidget } from '../../../shared/utils/deliverySearchState';
 import { formatOrderItemsTitle } from '../../../utils/orderItems';
@@ -189,6 +190,7 @@ const AdminOrders = () => {
         } catch (err) {
             if (err?.name === 'CanceledError' || err?.message?.toLowerCase().includes('cancel')) return;
             console.error('Failed to update status:', err);
+            toast.error(err?.response?.data?.message || 'Could not update the order status');
         } finally {
             setIsUpdatingStatus(false);
         }
@@ -701,7 +703,7 @@ const AdminOrders = () => {
                                             {selectedOrder.paymentStatus.toLowerCase() === 'paid' ? <CheckCircle2 size={14} className="text-green-500" /> : <div className="w-2 h-2 rounded-full bg-orange-400" />}
                                             <p className="text-xs font-bold text-gray-900 capitalize">{selectedOrder.paymentStatus}</p>
                                         </div>
-                                        {selectedOrder.paymentStatus.toLowerCase() !== 'paid' && (
+                                        {!['paid', 'refunded'].includes(selectedOrder.paymentStatus.toLowerCase()) && selectedOrder.status !== 'cancelled' && (
                                             <button
                                                 onClick={() => handleUpdatePaymentStatus(selectedOrder.fullId, 'paid')}
                                                 className="mt-2 text-[11.5px] font-black uppercase text-green-600 bg-green-50 px-3 py-1.5 rounded-lg hover:bg-green-600 hover:text-white transition-all w-full flex items-center justify-center gap-1"
@@ -711,6 +713,16 @@ const AdminOrders = () => {
                                         )}
                                     </div>
                                 </div>
+
+                                {selectedOrder.status === 'cancelled' && !selectedOrder.isCustomBooking && (
+                                    <OrderRefundPanel
+                                        orderId={selectedOrder.fullId}
+                                        onRefunded={(r) => {
+                                            if (r.refund?.amount > 0) setSelectedOrder(prev => ({ ...prev, paymentStatus: 'refunded' }));
+                                            fetchOrders();
+                                        }}
+                                    />
+                                )}
 
                                 {/* Tracking History Timeline */}
                                 <div className="space-y-4">

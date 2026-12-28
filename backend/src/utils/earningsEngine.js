@@ -7,6 +7,15 @@ const mongoose = require("mongoose");
 /**
  * Tailor merchandise = stitching base + style addons (excludes fabric, visit, fees, GST, delivery).
  */
+/** Paid design options (neck, sleeves…) the customer was charged for on one piece. */
+function customizationsPrice(customizations) {
+  if (!customizations || typeof customizations !== "object") return 0;
+  return Object.values(customizations).reduce(
+    (sum, c) => sum + (c && c.enabled ? Math.max(0, Number(c.price) || 0) : 0),
+    0
+  );
+}
+
 function computeTailorMerchandise(order) {
   if (!order?.items?.length) return 0;
   return Math.round(
@@ -19,6 +28,7 @@ function computeTailorMerchandise(order) {
           addons += Number(a?.price) || 0;
         }
       }
+      addons += customizationsPrice(item.customizations);
       return sum + (base + addons) * qty;
     }, 0)
   );
@@ -172,7 +182,7 @@ const distributeEarnings = async (orderId) => {
 
   try {
     const order = await Order.findById(orderId).session(session);
-    if (!order || order.status !== "delivered") {
+    if (!order || !["delivered", "product-delivered", "order-completed"].includes(order.status)) {
       throw new Error("Invalid order or order not delivered");
     }
 
@@ -225,11 +235,8 @@ const distributeEarnings = async (orderId) => {
     }).session(session);
 
     if (!existingFinal && tailorShare > 0) {
-      const tailorProfile = await Tailor.findOne({ user: tailor }).session(session);
-      if (tailorProfile) {
-        tailorProfile.walletBalance = (tailorProfile.walletBalance || 0) + tailorShare;
-        await tailorProfile.save({ session });
-
+      const credited = await Tailor.updateOne({ user: tailor }, { $inc: { walletBalance: tailorShare } }, { session });
+      if (credited.matchedCount) {
         await WalletTransaction.create(
           [
             {
@@ -281,6 +288,7 @@ const distributeEarnings = async (orderId) => {
 
 module.exports = {
   distributeEarnings,
+  customizationsPrice,
   computeTailorMerchandise,
   computeTailorCommission,
   computeTailorPayout,
