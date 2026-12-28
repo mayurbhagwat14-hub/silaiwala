@@ -7,3 +7,6 @@ node_modules
 # Release binaries (built locally)
 releases/*.apk
 releases/*.aab
+
+# APKs from scripts/build-apk.ps1
+/apk/
