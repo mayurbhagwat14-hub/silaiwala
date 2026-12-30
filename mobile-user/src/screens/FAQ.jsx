@@ -6,6 +6,7 @@ import { ArrowLeft, HelpCircle, ChevronDown, Loader2 } from "lucide-react-native
 import { useNavigate } from '../lib/nav';
 import api from "../lib/api";
 import BottomNav from "../components/customer/BottomNav";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, Txt, I, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 const DEFAULT_FAQS = [{
@@ -117,11 +118,11 @@ const FAQ = () => {
     load();
   }, []);
   return <Screen className="bg-white" bottom={false} statusBg="bg-[#843D9B]" statusBar="light"><Box className="flex-1 bg-white font-sans">
-            <Box className="sticky top-0 z-50 bg-[#843D9B] px-4 py-4 flex items-center gap-3 text-white shadow-md">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+            <Box className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
+                <Btn onPress={() => safeBack(navigate, '/user/support')} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors cursor-pointer">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
-                <Txt className="text-sm font-black tracking-tight">Help &amp; FAQs</Txt>
+                <Txt className="text-[18.5px] font-bold tracking-tight">Help &amp; FAQs</Txt>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-28">
 
@@ -132,7 +133,7 @@ const FAQ = () => {
                     </Box>
                     <Box>
                         <Txt className="text-sm font-bold text-gray-900">Frequently asked questions</Txt>
-                        <Txt className="text-[11px] text-gray-500 mt-0.5">Find quick answers about orders, stitching &amp; delivery</Txt>
+                        <Txt className="text-[12.5px] text-gray-500 mt-0.5">Find quick answers about orders, stitching &amp; delivery</Txt>
                     </Box>
                 </Box>
 

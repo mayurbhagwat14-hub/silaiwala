@@ -32,7 +32,7 @@ const StoreHeader = ({
             <Box className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 py-3">
                 {/* Branding Row */}
                 <Box className="flex justify-between items-center mb-3 gap-3">
-                    <Btn onPress={goHome} className="flex items-center gap-2.5 min-w-0 group active:scale-[0.98] transition-transform" aria-label={displayName}>
+                    <Btn onPress={goHome} className="flex items-center gap-2.5 min-w-0 text-left group active:scale-[0.98] transition-transform" aria-label={displayName}>
                         <Box className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border border-primary/10 shadow-sm flex items-center justify-center overflow-hidden shrink-0 ring-1 ring-black/[0.03]">
                             <Img src={logoSrc} alt={displayName} className="w-[88%] h-[88%] object-contain" fallback="/sewzella_logo-removebg-preview.png" />
                         </Box>
@@ -40,7 +40,7 @@ const StoreHeader = ({
                             <Txt className="text-[1.35rem] sm:text-2xl font-black text-primary leading-none tracking-tight truncate">
                                 {displayName}
                             </Txt>
-                            <Txt className="text-[10px] sm:text-[11px] font-semibold text-slate-500 block mt-1 tracking-tight truncate">
+                            <Txt className="text-[11.5px] sm:text-[12.5px] font-semibold text-slate-500 block mt-1 tracking-tight truncate">
                                 The Future of Tailoring
                             </Txt>
                         </Box>
@@ -49,14 +49,14 @@ const StoreHeader = ({
                     <Box className="flex items-center gap-2 shrink-0">
                         <Btn onPress={() => navigate("/user/wishlist")} className="w-10 h-10 rounded-full border border-slate-200/80 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-all relative active:scale-90 shadow-2xs">
                             <I icon={Heart} size={18} className={wishlistCount > 0 ? 'fill-rose-500 text-rose-500' : ''} />
-                            {wishlistCount > 0 && <Txt className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-rose-500 text-white text-[9px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
+                            {wishlistCount > 0 && <Txt className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-rose-500 text-white text-[10.5px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
                                     {wishlistCount}
                                 </Txt>}
                         </Btn>
 
                         <Btn onPress={() => navigate("/user/cart")} className="w-10 h-10 rounded-full border border-slate-200/80 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-all relative active:scale-90 shadow-2xs">
                             <I icon={ShoppingBag} size={18} />
-                            {cartCount > 0 && <Txt className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-primary text-white text-[9px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
+                            {cartCount > 0 && <Txt className="absolute -top-1 -right-1 h-4.5 w-4.5 bg-primary text-white text-[10.5px] font-black flex items-center justify-center rounded-full border-2 border-white shadow-sm">
                                     {cartCount}
                                 </Txt>}
                         </Btn>

@@ -5,11 +5,19 @@ import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Clock, Ruler, Bike } from 'lucide-react-native';
 import { getDirections } from '../../lib/directions';
-import { Box, Txt, I, Img } from '../ui/primitives';
+import { Box, Txt, I } from '../ui/primitives';
 import Spin from '../ui/Spin';
 
 const defaultCenter = { lat: 28.6139, lng: 77.209 };
-const RIDER_BIKE_ICON = 'https://cdn-icons-png.flaticon.com/512/2972/2972185.png';
+// Re-route only when the rider really moved or the route got old (saves Directions calls and map jumps)
+const REROUTE_DISTANCE_M = 120;
+const REROUTE_AFTER_MS = 60000;
+const metersBetween = (a, b) => {
+  if (!a || !b) return Infinity;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const h = Math.sin(toRad(b.lat - a.lat) / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(toRad(b.lng - a.lng) / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
+};
 const MAP_STYLE = [
   { featureType: 'poi', stylers: [{ visibility: 'off' }] },
   { featureType: 'transit', stylers: [{ visibility: 'off' }] },
@@ -40,6 +48,16 @@ export const ExecutiveMarker = () => (
   </Svg>
 );
 
+export const RiderMarker = () => (
+  <Svg width={42} height={42} viewBox="0 0 48 48">
+    <Circle cx="24" cy="24" r="22" fill="#6A2A8C" fillOpacity={0.22} />
+    <Circle cx="24" cy="24" r="16" fill="#6A2A8C" stroke="#FFFFFF" strokeWidth={2.5} />
+    <Circle cx="17.5" cy="28.5" r="3" fill="none" stroke="#FFFFFF" strokeWidth={2} />
+    <Circle cx="30.5" cy="28.5" r="3" fill="none" stroke="#FFFFFF" strokeWidth={2} />
+    <Path d="M17.5 28.5h6l3-7h3.5M26.5 21.5l4 7M21 21.5h4" fill="none" stroke="#FFFFFF" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+  </Svg>
+);
+
 const Pulse = () => {
   const v = useRef(new Animated.Value(1)).current;
   useEffect(() => {
@@ -62,18 +80,26 @@ const DeliveryBoyLiveMap = ({ currentLocation, riderLocation, fallbackOrigin, de
   const activeOrigin = toValidCoord(rawOrigin);
   const activeDest = toValidCoord(destination);
 
+  // Where / when / to what the current route was computed
+  const lastRoute = useRef({ origin: null, at: 0, destKey: null });
+  const requestId = useRef(0);
+  const destKey = activeDest ? `${activeDest.lat.toFixed(5)},${activeDest.lng.toFixed(5)}` : destinationAddress || null;
+  useEffect(() => () => { requestId.current = -1; }, []);
   useEffect(() => {
-    let alive = true;
-    if (!activeOrigin || (!activeDest && !destinationAddress)) return undefined;
+    if (!activeOrigin || !destKey) return;
+    const last = lastRoute.current;
+    if (last.destKey === destKey && metersBetween(last.origin, activeOrigin) < REROUTE_DISTANCE_M && Date.now() - last.at < REROUTE_AFTER_MS) return;
+    lastRoute.current = { origin: activeOrigin, at: Date.now(), destKey };
+    const id = Math.max(requestId.current, 0) + 1;
+    requestId.current = id;
     setIsCalculatingRoute(true);
     getDirections(activeOrigin, activeDest || destinationAddress).then((r) => {
-      if (!alive) return;
+      if (requestId.current !== id) return; // unmounted, or a newer request is running
       setIsCalculatingRoute(false);
       setRoute(r);
       cbRef.current?.(r ? { distance: r.distance, duration: r.duration, distanceValue: r.distanceValue } : { distance: 'Calculating...', duration: '', distanceValue: -1 });
     });
-    return () => { alive = false; };
-  }, [activeOrigin?.lat, activeOrigin?.lng, activeDest?.lat, activeDest?.lng, destinationAddress]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activeOrigin?.lat, activeOrigin?.lng, destKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     let alive = true;
@@ -91,7 +117,7 @@ const DeliveryBoyLiveMap = ({ currentLocation, riderLocation, fallbackOrigin, de
     const pts = route?.coords?.length ? route.coords : preview?.coords?.length ? preview.coords : [activeOrigin, markerDest].filter(Boolean).map(ll);
     if (!mapRef.current || pts.length < 2) return;
     mapRef.current.fitToCoordinates(pts, { edgePadding: { top: 70, bottom: 70, left: 70, right: 70 }, animated: true });
-  }, [route, preview, activeOrigin?.lat, activeOrigin?.lng, markerDest?.lat, markerDest?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [route, preview, Boolean(activeOrigin), markerDest?.lat, markerDest?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const h = typeof height === 'string' ? parseInt(height, 10) || 400 : height;
   if (!isLoaded) {
@@ -118,7 +144,7 @@ const DeliveryBoyLiveMap = ({ currentLocation, riderLocation, fallbackOrigin, de
         )}
         {activeOrigin && (
           <Marker coordinate={ll(activeOrigin)} anchor={{ x: 0.5, y: 0.5 }} zIndex={100}>
-            {trackingType === 'measurement' ? <ExecutiveMarker /> : <Img src={RIDER_BIKE_ICON} style={{ width: 38, height: 38 }} contentFit="contain" />}
+            {trackingType === 'measurement' ? <ExecutiveMarker /> : <RiderMarker />}
           </Marker>
         )}
       </MapView>
@@ -131,9 +157,9 @@ const DeliveryBoyLiveMap = ({ currentLocation, riderLocation, fallbackOrigin, de
             <Box className="flex-shrink">
               <Box className="flex items-center gap-1.5">
                 <Pulse />
-                <Txt className="text-[10px] font-black uppercase tracking-wider text-gray-800">{trackingType === 'measurement' ? 'Executive Driving Route' : 'Live Delivery Route'}</Txt>
+                <Txt className="text-[11.5px] font-black uppercase tracking-wider text-gray-800">{trackingType === 'measurement' ? 'Executive Driving Route' : 'Live Delivery Route'}</Txt>
               </Box>
-              <Txt className="text-[11px] font-semibold text-gray-500 leading-tight">
+              <Txt className="text-[12.5px] font-semibold text-gray-500 leading-tight">
                 {isCalculatingRoute ? 'Routing via road...' : route ? `${route.duration} (${route.distance}) via fastest road` : 'Fastest road navigation'}
               </Txt>
             </Box>

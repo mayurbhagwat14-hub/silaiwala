@@ -1,8 +1,8 @@
 // Port of modules/customer/components/profile/ProfileHeader.jsx (converted with scripts/web2rn.js, then reviewed)
 import { useNavigate } from '../../../lib/nav';
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Camera, QrCode, Bell, Settings, Edit3, ShoppingBag, Star, Heart, Gift } from "lucide-react-native";
-import { SOCKET_URL } from "../../../lib/config";
+import { getImageUrl } from "../../../utils/imageUrl";
 import useBrandingStore from "../../../store/brandingStore";
 import { Box, Img, Txt, I, Btn, Scroll } from '../../ui/primitives';
 const ProfileHeader = ({
@@ -12,13 +12,12 @@ const ProfileHeader = ({
   const navigate = useNavigate();
   const [imgError, setImgError] = useState(false);
   const appName = useBrandingStore(state => state.appName);
-  const getProfileImageSrc = raw => {
-    if (!raw || typeof raw !== 'string' || raw === 'default_profile.png') return null;
-    if (raw.startsWith('http') || raw.startsWith('data:')) return raw;
-    const base = SOCKET_URL || 'http://localhost:5000';
-    return `${base.replace(/\/$/, '')}/${raw.replace(/^\//, '')}`;
-  };
-  const imgSrc = getProfileImageSrc(user?.profileImage);
+  const imgSrc = getImageUrl(user?.profileImage);
+  useEffect(() => setImgError(false), [imgSrc]);
+
+  // Share of the basic details the customer has filled in
+  const details = [user?.name && user.name !== 'Customer', user?.email, user?.phone || user?.phoneNumber, imgSrc];
+  const complete = Math.round(details.filter(Boolean).length / details.length * 100);
 
   // Format phone
   const formattedPhone = (() => {
@@ -48,13 +47,13 @@ const ProfileHeader = ({
                     {/* Middle Info */}
                     <Box className="flex-1 min-w-0 flex flex-col justify-center">
                         <Txt className="text-base font-bold text-white tracking-tight truncate">{user?.name || 'Customer'}</Txt>
-                        <Txt className="text-[10px] md:text-[11px] font-medium text-white/80 mb-1.5 truncate">{formattedPhone}</Txt>
+                        <Txt className="text-[11.5px] md:text-[12.5px] font-medium text-white/80 mb-1.5 truncate">{formattedPhone}</Txt>
                         <Box className="flex flex-wrap items-center gap-1">
-                            <Txt className="flex items-center gap-0.5 px-1.5 py-0.5 bg-white text-green-600 text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap">
-                                <Txt className="w-2.5 h-2.5 rounded-full bg-green-500 text-white flex items-center justify-center text-[5px]">✓</Txt>
+                            <Txt className="flex items-center gap-0.5 px-1.5 py-0.5 bg-white text-green-600 text-[8.5px] md:text-[9.5px] font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap">
+                                <Txt className="w-2.5 h-2.5 rounded-full bg-green-500 text-white flex items-center justify-center text-[6.5px]">✓</Txt>
                                 VERIFIED ACCOUNT
                             </Txt>
-                            <Txt className="px-1.5 py-0.5 bg-white text-[#843D9B] text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap">
+                            <Txt className="px-1.5 py-0.5 bg-white text-[#843D9B] text-[8.5px] md:text-[9.5px] font-bold uppercase tracking-wider rounded-sm shadow-sm whitespace-nowrap">
                                 ELITE MEMBER
                             </Txt>
                         </Box>
@@ -63,15 +62,17 @@ const ProfileHeader = ({
                     {/* Right Info (Profile Complete & Edit) */}
                     <Box className="flex flex-col items-end justify-center shrink-0 w-[100px] md:w-[110px]">
                         <Box className="w-full flex justify-between items-center mb-1">
-                            <Txt className="text-[8px] md:text-[9px] font-medium text-white/90">Profile Complete</Txt>
-                            <Txt className="text-[9px] md:text-[10px] font-bold text-white">85%</Txt>
+                            <Txt className="text-[9.5px] md:text-[10.5px] font-medium text-white/90">Profile Complete</Txt>
+                            <Txt className="text-[10.5px] md:text-[11.5px] font-bold text-white">{complete}%</Txt>
                         </Box>
                         <Box className="w-full h-1.5 bg-white/20 rounded-full mb-2.5 overflow-hidden">
-                            <Box className="h-full bg-white rounded-full w-[85%]"></Box>
+                            <Box className="h-full bg-white rounded-full" style={{
+              width: `${complete}%`
+            }}></Box>
                         </Box>
                         <Btn onPress={() => navigate("/user/profile/edit")} className="w-full py-1.5 px-2 flex items-center justify-center gap-1.5 border border-white/40 rounded-lg text-white hover:bg-white/10 active:scale-95 transition-all">
                             <I icon={Edit3} size={10} />
-                            <Txt className="text-[9px] font-bold">Edit Profile</Txt>
+                            <Txt className="text-[10.5px] font-bold">Edit Profile</Txt>
                         </Btn>
                     </Box>
                 </Box>
@@ -85,28 +86,28 @@ const ProfileHeader = ({
                             <I icon={ShoppingBag} size={28} color="#843D9B" />
                         </Box>
                         <Txt className="text-sm font-black text-gray-900">{stats?.totalOrders || 0}</Txt>
-                        <Txt className="text-[8px] md:text-[9px] text-gray-500 font-medium">Total Orders</Txt>
+                        <Txt className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Total Orders</Txt>
                     </Box>
                     <Box className="flex flex-col items-center justify-center flex-1 border-r border-gray-100 last:border-0">
                         <Box className="w-7 h-7 rounded-full bg-orange-50 flex items-center justify-center mb-1.5">
                             <I icon={Star} size={28} color="#f97316" />
                         </Box>
                         <Txt className="text-sm font-black text-gray-900">{stats?.reviewsGiven || 0}</Txt>
-                        <Txt className="text-[8px] md:text-[9px] text-gray-500 font-medium">Reviews Given</Txt>
+                        <Txt className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Reviews Given</Txt>
                     </Box>
                     <Box className="flex flex-col items-center justify-center flex-1 border-r border-gray-100 last:border-0">
                         <Box className="w-7 h-7 rounded-full bg-rose-50 flex items-center justify-center mb-1.5">
                             <I icon={Heart} size={28} color="#e11d48" />
                         </Box>
                         <Txt className="text-sm font-black text-gray-900">{stats?.savedDesigns || 0}</Txt>
-                        <Txt className="text-[8px] md:text-[9px] text-gray-500 font-medium">Saved Designs</Txt>
+                        <Txt className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Saved Designs</Txt>
                     </Box>
                     <Box className="flex flex-col items-center justify-center flex-1">
                         <Box className="w-7 h-7 rounded-full bg-green-50 flex items-center justify-center mb-1.5">
                             <I icon={Gift} size={28} color="#16a34a" />
                         </Box>
                         <Txt className="text-sm font-black text-gray-900">{stats?.rewardPoints || 0}</Txt>
-                        <Txt className="text-[8px] md:text-[9px] text-gray-500 font-medium">Reward Points</Txt>
+                        <Txt className="text-[9.5px] md:text-[10.5px] text-gray-500 font-medium">Reward Points</Txt>
                     </Box>
                 </Box>
             </Box>

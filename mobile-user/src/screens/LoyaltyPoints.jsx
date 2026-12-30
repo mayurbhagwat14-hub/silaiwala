@@ -5,6 +5,7 @@ import { Star, ArrowLeft, Loader2, Info } from "lucide-react-native";
 import { useNavigate } from '../lib/nav';
 import api from "../lib/api";
 import useUserStore from "../store/userStore";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 const LoyaltyPointsPage = () => {
@@ -49,12 +50,12 @@ const LoyaltyPointsPage = () => {
   return <Screen className="bg-white"><Box className="flex-1 bg-white md:pb-8 font-sans text-gray-900">
             {/* Header */}
             <Box className="bg-white px-4 py-4 flex items-center gap-4 sticky top-0 z-50 shadow-sm border-b border-gray-100">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-gray-100 transition-colors">
+                <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-xl hover:bg-gray-100 transition-colors">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
                 <Box>
                     <Txt className="text-sm font-black uppercase tracking-widest text-gray-900">Loyalty Points</Txt>
-                    <Txt className="text-[10px] text-gray-500 font-bold">Your rewards summary</Txt>
+                    <Txt className="text-[11.5px] text-gray-500 font-bold">Your rewards summary</Txt>
                 </Box>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-24">

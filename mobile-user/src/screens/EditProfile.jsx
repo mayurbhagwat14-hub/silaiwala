@@ -15,6 +15,7 @@ import api from "../lib/api";
 import { placesAutocomplete, placeDetails } from '../lib/places';
 import { getCurrentPosition } from '../lib/location';
 import { reverseGeocode } from '../utils/reverseGeocode';
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Input, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 // Full name: letters and single spaces only (no digits / special characters)
@@ -313,7 +314,7 @@ const EditProfile = () => {
             {/* 1. Header */}
             <Box className="sticky top-0 z-50 bg-white border-b border-gray-100 px-4 py-4 flex items-center justify-between pt-safe">
                 <Box className="flex items-center gap-3">
-                    <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
+                    <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
                         <I icon={ArrowLeft} size={20} />
                     </Btn>
                     <Txt className="text-lg font-bold">Edit Profile</Txt>

@@ -46,7 +46,7 @@ export function navigateTo(r, to, opts = {}) {
   const href = buildHref(to, opts.state);
   // Tab roots live in one tab navigator (app/user/(tabs)): switch to the mounted tab
   // (popping back to it from deeper screens) instead of pushing a second copy.
-  if (typeof href === 'string' && TAB_ROOTS.includes(href)) {
+  if (TAB_ROOTS.includes(typeof href === 'string' ? href : href.pathname)) {
     if (TAB_ROOTS.includes(currentPath)) r.navigate(href); // already inside the tab navigator
     else if (opts.replace) { // leaving login etc.: nothing should stay underneath the tabs
       if (r.canDismiss()) r.dismissAll();

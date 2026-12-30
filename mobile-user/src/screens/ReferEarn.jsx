@@ -8,6 +8,7 @@ import toast from '../lib/toast';
 import { shareLink, webUrl } from '../lib/share';
 import useUserStore from "../store/userStore";
 import useBrandingStore from "../store/brandingStore";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 const ReferEarn = () => {
   const navigate = useNavigate();
@@ -31,10 +32,10 @@ const ReferEarn = () => {
   };
   return <Screen className="bg-white" statusBg="bg-primary" statusBar="light"><Box className="flex-1 bg-white font-sans text-gray-900">
             <Box className="sticky top-0 z-50 bg-primary text-white px-4 py-4 flex items-center gap-3">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors">
+                <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
-                <Txt className="text-lg font-bold">Refer & Earn</Txt>
+                <Txt className="text-[18.5px] font-bold">Refer & Earn</Txt>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-20">
 
@@ -51,7 +52,7 @@ const ReferEarn = () => {
 
             <Box className="max-w-md mx-auto px-6 -mt-8">
                 <Box className="bg-white rounded-3xl p-6 shadow-xl border border-gray-100">
-                    <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center mb-4">Your Referral Code</Txt>
+                    <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest text-center mb-4">Your Referral Code</Txt>
                     <Box className="flex items-center gap-3 bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200">
                         <Txt className="flex-1 text-xl font-black text-primary tracking-widest text-center uppercase">{referralCode}</Txt>
                         <Btn onPress={copyToClipboard} className="p-3 bg-white rounded-xl shadow-sm text-primary hover:bg-gray-100 active:scale-90 transition-all">
@@ -112,7 +113,7 @@ const ReferEarn = () => {
                     <Box className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
                         <I icon={Ticket} size={80} />
                     </Box>
-                    <Txt className="text-[10px] font-bold text-gray-400 uppercase mb-1">Referral points earned</Txt>
+                    <Txt className="text-[11.5px] font-bold text-gray-400 uppercase mb-1">Referral points earned</Txt>
                     <Box className="flex items-baseline gap-1">
                         <Txt className="text-3xl font-black">{referralStats?.referralEarnings || 0}</Txt>
                         <Txt className="text-sm text-gray-300 font-bold">pts</Txt>
@@ -122,12 +123,12 @@ const ReferEarn = () => {
                     </Box>
                     <Box className="mt-4 flex gap-4">
                         <Box className="flex-1">
-                            <Txt className="text-[10px] text-gray-400">Total Referrals</Txt>
+                            <Txt className="text-[11.5px] text-gray-400">Total Referrals</Txt>
                             <Txt className="text-sm font-bold">{referralStats?.totalReferrals || 0} Friends</Txt>
                         </Box>
                         <Box className="w-px h-8 bg-white/10" />
                         <Box className="flex-1 text-right">
-                            <Txt className="text-[10px] text-gray-400">Your balance</Txt>
+                            <Txt className="text-[11.5px] text-gray-400">Your balance</Txt>
                             <Txt className="text-sm font-bold">{referralStats?.loyaltyPoints ?? 0} pts</Txt>
                         </Box>
                     </Box>

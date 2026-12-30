@@ -76,7 +76,7 @@ const TrackingTimeline = ({
                                     {/* Right Timestamp & Expand Toggle */}
                                     <Box className="flex items-center gap-2 shrink-0">
                                         <Txt className={cn("text-[10px] sm:text-xs font-bold", isCompleted && "text-emerald-600 font-extrabold", isCurrent && "text-[#843D9B]", isFuture && "text-gray-300")}>
-                                            {state.completed && state.time ? state.time : <Txt className="flex items-center gap-1 text-gray-300">
+                                            {state.completed ? state.time || (isCurrent ? "Now" : "Done") : <Txt className="flex items-center gap-1 text-gray-300">
                                                     <I icon={Clock} size={10} /> Pending
                                                 </Txt>}
                                         </Txt>

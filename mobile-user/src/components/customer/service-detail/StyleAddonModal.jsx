@@ -5,6 +5,7 @@ import api from '../../../lib/api';
 import { getImageUrl } from '../../../utils/imageUrl';
 import { Sheet } from '../../ui/Sheet';
 import Spin from '../../ui/Spin';
+import SafeImg from '../../common/SafeImg';
 import { Box, Txt, Btn, Img, I, Input, Scroll } from '../../ui/primitives';
 
 const normalizeCat = (value) => String(value || '').toLowerCase().trim();
@@ -157,7 +158,7 @@ const StyleAddonModal = ({
                         return (
                             <Btn key={addon._id} onPress={() => toggleAddon(addon)} className={`w-full text-left p-4 rounded-2xl border flex items-center gap-3 ${isSelected ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-gray-100 bg-white'}`}>
                                 {addon.image ? (
-                                    <Img src={getImageUrl(addon.image)} alt={addon.name} className="w-14 h-14 rounded-xl object-cover shrink-0" />
+                                    <SafeImg src={addon.image} fallbackText={addon.name} alt={addon.name} className="w-14 h-14 rounded-xl object-cover shrink-0" />
                                 ) : (
                                     <Box className="w-14 h-14 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0">
                                         <I icon={Wand2} size={18} color="#843D9B" />

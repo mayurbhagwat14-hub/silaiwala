@@ -1,42 +1,119 @@
-// Port of modules/customer/pages/TailorListing.jsx (converted with scripts/web2rn.js, then reviewed)
+// Port of modules/customer/pages/TailorListing.jsx
+import React, { useState, useEffect } from 'react';
+import { ArrowLeft, Search, SlidersHorizontal, Star, MapPin, MapPinned, BadgeCheck, ArrowRight, ArrowDown, ArrowUp, Sparkles, X, Store, Heart } from 'lucide-react-native';
+import { useNavigate, useLocation } from '../lib/nav';
+import api from '../lib/api';
+import useLocationStore from '../store/locationStore';
+import { useRequireAuth } from '../hooks/useRequireAuth';
+import { DEFAULT_TAILOR_FILTERS, tailorFiltersFromQuery } from '../utils/tailorFilters';
+import { safeBack } from '../utils/navigation';
 import Screen from '../components/common/Screen';
-import React, { useState, useEffect } from "react";
-import {  useNavigate, useLocation } from '../lib/nav';
-import { ArrowLeft, Search, Filter, Star, MapPin, Heart, ShieldCheck, Clock, ChevronRight, Loader2 } from "lucide-react-native";
-import api from "../lib/api";
-import useLocationStore from "../store/locationStore";
-import SafeImage from "../components/common/SafeImage";
-import TailorFilterDrawer from "../components/customer/TailorFilterDrawer";
-import { useRequireAuth } from "../hooks/useRequireAuth";
+import SafeImage from '../components/common/SafeImage';
+import TailorFilterDrawer from '../components/customer/TailorFilterDrawer';
+import LocationModal from '../components/customer/LocationModal';
+import BottomNav from '../components/customer/BottomNav';
 import { Box, Txt, Btn, I, Input, Scroll } from '../components/ui/primitives';
-import Spin from '../components/ui/Spin';
+
+// Quick sort chips under the search bar; they set the same `sortBy` the filter drawer uses.
+const SORT_CHIPS = [
+  { value: 'priority', label: 'Recommended' },
+  { value: 'rating', label: 'Top Rated', icon: Star },
+  { value: 'distance', label: 'Nearby', icon: MapPin },
+  { value: 'price_low', label: 'Price: Low', icon: ArrowDown },
+  { value: 'price_high', label: 'Price: High', icon: ArrowUp },
+];
+
+// Tailor-entered tags arrive as "kurta" or "SUITS" — show them consistently.
+const titleCase = (str) => String(str).trim().toLowerCase().replace(/(^|[\s/&(-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+
+const CARD = 'flex w-full flex-row gap-3 rounded-[18px] bg-white p-2.5 shadow-[0_6px_20px_-14px_rgba(42,15,56,0.35)] ring-1 ring-[#EFE8F4]';
+
+const CardSkeleton = () => (
+  <Box className={CARD}>
+    <Box className="h-[104px] w-[112px] shrink-0 rounded-[14px] bg-[#F3EEF6]" />
+    <Box className="flex-1 space-y-2 py-1.5">
+      <Box className="h-4 w-2/3 rounded-full bg-[#F3EEF6]" />
+      <Box className="h-3 w-1/2 rounded-full bg-[#F3EEF6]" />
+      <Box className="h-3 w-3/4 rounded-full bg-[#F3EEF6]" />
+      <Box className="h-6 w-full rounded-full bg-[#F3EEF6]" />
+    </Box>
+  </Box>
+);
+
+/** One tailor, list style: shop photo with rating on it, name + verified, distance / city / availability,
+ *  a one-line about, speciality tags and a "View Shop" button. All values come from the tailor's profile. */
+const TailorCard = ({ tailor, onOpen }) => {
+  const name = tailor.shopName || tailor.user?.name || 'Tailor Partner';
+  const rating = Number(tailor.rating) || 0;
+  const reviews = Number(tailor.totalReviews) || 0;
+  const hasReviews = rating > 0 && reviews > 0;
+  const tags = (tailor.specializations || []).map((s) => String(s).trim()).filter(Boolean).slice(0, 3);
+  const distance = tailor.distance ? String(tailor.distance).replace(/\s*away/i, '') : '';
+  const city = tailor.location?.city ? titleCase(tailor.location.city) : '';
+  const about = String(tailor.bio || '').trim() || 'Custom stitching & alterations';
+
+  return (
+    <Btn onPress={() => onOpen(tailor._id)} accessibilityLabel={name} className={`${CARD} text-left`}>
+      <Box className="relative h-[108px] w-[112px] shrink-0 overflow-hidden rounded-[14px] bg-[#F6EEFA]">
+        <SafeImage src={tailor.user?.profileImage} alt={name} className="h-full w-full object-cover" />
+        <Box className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-white/95 px-2 py-[3px]">
+          <I icon={hasReviews ? Star : Sparkles} size={10} color={hasReviews ? '#F5A623' : '#6A2385'} fill={hasReviews ? '#F5A623' : undefined} />
+          <Txt className="text-[12px] font-bold text-[#1A1523]">{hasReviews ? rating.toFixed(1) : 'New'}</Txt>
+          {hasReviews && <Txt className="text-[12px] font-medium text-gray-500">({reviews})</Txt>}
+        </Box>
+      </Box>
+
+      <Box className="flex min-w-0 flex-1 flex-col py-0.5 pr-0.5">
+        <Box className="flex min-w-0 items-center gap-1">
+          <Txt className="shrink font-jakarta text-[16.5px] font-bold leading-tight text-[#1A1523]" numberOfLines={1}>{name}</Txt>
+          <I icon={BadgeCheck} size={16} color="#fff" fill="#6A2385" />
+        </Box>
+        <Box className="mt-1 flex min-w-0 items-center gap-1">
+          <I icon={MapPin} size={11.5} color="#6b7280" />
+          <Txt className="shrink text-[13px] text-gray-500" numberOfLines={1}>{[distance || 'Near you', city].filter(Boolean).join(' · ')}</Txt>
+          {tailor.isAvailable && <Txt className="shrink-0 text-[13px] text-gray-300">|</Txt>}
+          {tailor.isAvailable && <Txt className="shrink-0 text-[13px] font-semibold text-emerald-600">Available</Txt>}
+        </Box>
+        <Txt className="mt-1 text-[13.5px] text-[#4B4453]" numberOfLines={1}>{about}</Txt>
+        <Box className="mt-auto flex items-end justify-between gap-2 pt-2">
+          <Box className="flex min-w-0 flex-1 flex-wrap gap-1 overflow-hidden" style={{ maxHeight: 25 }}>
+            {tags.map((tag) => (
+              <Txt key={tag} className="rounded-full bg-[#F3E9F8] px-2 py-[3px] text-[12px] font-semibold text-[#5A1A78]" numberOfLines={1}>{titleCase(tag)}</Txt>
+            ))}
+          </Box>
+          <Box className="flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-3 pr-2.5">
+            <Txt className="text-[13px] font-semibold text-white">View Shop</Txt>
+            <I icon={ArrowRight} size={13} color="#fff" />
+          </Box>
+        </Box>
+      </Box>
+    </Btn>
+  );
+};
+
 const TailorListing = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const {
-    requireAuth
-  } = useRequireAuth();
-  const handleTailorClick = (e, tailorId) => {
+  const { requireAuth } = useRequireAuth();
+  const openTailor = (tailorId) => {
     if (!requireAuth('Please login to view tailor shop details')) return;
     navigate(`/user/tailor/${tailorId}`);
   };
+
   const [search, setSearch] = useState(() => {
     const params = new URLSearchParams(location.search);
     return params.get('search') || params.get('service') || '';
   });
-  const [filters, setFilters] = useState({
-    sortBy: 'priority',
-    rating: '',
-    minPrice: '',
-    maxPrice: 10000
-  });
+  // The home-screen filter button opens this page with the filters in the URL.
+  const [filters, setFilters] = useState(() => tailorFiltersFromQuery(location.search));
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [showLocationModal, setShowLocationModal] = useState(false);
   const [tailors, setTailors] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const {
-    coordinates
-  } = useLocationStore();
+  const { coordinates } = useLocationStore();
+
   useEffect(() => {
+    let alive = true; // only the newest location/filter answer is shown
     const fetchTailors = async () => {
       setIsLoading(true);
       try {
@@ -46,143 +123,132 @@ const TailorListing = () => {
             lng: coordinates?.lng,
             sortBy: filters.sortBy,
             rating: filters.rating,
-            maxPrice: filters.maxPrice
-          }
+            maxPrice: filters.maxPrice,
+          },
         });
-        if (response.data.success) {
-          setTailors(response.data.data);
-        }
+        if (alive && response.data.success) setTailors(response.data.data);
       } catch (error) {
         console.error('Error fetching tailors:', error);
       } finally {
-        setIsLoading(false);
+        if (alive) setIsLoading(false);
       }
     };
     fetchTailors();
+    return () => { alive = false; };
   }, [coordinates, filters]);
+
   const searchTerm = search.trim().toLowerCase();
-  const filteredTailors = tailors.filter(t => (t.shopName || "").toLowerCase().includes(searchTerm) || (t.specializations || []).some(s => s.toLowerCase().includes(searchTerm)));
-  if (isLoading && tailors.length === 0) {
-    return <Screen className="bg-white"><Box className="flex-1 bg-white flex flex-col items-center justify-center p-6 text-center">
-                <Spin size={40} className="text-[#843D9B] animate-spin mb-4" />
-                <Txt className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Searching Experts...</Txt>
-            </Box></Screen>;
-  }
-  return <Screen className="bg-white"><Box className="flex-1 bg-white font-sans selection:bg-[#843D9B] selection:text-white">
-            <TailorFilterDrawer isOpen={isFilterOpen} onClose={() => setIsFilterOpen(false)} filters={filters} setFilters={setFilters} />
+  const matchingTailors = tailors.filter((t) =>
+    (t.shopName || '').toLowerCase().includes(searchTerm)
+    || (t.specializations || []).some((s) => s.toLowerCase().includes(searchTerm)));
+  // "Nearby": nearest first (also done by the server; repeated here so it works with an older API).
+  const kmOf = (t) => (Number.isFinite(Number(t.distanceKm)) && t.distanceKm !== null ? Number(t.distanceKm) : Number.MAX_VALUE);
+  const filteredTailors = filters.sortBy === 'distance' ? [...matchingTailors].sort((a, b) => kmOf(a) - kmOf(b)) : matchingTailors;
+  const hasExtraFilters = Boolean(filters.rating) || Number(filters.maxPrice) < DEFAULT_TAILOR_FILTERS.maxPrice;
+  const showSkeleton = isLoading && tailors.length === 0;
 
+  return (
+    <Screen className="bg-white" bottom={false}>
+      <TailorFilterDrawer isOpen={isFilterOpen} onClose={() => setIsFilterOpen(false)} filters={filters} setFilters={setFilters} />
 
-            {/* 1. Premium Sticky Header */}
-            <Box className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 py-5 pt-safe shadow-sm">
-                <Box className="flex items-center justify-between mb-4">
-                    <Box className="flex items-center gap-3">
-                        <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-100 text-gray-800 transition-colors active:scale-90">
-                            <I icon={ArrowLeft} size={22} />
-                        </Btn>
-                        <Box>
-                            <Txt className="text-xl font-black text-gray-900 leading-none">Find Experts</Txt>
-                            <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Available Near You</Txt>
-                        </Box>
-                    </Box>
-                    <Btn onPress={() => setIsFilterOpen(true)} className="p-2.5 bg-gray-50 rounded-xl text-gray-500 border border-gray-100 active:scale-95 transition-all relative z-50 cursor-pointer">
-                        <I icon={Filter} size={18} />
-                        {(filters.rating || filters.maxPrice < 10000 || filters.sortBy !== 'priority') && <Txt className="absolute -top-1 -right-1 w-3 h-3 bg-[#843D9B] rounded-full border-2 border-white"></Txt>}
-                    </Btn>
-                </Box>
+      <Box className="bg-white px-4 pb-1.5 pt-4">
+        <Box className="flex items-center gap-2">
+          <Btn onPress={() => safeBack(navigate, '/user')} accessibilityLabel="Back" className="-ml-1.5 flex h-10 w-9 shrink-0 items-center justify-center">
+            <I icon={ArrowLeft} size={23} strokeWidth={2.2} color="#1A1523" />
+          </Btn>
+          <Box className="min-w-0 flex-1">
+            <Txt className="font-jakarta text-[23px] font-bold leading-tight text-[#1A1523]">Find Tailors</Txt>
+            <Txt className="text-[13px] text-gray-500" numberOfLines={1}>Discover verified tailors &amp; boutiques near you</Txt>
+          </Box>
+          <Btn onPress={() => navigate('/user/wishlist')} accessibilityLabel="Wishlist" className="flex h-10 w-9 shrink-0 items-center justify-center">
+            <I icon={Heart} size={22} color="#1A1523" />
+          </Btn>
+          <Btn onPress={() => setShowLocationModal(true)} accessibilityLabel="Change location" className="flex h-10 w-9 shrink-0 items-center justify-center">
+            <I icon={MapPinned} size={22} color="#1A1523" />
+          </Btn>
+          <Box className="relative ml-0.5">
+            <Btn onPress={() => setIsFilterOpen(true)} accessibilityLabel="Filters" className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78]">
+              <I icon={SlidersHorizontal} size={19} color="#fff" />
+            </Btn>
+            {(hasExtraFilters || filters.sortBy !== 'priority') && (
+              <Box pointerEvents="none" className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#E5243B]" />
+            )}
+          </Box>
+        </Box>
 
-                {/* Search Bar with Internal Shadows */}
-                <Box className="max-w-3xl mx-auto relative group">
-                    <Box className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                        <I icon={Search} className="h-4 w-4 text-gray-400 group-focus-within:text-[#843D9B] transition-colors" />
-                    </Box>
-                    <Input placeholder="Search by name, expertise..." value={search} onChangeText={e => setSearch(e)} className="w-full pl-10 pr-4 py-3 bg-gray-100/50 border border-transparent rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-[#843D9B]/10 focus:bg-white focus:border-[#843D9B]/20 transition-all placeholder:text-gray-400" />
-                </Box>
+        <Box className="mt-3 flex h-12 items-center gap-2.5 rounded-2xl bg-white px-4 ring-1 ring-[#E4D6EC]">
+          <I icon={Search} size={18} color="#6A2385" />
+          <Input
+            placeholder="Search by shop name, specialty, or service…"
+            value={search}
+            onChangeText={setSearch}
+            className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-[#1A1523] placeholder:text-gray-500"
+          />
+          {search ? (
+            <Btn onPress={() => setSearch('')} accessibilityLabel="Clear search" hitSlop={8}><I icon={X} size={16} color="#9ca3af" /></Btn>
+          ) : null}
+        </Box>
+
+        <Scroll horizontal keyboardShouldPersistTaps="handled" className="-mx-4 mt-2" contentClassName="flex gap-2 px-4 py-1.5">
+          {SORT_CHIPS.map((chip) => {
+            const active = filters.sortBy === chip.value;
+            return (
+              <Btn
+                key={chip.value}
+                onPress={() => setFilters({ ...filters, sortBy: chip.value })}
+                className={`flex h-9 shrink-0 flex-row items-center gap-1.5 rounded-full border px-3.5 ${active ? 'border-transparent bg-gradient-to-r from-[#7B2D93] to-[#5A1A78]' : 'border-[#E4D6EC] bg-white'}`}
+              >
+                {chip.icon && <I icon={chip.icon} size={14} color={active ? '#fff' : '#6A2385'} />}
+                <Txt className={`text-[13.5px] font-semibold ${active ? 'text-white' : 'text-[#2A1F33]'}`}>{chip.label}</Txt>
+              </Btn>
+            );
+          })}
+        </Scroll>
+      </Box>
+
+      <LocationModal isOpen={showLocationModal} onClose={() => setShowLocationModal(false)} />
+
+      <Scroll className="flex-1 bg-white" contentClassName="px-4 pb-28">
+        <Txt className="mb-3 mt-2 text-[14px] text-gray-500">
+          {showSkeleton ? 'Finding tailors near you…' : (
+            <>
+              <Txt className="font-semibold text-[#1A1523]">{String(filteredTailors.length)}</Txt>
+              {` tailor${filteredTailors.length === 1 ? '' : 's'} found${searchTerm ? ` for "${search.trim()}"` : ''}`}
+            </>
+          )}
+        </Txt>
+
+        {showSkeleton ? (
+          <Box className="space-y-3">{[0, 1, 2, 3].map((i) => <CardSkeleton key={i} />)}</Box>
+        ) : filteredTailors.length > 0 ? (
+          <Box className="space-y-3">{filteredTailors.map((tailor) => <TailorCard key={tailor._id} tailor={tailor} onOpen={openTailor} />)}</Box>
+        ) : (
+          <Box className="flex flex-col items-center rounded-[20px] bg-white px-6 py-10 ring-1 ring-[#F1ECF4]">
+            <Box className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3E9F8]">
+              <I icon={searchTerm ? Search : Store} size={24} color="#6A2385" />
             </Box>
-            <Scroll className="flex-1" contentClassName="pb-24">
+            <Txt className="mt-3 text-[16.5px] font-semibold text-[#1A1523]">No tailors found</Txt>
+            <Txt className="mt-1 max-w-xs text-center text-[14px] leading-relaxed text-gray-500">
+              {searchTerm
+                ? `Nothing matches "${search.trim()}". Try "Bridal", "Suits" or "Blouse".`
+                : 'Try removing a filter or changing your location.'}
+            </Txt>
+            {(searchTerm || hasExtraFilters) ? (
+              <Btn
+                onPress={() => { setSearch(''); setFilters({ ...filters, rating: '', maxPrice: DEFAULT_TAILOR_FILTERS.maxPrice }); }}
+                className="mt-4 rounded-full bg-[#5A1A78] px-5 py-2"
+              >
+                <Txt className="text-[14px] font-semibold text-white">Clear search &amp; filters</Txt>
+              </Btn>
+            ) : null}
+          </Box>
+        )}
+      </Scroll>
 
-            {/* 2. Tailor Count & Sort info */}
-            <Box className="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
-                <Txt className="text-xs font-bold text-gray-400 uppercase tracking-tighter">
-                    {filteredTailors.length} Verified Tailors Found
-                </Txt>
-                <Box className="flex gap-2 items-center">
-                    <Box className="h-5 w-px bg-gray-200" />
-                    <Btn onPress={() => setIsFilterOpen(true)} className="text-xs font-black text-[#843D9B] cursor-pointer hover:underline">
-                        Sort By: {filters.sortBy === 'priority' ? 'Recommended' : filters.sortBy === 'rating' ? 'Rating' : filters.sortBy === 'price_low' ? 'Lowest Price' : 'Highest Price'}
-                    </Btn>
-                </Box>
-            </Box>
-
-            {/* 3. Modern List */}
-            <Box className="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                <React.Fragment>
-                    {filteredTailors.length > 0 ? filteredTailors.map((tailor, index) => <Box key={tailor._id}>
-                                <Btn onPress={e => handleTailorClick(e, tailor._id)} className="block bg-white rounded-[2rem] p-4 shadow-sm border border-gray-100 hover:shadow-md transition-all active:scale-[0.98] group relative overflow-hidden h-full">
-                                    {/* Subtle Gradient Hover Effect */}
-                                    <Box className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#843D9B]/5 to-transparent rounded-bl-full translate-x-10 -translate-y-10 group-hover:translate-x-4 group-hover:-translate-y-4 transition-transform duration-500"></Box>
-
-                                    <Box className="flex gap-4 items-start relative z-10">
-                                        {/* Profile Picture with Status Ring */}
-                                        <Box className="relative shrink-0">
-                                            <Box className="w-20 h-20 rounded-[1.5rem] overflow-hidden border-2 border-white shadow-xl rotate-3 group-hover:rotate-0 transition-transform duration-500">
-                                                <SafeImage src={tailor.user?.profileImage} alt={tailor.shopName || 'Tailor Partner'} className="w-full h-full scale-110" />
-                                            </Box>
-                                            <Box className="absolute -bottom-1 -right-1 bg-green-500 w-4 h-4 rounded-full border-2 border-white shadow-sm ring-2 ring-green-500/20"></Box>
-                                        </Box>
-
-                                        {/* Core Info */}
-                                        <Box className="flex-1 min-w-0 pt-1">
-                                            <Box className="flex justify-between items-start mb-1">
-                                                <Box className="flex items-center gap-1.5 min-w-0">
-                                                    <Txt className="font-black text-gray-900 truncate tracking-tight">{tailor.shopName || 'Tailor Partner'}</Txt>
-                                                    <I icon={ShieldCheck} size={14} className="text-[#843D9B] shrink-0" />
-                                                </Box>
-                                                <Box className="flex items-center gap-1 px-1.5 py-0.5 bg-indigo-50 text-[#843D9B] rounded-lg text-[10px] font-black border border-[#843D9B]/10">
-                                                    {tailor.rating || 0} <I icon={Star} size={8} className="fill-[#843D9B] text-[#843D9B]" />
-                                                </Box>
-                                            </Box>
-
-                                            <Box className="flex items-center gap-2 mb-2">
-                                                <Txt className="text-[11px] text-[#843D9B] font-bold bg-indigo-50 px-2 py-0.5 rounded-md">
-                                                    {tailor.specializations?.[0] || 'Expert Tailor'}
-                                                </Txt>
-                                                {tailor.isAvailable && <Box className="flex items-center gap-1 text-[9px] bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded-md font-black border border-amber-100 shadow-sm animate-pulse">
-                                                        <I icon={Clock} size={8} /> AVAILABLE
-                                                    </Box>}
-                                            </Box>
-
-                                            <Box className="flex items-center gap-4 text-[10px] text-gray-400 font-bold uppercase tracking-tighter">
-                                                <Txt className="flex items-center gap-1.5"><I icon={MapPin} size={12} className="text-gray-300" /> {tailor.distance || 'Near You'}</Txt>
-                                                <Txt className="text-gray-200">|</Txt>
-                                                <Txt>{tailor.totalReviews || 0} Reviews</Txt>
-                                            </Box>
-                                        </Box>
-                                    </Box>
-
-                                    {/* Action Footnote */}
-                                    <Box className="mt-4 pt-3 border-t border-gray-50 flex items-center justify-between">
-                                        <Box className="flex gap-2">
-                                            {(tailor.specializations || []).slice(0, 2).map((tag, i) => <Txt key={i} className="text-[9px] font-black text-gray-400 bg-gray-50 px-2 py-1 rounded-full uppercase">
-                                                    {tag}
-                                                </Txt>)}
-                                        </Box>
-                                        <Btn className="text-[11px] font-black text-[#843D9B] flex items-center gap-1 group/btn">
-                                            View Details <I icon={ChevronRight} size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-                                        </Btn>
-                                    </Box>
-                                </Btn>
-                            </Box>) : <Box className="text-center py-20 bg-white rounded-[2rem] border border-dashed border-gray-200">
-                            <Box className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-300">
-                                <I icon={Search} size={32} />
-                            </Box>
-                            <Txt className="text-lg font-bold text-gray-900">No Experts Found</Txt>
-                            <Txt className="text-xs text-gray-400 px-10 leading-relaxed mt-2">
-                                We couldn't find any tailors matching "{search}". Try searching for categories like 'Bridal' or 'Suits'.
-                            </Txt>
-                        </Box>}
-                </React.Fragment>
-            </Box>
-                    </Scroll>
-</Box></Screen>;
+      {/* "Book Service" tab lives here, so keep the tab bar visible */}
+      <BottomNav />
+    </Screen>
+  );
 };
+
 export default TailorListing;

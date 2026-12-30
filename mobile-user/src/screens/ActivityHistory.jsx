@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowLeft, Bell, CheckCircle2, AlertCircle } from "lucide-react-native";
 import { useNavigate } from '../lib/nav';
 import api from "../lib/api";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 const ActivityHistory = () => {
   const navigate = useNavigate();
@@ -40,12 +41,12 @@ const ActivityHistory = () => {
   return <Screen className="bg-white"><Box className="flex-1 bg-white font-sans text-gray-900">
             {/* Header */}
             <Box className="sticky top-0 z-50 bg-white border-b border-gray-100 px-4 py-4 flex items-center gap-3 pt-safe">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
+                <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-gray-50 transition-colors">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
                 <Box>
                     <Txt className="text-lg font-black tracking-tight">Activity History</Txt>
-                    <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">All Notifications</Txt>
+                    <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest">All Notifications</Txt>
                 </Box>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-20">
@@ -63,7 +64,7 @@ const ActivityHistory = () => {
                                         <Txt className={`text-sm font-black truncate ${!item.isRead ? 'text-gray-900' : 'text-gray-600'}`}>
                                             {item.title}
                                         </Txt>
-                                        <Txt className="text-[10px] font-bold text-gray-400 whitespace-nowrap ml-2">
+                                        <Txt className="text-[11.5px] font-bold text-gray-400 whitespace-nowrap ml-2">
                                             {new Date(item.createdAt).toLocaleDateString()}
                                         </Txt>
                                     </Box>

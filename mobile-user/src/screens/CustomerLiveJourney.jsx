@@ -140,8 +140,8 @@ const CustomerLiveJourney = () => {
             <I icon={ChevronLeft} size={24} color="#1f2937" />
           </Btn>
           <Box className="items-center">
-            <Txt className="text-[14px] font-black tracking-tight text-gray-900">Your Journey to Tailor</Txt>
-            <Txt className="text-[10px] font-bold text-primary uppercase tracking-widest">Fabric drop-off</Txt>
+            <Txt className="text-[15.5px] font-black tracking-tight text-gray-900">Your Journey to Tailor</Txt>
+            <Txt className="text-[11.5px] font-bold text-primary uppercase tracking-widest">Fabric drop-off</Txt>
           </Box>
           <Box className="w-10" />
         </Box>
@@ -164,12 +164,12 @@ const CustomerLiveJourney = () => {
           <View pointerEvents="none" style={{ position: 'absolute', top: 16, left: 16, right: 16 }}>
             <Box className="bg-white/90 p-4 rounded-2xl shadow-lg border border-gray-100/50 flex items-center justify-between">
               <Box>
-                <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Time Left</Txt>
+                <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Time Left</Txt>
                 <Txt className="text-lg font-black text-gray-900 leading-none">{eta || '--'}</Txt>
               </Box>
               <Box className="h-8 w-px bg-gray-200" />
               <Box className="items-end">
-                <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Distance</Txt>
+                <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest mb-0.5">Distance</Txt>
                 <Txt className="text-lg font-black text-gray-900 leading-none">{distance || '--'}</Txt>
               </Box>
             </Box>

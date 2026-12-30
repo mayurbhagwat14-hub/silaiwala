@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react-native';
 import { useNavigate } from '../lib/nav';
 import Screen from '../components/common/Screen';
 import BottomNav from '../components/customer/BottomNav';
+import { safeBack } from "../utils/navigation";
 import { Box, Txt, Btn, Img, I, Scroll } from '../components/ui/primitives';
 
 const services = [
@@ -24,7 +25,7 @@ const WhatWeOffer = () => {
     <Screen className="bg-white" bottom={false}>
       <Box className="flex-1 bg-white font-sans">
         <Box className="z-50 bg-white shadow-sm px-4 py-4 flex items-center gap-4">
-          <Btn onPress={() => navigate(-1)} className="p-2 rounded-full">
+          <Btn onPress={() => safeBack(navigate, '/user')} className="p-2 rounded-full">
             <I icon={ArrowLeft} size={24} color="#374151" />
           </Btn>
           <Txt className="text-lg font-black text-gray-900 uppercase tracking-widest">What We Offer</Txt>

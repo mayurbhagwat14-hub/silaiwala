@@ -2,6 +2,10 @@ const BulkOrder = require("../../../models/BulkOrder.js");
 const User = require("../../../models/User.js");
 const asyncHandler = require("../../../utils/asyncHandler.js");
 const ErrorResponse = require("../../../utils/errorResponse.js");
+const {
+  buildQuote, normalizeLegacy, syncPaymentStatus, isQuoteLocked, applyBulkPayment, refundBulkOrder,
+} = require("../../../utils/bulkPayments.js");
+const { PRE_ACCEPT, CLOSED, moneySummary } = BulkOrder;
 
 // @desc    Create a new bulk order inquiry (Customer or Admin)
 // @route   POST /api/v1/bulk-orders
@@ -29,8 +33,7 @@ exports.createBulkOrder = asyncHandler(async (req, res, next) => {
       quote,
       status,
       tailor,
-      deliveryPartner,
-      paymentStatus
+      deliveryPartner
     } = req.body;
 
     const isAdminUser = ['admin', 'super_admin'].includes(req.user.role);
@@ -51,9 +54,21 @@ exports.createBulkOrder = asyncHandler(async (req, res, next) => {
       }
     }
 
-    const initialStatus = (isAdminUser && status) 
-      ? status 
-      : (isAdminUser && quote && quote.totalAmount ? "quoted" : "pending");
+    const quantity = estimatedQuantity == null || estimatedQuantity === "" ? 10 : Number(estimatedQuantity);
+    if (!Number.isInteger(quantity) || quantity < 10) {
+      return next(new ErrorResponse("Quantity must be a whole number, at least 10", 400));
+    }
+
+    // Only an admin can set the price
+    const hasQuote = isAdminUser && quote && (quote.pricePerUnit || quote.totalAmount);
+    const newQuote = hasQuote
+      ? buildQuote({ ...quote, adminNotes: quote.adminNotes || "Quote created by Admin." }, quantity)
+      : undefined;
+
+    const initialStatus = (isAdminUser && status) ? status : (newQuote ? "quoted" : "pending");
+    if (initialStatus === "quoted" && !newQuote) {
+      return next(new ErrorResponse("Enter the price before sending a quote", 400));
+    }
 
     const bulkOrder = await BulkOrder.create({
       user: assignedUserId,
@@ -66,7 +81,7 @@ exports.createBulkOrder = asyncHandler(async (req, res, next) => {
       orderType: orderType || "other",
       serviceType: serviceType || "Bulk Custom Tailoring",
       ...(category ? { category } : {}),
-      estimatedQuantity: Number(estimatedQuantity) || 10,
+      estimatedQuantity: quantity,
       fabricPreference: fabricPreference || "platform-provided",
       expectedDeliveryDate: expectedDeliveryDate ? new Date(expectedDeliveryDate) : undefined,
       location: location && location.address ? location : { address: "Address provided", city: "Local", pincode: "110001" },
@@ -76,16 +91,11 @@ exports.createBulkOrder = asyncHandler(async (req, res, next) => {
       measurementSheet,
       notes,
       referenceImages: referenceImages || [],
-      quote: quote && (quote.pricePerUnit || quote.totalAmount) ? {
-        pricePerUnit: Number(quote.pricePerUnit) || 0,
-        totalAmount: Number(quote.totalAmount) || 0,
-        depositRequired: Number(quote.depositRequired) || 0,
-        adminNotes: quote.adminNotes || "Quote created by Admin."
-      } : undefined,
+      quote: newQuote,
       tailor: (isAdminUser && tailor) ? tailor : undefined,
       deliveryPartner: (isAdminUser && deliveryPartner) ? deliveryPartner : undefined,
       status: initialStatus,
-      paymentStatus: (isAdminUser && paymentStatus) ? paymentStatus : "pending",
+      paymentStatus: "pending",
       history: [
         {
           status: initialStatus,
@@ -170,7 +180,7 @@ exports.getBulkOrder = asyncHandler(async (req, res, next) => {
 // @route   PUT /api/v1/bulk-orders/:id
 // @access  Private (Admin)
 exports.updateBulkOrderStatus = asyncHandler(async (req, res, next) => {
-    const { status, quote, message, tailor, deliveryPartner, paymentStatus } = req.body;
+    const { status, quote, message, tailor, deliveryPartner } = req.body;
 
     let bulkOrder = await BulkOrder.findById(req.params.id);
 
@@ -178,13 +188,36 @@ exports.updateBulkOrderStatus = asyncHandler(async (req, res, next) => {
         return next(new ErrorResponse("Order not found", 404));
     }
 
-    if (status) bulkOrder.status = status;
-    if (quote) bulkOrder.quote = quote;
+    normalizeLegacy(bulkOrder);
+    const money = moneySummary(bulkOrder);
+
+    if (bulkOrder.refund?.at && status && !CLOSED.includes(status)) {
+        return next(new ErrorResponse("This order is already refunded and cannot be reopened", 400));
+    }
+    if (quote) {
+        if (isQuoteLocked(bulkOrder)) {
+            return next(new ErrorResponse("The customer has already accepted this quote, so it cannot be changed", 400));
+        }
+        const newQuote = buildQuote(quote, bulkOrder.estimatedQuantity);
+        if (newQuote.totalAmount < money.paid) {
+            return next(new ErrorResponse(`The customer has already paid ₹${money.paid}; the total cannot be lower`, 400));
+        }
+        bulkOrder.quote = newQuote;
+    }
+    if (status && status !== bulkOrder.status) {
+        if (PRE_ACCEPT.includes(status) && isQuoteLocked(bulkOrder)) {
+            return next(new ErrorResponse("This quote is already accepted; the order cannot go back to the quote stage", 400));
+        }
+        if (status === "quoted" && !(moneySummary(bulkOrder).total > 0)) {
+            return next(new ErrorResponse("Enter the price before sending a quote", 400));
+        }
+        bulkOrder.status = status;
+    }
+    syncPaymentStatus(bulkOrder);
     if (tailor) bulkOrder.tailor = tailor;
     if (deliveryPartner) bulkOrder.deliveryPartner = deliveryPartner;
-    if (paymentStatus) bulkOrder.paymentStatus = paymentStatus;
 
-    if (message || status || tailor || deliveryPartner || paymentStatus) {
+    if (message || status || tailor || deliveryPartner) {
       bulkOrder.history.push({
         status: status || bulkOrder.status,
         message: message || `Inquiry details updated by ${req.user.name || 'System Admin'}`,
@@ -200,14 +233,14 @@ exports.updateBulkOrderStatus = asyncHandler(async (req, res, next) => {
     });
 });
 
-// ───────────────────────── Deposit payment (customer) ─────────────────────────
-// The deposit amount is always taken from the admin's quote on the server, and a payment only
-// counts after its Razorpay signature is verified — the client can never mark itself as paid.
+// ───────────────────────── Payments ─────────────────────────
+// The amount always comes from the admin's quote and what is already paid (see utils/bulkPayments.js).
+// A payment only counts after Razorpay confirms it — the client can never mark itself as paid.
 const crypto = require("crypto");
 const razorpay = require("../../../config/razorpay.js");
 
-// Loads the inquiry and makes sure it belongs to the logged-in customer and is waiting for its deposit.
-const loadPayableBulkOrder = async (req, next) => {
+// Loads the inquiry and makes sure it belongs to the logged-in customer.
+const loadOwnBulkOrder = async (req, next) => {
     const bulkOrder = await BulkOrder.findById(req.params.id);
     if (!bulkOrder) {
         next(new ErrorResponse("Order not found", 404));
@@ -220,66 +253,55 @@ const loadPayableBulkOrder = async (req, next) => {
     return bulkOrder;
 };
 
-const markDepositPaid = async (bulkOrder, req, message, ids = {}) => {
-    bulkOrder.paymentStatus = "deposit-paid";
-    bulkOrder.status = "accepted";
-    if (ids.razorpayOrderId) bulkOrder.razorpayOrderId = ids.razorpayOrderId;
-    if (ids.razorpayPaymentId) bulkOrder.razorpayPaymentId = ids.razorpayPaymentId;
-    bulkOrder.history.push({ status: "accepted", message, updatedBy: req.user._id });
-    await bulkOrder.save();
-};
-
-// @desc    Start the security-deposit payment for a quoted bulk order
+// @desc    Start paying whatever is due now: the deposit on a quote, or the balance after that
 // @route   POST /api/v1/bulk-orders/:id/razorpay/create
 // @access  Private (Customer who owns the inquiry)
-exports.createDepositPayment = asyncHandler(async (req, res, next) => {
-    const bulkOrder = await loadPayableBulkOrder(req, next);
+exports.createBulkPayment = asyncHandler(async (req, res, next) => {
+    const bulkOrder = await loadOwnBulkOrder(req, next);
     if (!bulkOrder) return;
 
-    if (bulkOrder.paymentStatus !== "pending") {
-        return next(new ErrorResponse("The deposit for this order is already paid", 400));
+    const money = moneySummary(bulkOrder);
+    if (money.due <= 0) {
+        return next(new ErrorResponse(
+            bulkOrder.status === "quoted" ? "No deposit is due for this quote. Accept the quote instead." : "Nothing is due on this order right now",
+            400
+        ));
     }
-    if (bulkOrder.status !== "quoted") {
-        return next(new ErrorResponse("This inquiry has no active quote to pay yet", 400));
-    }
-    const deposit = Number(bulkOrder.quote?.depositRequired) || 0;
-    if (deposit <= 0) {
-        return next(new ErrorResponse("No deposit is required for this quote. Accept the quote instead.", 400));
+    // The page may be showing an older amount
+    if (req.body?.expectedAmount != null && Number(req.body.expectedAmount) !== money.due) {
+        return next(new ErrorResponse(`The amount has changed to ₹${money.due}. Please open the order again.`, 409));
     }
 
     try {
         const rzpOrder = await razorpay.orders.create({
-            amount: Math.round(deposit * 100), // paise
+            amount: Math.round(money.due * 100), // paise
             currency: "INR",
             receipt: `bulk_${crypto.randomBytes(5).toString("hex")}`,
-            notes: { bulkOrderId: String(bulkOrder._id), orderId: bulkOrder.orderId, paymentType: "bulk-deposit" },
+            notes: {
+                bulkOrderId: String(bulkOrder._id),
+                orderId: bulkOrder.orderId,
+                paymentType: `bulk-${money.dueKind}`,
+                quoteTotal: String(money.total),
+            },
         });
         res.status(200).json({ success: true, data: { ...rzpOrder, key: process.env.RAZORPAY_KEY_ID } });
     } catch (error) {
-        console.error("Bulk deposit Razorpay error:", error);
+        console.error("Bulk payment Razorpay error:", error);
         return next(new ErrorResponse(error?.error?.description || error.message || "Could not start the payment", 502));
     }
 });
 
-// @desc    Verify the deposit payment and accept the bulk order
+// @desc    Verify a deposit or balance payment
 // @route   POST /api/v1/bulk-orders/:id/razorpay/verify
 // @access  Private (Customer who owns the inquiry)
-exports.verifyDepositPayment = asyncHandler(async (req, res, next) => {
+exports.verifyBulkPayment = asyncHandler(async (req, res, next) => {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
         return next(new ErrorResponse("Missing payment verification details", 400));
     }
 
-    const bulkOrder = await loadPayableBulkOrder(req, next);
+    const bulkOrder = await loadOwnBulkOrder(req, next);
     if (!bulkOrder) return;
-
-    // Already applied (double tap, or the app retried): succeed without touching anything
-    if (bulkOrder.paymentStatus === "deposit-paid" && bulkOrder.razorpayPaymentId === razorpay_payment_id) {
-        return res.status(200).json({ success: true, message: "Payment already verified", data: bulkOrder });
-    }
-    if (bulkOrder.paymentStatus !== "pending") {
-        return next(new ErrorResponse("The deposit for this order is already paid", 400));
-    }
 
     const expected = crypto
         .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
@@ -289,42 +311,78 @@ exports.verifyDepositPayment = asyncHandler(async (req, res, next) => {
         return next(new ErrorResponse("Invalid payment signature", 400));
     }
 
-    // The paid Razorpay order must be for THIS inquiry and cover the full deposit
+    let rzpOrder;
     try {
-        const rzpOrder = await razorpay.orders.fetch(razorpay_order_id);
-        if (String(rzpOrder?.notes?.bulkOrderId) !== String(bulkOrder._id)) {
-            return next(new ErrorResponse("This payment does not belong to this order", 400));
-        }
-        const expectedPaise = Math.round((Number(bulkOrder.quote?.depositRequired) || 0) * 100);
-        if (Number(rzpOrder.amount_paid) < expectedPaise) {
-            return next(new ErrorResponse("The amount paid does not cover the deposit", 400));
-        }
+        rzpOrder = await razorpay.orders.fetch(razorpay_order_id);
     } catch (error) {
-        console.error("Bulk deposit verify error:", error);
+        console.error("Bulk payment verify error:", error);
         return next(new ErrorResponse("Could not confirm the payment with Razorpay. Please contact support if money was deducted.", 502));
     }
+    if (String(rzpOrder?.notes?.bulkOrderId) !== String(bulkOrder._id)) {
+        return next(new ErrorResponse("This payment does not belong to this order", 400));
+    }
+    if (Number(rzpOrder.amount_paid) < Number(rzpOrder.amount)) {
+        return next(new ErrorResponse("Razorpay has not confirmed this payment yet. It will show on your order once confirmed.", 400));
+    }
 
-    await markDepositPaid(bulkOrder, req, "Security deposit paid via Razorpay. Order accepted.", {
+    const updated = await applyBulkPayment(bulkOrder._id, {
+        amount: Number(rzpOrder.amount) / 100,
+        kind: rzpOrder.notes.paymentType === "bulk-balance" ? "balance" : "deposit",
+        quoteTotal: rzpOrder.notes.quoteTotal,
         razorpayOrderId: razorpay_order_id,
         razorpayPaymentId: razorpay_payment_id,
     });
-    res.status(200).json({ success: true, data: bulkOrder });
+    res.status(200).json({ success: true, data: updated });
 });
 
-// @desc    Accept a quote that needs no deposit
+// @desc    Accept a quote that has no deposit left to pay
 // @route   POST /api/v1/bulk-orders/:id/accept
 // @access  Private (Customer who owns the inquiry)
 exports.acceptFreeQuote = asyncHandler(async (req, res, next) => {
-    const bulkOrder = await loadPayableBulkOrder(req, next);
+    const bulkOrder = await loadOwnBulkOrder(req, next);
     if (!bulkOrder) return;
 
-    if (bulkOrder.status !== "quoted" || bulkOrder.paymentStatus !== "pending") {
+    const money = moneySummary(bulkOrder);
+    if (bulkOrder.status !== "quoted" || money.total <= 0) {
         return next(new ErrorResponse("This quote can no longer be accepted", 400));
     }
-    if ((Number(bulkOrder.quote?.depositRequired) || 0) > 0) {
+    if (money.due > 0) {
         return next(new ErrorResponse("A deposit is required for this quote", 400));
     }
 
-    await markDepositPaid(bulkOrder, req, "No security deposit required. Order accepted.");
+    bulkOrder.status = "accepted";
+    bulkOrder.quoteAcceptedAt = new Date();
+    syncPaymentStatus(bulkOrder);
+    bulkOrder.history.push({ status: "accepted", message: "Quote accepted. No deposit was due.", updatedBy: req.user._id });
+    await bulkOrder.save();
     res.status(200).json({ success: true, data: bulkOrder });
+});
+
+// @desc    Record money received outside the app (cash / bank transfer)
+// @route   POST /api/v1/bulk-orders/:id/payments
+// @access  Private (Admin)
+exports.recordOfflinePayment = asyncHandler(async (req, res, next) => {
+    const bulkOrder = await BulkOrder.findById(req.params.id);
+    if (!bulkOrder) return next(new ErrorResponse("Order not found", 404));
+    const money = moneySummary(bulkOrder);
+    if (CLOSED.includes(bulkOrder.status) || money.total <= 0) {
+        return next(new ErrorResponse("This order has no active quote to record a payment for", 400));
+    }
+    const updated = await applyBulkPayment(bulkOrder._id, {
+        amount: req.body.amount,
+        kind: money.dueKind || "balance",
+        method: "offline",
+        note: String(req.body.note || "").trim().slice(0, 200) || undefined,
+        by: req.user._id,
+        paidBefore: req.body.paidBefore, // stops a double click from recording it twice
+    });
+    res.status(200).json({ success: true, data: updated });
+});
+
+// @desc    Refund a cancelled bulk order to the customer's wallet
+// @route   POST /api/v1/bulk-orders/:id/refund
+// @access  Private (Admin)
+exports.refundBulkOrder = asyncHandler(async (req, res) => {
+    const updated = await refundBulkOrder(req.params.id, { amount: req.body.amount, reason: req.body.reason, by: req.user._id });
+    res.status(200).json({ success: true, data: updated });
 });

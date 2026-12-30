@@ -37,7 +37,7 @@ const UploadSlip = ({ onUpload, onCancel }) => {
       <Box className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center mb-2">
         <I icon={camera ? Camera : ImageIcon} size={18} color="#843D9B" />
       </Box>
-      <Txt className="text-[10px] font-black uppercase tracking-widest text-gray-500">{camera ? 'Camera' : 'Gallery'}</Txt>
+      <Txt className="text-[11.5px] font-black uppercase tracking-widest text-gray-500">{camera ? 'Camera' : 'Gallery'}</Txt>
     </Btn>
   );
 
@@ -56,7 +56,7 @@ const UploadSlip = ({ onUpload, onCancel }) => {
           </Btn>
         </Box>
       )}
-      {!!error && <Txt className="text-[11px] font-bold text-rose-500 text-center mb-4 uppercase tracking-wider">{error}</Txt>}
+      {!!error && <Txt className="text-[12.5px] font-bold text-rose-500 text-center mb-4 uppercase tracking-wider">{error}</Txt>}
       <Box className="mb-6">
         <Txt className="text-xs font-medium text-gray-700 ml-1 mb-1">Additional Notes for Tailor</Txt>
         <Input multiline numberOfLines={3} value={notes} onChangeText={setNotes} placeholder="E.g., Please ignore the crossed out numbers on the slip."

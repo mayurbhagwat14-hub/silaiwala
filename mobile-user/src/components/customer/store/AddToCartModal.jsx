@@ -180,8 +180,8 @@ const AddToCartModal = ({
 
                                 <Box className="absolute bottom-5 right-3.5 z-20 bg-white px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 border border-gray-100/80">
                                     <I icon={Star} size={11} className="fill-amber-400 text-amber-400" />
-                                    <Txt className="text-[11px] font-black text-gray-900">{rating.toFixed(1)}</Txt>
-                                    <Txt className="text-[9px] font-semibold text-gray-400">
+                                    <Txt className="text-[12.5px] font-black text-gray-900">{rating.toFixed(1)}</Txt>
+                                    <Txt className="text-[10.5px] font-semibold text-gray-400">
                                         · {reviewCount}
                                     </Txt>
                                 </Box>
@@ -203,17 +203,17 @@ const AddToCartModal = ({
                                 <Box className="bg-white rounded-2xl border border-gray-100/80 shadow-sm p-4">
                                     <Box className="flex items-start justify-between gap-3">
                                         <Box className="min-w-0">
-                                            <Txt className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">
+                                            <Txt className="text-[10.5px] font-black uppercase tracking-[0.2em] text-primary">
                                                 {brandLabel}
                                             </Txt>
                                             <Txt className="mt-1 text-xl font-black text-gray-900 tracking-tight leading-snug">
                                                 {productTitle}
                                             </Txt>
                                             <Box className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/5 border border-primary/10 px-2.5 py-1">
-                                                <Txt className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                                                <Txt className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider">
                                                     Store
                                                 </Txt>
-                                                <Txt className="text-[10px] font-black text-primary uppercase tracking-wide truncate max-w-[160px]">
+                                                <Txt className="text-[11.5px] font-black text-primary uppercase tracking-wide truncate max-w-[160px]">
                                                     {storeName}
                                                 </Txt>
                                             </Box>
@@ -224,19 +224,19 @@ const AddToCartModal = ({
                                         <Box className="flex items-end justify-between gap-3">
                                             <Box>
                                                 <Box className="flex items-baseline gap-2 flex-wrap">
-                                                    <Txt className="text-[26px] font-black text-gray-900 tracking-tight leading-none">
+                                                    <Txt className="text-[28px] font-black text-gray-900 tracking-tight leading-none">
                                                         ₹{price.toLocaleString('en-IN')}
                                                     </Txt>
                                                     {originalPrice > price && <>
                                                             <Txt className="text-sm text-gray-400 line-through font-semibold">
                                                                 ₹{originalPrice.toLocaleString('en-IN')}
                                                             </Txt>
-                                                            <Txt className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
+                                                            <Txt className="text-[11.5px] font-black text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
                                                                 {discount}% OFF
                                                             </Txt>
                                                         </>}
                                                 </Box>
-                                                <Txt className="mt-2 text-[10px] font-semibold text-gray-500 leading-relaxed">
+                                                <Txt className="mt-2 text-[11.5px] font-semibold text-gray-500 leading-relaxed">
                                                     Fabric ₹{price.toLocaleString('en-IN')}
                                                     <Txt className="text-gray-300 mx-1">·</Txt>
                                                     Stitch ₹{estStitching.toLocaleString('en-IN')}
@@ -253,7 +253,7 @@ const AddToCartModal = ({
                                 {/* Variants */}
                                 {(colors.length > 0 || sizes.length > 0) && <Box className="bg-white rounded-2xl border border-gray-100/80 shadow-sm p-4 space-y-4">
                                         {colors.length > 0 && <Box>
-                                                <Txt className="text-[10px] font-black text-gray-900 uppercase tracking-wider mb-2">
+                                                <Txt className="text-[11.5px] font-black text-gray-900 uppercase tracking-wider mb-2">
                                                     Color
                                                     {selectedColor && <Txt className="text-gray-400 font-semibold normal-case tracking-normal">
                                                             {' '}
@@ -261,13 +261,13 @@ const AddToCartModal = ({
                                                         </Txt>}
                                                 </Txt>
                                                 <Box className="flex flex-wrap gap-2">
-                                                    {colors.map(color => <Btn key={color} onPress={() => setSelectedColor(color)} className={cn('px-3.5 py-2 rounded-xl border text-[11px] font-bold capitalize transition-all', selectedColor === color ? 'border-primary bg-primary/5 text-primary' : 'border-gray-200 text-gray-600 bg-gray-50')}>
+                                                    {colors.map(color => <Btn key={color} onPress={() => setSelectedColor(color)} className={cn('px-3.5 py-2 rounded-xl border text-[12.5px] font-bold capitalize transition-all', selectedColor === color ? 'border-primary bg-primary/5 text-primary' : 'border-gray-200 text-gray-600 bg-gray-50')}>
                                                             {color}
                                                         </Btn>)}
                                                 </Box>
                                             </Box>}
                                         {sizes.length > 0 && <Box>
-                                                <Txt className="text-[10px] font-black text-gray-900 uppercase tracking-wider mb-2">
+                                                <Txt className="text-[11.5px] font-black text-gray-900 uppercase tracking-wider mb-2">
                                                     Size
                                                 </Txt>
                                                 <Box className="flex flex-wrap gap-2">
@@ -286,10 +286,10 @@ const AddToCartModal = ({
                                                     <I icon={Shirt} size={15} />
                                                 </Box>
                                                 <Box>
-                                                    <Txt className="text-[12px] font-black text-gray-900">
+                                                    <Txt className="text-[13.5px] font-black text-gray-900">
                                                         Product Specifications
                                                     </Txt>
-                                                    <Txt className="text-[10px] text-gray-400 font-medium">
+                                                    <Txt className="text-[11.5px] text-gray-400 font-medium">
                                                         Fabric, fit & care details
                                                     </Txt>
                                                 </Box>
@@ -306,17 +306,17 @@ const AddToCartModal = ({
                         return <Box key={spec.key} className="rounded-xl bg-gray-50/80 border border-gray-100/60 px-3 py-2.5">
                                                                         <Box className="flex items-center gap-1 text-primary mb-0.5">
                                                                             <I icon={Icon} size={11} />
-                                                                            <Txt className="text-[8px] font-black uppercase tracking-wider text-gray-400">
+                                                                            <Txt className="text-[9.5px] font-black uppercase tracking-wider text-gray-400">
                                                                                 {spec.label}
                                                                             </Txt>
                                                                         </Box>
-                                                                        <Txt className="text-[12px] font-bold text-gray-900 leading-snug">
+                                                                        <Txt className="text-[13.5px] font-bold text-gray-900 leading-snug">
                                                                             {spec.value}
                                                                         </Txt>
                                                                     </Box>;
                       })}
                                                         </Box>
-                                                        {product.description && <Txt className="mt-3 text-[12px] text-gray-500 leading-relaxed font-medium">
+                                                        {product.description && <Txt className="mt-3 text-[13.5px] text-gray-500 leading-relaxed font-medium">
                                                                 {product.description}
                                                             </Txt>}
                                                     </Box>
@@ -342,10 +342,10 @@ const AddToCartModal = ({
                                             <Box className="mx-auto w-8 h-8 rounded-full bg-primary/8 text-primary flex items-center justify-center mb-1.5">
                                                 <I icon={item.icon} size={14} strokeWidth={2} />
                                             </Box>
-                                            <Txt className="text-[9px] font-black text-gray-900 leading-tight">
+                                            <Txt className="text-[10.5px] font-black text-gray-900 leading-tight">
                                                 {item.title}
                                             </Txt>
-                                            <Txt className="text-[8px] text-gray-400 font-medium mt-0.5">
+                                            <Txt className="text-[9.5px] text-gray-400 font-medium mt-0.5">
                                                 {item.sub}
                                             </Txt>
                                         </Box>)}
@@ -356,16 +356,16 @@ const AddToCartModal = ({
                         {/* Sticky bottom */}
                         <Box className="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-gray-100 px-4 pt-3 pb-safe z-30">
                             <Box className="flex gap-2.5">
-                                <Btn onPress={handleAddToCart} disabled={isAdding} className="flex-1 h-[48px] rounded-2xl border-2 border-primary text-primary bg-white font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-50">
+                                <Btn onPress={handleAddToCart} disabled={isAdding} className="flex-1 h-[48px] rounded-2xl border-2 border-primary text-primary bg-white font-black text-[12.5px] uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition disabled:opacity-50">
                                     <I icon={ShoppingBag} size={15} />
                                     Add to Cart
                                 </Btn>
-                                <Btn onPress={handleBuyNow} disabled={isAdding} className="flex-[1.15] h-[48px] rounded-2xl bg-primary text-white font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/30 active:scale-[0.98] transition disabled:opacity-50">
+                                <Btn onPress={handleBuyNow} disabled={isAdding} className="flex-[1.15] h-[48px] rounded-2xl bg-primary text-white font-black text-[12.5px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-primary/30 active:scale-[0.98] transition disabled:opacity-50">
                                     <I icon={Zap} size={15} fill="currentColor" />
                                     Buy · ₹{price.toLocaleString('en-IN')}
                                 </Btn>
                             </Box>
-                            <Box className="mt-2 mb-1.5 flex items-center justify-center gap-3.5 text-[8px] font-bold text-gray-400 uppercase tracking-wider">
+                            <Box className="mt-2 mb-1.5 flex items-center justify-center gap-3.5 text-[9.5px] font-bold text-gray-400 uppercase tracking-wider">
                                 <Txt className="flex items-center gap-1">
                                     <I icon={ShieldCheck} size={10} className="text-primary" /> Secure
                                 </Txt>

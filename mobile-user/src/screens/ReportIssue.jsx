@@ -5,8 +5,10 @@ import { useParams, useNavigate } from '../lib/nav';
 import { ChevronLeft, Camera, X, Loader2, Send } from "lucide-react-native";
 import api from "../lib/api";
 import toast from '../lib/toast';
+import SafeImg from "../components/common/SafeImg";
 import { compressImage } from "../utils/imageCompression";
-import { Box, Btn, I, Txt, Input, Img, Scroll } from '../components/ui/primitives';
+import { safeBack } from "../utils/navigation";
+import { Box, Btn, I, Txt, Input, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 import { pickImage } from '../lib/files';
 const ReportIssue = () => {
@@ -79,12 +81,12 @@ const ReportIssue = () => {
             {/* ── HEADER ── */}
             <Box className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100">
                 <Box className="max-w-md mx-auto px-4 h-16 flex items-center gap-4">
-                    <Btn onPress={() => navigate(-1)} className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-900 active:scale-95 transition-transform">
+                    <Btn onPress={() => safeBack(navigate, '/user/orders')} className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-900 active:scale-95 transition-transform">
                         <I icon={ChevronLeft} size={20} />
                     </Btn>
                     <Box>
                         <Txt className="text-lg font-black tracking-tight text-gray-900">Report Issue</Txt>
-                        <Txt className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Order #{orderId.substring(orderId.length - 8).toUpperCase()}</Txt>
+                        <Txt className="text-[11.5px] text-gray-500 font-bold uppercase tracking-wider">Order #{orderId.substring(orderId.length - 8).toUpperCase()}</Txt>
                     </Box>
                 </Box>
             </Box>
@@ -107,14 +109,14 @@ const ReportIssue = () => {
                         
                         <Box className="grid grid-cols-3 gap-3 mb-3">
                             {imageUrls.map((url, i) => <Box key={i} className="relative aspect-square rounded-2xl overflow-hidden bg-gray-100 group">
-                                    <Img src={url} alt={`Upload ${i}`} className="w-full h-full object-cover" />
+                                    <SafeImg src={url} alt={`Upload ${i}`} className="w-full h-full object-cover" />
                                     <Btn onPress={() => removeImage(i)} className="absolute top-2 right-2 w-6 h-6 bg-black/50 text-white rounded-full flex items-center justify-center backdrop-blur-md">
                                         <I icon={X} size={12} />
                                     </Btn>
                                 </Box>)}
                             {imageUrls.length < 3 && <Btn onPress={handleImageUpload} disabled={isUploading} className="aspect-square rounded-2xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center text-gray-400 active:scale-95 transition-transform bg-gray-50 hover:bg-gray-100">
                                     {isUploading ? <Spin size={24} className="animate-spin mb-1" /> : <I icon={Camera} size={24} className="mb-1" />}
-                                    <Txt className="text-[10px] font-bold uppercase tracking-wider">
+                                    <Txt className="text-[11.5px] font-bold uppercase tracking-wider">
                                         {isUploading ? 'Uploading...' : 'Add Photo'}
                                     </Txt>
                                 </Btn>}

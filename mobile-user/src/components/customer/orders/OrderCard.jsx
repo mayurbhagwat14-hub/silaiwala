@@ -1,12 +1,153 @@
 // Port of modules/customer/components/orders/OrderCard.jsx (converted with scripts/web2rn.js, then reviewed)
 import { useNavigate } from '../../../lib/nav';
 import React, { useState } from "react";
-import { ChevronRight, Calendar, Truck, Home, Sparkles } from "lucide-react-native";
-import { getImageUrl } from "../../../utils/imageUrl";
+import { ChevronRight, ArrowRight, Calendar, Layers, Gem, Zap, Sparkles, Check, Clock, Truck, Scissors, ShieldCheck, PackageCheck, XCircle, Ruler, ShoppingBag, Loader, Package } from "lucide-react-native";
+import SafeImg from "../../common/SafeImg";
 import ReviewModal from "./ReviewModal";
-import { formatOrderItemsTitle, getItemImage, getItemLabel, getOrderItemCount, orderHasTailorAtHome } from "../../../utils/orderItems";
-import { Box, Btn, Img, Txt, I, Scroll } from '../../ui/primitives';
-const DEFAULT_GARMENT_IMAGE = 'https://res.cloudinary.com/dfpnrwpib/image/upload/v1790608227/tailor_platform/z9cukm3gosnibmiv3ysk.jpg';
+import OrderStepper from "./OrderStepper";
+import { formatOrderItemsTitle, getItemImage, getItemLabel, getOrderItemCount } from "../../../utils/orderItems";
+import { Box, Btn, Txt, I, Scroll } from '../../ui/primitives';
+const DONE = ['delivered', 'product-delivered', 'order-completed'];
+
+/** Badge (label, icon, colours) for an order status. */
+const statusBadge = raw => {
+  const s = String(raw || 'pending').toLowerCase();
+  const pretty = s.replace(/-/g, ' ').replace(/^\w/, c => c.toUpperCase());
+  if (DONE.includes(s)) return {
+    label: 'Delivered',
+    icon: PackageCheck,
+    cls: 'bg-emerald-50 text-emerald-700'
+  };
+  if (s === 'cancelled' || s === 'failed-delivery') return {
+    label: pretty,
+    icon: XCircle,
+    cls: 'bg-red-50 text-red-600'
+  };
+  if (s === 'out-for-delivery') return {
+    label: 'Out for Delivery',
+    icon: Truck,
+    cls: 'bg-sky-50 text-sky-700'
+  };
+  if (['completed', 'ready', 'ready-for-pickup', 'ready-for-delivery'].includes(s)) return {
+    label: pretty,
+    icon: PackageCheck,
+    cls: 'bg-emerald-50 text-emerald-700'
+  };
+  if (s === 'quality-check') return {
+    label: 'Quality Check',
+    icon: ShieldCheck,
+    cls: 'bg-[#F3E9F8] text-[#6A2385]'
+  };
+  if (['stitching', 'cutting', 'finishing', 'pattern-making'].includes(s)) return {
+    label: pretty,
+    icon: Scissors,
+    cls: 'bg-[#F3E9F8] text-[#6A2385]'
+  };
+  if (s === 'fabric-picked-up') return {
+    label: 'Fabric Picked Up',
+    icon: Truck,
+    cls: 'bg-[#F3E9F8] text-[#6A2385]'
+  };
+  if (s.startsWith('fabric-')) return {
+    label: pretty,
+    icon: Truck,
+    cls: 'bg-[#F3E9F8] text-[#6A2385]'
+  };
+  if (s.startsWith('measurement')) return {
+    label: pretty,
+    icon: Ruler,
+    cls: 'bg-[#F3E9F8] text-[#6A2385]'
+  };
+  if (s === 'in-progress') return {
+    label: 'In Progress',
+    icon: Loader,
+    cls: 'bg-amber-50 text-amber-700'
+  };
+  if (s === 'accepted') return {
+    label: 'Accepted',
+    icon: Check,
+    cls: 'bg-emerald-50 text-emerald-700'
+  };
+  return {
+    label: pretty,
+    icon: Clock,
+    cls: 'bg-amber-50 text-amber-700'
+  };
+};
+const DELIVERY = {
+  standard: {
+    label: 'Standard',
+    icon: Layers
+  },
+  express: {
+    label: 'Express',
+    icon: Zap
+  },
+  premium: {
+    label: 'Premium',
+    icon: Gem
+  }
+};
+
+// Stitching orders: Placed -> Fabric -> Stitching -> Delivery. Fabric-store orders: Placed -> Confirmed -> Shipped -> Delivered.
+const STITCH_STEPS = [{
+  label: 'Order Placed',
+  icon: ShoppingBag
+}, {
+  label: 'Fabric',
+  icon: Package
+}, {
+  label: 'Stitching',
+  icon: Scissors
+}, {
+  label: 'Delivery',
+  icon: Truck
+}];
+const PRODUCT_STEPS = [{
+  label: 'Order Placed',
+  icon: ShoppingBag
+}, {
+  label: 'Confirmed',
+  icon: Check
+}, {
+  label: 'Shipped',
+  icon: Truck
+}, {
+  label: 'Delivered',
+  icon: PackageCheck
+}];
+
+/** Which step the order is on; `done` = every step finished. */
+const stepOf = (raw, productOnly) => {
+  const s = String(raw || 'pending').toLowerCase();
+  if (DONE.includes(s)) return {
+    current: 4
+  };
+  if (productOnly) {
+    if (s === 'out-for-delivery') return {
+      current: 2
+    };
+    if (s === 'pending') return {
+      current: 0
+    };
+    return {
+      current: 1
+    };
+  }
+  if (s === 'out-for-delivery') return {
+    current: 3
+  };
+  if (['pattern-making', 'in-progress', 'cutting', 'stitching', 'finishing', 'quality-check', 'completed', 'ready', 'ready-for-pickup', 'ready-for-delivery', 'measurement-verification'].includes(s)) return {
+    current: 2
+  };
+  if (['fabric-picked-up', 'fabric-delivered', 'fabric-received'].includes(s)) return {
+    current: 1
+  };
+  return {
+    current: 0
+  };
+};
+const Stepper = OrderStepper;
 const OrderCard = ({
   order
 }) => {
@@ -16,129 +157,88 @@ const OrderCard = ({
   const serviceTitle = formatOrderItemsTitle(items, {
     fallback: 'Custom Stitching Order'
   });
-  const deliveryType = items[0]?.deliveryType || 'Standard Delivery';
-  const displayId = order.orderId || "ORD-0000";
-  const status = (order.status || 'Pending').replace(/-/g, ' ').toUpperCase();
+  const displayId = order.orderId || 'ORD-0000';
   const itemCount = getOrderItemCount(items);
-  const getStatusBadgeStyle = statusStr => {
-    const s = statusStr?.toLowerCase() || '';
-    if (['accepted', 'delivered', 'completed', 'product-delivered', 'order-completed'].includes(s)) {
-      return 'bg-green-50 text-green-600 border border-green-100';
-    }
-    if (['pending', 'in-progress', 'in progress', 'fabric-ready-for-pickup'].includes(s)) {
-      return 'bg-orange-50 text-orange-500 border border-orange-100';
-    }
-    if (['cancelled'].includes(s)) {
-      return 'bg-red-50 text-red-500 border border-red-100';
-    }
-    return 'bg-primary/5 text-primary border border-primary/10';
-  };
+  const statusKey = String(order.status || 'pending').toLowerCase();
+  const productOnlyItems = items.length > 0 && items.every(i => i.product && !i.service);
+  // Store orders stay "pending" until paid; tell the customer payment is what's missing
+  const awaitingPayment = productOnlyItems && statusKey === 'pending' && order.paymentStatus !== 'paid' && !order.createdByAdmin;
+  const badge = awaitingPayment ? {
+    label: 'Payment pending',
+    icon: Clock,
+    cls: 'bg-rose-50 text-rose-600'
+  } : statusBadge(statusKey);
+  const BadgeIcon = badge.icon;
+  const delivery = DELIVERY[String(items[0]?.deliveryType || 'standard').toLowerCase()] || DELIVERY.standard;
+  const DeliveryIcon = delivery.icon;
+  const productOnly = productOnlyItems;
+  const cancelled = statusKey === 'cancelled' || statusKey === 'failed-delivery';
+  const {
+    current
+  } = stepOf(statusKey, productOnly);
+  const trackUrl = `/user/orders/${order._id || order.orderId}/track`;
   const formattedDate = order.createdAt ? new Date(order.createdAt).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'short',
     year: 'numeric'
-  }) : "Date Unknown";
-  const itemRawImg = getItemImage(items[0]);
-  const mainImage = itemRawImg && getImageUrl(itemRawImg) ? getImageUrl(itemRawImg) : DEFAULT_GARMENT_IMAGE;
-  const isTailorAtHome = orderHasTailorAtHome(items);
-  return <Box className="bg-white rounded-[1.25rem] p-3 border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-all group block">
-            <Btn onPress={() => navigate(`/user/orders/${order._id || order.orderId}/track`)} className="flex gap-3 h-full">
-                {/* Left: Large Image */}
-                <Box className="w-[85px] shrink-0">
-                    <Box className="w-full aspect-[3/4] rounded-xl overflow-hidden bg-gray-50 border border-gray-100 relative">
-                        <Img src={mainImage} alt={serviceTitle} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                        {items.length > 1 && <Txt className="absolute bottom-1 right-1 bg-black/70 text-white text-[8px] font-black px-1.5 py-0.5 rounded-md">
-                                {items.length} items
-                            </Txt>}
+  }) : 'Date Unknown';
+  const mainImage = getItemImage(items[0]);
+  return <Box className="group rounded-[18px] bg-white p-3 shadow-[0_6px_20px_-14px_rgba(42,15,56,0.35)] ring-1 ring-[#EFE8F4] transition-shadow hover:shadow-[0_10px_26px_-14px_rgba(42,15,56,0.45)]">
+            <Btn onPress={() => navigate(trackUrl)} className="flex gap-3 text-left">
+                {/* Image */}
+                <Box className="relative h-[96px] w-[84px] shrink-0 overflow-hidden rounded-[14px] bg-[#F6EEFA]">
+                    <SafeImg src={mainImage} fallbackText={serviceTitle} alt={serviceTitle} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    {items.length > 1 && <Txt className="absolute bottom-1 right-1 rounded-md bg-black/70 px-1.5 py-0.5 text-[10.5px] font-semibold text-white">
+                            {items.length} items
+                        </Txt>}
+                </Box>
+
+                {/* Details */}
+                <Box className="flex min-w-0 flex-1 flex-col">
+                    <Box className={`flex self-start max-w-full items-center gap-1 rounded-md px-1.5 py-[3px] text-[11px] font-semibold ${badge.cls}`}>
+                        <I icon={BadgeIcon} size={11} className="shrink-0" /><Txt className="shrink" numberOfLines={1}>{badge.label}</Txt>
+                    </Box>
+                    <Txt className="mt-1.5 line-clamp-1 text-[16.5px] font-bold capitalize leading-tight text-[#1A1523]">
+                        {serviceTitle.toLowerCase()}
+                    </Txt>
+                    <Box className="mt-0.5 flex items-center text-[13px] text-gray-400">
+                        <Txt className="shrink" numberOfLines={1}>#{displayId}</Txt>
+                        {order.createdByAdmin && <Box className="ml-1.5 inline-flex items-center gap-0.5 text-amber-600"><I icon={Sparkles} size={10} /> Admin assisted</Box>}
+                    </Box>
+                    <Box className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-0.5 pt-1.5 text-[13px] text-[#4B4453]">
+                        <Box className="flex shrink-0 items-center gap-1"><I icon={Calendar} size={12} className="text-[#6A2385]" />{formattedDate}</Box>
+                        <Box className="flex min-w-0 items-center gap-1"><I icon={DeliveryIcon} size={12} className="shrink-0 text-[#6A2385]" /><Txt className="truncate">{delivery.label}</Txt></Box>
                     </Box>
                 </Box>
 
-                {/* Right: Content Stack */}
-                <Box className="flex-1 min-w-0 flex flex-col">
-                    {/* Row 1: Status, Order ID, Price */}
-                    <Box className="flex items-start justify-between gap-1 mb-1">
-                        <Box className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
-                            <Txt className={`text-[8px] sm:text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap ${getStatusBadgeStyle(order.status)}`}>
-                                {status}
-                            </Txt>
-                            <Txt className="text-[9px] font-bold text-gray-400 whitespace-nowrap">
-                                #{displayId}
-                            </Txt>
-                            {order.createdByAdmin && <Txt className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-600 border border-amber-200">
-                                    <I icon={Sparkles} size={8} /> Admin Assisted
-                                </Txt>}
-                        </Box>
-                        <Txt className="text-[13px] font-black text-primary shrink-0 ml-1">₹{order.totalAmount || 0}</Txt>
-                    </Box>
-
-                    {/* Row 2: Title & Arrow */}
-                    <Box className="flex justify-between items-center mb-1.5 mt-0.5">
-                        <Txt className="text-[13px] sm:text-sm font-black text-gray-900 uppercase tracking-tight line-clamp-1 pr-2">
-                            {serviceTitle}
-                        </Txt>
-                        <I icon={ChevronRight} size={14} className="text-gray-300 shrink-0 group-hover:text-primary transition-colors" />
-                    </Box>
-
-                    {/* Row 3: Date and Delivery Type */}
-                    <Box className="flex items-center gap-3.5 text-[9px] sm:text-[10px] font-semibold text-gray-500 mb-2">
-                        <Box className="flex items-center gap-1 shrink-0">
-                            <I icon={Calendar} size={11} className="text-gray-400" />
-                            {formattedDate}
-                        </Box>
-                        <Box className="flex items-center gap-1 truncate">
-                            <I icon={Truck} size={11} className="text-gray-400 shrink-0" />
-                            <Txt className="truncate">{deliveryType}</Txt>
-                        </Box>
-                    </Box>
-
-                    {/* Row 4: Items Summary and Action Button */}
-                    <Box className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-gray-50/50">
-                        <Box className="flex items-center gap-1.5 min-w-0">
-                            <Box className="flex -space-x-1.5 shrink-0">
-                                {items.slice(0, 3).map((item, idx) => {
-                const subImg = getItemImage(item);
-                return <Box key={item._id || idx} className="w-5 h-5 rounded-md overflow-hidden border border-white bg-gray-100">
-                                            <Img src={getImageUrl(subImg) || DEFAULT_GARMENT_IMAGE} alt={getItemLabel(item)} className="w-full h-full object-cover" />
-                                        </Box>;
-              })}
-                            </Box>
-                            <Txt className="text-[9px] sm:text-[10px] font-bold text-gray-700 truncate capitalize">
-                                {items.length > 1 ? `${items.length} garments · qty ${itemCount}` : <>
-                                            <Txt className="truncate">{getItemLabel(items[0])}</Txt>
-                                            <Txt className="text-gray-400 ml-1 font-semibold">x{items[0]?.quantity || 1}</Txt>
-                                        </>}
-                            </Txt>
-                        </Box>
-
-                        {/* Right: Badge for Visit vs Standard */}
-                        {isTailorAtHome ? <Txt className="text-[8px] sm:text-[9px] font-extrabold text-[#843D9B] bg-purple-50 px-2 py-0.5 rounded-full border border-purple-100 uppercase tracking-tight shrink-0 flex items-center gap-1">
-                                <I icon={Home} size={9} /> Doorstep Visit
-                            </Txt> : <Txt className="text-[8px] sm:text-[9px] font-extrabold text-gray-500 bg-gray-50 px-2 py-0.5 rounded-full border border-gray-200/50 uppercase tracking-tight shrink-0">
-                                {items[0]?.measurements?.type === 'sample' ? 'Sample Pickup' : 'Measurement Profile'}
-                            </Txt>}
+                {/* Price + action */}
+                <Box className="flex shrink-0 flex-col items-end">
+                    <Txt className="text-[17.5px] font-bold text-[#1A1523]">₹{Number(order.totalAmount || 0).toLocaleString('en-IN')}</Txt>
+                    <I icon={ChevronRight} size={17} className="mt-1 text-gray-300 transition-colors group-hover:text-[#6A2385]" />
+                    <Box className="mt-auto flex items-center gap-1 rounded-full bg-gradient-to-r from-[#7B2D93] to-[#5A1A78] py-1.5 pl-2.5 pr-2 text-[12px] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(90,26,120,0.8)]">
+                        {awaitingPayment ? 'Pay Now' : 'View Details'} <I icon={ArrowRight} size={13} className="transition-transform group-hover:translate-x-0.5" />
                     </Box>
                 </Box>
             </Btn>
 
-            {(order.status || '').toLowerCase() === 'cancelled' && order.refund?.status && !(order.refund.status === 'done' && !order.refund.amount) && <Box className="mt-2.5 pt-2.5 border-t border-gray-100">
-                    <Txt className="text-[11px] font-semibold text-gray-600">
-                        {order.refund.status === 'done' ? `₹${order.refund.amount} refunded to your wallet` : 'Your refund is under review'}
-                    </Txt>
-                </Box>}
+            {/* Items + progress */}
+            <Box className="mt-3 flex items-center gap-2">
+                <Txt className="w-[84px] shrink-0 truncate text-[13px] text-[#2A1F33]">
+                    {items.length > 1 ? `${items.length} items · ${itemCount} pcs` : `${getItemLabel(items[0])} × ${items[0]?.quantity || 1}`}
+                </Txt>
+                {cancelled ? <Box className="flex flex-1 items-center gap-1.5 rounded-lg bg-red-50 px-3 py-1.5 text-[13px] font-medium text-red-600">
+                        <I icon={XCircle} size={13} className="shrink-0" /><Txt className="flex-1">{statusKey !== 'cancelled' ? 'Delivery attempt failed' : order.refund?.status === 'done' && order.refund.amount > 0 ? `Cancelled · ₹${order.refund.amount} refunded to wallet` : order.refund?.status === 'awaiting_admin' ? 'Cancelled · refund under review' : 'This order was cancelled'}</Txt>
+                    </Box> : <Stepper steps={productOnly ? PRODUCT_STEPS : STITCH_STEPS} current={current} />}
+            </Box>
 
-            {/* Leave Review Action Button (Only when delivered) */}
-            {['delivered', 'product-delivered', 'order-completed'].includes((order.status || '').toLowerCase()) && !order.isReviewed && <Box className="mt-2.5 pt-2.5 border-t border-gray-100 flex justify-end">
-                    <Btn onPress={e => {
-        setIsReviewModalOpen(true);
-      }} className="px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold rounded-lg transition-all">
-                        Rate Order & Tailor
-                    </Btn>
-                </Box>}
+            {/* Leave review (only when delivered) */}
+            {DONE.includes(statusKey) && !order.isReviewed && <Btn onPress={e => {
+      setIsReviewModalOpen(true);
+    }} className="mt-3 w-full rounded-xl bg-amber-50 py-2 text-[13.5px] font-semibold text-amber-700 ring-1 ring-amber-200 transition-colors hover:bg-amber-100">
+                    Rate Order &amp; Tailor
+                </Btn>}
 
-            {/* Review Modal */}
-            <ReviewModal isOpen={isReviewModalOpen} onClose={() => setIsReviewModalOpen(false)} orderId={order._id || order.orderId} tailorId={order.tailor?._id || order.tailor} deliveryPartnerId={order.deliveryPartner?._id || order.deliveryPartner} onSuccess={() => {
-      setIsReviewModalOpen(false);
-    }} />
+            <ReviewModal isOpen={isReviewModalOpen} onClose={() => setIsReviewModalOpen(false)} orderId={order._id || order.orderId} tailorId={order.tailor?._id || order.tailor} deliveryPartnerId={order.deliveryPartner?._id || order.deliveryPartner} onSuccess={() => setIsReviewModalOpen(false)} />
         </Box>;
 };
 export default OrderCard;

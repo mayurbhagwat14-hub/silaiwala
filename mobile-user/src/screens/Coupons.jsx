@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Tag, ArrowLeft, Percent, Loader2 } from "lucide-react-native";
 import { useNavigate } from '../lib/nav';
 import api from "../lib/api";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 const Coupons = () => {
@@ -26,7 +27,7 @@ const Coupons = () => {
   }, []);
   return <Screen className="bg-white"><Box className="flex-1 bg-white">
             <Box className="bg-white border-b border-gray-100 px-4 py-4 flex items-center gap-3 sticky top-0 z-10">
-                <Btn onPress={() => navigate(-1)} className="w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center cursor-pointer">
+                <Btn onPress={() => safeBack(navigate, '/user/profile')} className="w-9 h-9 rounded-full bg-gray-50 flex items-center justify-center cursor-pointer">
                     <I icon={ArrowLeft} size={18} className="text-gray-700" />
                 </Btn>
                 <Txt className="text-sm md:text-xl font-black text-gray-900">My Coupons & Offers</Txt>
@@ -55,7 +56,7 @@ const Coupons = () => {
                                         <Txt className="text-sm font-black text-gray-900 tracking-wide">
                                             {offer.code}
                                         </Txt>
-                                        <Txt className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                        <Txt className="text-[11.5px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                                             {offer.discountType === 'percentage' ? `${offer.discountValue}% OFF` : `₹${offer.discountValue} OFF`}
                                         </Txt>
                                     </Box>
@@ -64,7 +65,7 @@ const Coupons = () => {
                                     </Txt>
                                 </Box>
                             </Box>)}
-                        <Txt className="text-[11px] text-center text-gray-400 font-medium pt-2">
+                        <Txt className="text-[12.5px] text-center text-gray-400 font-medium pt-2">
                             Apply these codes on the checkout summary page
                         </Txt>
                     </Box>}

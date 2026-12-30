@@ -6,21 +6,27 @@ import { prompt } from '../lib/prompt';
 import Screen from '../components/common/Screen';
 import React, { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate, useLocation } from '../lib/nav';
-import { ArrowLeft, MapPin, Phone, MessageSquare, AlertCircle, Package, Truck, Calendar, ChevronRight, ShieldCheck, Loader2, CheckCircle2, Star, User, Scissors, Store, MoreVertical, Headphones, Radio, Gift, Layers, Shirt, Box as BoxIcon, ShoppingBag, Check, CreditCard, FileText, Ruler, Sparkles, Plus } from "lucide-react-native";
+import { ArrowLeft, MapPin, Phone, MessageSquare, AlertCircle, Package, Truck, Calendar, ChevronRight, ShieldCheck, Loader2, CheckCircle2, Star, User, Scissors, Store, MoreVertical, Headphones, Radio, Gift, Layers, Shirt, ShoppingBag, Check, CreditCard, FileText, Ruler, Sparkles, Plus , Box as BoxIcon } from "lucide-react-native";
+import useOnlinePayment from "../shared/hooks/useOnlinePayment";
 import api from "../lib/api";
+import useWalletBalance from "../hooks/useWalletBalance";
+import WalletPayToggle from "../components/customer/WalletPayToggle";
+import { walletSplit } from "../utils/walletSplit";
 import TrackingTimeline from "../components/customer/orders/TrackingTimeline";
 import { io } from "socket.io-client";
 import { SOCKET_URL, RAZORPAY_KEY_ID } from "../lib/config";
 import { getToken } from "../lib/auth";
 import ReviewModal from "../components/customer/orders/ReviewModal";
 import LiveDeliveryTracker from "../components/shared/LiveDeliveryTracker";
+import { shouldShowDeliveryWidget } from "../shared/utils/deliverySearchState";
 import LiveMeasurementTracker from "../components/shared/LiveMeasurementTracker";
 import ExchangeRequestModal from "../components/customer/orders/ExchangeRequestModal";
 import OrderHelpModal from "../components/customer/orders/OrderHelpModal";
 import useBrandingStore from "../store/brandingStore";
 import { formatOrderItemsTitle, getItemImage, getItemLabel, orderHasTailorAtHome } from "../utils/orderItems";
 import { getImageUrl } from "../utils/imageUrl";
-import { Box, I, Txt, Btn, Img, Scroll } from '../components/ui/primitives';
+import SafeImg from "../components/common/SafeImg";
+import { Txt, I, Box, Btn, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 const CUSTOMIZATION_SLOT_LABELS = {
   neck: 'Neck Design',
@@ -86,6 +92,21 @@ const getNormalizedAddons = item => {
     category: a.category || ''
   }));
 };
+
+/** Real rating only: people without reviews show as new instead of a made-up score. */
+const RatingLine = ({
+  rating,
+  count
+}) => {
+  const value = Number(rating) || 0;
+  const total = Number(count) || 0;
+  if (!value || !total) return <Txt className="text-xs font-semibold text-gray-400">No ratings yet</Txt>;
+  return <>
+            {[1, 2, 3, 4, 5].map(star => <I icon={Star} key={star} size={12} className={star <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'fill-gray-200 text-gray-200'} />)}
+            <Txt className="text-gray-900 ml-1 text-xs">{value.toFixed(1)}</Txt>
+            <Txt className="text-gray-400 font-normal text-[11.5px]">({total})</Txt>
+        </>;
+};
 const OrderTracking = () => {
   const scrollRef = React.useRef(null);
   const sectionY = React.useRef({});
@@ -106,6 +127,12 @@ const OrderTracking = () => {
   const [isReviewed, setIsReviewed] = useState(false);
   const [isBulk, setIsBulk] = useState(location.state?.isBulk || false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const onlinePayment = useOnlinePayment();
+  const {
+    balance: walletBalance,
+    refresh: refreshWallet
+  } = useWalletBalance();
+  const [useWallet, setUseWallet] = useState(true);
   const [isUpdatingPreference, setIsUpdatingPreference] = useState(false);
   const [measurementOtp, setMeasurementOtp] = useState(null);
   const [settings, setSettings] = useState(null);
@@ -275,18 +302,34 @@ const OrderTracking = () => {
     setIsProcessingPayment(true);
     try {
       // Server derives the exact amount due from the order (no client fallback math)
+      const withWallet = useWallet && walletBalance > 0;
       const rzpOrderRes = await api.post('/orders/razorpay/create', {
         orderObjectId: order._id,
-        paymentType
+        paymentType,
+        useWallet: withWallet
       });
       if (!rzpOrderRes.data.success) throw new Error('Razorpay order creation failed');
       const rzpOrder = rzpOrderRes.data.data;
+
+      // Wallet covers the whole amount → no Razorpay
+      if (rzpOrder?.walletCovers) {
+        const payRes = await api.post(`/orders/${order._id}/pay-with-wallet`, {
+          paymentType
+        });
+        if (payRes.data.success) {
+          alert(`₹${rzpOrder.walletAmount} paid from your wallet!`);
+          fetchOrderDetails();
+          refreshWallet();
+        }
+        setIsProcessingPayment(false);
+        return;
+      }
       const options = {
         key: rzpOrder.key || RAZORPAY_KEY_ID,
         amount: rzpOrder.amount,
         currency: rzpOrder.currency,
         name: "SilaiWala",
-        description: paymentType === 'advance' ? "Advance Payment" : "Remaining Payment",
+        description: paymentType === 'advance' ? "Advance Payment" : paymentType === 'full' ? "Order Payment" : "Remaining Payment",
         order_id: rzpOrder.id,
         handler: async function (response) {
           try {
@@ -305,6 +348,7 @@ const OrderTracking = () => {
             console.error('Verification failed:', err);
             alert('Payment verification failed. Please contact support.');
           } finally {
+            refreshWallet();
             setIsProcessingPayment(false);
           }
         },
@@ -327,6 +371,18 @@ const OrderTracking = () => {
       alert('Payment initialization failed. Please try again.');
       setIsProcessingPayment(false);
     }
+  };
+
+  /** Wallet toggle + pay button for one payment stage */
+  const renderPayAction = (paymentType, due, label, buttonClass) => {
+    const split = walletSplit(walletBalance, due, useWallet);
+    if (!onlinePayment && !split.coversAll) return null;
+    return <Box className="w-full max-w-xs space-y-2.5">
+                <WalletPayToggle balance={walletBalance} due={due} checked={useWallet} onChange={setUseWallet} />
+                <Btn onPress={() => handlePayment(paymentType)} disabled={isProcessingPayment} className={`w-full py-3 rounded-full font-bold text-white text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 ${buttonClass}`}>
+                    {isProcessingPayment ? <Spin size={18} className="animate-spin" /> : split.coversAll ? `Pay ₹${split.fromWallet} from Wallet` : split.fromWallet > 0 ? `Pay ₹${split.online} Online` : label}
+                </Btn>
+            </Box>;
   };
   const handleDeliveryPreference = async preference => {
     setIsUpdatingPreference(true);
@@ -351,7 +407,7 @@ const OrderTracking = () => {
   const serviceTitle = isBulk ? `${order.organizationName} - ${order.serviceType}` : formatOrderItemsTitle(orderItems, {
     fallback: 'Custom Garment Order'
   });
-  const imageUrl = isBulk ? order.referenceImages?.[0] || '/logo.png' : getImageUrl(getItemImage(orderItems[0])) || '/logo.png';
+  const imageUrl = isBulk ? order.referenceImages?.[0] : getItemImage(orderItems[0]);
 
   // Arrival Date Calculation
   const getArrivalDate = () => {
@@ -359,6 +415,14 @@ const OrderTracking = () => {
       return new Date(order.expectedDeliveryDate).toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
+        year: 'numeric'
+      });
+    }
+    // Alteration / custom design orders: date fixed from the tailor's quote (same date the tailor sees)
+    if (order.expectedDeliveryDate) {
+      return new Date(order.expectedDeliveryDate).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
         year: 'numeric'
       });
     }
@@ -441,7 +505,7 @@ const OrderTracking = () => {
     key: 'quality-check',
     label: 'Completed',
     desc: 'Alteration completed & inspected',
-    icon: Box
+    icon: BoxIcon
   }, {
     key: 'ready-for-delivery',
     label: 'Ready for Delivery',
@@ -466,7 +530,7 @@ const OrderTracking = () => {
     key: 'in-progress',
     label: 'Processing & Packing',
     desc: 'Item being packed',
-    icon: Box
+    icon: BoxIcon
   }, {
     key: 'ready-for-delivery',
     label: 'Ready for Delivery',
@@ -511,7 +575,7 @@ const OrderTracking = () => {
     key: 'quality-check',
     label: 'Completed',
     desc: 'Stitching completed',
-    icon: Box
+    icon: BoxIcon
   }, {
     key: 'ready-for-delivery',
     label: 'Ready for Delivery',
@@ -549,7 +613,7 @@ const OrderTracking = () => {
         }) : null
       };
     }
-    const statusOrder = ['pending', 'accepted', 'pickup-assigned', 'fabric-ready-for-pickup', 'fabric-picked-up', 'fabric-delivered', 'order-received', 'waiting-for-customer-dropoff', 'fabric-received', 'fabric-selected', 'measurement-verification', 'pattern-making', 'in-progress', 'cutting', 'stitching', 'finishing', 'quality-check', 'ready-for-pickup', 'ready-for-delivery', 'delivery-assigned', 'out-for-delivery', 'delivered', 'product-delivered', 'order-completed'];
+    const statusOrder = ['pending', 'accepted', 'pickup-assigned', 'fabric-ready-for-pickup', 'fabric-picked-up', 'fabric-delivered', 'order-received', 'waiting-for-customer-dropoff', 'fabric-received', 'fabric-selected', 'measurement-verification', 'pattern-making', 'in-progress', 'cutting', 'stitching', 'finishing', 'quality-check', 'completed', 'ready', 'ready-for-pickup', 'ready-for-delivery', 'delivery-assigned', 'out-for-delivery', 'delivered', 'product-delivered', 'order-completed'];
     let equivalentStageKey = stageKey;
     if (stageKey === 'shipped') equivalentStageKey = 'out-for-delivery';
     const currentIndex = statusOrder.indexOf(status);
@@ -563,9 +627,6 @@ const OrderTracking = () => {
       return h.status === stageKey;
     });
     const timeStr = historyEntry ? new Date(historyEntry.timestamp || historyEntry.updatedAt).toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit'
-    }) : isCompleted ? new Date().toLocaleTimeString([], {
       hour: '2-digit',
       minute: '2-digit'
     }) : null;
@@ -643,7 +704,7 @@ const OrderTracking = () => {
                         </Btn>
                         <Box>
                             <Txt className="text-sm font-bold text-gray-900 leading-tight">Track Order</Txt>
-                            <Txt className="text-[10px] font-bold text-gray-500 font-mono uppercase tracking-widest mt-0.5">
+                            <Txt className="text-[11.5px] font-bold text-gray-500 font-mono uppercase tracking-widest mt-0.5">
                                 {order.orderId}
                             </Txt>
                         </Box>
@@ -656,7 +717,7 @@ const OrderTracking = () => {
                         </Btn>
                         <Btn onPress={() => navigate(`/user/orders/${id}/chat`)} className="p-2 rounded-full hover:bg-gray-100 text-gray-700 transition-colors relative">
                             <I icon={MoreVertical} size={18} />
-                            {unreadChatCount > 0 && <Txt className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white" />}
+                            {unreadChatCount > 0 && <Box className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white" />}
                         </Btn>
                     </Box>
                 </Box>
@@ -670,7 +731,7 @@ const OrderTracking = () => {
                 {measurementOtp && <Box className="bg-white rounded-3xl p-4 border border-[#843D9B]/20 flex items-center justify-between shadow-sm">
                         <Box>
                             <Txt className="text-xs font-black text-[#843D9B] uppercase tracking-wider">Measurement Verification OTP</Txt>
-                            <Txt className="text-[11px] text-gray-500 mt-0.5">Share code with measurement executive</Txt>
+                            <Txt className="text-[12.5px] text-gray-500 mt-0.5">Share code with measurement executive</Txt>
                         </Box>
                         <Box className="bg-[#843D9B]/10 px-4 py-2 rounded-2xl border border-[#843D9B]/20">
                             <Txt className="text-xl font-black tracking-widest text-[#843D9B]">{measurementOtp}</Txt>
@@ -680,7 +741,7 @@ const OrderTracking = () => {
                 {order.pickupDeliveryOtp && order.pickupOtpVerified === false && <Box className="bg-white rounded-3xl p-4 border border-[#843D9B]/20 flex items-center justify-between shadow-sm">
                         <Box>
                             <Txt className="text-xs font-black text-[#843D9B] uppercase tracking-wider">Fabric Pickup OTP</Txt>
-                            <Txt className="text-[11px] text-gray-500 mt-0.5">Share with partner to hand over fabric</Txt>
+                            <Txt className="text-[12.5px] text-gray-500 mt-0.5">Share with partner to hand over fabric</Txt>
                         </Box>
                         <Box className="bg-[#843D9B]/10 px-4 py-2 rounded-2xl border border-[#843D9B]/20">
                             <Txt className="text-xl font-black tracking-widest text-[#843D9B]">{order.pickupDeliveryOtp}</Txt>
@@ -690,7 +751,7 @@ const OrderTracking = () => {
                 {order.dropoffDeliveryOtp && order.dropoffOtpVerified === false && ['ready-for-delivery', 'out-for-delivery', 'delivered', 'ready'].includes(order.status) && <Box className="bg-white rounded-3xl p-4 border border-emerald-100 flex items-center justify-between shadow-sm">
                         <Box>
                             <Txt className="text-xs font-black text-emerald-700 uppercase tracking-wider">Order Delivery OTP</Txt>
-                            <Txt className="text-[11px] text-gray-500 mt-0.5">{order.deliveryMethod === 'tailor' ? 'Share with your tailor when they hand over the order' : 'Share with partner to receive order'}</Txt>
+                            <Txt className="text-[12.5px] text-gray-500 mt-0.5">{order.deliveryMethod === 'tailor' ? 'Share with your tailor when they hand over the order' : 'Share with partner to receive order'}</Txt>
                         </Box>
                         <Box className="bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200">
                             <Txt className="text-xl font-black tracking-widest text-emerald-700">{order.dropoffDeliveryOtp}</Txt>
@@ -701,23 +762,23 @@ const OrderTracking = () => {
                 <Box className="bg-white rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-sm flex items-center justify-between gap-3">
                     <Box className="flex items-center gap-3.5 min-w-0 flex-1">
                         <Box className="w-16 h-16 rounded-2xl overflow-hidden bg-gray-50 border border-gray-100 shrink-0">
-                            <Img src={imageUrl} alt={serviceTitle} className="w-full h-full object-cover" />
+                            <SafeImg src={imageUrl} fallbackText={serviceTitle} alt={serviceTitle} className="w-full h-full object-cover" />
                         </Box>
                         <Box className="min-w-0 flex-1">
                             <Txt className="text-sm font-black text-gray-900 truncate leading-tight">{serviceTitle}</Txt>
-                            {orderItems.length > 1 && <Txt className="text-[10px] text-gray-400 font-bold mt-0.5">
+                            {orderItems.length > 1 && <Txt className="text-[11.5px] text-gray-400 font-bold mt-0.5">
                                     {orderItems.length} garments in this order
                                 </Txt>}
                             
-                            <Box className="flex items-center gap-1.5 text-emerald-600 font-extrabold text-[11px] uppercase tracking-wide mt-1">
+                            <Box className="flex items-center gap-1.5 text-emerald-600 font-extrabold text-[12.5px] uppercase tracking-wide mt-1">
                                 <I icon={CheckCircle2} size={13} className="shrink-0 fill-emerald-600 text-white" />
                                 <Txt className="truncate">{order.status === 'delivered' ? 'DELIVERED SUCCESSFULLY' : order.status.replace(/-/g, ' ').toUpperCase()}</Txt>
                             </Box>
 
-                            <Box className="flex items-center gap-1.5 text-gray-400 font-semibold text-[10px] mt-1">
+                            <Box className="flex items-center gap-1.5 text-gray-400 font-semibold text-[11.5px] mt-1">
                                 <I icon={Calendar} size={12} className="shrink-0" />
                                 <Txt>
-                                    {order.status === 'delivered' ? `Delivered on ${dateString}` : `Expected by ${dateString}`}
+                                    {order.status === 'cancelled' ? 'This order was cancelled' : order.status === 'delivered' ? `Delivered on ${dateString}` : `Expected by ${dateString}`}
                                 </Txt>
                             </Box>
                         </Box>
@@ -732,14 +793,14 @@ const OrderTracking = () => {
                 </Box>
 
                 {/* 2. Rewards Section (Conditional) */}
-                {settings && earnedPoints > 0 && <Box className="bg-white rounded-3xl p-4 border border-gray-100 shadow-sm flex items-center justify-between gap-3">
+                {settings && earnedPoints > 0 && order.status !== 'cancelled' && <Box className="bg-white rounded-3xl p-4 border border-gray-100 shadow-sm flex items-center justify-between gap-3">
                         <Box className="flex items-center gap-3">
                             <Box className="w-10 h-10 rounded-2xl bg-[#843D9B]/10 text-[#843D9B] flex items-center justify-center shrink-0">
                                 <I icon={Star} size={20} className="fill-[#843D9B]" />
                             </Box>
                             <Box>
                                 <Txt className="text-xs font-black text-gray-900 leading-tight">Rewards Earned</Txt>
-                                <Txt className="text-[10px] font-medium text-gray-500 mt-0.5">Points added to your wallet</Txt>
+                                <Txt className="text-[11.5px] font-medium text-gray-500 mt-0.5">Points added to your wallet</Txt>
                             </Box>
                         </Box>
                         <Box className="flex items-center gap-1 text-[#843D9B] font-black text-sm shrink-0">
@@ -758,16 +819,16 @@ const OrderTracking = () => {
                             </Box>
                             <Txt className="text-sm font-black text-gray-900">Live Tracking</Txt>
                         </Box>
-                        <Txt className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold rounded-full border border-emerald-200 flex items-center gap-1.5">
-                            <Txt className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <Box className="px-3 py-1 bg-emerald-50 text-emerald-700 text-[11.5px] font-extrabold rounded-full border border-emerald-200 flex items-center gap-1.5">
+                            <Box className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             Real-time
-                        </Txt>
+                        </Box>
                     </Box>
 
                     {/* App Theme Current Status Banner */}
                     <Box className="bg-gradient-to-r from-[#843D9B] via-[#74338a] to-[#5e2572] rounded-2xl p-4 sm:p-5 text-white shadow-md relative overflow-hidden">
                         <Box className="relative z-10 max-w-[75%]">
-                            <Txt className="text-[10px] font-black uppercase tracking-[0.18em] text-white/60 mb-1">
+                            <Txt className="text-[11.5px] font-black uppercase tracking-[0.18em] text-white/60 mb-1">
                                 CURRENT STATUS
                             </Txt>
                             <Box className="flex items-center gap-2 mb-2">
@@ -778,7 +839,7 @@ const OrderTracking = () => {
                                     <I icon={CheckCircle2} size={14} strokeWidth={3} />
                                 </Box>
                             </Box>
-                            <Txt className="text-[11px] text-white/80 font-medium leading-relaxed">
+                            <Txt className="text-[12.5px] text-white/80 font-medium leading-relaxed">
                                 {getCurrentStatusMessage()}
                             </Txt>
                         </Box>
@@ -811,10 +872,10 @@ const OrderTracking = () => {
                         </Box>
                         
                         <Box className="w-full bg-gray-50 rounded-2xl p-4 border border-gray-100">
-                            <Txt className="text-[11px] font-black text-gray-900 uppercase tracking-widest mb-3">Recorded Metrics</Txt>
+                            <Txt className="text-[12.5px] font-black text-gray-900 uppercase tracking-widest mb-3">Recorded Metrics</Txt>
                             <Box className="grid grid-cols-2 gap-2">
                                 {Object.entries(measurementReport.measurements || {}).map(([key, val]) => <Box key={key} className="bg-white rounded-xl p-2 border border-gray-100 shadow-sm">
-                                        <Txt className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                                        <Txt className="text-[10.5px] font-bold text-gray-400 uppercase tracking-wider">
                                             {key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase()).trim()}
                                         </Txt>
                                         <Txt className="text-sm font-black text-gray-900">{String(val)}"</Txt>
@@ -870,9 +931,9 @@ const OrderTracking = () => {
                             </Box>
                         </Box>
                         {order.dropoffDeliveryOtp ? <Box className="rounded-2xl bg-[#843D9B]/5 border border-[#843D9B]/15 p-4 flex flex-col items-center">
-                                <Txt className="text-[10px] font-black uppercase tracking-widest text-[#843D9B]">Your drop-off code</Txt>
+                                <Txt className="text-[11.5px] font-black uppercase tracking-widest text-[#843D9B]">Your drop-off code</Txt>
                                 <Txt className="mt-1 text-3xl font-black tracking-[0.35em] text-gray-900">{order.dropoffDeliveryOtp}</Txt>
-                                <Txt className="mt-1.5 text-[11px] text-gray-500 text-center">Show this code to the tailor when you hand over the fabric. They enter it to confirm.</Txt>
+                                <Txt className="mt-1.5 text-[12.5px] text-gray-500 text-center">Show this code to the tailor when you hand over the fabric. They enter it to confirm.</Txt>
                             </Box> : <Txt className="text-xs text-gray-500">The tailor will confirm once they receive your fabric.</Txt>}
                         <Box className="flex flex-row gap-2">
                             <Btn onPress={() => navigate(`/user/orders/${id}/journey`)} className="flex-1 py-2.5 rounded-xl bg-[#843D9B] flex flex-row items-center justify-center gap-1.5">
@@ -886,11 +947,23 @@ const OrderTracking = () => {
                         </Box>
                     </Box>}
 
-                {/* Waiting for Tailor Acceptance Card */}
-                {order.status === 'pending' && <Box className="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col items-center text-center space-y-3 animate-in fade-in duration-300">
+                {/* Ready-made order placed but not paid yet: the shop only sees it after payment */}
+                {isReadyMade && order.status === 'pending' && order.paymentStatus !== 'paid' && (() => {
+        const due = Math.round(order.totalAmount || 0);
+        const payBy = new Date(new Date(order.createdAt).getTime() + 30 * 60 * 1000).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+        return <Box className="bg-white rounded-3xl p-5 border border-purple-100 shadow-sm flex flex-col items-center space-y-3">
+                            <Txt className="text-sm font-bold text-gray-900">Complete Your Payment</Txt>
+                            <Txt className="text-center text-xs text-gray-600 max-w-xs">Your order is reserved. Pay ₹{due} to confirm it — the shop starts packing once payment is received.</Txt>
+                            <Txt className="text-center text-[11.5px] font-semibold text-amber-600">Unpaid orders are cancelled automatically at {payBy}</Txt>
+                            {renderPayAction('full', due, `Pay ₹${due}`, 'bg-[#843D9B]')}
+                        </Box>;
+      })()}
+
+                {/* Waiting for Tailor Acceptance Card (stitching orders only) */}
+                {order.status === 'pending' && !isReadyMade && <Box className="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col items-center text-center space-y-3 animate-in fade-in duration-300">
                         <Box className="w-14 h-14 bg-amber-50 rounded-full flex items-center justify-center text-amber-600 relative">
                             <I icon={Scissors} size={24} className="animate-pulse" />
-                            <Txt className="absolute inset-0 rounded-full border-2 border-amber-300 animate-ping opacity-30"></Txt>
+                            <Box className="absolute inset-0 rounded-full border-2 border-amber-300 animate-ping opacity-30"></Box>
                         </Box>
                         <Box>
                             <Txt className="text-base font-black text-gray-900">Waiting for tailor to accept order...</Txt>
@@ -898,7 +971,7 @@ const OrderTracking = () => {
                                 Your order has been sent to the tailor. Once the tailor reviews and accepts your request, you can proceed with the advance payment.
                             </Txt>
                         </Box>
-                        <Box className="flex items-center gap-2 text-[10px] font-black uppercase text-amber-600 tracking-widest bg-amber-50 px-3 py-1.5 rounded-full border border-amber-100 mt-1">
+                        <Box className="flex items-center gap-2 text-[11.5px] font-black uppercase text-amber-600 tracking-widest bg-amber-50 px-3 py-1.5 rounded-full border border-amber-100 mt-1">
                             <Spin size={12} className="animate-spin" /> Awaiting Tailor Confirmation
                         </Box>
                     </Box>}
@@ -909,9 +982,7 @@ const OrderTracking = () => {
                         <Txt className="text-xs text-gray-600 max-w-xs">
                             Tailor has accepted your order! Please pay the advance amount of ₹{order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)} to confirm your booking and dispatch the measurement executive.
                         </Txt>
-                        <Btn onPress={() => handlePayment('advance')} disabled={isProcessingPayment} className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-[#843D9B] hover:bg-[#723287] transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-                            {isProcessingPayment ? <Spin size={18} className="animate-spin" /> : `Pay ₹${order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)}`}
-                        </Btn>
+                        {renderPayAction('advance', order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3), `Pay ₹${order.advancePaymentAmount || Math.round((order.totalAmount || 0) * 0.3)}`, 'bg-[#843D9B] hover:bg-[#723287]')}
                     </Box>}
 
                 {/* Measurement Executive Status Cards (Tailor At Home Flow) */}
@@ -928,7 +999,7 @@ const OrderTracking = () => {
           return <Box className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm flex flex-col items-center text-center space-y-3 animate-in fade-in duration-300">
                                 <Box className="w-14 h-14 bg-purple-50 rounded-full flex items-center justify-center text-[#843D9B] relative">
                                     <I icon={Ruler} size={24} className="animate-pulse" />
-                                    <Txt className="absolute inset-0 rounded-full border-2 border-purple-300 animate-ping opacity-30"></Txt>
+                                    <Box className="absolute inset-0 rounded-full border-2 border-purple-300 animate-ping opacity-30"></Box>
                                 </Box>
                                 <Box>
                                     <Txt className="text-base font-black text-gray-900">Waiting for executive to accept visit...</Txt>
@@ -945,7 +1016,7 @@ const OrderTracking = () => {
                                             {order.scheduledTimeSlot === 'ASAP' && <Txt className="text-[#843D9B] font-bold"> (ASAP)</Txt>}
                                         </Txt>
                                     </Box>}
-                                <Box className="flex items-center gap-2 text-[10px] font-black uppercase text-[#843D9B] tracking-widest bg-purple-50 px-3 py-1.5 rounded-full border border-purple-100 mt-1">
+                                <Box className="flex items-center gap-2 text-[11.5px] font-black uppercase text-[#843D9B] tracking-widest bg-purple-50 px-3 py-1.5 rounded-full border border-purple-100 mt-1">
                                     <Spin size={12} className="animate-spin" /> Waiting for Executive Acceptance
                                 </Box>
                             </Box>;
@@ -961,26 +1032,14 @@ const OrderTracking = () => {
                         <Txt className="text-xs text-gray-600 max-w-xs">
                             Your order is ready! Pay the remaining balance of ₹{order.remainingPaymentAmount}.
                         </Txt>
-                        <Btn onPress={() => handlePayment('remaining')} disabled={isProcessingPayment} className="w-full max-w-xs py-3 rounded-full font-bold text-white text-sm bg-emerald-600 hover:bg-emerald-700 transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
-                            {isProcessingPayment ? <Spin size={18} className="animate-spin" /> : `Pay Online ₹${order.remainingPaymentAmount}`}
-                        </Btn>
+                        {renderPayAction('remaining', order.remainingPaymentAmount, `Pay Online ₹${order.remainingPaymentAmount}`, 'bg-emerald-600 hover:bg-emerald-700')}
                     </Box>}
 
                 {/* Live Delivery Tracker Widget */}
-                {(() => {
-        const hasActivePickupPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.pickupDeliveryStatus);
-        const hasActiveDropoffPartner = ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.dropoffDeliveryStatus);
-        const isInvalidSearchState = ['pending', 'reviewing', 'quoted', 'cancelled'].includes(order.status);
-        const isSearchingPickup = !isInvalidSearchState && (order.pickupDeliveryStatus === 'pending' || order.pickupDeliveryStatus === 'searching') && (['pickup-assigned', 'fabric-ready-for-pickup'].includes(order.status) || order.status === 'accepted' && (order.advancePaymentStatus === 'paid' || !order.advancePaymentAmount)) && order.fabricDeliveryPreference === 'partner';
-        const isSearchingDropoff = !isInvalidSearchState && (order.dropoffDeliveryStatus === 'pending' || order.dropoffDeliveryStatus === 'searching') && ['ready-for-delivery', 'ready-for-pickup', 'delivery-assigned'].includes(order.status) && order.deliveryMethod !== 'self' && order.deliveryMethod !== 'tailor';
-        const shouldShowForPickup = hasActivePickupPartner || isSearchingPickup;
-        const shouldShowForDropoff = hasActiveDropoffPartner || isSearchingDropoff;
-        const isTailorSelfDelivery = order.status === 'out-for-delivery' && order.deliveryMethod === 'tailor';
-        if (shouldShowForPickup || shouldShowForDropoff || isTailorSelfDelivery) {
-          return <LiveDeliveryTracker order={order} socket={socketInstance} forceSearching={(isSearchingPickup || isSearchingDropoff) && !isTailorSelfDelivery} />;
-        }
-        return null;
-      })()}
+                {shouldShowDeliveryWidget(order) && <LiveDeliveryTracker order={order} socket={socketInstance} onRetrySearch={async () => {
+        await api.post(`/orders/${order._id}/delivery/retry-search`);
+        await fetchOrderDetails();
+      }} />}
 
                 {/* Contact Actions Bar (Always accessible) */}
                 <Box className="grid grid-cols-2 gap-3">
@@ -1005,7 +1064,7 @@ const OrderTracking = () => {
                         <Box className="space-y-4">
                             {!isBulk && orderItems.length > 0 ? <Box className="space-y-3">
                                     {orderItems.map((item, idx) => {
-              const itemImg = getImageUrl(getItemImage(item)) || '/logo.png';
+              const itemImg = getItemImage(item);
               const label = getItemLabel(item);
               const linePrice = Number(item.price) || 0;
               const selectedStyle = item.selectedStyle || item.configuration?.selectedStyle;
@@ -1013,23 +1072,23 @@ const OrderTracking = () => {
                                                 <Box className="flex items-center justify-between gap-3">
                                                     <Box className="flex items-center gap-3 min-w-0">
                                                         <Box className="w-14 h-14 bg-white rounded-xl overflow-hidden border border-gray-100 shrink-0 shadow-2xs">
-                                                            <Img src={itemImg} alt={label} className="w-full h-full object-cover" />
+                                                            <SafeImg src={itemImg} fallbackText={label} alt={label} className="w-full h-full object-cover" />
                                                         </Box>
                                                         <Box className="min-w-0">
                                                             <Txt className="text-xs sm:text-sm font-black text-gray-900 leading-tight truncate">
                                                                 {orderItems.length > 1 ? `${idx + 1}. ` : ''}{label}
                                                             </Txt>
-                                                            <Txt className="text-[11px] text-gray-500 font-medium mt-0.5">
+                                                            <Txt className="text-[12.5px] text-gray-500 font-medium mt-0.5">
                                                                 {item.fabricSource === 'platform' ? 'Platform Fabric' : 'Customer Fabric'}
                                                             </Txt>
                                                             <Box className="flex gap-1.5 mt-1.5 flex-wrap">
-                                                                <Txt className="text-[9px] font-black uppercase bg-white text-gray-600 px-2 py-0.5 rounded-md border border-gray-200/60 shadow-2xs">
+                                                                <Txt className="text-[10.5px] font-black uppercase bg-white text-gray-600 px-2 py-0.5 rounded-md border border-gray-200/60 shadow-2xs">
                                                                     Size: {item.measurements?.type === 'slip' ? 'Slip' : 'Custom'}
                                                                 </Txt>
-                                                                <Txt className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-md border shadow-2xs ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
+                                                                <Txt className={`text-[10.5px] font-black uppercase px-2 py-0.5 rounded-md border shadow-2xs ${item.deliveryType === 'express' ? 'bg-red-50 text-[#843D9B] border-red-100' : 'bg-blue-50 text-blue-600 border-blue-100'}`}>
                                                                     {item.deliveryType || 'Standard'}
                                                                 </Txt>
-                                                                <Txt className="text-[9px] font-bold text-gray-400 bg-white px-2 py-0.5 rounded-md border border-gray-200/60">
+                                                                <Txt className="text-[10.5px] font-bold text-gray-400 bg-white px-2 py-0.5 rounded-md border border-gray-200/60">
                                                                     Qty: {item.quantity || 1}
                                                                 </Txt>
                                                             </Box>
@@ -1043,28 +1102,28 @@ const OrderTracking = () => {
                                                 {/* Selected Custom Reference Photo or Style Variant */}
                                                 {selectedStyle && <Box className="p-3 bg-purple-50/70 rounded-xl border border-purple-100 space-y-2">
                                                         <Box className="flex items-center justify-between">
-                                                            <Txt className="text-[10px] font-black uppercase text-[#843D9B] tracking-wider flex items-center gap-1.5">
+                                                            <Box className="text-[11.5px] font-black uppercase text-[#843D9B] tracking-wider flex items-center gap-1.5">
                                                                 <I icon={Scissors} size={12} /> {selectedStyle.isCustom ? '📸 Custom Reference Design Photo' : '✂️ Selected Style Variant'}
-                                                            </Txt>
-                                                            <Txt className="text-[8px] font-black uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
+                                                            </Box>
+                                                            <Txt className="text-[9.5px] font-black uppercase bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">
                                                                 {selectedStyle.isCustom ? 'Custom Upload' : 'Variant'}
                                                             </Txt>
                                                         </Box>
                                                         <Txt className="text-xs font-black text-gray-900">{selectedStyle.name || 'Custom Design'}</Txt>
                                                         {selectedStyle.image && <Box className="relative group max-w-full overflow-hidden rounded-xl border border-purple-200 shadow-xs bg-white mt-1">
-                                                                <Img src={selectedStyle.image} alt="Style Reference" className="w-full max-h-48 object-contain cursor-pointer transition-transform duration-300 hover:scale-105" onPress={() => Linking.openURL(selectedStyle.image)} />
-                                                                <Box className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[9px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
+                                                                <SafeImg src={selectedStyle.image} alt="Style Reference" className="w-full max-h-48 object-contain cursor-pointer transition-transform duration-300 hover:scale-105" onPress={() => Linking.openURL(getImageUrl(selectedStyle.image))} />
+                                                                <Box className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[10.5px] font-bold px-2 py-0.5 rounded backdrop-blur-xs">
                                                                     Click to expand 🔍
                                                                 </Box>
                                                             </Box>}
-                                                        {selectedStyle.description && <Txt className="text-[10px] text-gray-600 font-medium italic">"{selectedStyle.description}"</Txt>}
+                                                        {selectedStyle.description && <Txt className="text-[11.5px] text-gray-600 font-medium italic">"{selectedStyle.description}"</Txt>}
                                                     </Box>}
                                             </Box>;
             })}
                                 </Box> : <Box className="flex items-center justify-between gap-3">
                                     <Box className="flex items-center gap-3 min-w-0">
                                         <Box className="w-12 h-12 bg-gray-50 rounded-xl overflow-hidden border border-gray-100 shrink-0">
-                                            <Img src={imageUrl} alt={serviceTitle} className="w-full h-full object-cover" />
+                                            <SafeImg src={imageUrl} fallbackText={serviceTitle} alt={serviceTitle} className="w-full h-full object-cover" />
                                         </Box>
                                         <Box className="min-w-0">
                                             <Txt className="text-xs sm:text-sm font-black text-gray-900 leading-tight truncate">{serviceTitle}</Txt>
@@ -1081,22 +1140,22 @@ const OrderTracking = () => {
                                             </Box>
                                             <Box>
                                                 <Txt className="text-xs sm:text-sm font-black text-gray-900 leading-tight">Style Add-ons</Txt>
-                                                <Txt className="text-[10px] text-gray-400 font-medium leading-tight">Added styling options for your outfit</Txt>
+                                                <Txt className="text-[11.5px] text-gray-400 font-medium leading-tight">Added styling options for your outfit</Txt>
                                             </Box>
                                         </Box>
-                                        <Txt className="text-[9px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
+                                        <Box className="text-[10.5px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
                                             Extra Add-ons <I icon={ChevronRight} size={10} />
-                                        </Txt>
+                                        </Box>
                                     </Box>
 
                                     <Box className="space-y-2">
                                         {orderItems.flatMap((item, itemIdx) => getNormalizedAddons(item).map((addon, aIdx) => <Box key={`addon-${itemIdx}-${addon._id || aIdx}`} className="bg-white rounded-xl p-3 border border-purple-100/80 flex items-center justify-between gap-3 shadow-2xs">
                                                     {/* Left Thumbnail */}
                                                     <Box className="relative shrink-0">
-                                                        {addon.image ? <Img src={addon.image} alt={addon.name} className="w-12 h-12 rounded-xl object-cover border border-purple-100 bg-white cursor-pointer shadow-2xs hover:opacity-95" onPress={() => Linking.openURL(addon.image)} /> : <Box className="w-12 h-12 rounded-xl bg-purple-100/80 text-[#843D9B] flex items-center justify-center text-lg font-black">
+                                                        {addon.image ? <SafeImg src={addon.image} alt={addon.name} className="w-12 h-12 rounded-xl object-cover border border-purple-100 bg-white cursor-pointer shadow-2xs hover:opacity-95" onPress={() => Linking.openURL(getImageUrl(addon.image))} /> : <Box className="w-12 h-12 rounded-xl bg-purple-100/80 text-[#843D9B] flex items-center justify-center text-lg font-black">
                                                                 ✨
                                                             </Box>}
-                                                        <Box className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[9px] font-black shadow-xs">
+                                                        <Box className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[10.5px] font-black shadow-xs">
                                                             +
                                                         </Box>
                                                     </Box>
@@ -1104,15 +1163,15 @@ const OrderTracking = () => {
                                                     {/* Middle Details */}
                                                     <Box className="flex-1 min-w-0">
                                                         <Box className="flex items-center gap-1.5 mb-0.5">
-                                                            <Txt className="text-[8px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
+                                                            <Txt className="text-[9.5px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
                                                                 ★ {addon.category || 'Premium'}
                                                             </Txt>
-                                                            {orderItems.length > 1 && <Txt className="text-[8px] font-bold text-gray-400">
+                                                            {orderItems.length > 1 && <Txt className="text-[9.5px] font-bold text-gray-400">
                                                                     (Item {itemIdx + 1})
                                                                 </Txt>}
                                                         </Box>
                                                         <Txt className="text-xs font-black text-gray-900 leading-tight truncate">{addon.name}</Txt>
-                                                        {addon.description && <Txt className="text-[10px] text-gray-400 font-medium line-clamp-1 mt-0.5">{addon.description}</Txt>}
+                                                        {addon.description && <Txt className="text-[11.5px] text-gray-400 font-medium line-clamp-1 mt-0.5">{addon.description}</Txt>}
                                                     </Box>
 
                                                     {/* Right Price */}
@@ -1134,22 +1193,22 @@ const OrderTracking = () => {
                                             </Box>
                                             <Box>
                                                 <Txt className="text-xs sm:text-sm font-black text-gray-900 leading-tight">Garment Customizations</Txt>
-                                                <Txt className="text-[10px] text-gray-400 font-medium leading-tight">Tailored design selections</Txt>
+                                                <Txt className="text-[11.5px] text-gray-400 font-medium leading-tight">Tailored design selections</Txt>
                                             </Box>
                                         </Box>
-                                        <Txt className="text-[9px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
+                                        <Box className="text-[10.5px] font-black uppercase bg-purple-100/80 text-[#843D9B] px-2.5 py-0.5 rounded-full flex items-center gap-1 border border-purple-200/50">
                                             Tailor Specs <I icon={ChevronRight} size={10} />
-                                        </Txt>
+                                        </Box>
                                     </Box>
 
                                     <Box className="space-y-2">
                                         {orderItems.flatMap((item, itemIdx) => getNormalizedCustomizations(item).map(cust => <Box key={`cust-${itemIdx}-${cust.key}`} className="bg-white rounded-xl p-3 border border-purple-100/80 flex items-center justify-between gap-3 shadow-2xs">
                                                     {/* Left Image */}
                                                     <Box className="relative shrink-0">
-                                                        {cust.refImage ? <Img src={cust.refImage} alt={cust.name} className="w-12 h-12 rounded-xl object-cover border border-purple-100 bg-white cursor-pointer shadow-2xs hover:opacity-95" onPress={() => Linking.openURL(cust.refImage)} /> : <Box className="w-12 h-12 rounded-xl bg-purple-100/80 text-[#843D9B] flex items-center justify-center text-lg font-black">
+                                                        {cust.refImage ? <SafeImg src={cust.refImage} alt={cust.name} className="w-12 h-12 rounded-xl object-cover border border-purple-100 bg-white cursor-pointer shadow-2xs hover:opacity-95" onPress={() => Linking.openURL(getImageUrl(cust.refImage))} /> : <Box className="w-12 h-12 rounded-xl bg-purple-100/80 text-[#843D9B] flex items-center justify-center text-lg font-black">
                                                                 ✂️
                                                             </Box>}
-                                                        <Box className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[9px] font-black shadow-xs">
+                                                        <Box className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#843D9B] text-white rounded-full flex items-center justify-center text-[10.5px] font-black shadow-xs">
                                                             +
                                                         </Box>
                                                     </Box>
@@ -1157,18 +1216,18 @@ const OrderTracking = () => {
                                                     {/* Middle Details */}
                                                     <Box className="flex-1 min-w-0">
                                                         <Box className="flex items-center gap-1.5 mb-0.5">
-                                                            <Txt className="text-[8px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
+                                                            <Txt className="text-[9.5px] font-black uppercase bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded-md">
                                                                 {cust.label || 'CUSTOM FIT'}
                                                             </Txt>
-                                                            {orderItems.length > 1 && <Txt className="text-[8px] font-bold text-gray-400">
+                                                            {orderItems.length > 1 && <Txt className="text-[9.5px] font-bold text-gray-400">
                                                                     (Item {itemIdx + 1})
                                                                 </Txt>}
                                                         </Box>
                                                         <Txt className="text-xs font-black text-gray-900 leading-tight truncate">{cust.name}</Txt>
-                                                        {cust.description && <Txt className="text-[10px] text-gray-400 font-medium line-clamp-1 mt-0.5">
+                                                        {cust.description && <Txt className="text-[11.5px] text-gray-400 font-medium line-clamp-1 mt-0.5">
                                                                 {cust.description}
                                                             </Txt>}
-                                                        {cust.notes && <Box className="mt-1 px-2 py-0.5 bg-amber-50 border border-amber-200/60 rounded text-amber-900 text-[10px] font-medium flex items-start gap-1">
+                                                        {cust.notes && <Box className="mt-1 px-2 py-0.5 bg-amber-50 border border-amber-200/60 rounded text-amber-900 text-[11.5px] font-medium flex items-start gap-1">
                                                                 <Txt className="font-bold text-amber-700 shrink-0">📌 Note:</Txt>
                                                                 <Txt className="break-words">{cust.notes}</Txt>
                                                             </Box>}
@@ -1185,7 +1244,7 @@ const OrderTracking = () => {
                                 </Box>}
 
                             <Box className="flex justify-between items-center pt-2 border-t border-gray-100">
-                                <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Order total</Txt>
+                                <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Order total</Txt>
                                 <Txt className="text-sm font-black text-gray-900">₹{order.totalAmount?.toLocaleString('en-IN') || '0'}</Txt>
                             </Box>
                         </Box>
@@ -1193,23 +1252,23 @@ const OrderTracking = () => {
                         {/* Information Grid */}
                         <Box className="pt-3 border-t border-gray-100 space-y-2.5 text-xs">
                             <Box className="flex justify-between items-center text-gray-600">
-                                <Txt className="flex items-center gap-1.5 text-gray-400 font-medium">
+                                <Box className="flex items-center gap-1.5 text-gray-400 font-medium">
                                     <I icon={Calendar} size={13} /> Booking Date
-                                </Txt>
+                                </Box>
                                 <Txt className="font-bold text-gray-900">{createdDateString}</Txt>
                             </Box>
 
                             <Box className="flex justify-between items-center text-gray-600">
-                                <Txt className="flex items-center gap-1.5 text-gray-400 font-medium">
+                                <Box className="flex items-center gap-1.5 text-gray-400 font-medium">
                                     <I icon={Truck} size={13} /> Expected Service Date
-                                </Txt>
+                                </Box>
                                 <Txt className="font-bold text-gray-900">{dateString}</Txt>
                             </Box>
 
                             <Box className="flex justify-between items-center text-gray-600">
-                                <Txt className="flex items-center gap-1.5 text-gray-400 font-medium">
+                                <Box className="flex items-center gap-1.5 text-gray-400 font-medium">
                                     <I icon={CreditCard} size={13} /> Payment Method
-                                </Txt>
+                                </Box>
                                 <Txt className="font-bold text-gray-900 uppercase">{order.paymentMethod || 'Online'}</Txt>
                             </Box>
                         </Box>
@@ -1217,10 +1276,10 @@ const OrderTracking = () => {
                         {/* Address */}
                         {order.deliveryAddress && <Box className="pt-3 border-t border-gray-100 space-y-1.5">
                                 <Box className="flex items-center justify-between gap-2">
-                                    <Txt className="text-[10px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                                    <Box className="text-[11.5px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
                                         <I icon={MapPin} size={12} className="text-[#843D9B]" /> ADDRESS
-                                    </Txt>
-                                    <Txt className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider">
+                                    </Box>
+                                    <Txt className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[11.5px] font-black uppercase tracking-wider">
                                         {orderHasTailorAtHome(orderItems) ? 'Tailor At Home' : 'Standard Delivery'}
                                     </Txt>
                                 </Box>
@@ -1231,9 +1290,9 @@ const OrderTracking = () => {
 
                         {/* Booking Notes */}
                         {order.specialInstructions && <Box className="pt-3 border-t border-gray-100 space-y-1">
-                                <Txt className="text-[10px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                                <Box className="text-[11.5px] font-black text-gray-400 uppercase tracking-wider flex items-center gap-1">
                                     <I icon={FileText} size={12} /> Booking Notes
-                                </Txt>
+                                </Box>
                                 <Txt className="text-xs text-gray-600 italic pl-4">"{order.specialInstructions}"</Txt>
                             </Box>}
 
@@ -1262,20 +1321,18 @@ const OrderTracking = () => {
 
                                         <Box className="flex items-center gap-3">
                                             <Box className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 border-2 border-[#843D9B] shrink-0">
-                                                <Img src={tailorInfo.profileImage || '/logo.png'} alt={tailorInfo.shopName || 'Tailor Partner'} className="w-full h-full object-cover" />
+                                                <SafeImg src={tailorInfo.profileImage} fallbackText={tailorInfo.shopName || 'T'} alt={tailorInfo.shopName || 'Tailor Partner'} className="w-full h-full object-cover" />
                                             </Box>
                                             <Box className="min-w-0 flex-1">
                                                 <Txt className="text-xs sm:text-sm font-black text-gray-900 truncate leading-tight">
                                                     {tailorInfo.shopName || 'Tailor Partner'}
                                                 </Txt>
-                                                <Box className="flex items-center gap-1 text-emerald-600 text-[10px] font-bold mt-0.5">
+                                                <Box className="flex items-center gap-1 text-emerald-600 text-[11.5px] font-bold mt-0.5">
                                                     <I icon={CheckCircle2} size={12} className="fill-emerald-600 text-white" />
                                                     <Txt>Verified Provider</Txt>
                                                 </Box>
-                                                <Box className="flex items-center gap-1 text-amber-500 text-[11px] font-black mt-1">
-                                                    {[1, 2, 3, 4, 5].map(star => <I icon={Star} key={star} size={12} className="fill-amber-400 text-amber-400" />)}
-                                                    <Txt className="text-gray-900 ml-1 text-xs">{tailorInfo.rating || '4.8'}</Txt>
-                                                    {tailorInfo.totalRatings && <Txt className="text-gray-400 font-normal text-[10px]">({tailorInfo.totalRatings})</Txt>}
+                                                <Box className="flex items-center gap-1 text-amber-500 text-[12.5px] font-black mt-1">
+                                                    <RatingLine rating={tailorInfo.rating} count={tailorInfo.totalReviews} />
                                                 </Box>
                                             </Box>
                                         </Box>
@@ -1302,20 +1359,18 @@ const OrderTracking = () => {
 
                                         <Box className="flex items-center gap-3">
                                             <Box className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 border-2 border-[#843D9B] shrink-0">
-                                                <Img src={partnerInfo.profileImage || '/logo.png'} alt={partnerInfo.name} className="w-full h-full object-cover" />
+                                                <SafeImg src={partnerInfo.profileImage} fallbackText={partnerInfo.name || 'D'} alt={partnerInfo.name} className="w-full h-full object-cover" />
                                             </Box>
                                             <Box className="min-w-0 flex-1">
                                                 <Txt className="text-xs sm:text-sm font-black text-gray-900 truncate leading-tight">
                                                     {partnerInfo.name}
                                                 </Txt>
-                                                <Box className="flex items-center gap-1 text-emerald-600 text-[10px] font-bold mt-0.5">
+                                                <Box className="flex items-center gap-1 text-emerald-600 text-[11.5px] font-bold mt-0.5">
                                                     <I icon={CheckCircle2} size={12} className="fill-emerald-600 text-white" />
                                                     <Txt>Verified Partner</Txt>
                                                 </Box>
-                                                <Box className="flex items-center gap-1 text-amber-500 text-[11px] font-black mt-1">
-                                                    {[1, 2, 3, 4, 5].map(star => <I icon={Star} key={star} size={12} className="fill-amber-400 text-amber-400" />)}
-                                                    <Txt className="text-gray-900 ml-1 text-xs">{partnerInfo.rating || '4.8'}</Txt>
-                                                    {partnerInfo.totalRatings && <Txt className="text-gray-400 font-normal text-[10px]">({partnerInfo.totalRatings})</Txt>}
+                                                <Box className="flex items-center gap-1 text-amber-500 text-[12.5px] font-black mt-1">
+                                                    <RatingLine rating={partnerInfo.rating} count={partnerInfo.totalReviews} />
                                                 </Box>
                                             </Box>
                                         </Box>
@@ -1340,7 +1395,7 @@ const OrderTracking = () => {
                             </Box>
                             <Box className="min-w-0">
                                 <Txt className="text-xs font-black text-gray-900 leading-tight truncate">Having fitting or quality issues?</Txt>
-                                <Txt className="text-[10px] font-medium text-gray-500 mt-0.5 truncate">Report an issue for alteration & free rework</Txt>
+                                <Txt className="text-[11.5px] font-medium text-gray-500 mt-0.5 truncate">Report an issue for alteration & free rework</Txt>
                             </Box>
                         </Box>
                         <Btn onPress={() => {

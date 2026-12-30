@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Filter, ArrowLeft, Bell, LayoutGrid, Star, Tag, Zap } from 'lucide-react-native';
 import { useNavigate } from '../../../lib/nav';
 import api from '../../../lib/api';
+import { safeBack } from '../../../utils/navigation';
 import useCheckoutStore from '../../../store/checkoutStore';
 import AnimatedSearchBar from '../AnimatedSearchBar';
 import { Box, Txt, Btn, I, Scroll } from '../../ui/primitives';
@@ -35,12 +36,12 @@ const ServicesHeader = ({ searchQuery, setSearchQuery, activeFilter, setActiveFi
     <Box className="z-[100] bg-white border-b border-gray-100 shadow-sm px-4 pb-4">
       <Box className="flex items-center justify-between pt-3 mb-4">
         <Box className="flex items-center gap-3 flex-1">
-          <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full" accessibilityLabel="Back">
+          <Btn onPress={() => safeBack(navigate, '/user')} className="p-2 -ml-2 rounded-full" accessibilityLabel="Back">
             <I icon={ArrowLeft} size={22} color="#111827" />
           </Btn>
           <Box className="flex-1">
             <Txt className="text-lg font-black text-gray-900 tracking-tight leading-tight">{basketCount > 0 ? 'Add another garment' : 'Stitching Services'}</Txt>
-            <Txt className="text-[11px] text-gray-500 font-medium">{basketCount > 0 ? 'Same tailor · select service for your order' : 'Find the perfect tailor for your style'}</Txt>
+            <Txt className="text-[12.5px] text-gray-500 font-medium">{basketCount > 0 ? 'Same tailor · select service for your order' : 'Find the perfect tailor for your style'}</Txt>
           </Box>
         </Box>
         <Btn onPress={() => navigate('/user/notifications')} className="relative p-2 rounded-full" accessibilityLabel="Notifications">

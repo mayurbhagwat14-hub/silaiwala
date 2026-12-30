@@ -1,6 +1,7 @@
 // Port of modules/customer/pages/ServiceDetail.jsx — logic copied from the web file (see scripts in MEMORY), JSX re-built natively.
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, ChevronDown, ChevronUp, ChevronRight, Clock, ShoppingBag, CheckCircle2, Info, Scissors, Wand2, X, Upload } from 'lucide-react-native';
+import { Linking } from 'react-native';
+import { ArrowLeft, ChevronDown, ChevronUp, ChevronRight, Clock, ShoppingBag, CheckCircle2, Scissors, X, Upload, Shirt, SlidersHorizontal, Eye, Pencil, Maximize2, ClipboardList } from 'lucide-react-native';
 import { useParams, useNavigate, useLocation } from '../lib/nav';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRequireAuth } from '../hooks/useRequireAuth';
@@ -17,7 +18,11 @@ import { calculateDistance } from '../utils/distance';
 import { getImageUrl } from '../utils/imageUrl';
 import { sanitizeMeasurementFields } from '../utils/measurementFields';
 import Screen from '../components/common/Screen';
-import BookingStepper from '../components/customer/BookingStepper';
+import OrderFlowStepper from '../components/customer/OrderFlowStepper';
+import SafeImg from '../components/common/SafeImg';
+import { cn } from '../lib/cn';
+import { safeBack } from '../utils/navigation';
+import { getPendingEmbroidery, clearPendingEmbroidery } from '../utils/pendingEmbroidery';
 import DeliverySelector from '../components/customer/service-detail/DeliverySelector';
 import MeasurementSelector from '../components/customer/service-detail/MeasurementSelector';
 import MeasurementSchedulePicker, { formatYYYYMMDD } from '../components/customer/checkout/MeasurementSchedulePicker';
@@ -28,19 +33,6 @@ import Spin from '../components/ui/Spin';
 import { Box, Txt, Btn, Img, I, Scroll } from '../components/ui/primitives';
 
 const IMG_FALLBACK = 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800';
-
-const FAQItem = ({ question, answer }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <Box className="border-b border-gray-100">
-      <Btn className="w-full flex flex-row justify-between items-center py-3 text-left" onPress={() => setIsOpen(!isOpen)}>
-        <Txt className="text-base font-bold text-gray-800 flex-1">{question}</Txt>
-        <I icon={isOpen ? ChevronUp : ChevronDown} size={16} color={isOpen ? '#843D9B' : '#9ca3af'} />
-      </Btn>
-      {isOpen && <Txt className="text-[11px] text-gray-500 pb-4 leading-relaxed font-medium">{answer}</Txt>}
-    </Box>
-  );
-};
 
 const ServiceDetail = () => {
     // section offsets for scrollIntoView equivalents
@@ -478,6 +470,16 @@ const ServiceDetail = () => {
     // Live bill from the SAME backend calculation the payment page uses (/orders/price-summary),
     // so the amount shown here always equals what checkout charges (delivery & visit fee depend on
     // the address distance, which only the server knows). Local maths is only a fallback.
+    // Designs picked on the Embroidery Hub: add them to this (new) service once
+    useEffect(() => {
+        if (!serviceData || restoreBasketItem || typeof editBasketIndex === 'number') return;
+        const pending = getPendingEmbroidery();
+        if (!pending.length) return;
+        clearPendingEmbroidery();
+        setSelectedAddons(prev => [...prev, ...pending.filter(p => !prev.some(a => (a._id || a.id) === p._id))]);
+        toast.success(`${pending.length} embroidery design${pending.length > 1 ? 's' : ''} added to this outfit`);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [serviceData]);
     const [serverPricing, setServerPricing] = useState(null);
     useEffect(() => {
         if (!serviceData) return undefined;
@@ -1177,431 +1179,533 @@ const ServiceDetail = () => {
         });
     };
 
-    const styleOptions = (serviceData?.selectedStyles && serviceData.selectedStyles.length > 0) ? serviceData.selectedStyles : serviceData?.category?.styles || [];
-
-    return (
-        <Screen className="bg-white" bottom={false}>
-            <Box className="flex-1 bg-white font-sans">
-                {/* 1. Header & Stepper */}
-                <Box className="z-50 bg-white/80">
-                    <Box className="px-5 py-3 flex items-center justify-between border-b border-gray-100">
-                        <Box className="flex items-center gap-3 flex-1 min-w-0">
-                            <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full" accessibilityLabel="Back">
-                                <I icon={ArrowLeft} size={22} color="#111827" />
-                            </Btn>
-                            <Box className="flex-1 min-w-0">
-                                <Txt className="text-base font-black text-gray-900 leading-none" numberOfLines={1}>{serviceData.title}</Txt>
-                                <Txt className="text-[10px] text-primary font-bold uppercase tracking-widest mt-1">Configuring Order</Txt>
-                            </Box>
-                        </Box>
-                        {serviceItems.length > 0 && (
-                            <Box className="flex items-center gap-1.5 bg-primary px-3 py-1.5 rounded-full shadow-lg shadow-indigo-100">
-                                <I icon={ShoppingBag} size={12} color="#fff" />
-                                <Txt className="text-[10px] font-black text-white">{serviceItems.length} Items</Txt>
-                            </Box>
-                        )}
+  return <Screen className="bg-white" bottom={false}><Box className="flex-1 bg-white">
+            {/* 1. Header: back, title, basket */}
+            <Box className="z-40 border-b border-[#F1EAF6] bg-white/95 px-4 py-3">
+                <Box className="mx-auto flex max-w-2xl items-center gap-2">
+                    <Btn onPress={() => safeBack(navigate, '/user/services')} className="-ml-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#1A1523] active:scale-90">
+                        <I icon={ArrowLeft} size={22} />
+                    </Btn>
+                    <Box className="min-w-0 flex-1">
+                        <Txt className="truncate text-[18px] font-extrabold leading-tight tracking-tight text-[#1A1523]" >
+                            {isAlteration ? 'Alteration Order' : 'Configure Your Order'}
+                        </Txt>
+                        <Txt className="truncate text-[12.5px] text-gray-500">Customize your outfit and get it stitched by top tailors</Txt>
                     </Box>
-                    {!isAlteration && <BookingStepper currentStepId={measurements ? 'review' : (measurementType ? 'details' : 'fabric')} />}
+                    {serviceItems.length > 0 && <Btn onPress={() => scrollToSection('order-basket')} className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F6EEFA] text-[#6A2385]">
+                            <I icon={ShoppingBag} size={18} />
+                            <Txt className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#843D9B] px-1 text-[11px] font-bold text-white">{serviceItems.length}</Txt>
+                        </Btn>}
                 </Box>
-
-                <Scroll ref={scrollRef} className="flex-1" contentClassName="px-4 mt-4 space-y-3.5 pb-80">
-                    {/* Current service header */}
-                    <Box className="bg-white rounded-[1.5rem] p-3.5 border border-primary/15 shadow-sm space-y-3">
-                        <Box className="flex items-center gap-3">
-                            <Box className="w-16 h-20 rounded-xl overflow-hidden bg-gray-100 border border-gray-100 shrink-0">
-                                <Img src={getImageUrl(serviceData.image) || IMG_FALLBACK} fallback={IMG_FALLBACK} alt={serviceData.title} className="w-full h-full object-cover" />
-                            </Box>
-                            <Box className="min-w-0 flex-1">
-                                <Box className="flex items-center justify-between gap-1">
-                                    <Txt className="text-[9px] font-black uppercase tracking-wider text-primary flex-1" numberOfLines={1}>{(() => { const shop = preSelectedTailor?.shopName || serviceData?.tailor?.shopName || location.state?.tailorName; return shop && shop !== 'Tailor Partner' ? `By ${shop}` : 'Selected Service'; })()}</Txt>
-                                    <Txt className="text-sm font-black text-primary">₹{(serviceData.basePrice || 0).toLocaleString()}</Txt>
-                                </Box>
-                                <Txt className="text-sm font-black text-gray-900 truncate mt-0.5">{serviceData.title}</Txt>
-                                <Txt className="text-[11px] font-medium text-gray-500 mt-0.5">
-                                    {fabricSource === 'platform' ? 'Tailor Fabric' : 'Customer Fabric'}
-                                    {selectedStyle?.name ? ` · ${selectedStyle.name}` : ''}
-                                    {isMeasurementValid ? ' · Measurements ✓' : ' · Measurements required'}
-                                </Txt>
-                            </Box>
-                        </Box>
-                        <Btn onPress={handleSaveAndAddAnother} className="w-full py-2.5 rounded-xl bg-primary/10 text-primary font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2">
-                            <I icon={ShoppingBag} size={14} />
-                            <Txt>+ Add another service to order</Txt>
-                        </Btn>
-                    </Box>
-
-                    {/* Basket */}
-                    {storeHydrated && serviceItems.length > 0 && (
-                        <Box onLayout={onSectionLayout('order-basket')}>
-                            <Box className="bg-white rounded-[2rem] p-5 shadow-sm border border-primary/15 overflow-hidden relative">
-                                <Box className="flex items-center justify-between mb-3 gap-2">
-                                    <Txt className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Your order basket ({serviceItems.length})</Txt>
-                                    <Btn onPress={handleCheckoutBasket} className="text-[9px] font-black uppercase tracking-wider bg-primary text-white px-3 py-1.5 rounded-lg">Checkout</Btn>
-                                </Box>
-                                <Box className="space-y-2.5">
-                                    {serviceItems.map((item, idx) => {
-                                        const thumbSrc = getImageUrl(item.configuration?.selectedStyle?.image || item.configuration?.selectedFabric?.image || item.configuration?.selectedFabric?.images?.[0] || item.serviceDetails?.image || item.serviceDetails?.images?.[0]);
-                                        const measureType = item.configuration?.pending ? 'Complete details' : item.configuration?.isTailorAtHome ? 'Home visit' : item.configuration?.measurements?.type || 'Custom';
-                                        const rowCls = editBasketIndex === idx ? 'bg-primary/5 border-primary/40 ring-1 ring-primary/30' : item.configuration?.pending ? 'bg-amber-50/80 border-amber-200' : 'bg-gray-50 border-gray-100';
-                                        return (
-                                            <Box key={item.basketId || idx} className={`flex items-center justify-between p-3 rounded-2xl border ${rowCls}`}>
-                                                <Btn onPress={() => openBasketItem(item, idx)} className="flex items-center gap-3 min-w-0 flex-1 text-left">
-                                                    <Box className="w-14 h-16 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden border border-gray-100 shrink-0">
-                                                        {thumbSrc ? <Img src={thumbSrc} fallback="https://placehold.co/112x128/e6e8f0/843d9b/png?text=Item" className="w-full h-full object-cover" /> : <I icon={Scissors} size={18} color="#843D9B" />}
-                                                    </Box>
-                                                    <Box className="min-w-0 flex-1">
-                                                        <Txt className="text-xs font-black text-gray-900 truncate">{idx + 1}. {item.serviceDetails?.title}</Txt>
-                                                        <Txt className="text-[9px] text-gray-400 font-bold uppercase mt-0.5">
-                                                            {item.configuration?.pending ? 'Pending · tap to fill measurements' : `₹${Number(item.pricing?.total || 0).toLocaleString()} · ${String(measureType).replace(/-/g, ' ')}`}
-                                                        </Txt>
-                                                        <Txt className="text-[9px] text-primary font-bold mt-0.5">{editBasketIndex === idx ? 'Editing this item · measurements below' : 'Tap to view / edit measurements →'}</Txt>
-                                                    </Box>
-                                                </Btn>
-                                                <Btn onPress={() => handleRemoveBasketItem(idx)} className="px-2.5 py-2 text-[9px] font-black uppercase tracking-wider text-red-500 bg-red-50 rounded-xl shrink-0">Remove</Btn>
-                                            </Box>
-                                        );
-                                    })}
-                                </Box>
-                                <Box className="mt-4 gap-2">
-                                    <Btn onPress={handleSaveAndAddAnother} className="w-full py-3 rounded-xl bg-primary text-white font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2">
-                                        <I icon={ShoppingBag} size={14} />
-                                        <Txt>+ Add another service</Txt>
-                                    </Btn>
-                                    <Txt className="text-[9px] text-gray-400 font-medium text-center leading-relaxed">Only this tailor’s services can be added. Highlighted row = item you’re editing below.</Txt>
-                                </Box>
-                            </Box>
-                        </Box>
-                    )}
-
-                    {/* 2. Fabric choice */}
-                    {!isAlteration && (
-                        <FabricSelector selected={fabricSource} onSelect={setFabricSource} selectedFabric={selectedFabric} onSelectFabric={setSelectedFabric} tailor={preSelectedTailor} />
-                    )}
-
-                    {/* 2.5 Style variant & custom photo */}
-                    {!isAlteration && (
-                        <Box className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-3">
-                            <Box className="flex items-center gap-3 mb-3">
-                                <Box className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center">
-                                    <I icon={Scissors} size={18} color="#843D9B" />
-                                </Box>
-                                <Box className="flex-1">
-                                    <Txt className="text-xs font-black text-gray-900 uppercase tracking-widest leading-tight">Choose Style Variant / Upload Design</Txt>
-                                    <Txt className="text-[10px] text-gray-400 font-bold leading-none mt-0.5">Select a style design or upload your custom reference photo</Txt>
-                                </Box>
-                            </Box>
-                            <Box className="grid grid-cols-2 gap-2.5">
-                                <Box className={`p-3 rounded-2xl border flex flex-col justify-between relative overflow-hidden ${selectedStyle?.isCustom ? 'border-primary bg-purple-50/60 shadow-md ring-2 ring-primary/20' : 'border-dashed border-gray-300 bg-gray-50/70'}`}>
-                                    {selectedStyle?.isCustom && selectedStyle.image ? (
-                                        <Box className="relative">
-                                            <Box className="aspect-[4/3] rounded-xl overflow-hidden mb-2 bg-gray-100">
-                                                <Img src={selectedStyle.image} alt="Custom Reference" className="w-full h-full object-cover" />
-                                            </Box>
-                                            <Btn onPress={() => setSelectedStyle(null)} className="absolute top-1 right-1 p-1 bg-red-500 rounded-full shadow-md" accessibilityLabel="Remove photo">
-                                                <I icon={X} size={12} color="#fff" />
-                                            </Btn>
-                                        </Box>
-                                    ) : (
-                                        <Btn onPress={handleCustomStyleUpload} disabled={isUploadingCustomStyle} className="relative flex flex-col items-center justify-center py-4">
-                                            {isUploadingCustomStyle ? (
-                                                <Spin size={24} color="#843D9B" style={{ marginBottom: 8 }} />
-                                            ) : (
-                                                <Box className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mb-2 shadow-xs">
-                                                    <I icon={Upload} size={18} color="#843D9B" />
-                                                </Box>
-                                            )}
-                                            <Txt className="text-xs font-black text-purple-900 text-center">{isUploadingCustomStyle ? 'Uploading...' : 'Upload Design Photo'}</Txt>
-                                            <Txt className="text-[9px] text-gray-400 font-medium text-center mt-0.5">Photo of preferred design</Txt>
-                                        </Btn>
-                                    )}
-                                    {selectedStyle?.isCustom && (
-                                        <Box className="mt-1">
-                                            <Txt className="text-xs font-black text-purple-900 truncate">Custom Reference Photo</Txt>
-                                            <Txt className="text-[8px] font-black uppercase px-2 py-0.5 rounded-full bg-primary text-white mt-1">Uploaded ✓</Txt>
-                                        </Box>
-                                    )}
-                                </Box>
-                                {styleOptions.map((style, idx) => {
-                                    const styleName = style.name || style;
-                                    const isSelected = selectedStyle?.name === styleName && !selectedStyle?.isCustom;
-                                    return (
-                                        <Btn key={idx} onPress={() => (isSelected ? setSelectedStyle(null) : setSelectedStyle({ name: styleName, image: style.image, description: style.description, isCustom: false }))}
-                                            className={`p-3 rounded-2xl border flex flex-col justify-between relative overflow-hidden text-left ${isSelected ? 'border-primary bg-purple-50/60 shadow-md ring-2 ring-primary/20' : 'border-gray-100 bg-gray-50/50'}`}>
-                                            {!!style.image && (
-                                                <Box className="aspect-[4/3] rounded-xl overflow-hidden mb-2 bg-gray-100">
-                                                    <Img src={getImageUrl(style.image)} alt={styleName} className="w-full h-full object-cover" />
-                                                </Box>
-                                            )}
-                                            <Box>
-                                                <Txt className={`text-xs font-black truncate ${isSelected ? 'text-purple-900' : 'text-gray-900'}`}>{styleName}</Txt>
-                                                {!!style.description && <Txt className="text-[9px] text-gray-500 font-medium line-clamp-2 mt-0.5">{style.description}</Txt>}
-                                            </Box>
-                                            <Box className="mt-2 flex justify-between items-center">
-                                                <Txt className={`text-[8px] font-black uppercase px-2 py-0.5 rounded-full ${isSelected ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}`}>{isSelected ? 'Selected ✓' : 'Select'}</Txt>
-                                            </Box>
-                                        </Btn>
-                                    );
-                                })}
-                            </Box>
-                        </Box>
-                    )}
-
-                    {/* 2.6 Customizations */}
-                    {!isAlteration && (
-                        <CustomizationSelector categoryName={serviceData?.category?.name || serviceData?.title} catalogAddons={catalogCustomizations} selectedCustomizations={selectedCustomizations} onChange={setSelectedCustomizations} />
-                    )}
-
-                    {/* 3. Measurements */}
-                    {!isAlteration && (
-                        <Box onLayout={onSectionLayout('measurement-section')}>
-                            <Box className="mb-2 px-1 flex items-center justify-between gap-2">
-                                <Txt className="text-[10px] font-black uppercase tracking-wider text-gray-400">Measurements for</Txt>
-                                <Txt className="text-[10px] font-black uppercase tracking-wider text-primary bg-primary/10 px-2.5 py-1 rounded-full" numberOfLines={1}>
-                                    {editBasketIndex != null ? `${editBasketIndex + 1}. ${serviceItems[editBasketIndex]?.serviceDetails?.title || serviceData?.title || 'Item'}` : (serviceData?.category?.name || serviceData?.title || 'This garment')}
-                                </Txt>
-                            </Box>
-                            <MeasurementSelector
-                                key={`measure-${id}-${editBasketIndex ?? 'x'}-${formEpoch}`}
-                                selectedType={measurementType}
-                                visitPrice={isCalculatingDistance ? '...' : (tailorAtHomePrice || visitSettings.baseFee)}
-                                isDistanceBased={!!preSelectedTailor}
-                                measurementFields={serviceData?.category?.measurementFields || []}
-                                categoryName={serviceData?.category?.name || serviceData?.title}
-                                categoryId={serviceData?.category?._id || serviceData?.category || null}
-                                isVisitCoveredInOrder={isVisitCoveredInOrder}
-                                onSelectType={(type) => {
-                                    if (type === 'home') {
-                                        if (hasSelfMeasurements) return;
-                                        setMeasurementType('home');
-                                        setIsTailorAtHome(true);
-                                        setMeasurements({ type: 'home' });
-                                    } else if (type === 'sample') {
-                                        setIsTailorAtHome(false);
-                                        setMeasurementType('sample');
-                                        setMeasurements((prev) => {
-                                            if (prev && (prev.isConfirmed || prev.type === 'self' || prev.type === 'slip' || prev.image || prev.url || prev.slipUrl)) return { ...prev, sampleGarment: true };
-                                            return { type: 'sample', notes: 'Partner will pickup sample garment with fabric' };
-                                        });
-                                    } else if (type) {
-                                        setIsTailorAtHome(false);
-                                        setMeasurementType(type);
-                                    } else if (measurementType === 'home') {
-                                        setIsTailorAtHome(false);
-                                        setMeasurementType(null);
-                                        setMeasurements((prev) => (prev?.type === 'home' ? null : prev));
-                                    } else if (measurementType === 'sample') {
-                                        // Tapping "Provide Sample Garment" again removes it
-                                        setMeasurementType(null);
-                                        setMeasurements((prev) => {
-                                            if (!prev || prev.type === 'sample') return null;
-                                            const { sampleGarment: _sampleGarment, ...rest } = prev;
-                                            return rest;
-                                        });
-                                    } else {
-                                        // Collapse the open option (Enter Measurements / Upload Slip / saved);
-                                        // entered values stay in `measurements`
-                                        setMeasurementType(null);
-                                    }
-                                }}
-                                onMeasurementComplete={(data) => {
-                                    if (!data) return;
-                                    setMeasurements((prev) => {
-                                        if (prev && (prev.isConfirmed || prev.type === 'self') && data.type === 'slip') return { ...prev, ...data, type: 'self', slipAttached: true };
-                                        if (prev?.sampleGarment) return { ...prev, ...data, sampleGarment: true };
-                                        return data;
-                                    });
-                                }}
-                                selectedSavedProfile={selectedSavedProfile}
-                                onSelectSavedProfile={setSelectedSavedProfile}
-                                disableHomeVisit={hasSelfMeasurements}
-                                completedSelfData={measurements?.type === 'self' || measurements?.isConfirmed ? measurements : null}
-                                completedSlipData={measurements?.type === 'slip' || measurements?.slipImage || measurements?.image || measurements?.url ? measurements : null}
-                            />
-                            {isTailorAtHome && (
-                                <Box className="mt-3">
-                                    <MeasurementSchedulePicker value={measurementSchedule} onChange={setMeasurementSchedule} />
-                                </Box>
-                            )}
-                        </Box>
-                    )}
-
-                    {/* 3.5 Style add-ons */}
-                    <Box className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
-                        <Box className="flex items-center justify-between gap-2 mb-3">
-                            <Box className="flex items-center gap-3 flex-1">
-                                <Box className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
-                                    <I icon={Wand2} size={18} color="#843D9B" />
-                                </Box>
-                                <Box>
-                                    <Txt className="text-[11px] font-black text-gray-900 uppercase tracking-widest leading-tight">Style Add-ons</Txt>
-                                    <Txt className="text-[9px] text-gray-400 font-bold leading-none mt-0.5">Pockets, Padding, etc.</Txt>
-                                </Box>
-                            </Box>
-                            <Btn onPress={() => setIsAddonModalOpen(true)} className="px-3 py-2 bg-primary/5 text-primary text-[9px] font-black uppercase tracking-widest rounded-lg shrink-0">
-                                {selectedAddons.length > 0 ? 'Edit' : 'Browse'}
-                            </Btn>
-                        </Box>
-                        {selectedAddons.length > 0 ? (
-                            <Box className="flex flex-wrap gap-2">
-                                {selectedAddons.map((addon) => (
-                                    <Box key={addon._id} className="flex items-center gap-2 bg-gray-50 border border-gray-100 px-3 py-1.5 rounded-xl">
-                                        <Box className="w-4 h-4 rounded-full bg-white flex items-center justify-center border border-gray-200">
-                                            <I icon={CheckCircle2} size={10} color="#22c55e" />
-                                        </Box>
-                                        <Txt className="text-[10px] font-bold text-gray-700">{addon.name}</Txt>
-                                        <Btn onPress={() => setSelectedAddons((prev) => prev.filter((a) => a._id !== addon._id))} className="ml-1" hitSlop={8}>
-                                            <I icon={X} size={10} color="#f87171" />
-                                        </Btn>
-                                    </Box>
-                                ))}
-                            </Box>
-                        ) : (
-                            <Box className="p-4 border-2 border-dashed border-gray-100 rounded-2xl items-center">
-                                <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">No add-ons selected</Txt>
-                            </Box>
-                        )}
-                    </Box>
-
-                    {/* 4. Delivery */}
-                    <DeliverySelector selected={deliveryType} onSelect={setDeliveryType} />
-
-                    {/* 5. Policies */}
-                    <Box className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100">
-                        <Box className="flex items-center gap-3 mb-4">
-                            <Box className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
-                                <I icon={Info} size={18} color="#843D9B" />
-                            </Box>
-                            <Box>
-                                <Txt className="text-xs font-black text-gray-900 uppercase tracking-widest">Order Policies</Txt>
-                                <Txt className="text-[10px] text-gray-400 font-bold">Standard terms of service</Txt>
-                            </Box>
-                        </Box>
-                        <Box className="space-y-4">
-                            {['Free alteration within 7 days of delivery for perfect fitting.', 'Free cancellation before tailor picks up your fabric.'].map((t) => (
-                                <Box key={t} className="flex items-start gap-3">
-                                    <Box className="mt-1"><I icon={CheckCircle2} size={12} color="#22c55e" /></Box>
-                                    <Txt className="text-[11px] text-gray-500 font-medium flex-1">{t}</Txt>
-                                </Box>
-                            ))}
-                        </Box>
-                    </Box>
-
-                    {/* 6. FAQ */}
-                    <Box className="bg-white rounded-[2rem] p-6 shadow-sm border border-gray-100">
-                        <Txt className="text-xs font-black text-gray-900 uppercase tracking-widest mb-4 opacity-40">Frequently Asked</Txt>
-                        <FAQItem question="How do I give my measurements?" answer="You can enter measurements manually, upload a photo of your fitting garment, or request a master visit for home measurements." />
-                        <FAQItem question="What if my fabric is short?" answer="The tailor will inspect the fabric upon pickup. If it's insufficient for the design, we'll notify you before cutting." />
-                        <FAQItem question="Is GST included?" answer="Yes, all prices shown on the Live Bill include necessary taxes and platform fees." />
-                    </Box>
-                </Scroll>
-
-                {/* 7. Live bill footer */}
-                {showFooter && (
-                    <Box className="absolute bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-100 p-3 pb-4 shadow-[0_-10px_40px_rgba(0,0,0,0.08)]" style={{ elevation: 16, paddingBottom: 16 + bottomInset }}>
-                        <Box className="w-full max-w-md mx-auto">
-                            <Box className="flex justify-between items-center mb-3">
-                                <Box className="flex flex-col">
-                                    <Box className="flex items-center gap-1.5 mb-0.5">
-                                        <Txt className="text-[9px] font-black text-primary uppercase tracking-tighter">Live Bill</Txt>
-                                        <Box className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                                    </Box>
-                                    <Box className="flex flex-row items-end gap-1">
-                                        <Txt className="text-xl font-black text-gray-900 leading-none">₹{grandTotal.toLocaleString()}</Txt>
-                                        <Txt className="text-[9px] text-gray-400 font-bold uppercase tracking-widest">Incl. GST</Txt>
-                                        <Btn onPress={() => setShowPriceBreakdown(!showPriceBreakdown)} className="ml-1 p-0.5 rounded-full" hitSlop={8}>
-                                            <I icon={showPriceBreakdown ? ChevronDown : ChevronUp} size={14} color="#6b7280" />
-                                        </Btn>
-                                    </Box>
-                                </Box>
-                                <Box className="items-end">
-                                    <Txt className="text-[8px] font-black text-gray-400 uppercase tracking-tighter mb-0.5">Est. Arrival</Txt>
-                                    <Box className="flex items-center justify-end gap-1 bg-indigo-50 px-2 py-0.5 rounded-lg border border-primary/10">
-                                        <I icon={Clock} size={10} color="#843D9B" />
-                                        <Txt className="text-[10px] font-black text-primary">{getDeliveryDays()} Days</Txt>
-                                    </Box>
-                                </Box>
-                            </Box>
-                            {!bill && (
-                            <Scroll horizontal contentClassName="flex gap-1.5 pb-3">
-                                <Box className="shrink-0 bg-gray-50 px-2 py-1 rounded-md border border-gray-100 flex items-center gap-1.5">
-                                    <I icon={Scissors} size={8} color="#9ca3af" />
-                                    <Txt className="text-[9px] font-black text-gray-500 uppercase">Current: ₹{currentTotal}</Txt>
-                                </Box>
-                                {otherBasketItems.length > 0 && (
-                                    <Box className="shrink-0 bg-indigo-50 px-2 py-1 rounded-md border border-primary/10 flex items-center gap-1.5">
-                                        <I icon={ShoppingBag} size={8} color="#843D9B" />
-                                        <Txt className="text-[9px] font-black text-primary uppercase">Basket: ₹{otherBasketTotal}</Txt>
-                                    </Box>
-                                )}
-                            </Scroll>
-                            )}
-                            {showPriceBreakdown && (
-                                <Box className="overflow-hidden mb-3">
-                                    <Box className="bg-gray-50 rounded-xl p-3 border border-gray-100 space-y-1.5 text-xs text-gray-600">
-                                        {bill ? (
-                                            <>
-                                                <Row l={otherBasketItems.length > 0 ? `Stitching (${otherBasketItems.length + 1} items)` : 'Stitching'} r={`₹${bill.base.toLocaleString()}`} />
-                                                {bill.fabric > 0 && <Row l="Fabric" r={`+₹${bill.fabric.toLocaleString()}`} cls="text-indigo-600" />}
-                                                {bill.addons > 0 && <Row l="Styles & customizations" r={`+₹${bill.addons.toLocaleString()}`} cls="text-emerald-600" />}
-                                                {bill.visit > 0 && <Row l="Tailor At Home Visit" r={`+₹${bill.visit.toLocaleString()}`} cls="text-sky-600" />}
-                                                {bill.platformFee > 0 && <Row l="Platform Fee" r={`+₹${bill.platformFee.toLocaleString()}`} cls="text-gray-500" />}
-                                                <Row l={`GST (${bill.gst}%)`} r={`+₹${bill.taxes.toLocaleString()}`} cls="text-gray-400" />
-                                                {bill.delivery > 0 && <Row l="Delivery" r={`+₹${bill.delivery.toLocaleString()}`} cls="text-amber-600" />}
-                                                {bill.discount > 0 && <Row l="Membership discount" r={`-₹${bill.discount.toLocaleString()}`} cls="text-emerald-600" />}
-                                                <Row l="Total Amount" r={`₹${grandTotal.toLocaleString()}`} cls="font-bold text-gray-900 pt-1" />
-                                            </>
-                                        ) : (
-                                        <>
-                                        {otherBasketItems.length > 0 && <Row l={`Other Basket Items (${otherBasketItems.length})`} r={`₹${otherBasketTotal.toLocaleString()}`} cls="font-medium text-primary" />}
-                                        <Row l="Current Item Base" r={`₹${basePrice.toLocaleString()}`} />
-                                        {fabricPrice > 0 && <Row l="Fabric" r={`+₹${fabricPrice.toLocaleString()}`} cls="text-indigo-600" />}
-                                        {deliveryPrice > 0 && <Row l={`${deliveryType} Delivery`} r={`+₹${deliveryPrice.toLocaleString()}`} cls="text-amber-600" />}
-                                        {addonsPrice > 0 && <Row l="Style Addons" r={`+₹${addonsPrice.toLocaleString()}`} cls="text-emerald-600" />}
-                                        {customizationsPrice > 0 && <Row l="Customizations" r={`+₹${customizationsPrice.toLocaleString()}`} cls="text-purple-600" />}
-                                        {isTailorAtHome && (
-                                            <Box className="flex justify-between">
-                                                <Txt className="text-sky-600">Tailor At Home Visit</Txt>
-                                                {isVisitCoveredInOrder ? <Txt className="text-emerald-600 font-bold">Covered in Order (₹0)</Txt> : <Txt className="text-sky-600">{`+₹${tailorAtHomePrice.toLocaleString()}`}</Txt>}
-                                            </Box>
-                                        )}
-                                        {platformFee > 0 && <Row l="Platform Fee" r={`+₹${platformFee.toLocaleString()}`} cls="text-gray-500" />}
-                                        <Row l={`GST (${gstPercentage}%)`} r={`+₹${taxes.toLocaleString()}`} cls="text-gray-400 pb-1 border-b border-gray-200" />
-                                        <Row l="Total Amount" r={`₹${grandTotal.toLocaleString()}`} cls="font-bold text-gray-900 pt-1" />
-                                        </>
-                                        )}
-                                    </Box>
-                                </Box>
-                            )}
-                            <Btn onPress={handleBuyNow}
-                                className={`w-full py-3.5 rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg min-h-[52px] ${isMeasurementValid ? 'bg-primary text-white shadow-primary/20' : 'bg-gradient-to-r from-gray-200 to-gray-300 text-gray-600'}`}>
-                                {isMeasurementValid ? (
-                                    <>
-                                        <Txt>{editBasketIndex != null ? 'Save Changes' : location.state?.fromMultiItemBasket && serviceItems.length > 0 ? `Book All (${serviceItems.length + 1})` : 'Book Now'}</Txt>
-                                        <I icon={ChevronRight} size={16} />
-                                    </>
-                                ) : (
-                                    <>
-                                        <Txt>Enter Details to Proceed</Txt>
-                                        <I icon={ChevronUp} size={14} color="#6b7280" />
-                                    </>
-                                )}
-                            </Btn>
-                        </Box>
-                    </Box>
-                )}
             </Box>
 
-            <StyleAddonModal isOpen={isAddonModalOpen} onClose={() => setIsAddonModalOpen(false)} selectedAddons={selectedAddons} onUpdate={setSelectedAddons}
-                category={serviceData.category} serviceTitle={serviceData.title} directStyleAddons={serviceData.category?.styleAddons || []} />
-        </Screen>
-    );
+            {/* Current service */}
+            <Scroll ref={scrollRef} className="flex-1" contentClassName="space-y-3.5 px-4 pb-56 pt-4">
+<Box>
+                <Box className="flex items-start gap-3 rounded-2xl bg-white p-3 shadow-[0_8px_24px_-16px_rgba(74,26,99,0.35)] ring-1 ring-[#EFE8F4]">
+                    <Box className="h-[72px] w-[64px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA]">
+                        <Img src={getImageUrl(serviceData.image) || 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800'} alt={serviceData.title} className="h-full w-full object-cover" fallback="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800" />
+                    </Box>
+                    <Box className="min-w-0 flex-1">
+                        <Box className="flex items-start justify-between gap-2">
+                            <Txt className="min-w-0 truncate text-[16.5px] font-bold capitalize leading-tight text-[#1A1523]">{serviceData.title}</Txt>
+                            <Box className="shrink-0 text-right">
+                                <Txt className="text-[11px] font-medium leading-none text-gray-500">From</Txt>
+                                <Txt className="text-[18px] font-extrabold leading-tight text-[#5A1A78]">₹{(serviceData.basePrice || 0).toLocaleString('en-IN')}</Txt>
+                            </Box>
+                        </Box>
+                        <Box className="flex items-center gap-1 truncate text-[13px] text-gray-500">
+                            <I icon={Scissors} size={12} className="shrink-0 text-[#6A2385]" />
+                            <Txt className="truncate">{preSelectedTailor?.shopName ? `By ${preSelectedTailor.shopName}` : isAlteration ? 'Alteration Service' : 'Stitching Service'}</Txt>
+                        </Box>
+                        <Btn onPress={handleSaveAndAddAnother} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[12.5px] font-bold text-[#6A2385]">
+                            <I icon={ShoppingBag} size={12} /> Add Another Service
+                        </Btn>
+                    </Box>
+                </Box>
+            </Box>
+
+                {!isAlteration && <OrderFlowStepper plain current={isMeasurementValid ? 3 : measurementType ? 2 : 1} />}
+
+                {/* Summary of what's chosen so far */}
+                <Box className="flex flex-wrap items-center gap-1.5 px-0.5">
+                    <Txt className="rounded-full bg-white px-2.5 py-1 text-[12.5px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
+                        {fabricSource === 'platform' ? 'Tailor fabric' : 'Your fabric'}
+                    </Txt>
+                    {selectedStyle?.name && <Txt className="rounded-full bg-white px-2.5 py-1 text-[12.5px] font-semibold text-[#5A1A78] ring-1 ring-[#EFE8F4]">
+                            {selectedStyle.name}
+                        </Txt>}
+                    <Txt className={cn('rounded-full px-2.5 py-1 text-[12.5px] font-semibold ring-1', isMeasurementValid ? 'bg-emerald-50 text-emerald-700 ring-emerald-100' : 'bg-amber-50 text-amber-700 ring-amber-100')}>
+                        {isMeasurementValid ? 'Measurements added ✓' : 'Measurements required'}
+                    </Txt>
+                </Box>
+
+                {/* Basket — visible as soon as items exist (incl. auto-pending on open) */}
+                {storeHydrated && serviceItems.length > 0 && <Box onLayout={onSectionLayout('order-basket')}>
+                        <Box className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4] relative overflow-hidden">
+                            <Box className="flex items-center justify-between mb-3 gap-2">
+                                <Box className="flex items-center gap-2.5 min-w-0">
+                                    <Box className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
+                                        <I icon={ShoppingBag} size={18} />
+                                    </Box>
+                                    <Txt className="truncate text-[16.5px] font-bold leading-tight text-[#1A1523]">
+                                        Your order basket ({serviceItems.length})
+                                    </Txt>
+                                </Box>
+                                <Btn onPress={handleCheckoutBasket} className="shrink-0 text-[12.5px] font-bold bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white px-3.5 py-1.5 rounded-full shadow-[0_8px_18px_-10px_rgba(90,26,120,0.9)] active:scale-95">
+                                    Checkout
+                                </Btn>
+                            </Box>
+                            <Box className="space-y-2.5">
+                                <React.Fragment>
+                                    {serviceItems.map((item, idx) => {
+                const thumbSrc = getImageUrl(item.configuration?.selectedStyle?.image || item.configuration?.selectedFabric?.image || item.configuration?.selectedFabric?.images?.[0] || item.serviceDetails?.image || item.serviceDetails?.images?.[0]);
+                const measureType = item.configuration?.pending ? 'Complete details' : item.configuration?.isTailorAtHome ? 'Home visit' : item.configuration?.measurements?.type || 'Custom';
+                return <Box key={item.basketId || idx} className={cn("flex items-center justify-between gap-2 p-2.5 rounded-2xl", editBasketIndex === idx ? "bg-[#FBF7FD] ring-[1.5px] ring-[#CBA8DD]" : item.configuration?.pending ? "bg-amber-50/80 ring-1 ring-amber-200" : "bg-white ring-1 ring-[#EFE8F4]")}>
+                                            <Btn onPress={() => openBasketItem(item, idx)} className="flex items-center gap-3 min-w-0 flex-1 text-left active:scale-[0.99]">
+                                                <Box className="w-14 h-16 bg-[#F6EEFA] rounded-xl flex items-center justify-center text-[#6A2385] overflow-hidden ring-1 ring-[#EFE8F4] shrink-0">
+                                                    {thumbSrc ? <Img src={thumbSrc} alt={item.serviceDetails?.title || `Item ${idx + 1}`} className="w-full h-full object-cover" fallback="https://placehold.co/112x128/e6e8f0/843d9b?text=Item" /> : <I icon={Scissors} size={18} />}
+                                                </Box>
+                                                <Box className="min-w-0">
+                                                    <Txt className="text-[14.5px] font-bold text-[#1A1523] truncate">
+                                                        {idx + 1}. {item.serviceDetails?.title}
+                                                    </Txt>
+                                                    <Txt className="text-[12px] text-gray-500 font-semibold capitalize mt-0.5">
+                                                        {item.configuration?.pending ? 'Pending · tap to fill measurements' : `₹${Number(item.pricing?.total || 0).toLocaleString()} · ${String(measureType).replace(/-/g, ' ')}`}
+                                                    </Txt>
+                                                    <Txt className="text-[12px] text-[#6A2385] font-semibold mt-0.5">
+                                                        {editBasketIndex === idx ? 'Editing this item · measurements below' : 'Tap to view / edit measurements →'}
+                                                    </Txt>
+                                                </Box>
+                                            </Btn>
+                                            <Btn onPress={e => {
+                    handleRemoveBasketItem(idx);
+                  }} className="px-3 py-1.5 text-[12.5px] font-bold text-red-500 bg-red-50 ring-1 ring-red-100 rounded-full active:scale-95 shrink-0">
+                                                Remove
+                                            </Btn>
+                                        </Box>;
+              })}
+                                </React.Fragment>
+                            </Box>
+
+                            <Box className="mt-4 grid grid-cols-1 gap-2">
+                                <Btn onPress={handleSaveAndAddAnother} className="w-full py-3 rounded-full bg-white text-[#6A2385] font-bold text-[14.5px] ring-1 ring-[#D9C2E6] active:scale-[0.98] flex items-center justify-center gap-2">
+                                    <I icon={ShoppingBag} size={14} />
+                                    + Add another service
+                                </Btn>
+                            <Txt className="text-[12px] text-gray-400 font-medium text-center leading-relaxed">
+                                Only this tailor’s services can be added. Highlighted row = item you’re editing below.
+                            </Txt>
+                            </Box>
+                        </Box>
+                    </Box>}
+
+                {/* 2. Fabric Choice - The "Fork" */}
+                {!isAlteration && <Box className="animate-in">
+                        <FabricSelector selected={fabricSource} onSelect={setFabricSource} selectedFabric={selectedFabric} onSelectFabric={setSelectedFabric} tailor={preSelectedTailor} />
+                    </Box>}
+
+                {/* 2.5 Browse styles + upload own design */}
+                {!isAlteration && (() => {
+        const styleList = serviceData?.selectedStyles && serviceData.selectedStyles.length > 0 ? serviceData.selectedStyles : serviceData?.category?.styles || [];
+        return <Box onLayout={onSectionLayout('browse-styles')} className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+                            <Box className="mb-3 flex items-center gap-2.5">
+                                <Box className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
+                                    <I icon={Shirt} size={18} />
+                                </Box>
+                                <Box className="min-w-0">
+                                    <Txt className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Browse Styles</Txt>
+                                    <Txt className="text-[13px] text-gray-500">Pick a style or upload your own design</Txt>
+                                </Box>
+                            </Box>
+
+                            {styleList.length > 0 && <Box className="mb-3 grid grid-cols-4 gap-2">
+                                    {styleList.map((style, idx) => {
+              const styleName = style.name || style;
+              const isSelected = selectedStyle?.name === styleName && !selectedStyle?.isCustom;
+              return <Btn key={idx} onPress={() => {
+                if (isSelected) {
+                  setSelectedStyle(null);
+                } else {
+                  setSelectedStyle({
+                    name: styleName,
+                    image: style.image,
+                    description: style.description,
+                    isCustom: false
+                  });
+                }
+              }} className={`relative overflow-hidden rounded-2xl bg-white text-left ${isSelected ? 'ring-[1.5px] ring-[#CBA8DD] shadow-[0_10px_22px_-14px_rgba(90,26,120,0.9)]' : 'ring-1 ring-[#EFE8F4]'}`}>
+                                                <Box className="aspect-[3/4] bg-[#F6EEFA]">
+                                                    {style.image ? <SafeImg src={style.image} alt={styleName} fallbackText={styleName} className="h-full w-full" /> : <Box className="flex h-full w-full items-center justify-center text-[#C9A8D8]"><I icon={Shirt} size={28} /></Box>}
+                                                </Box>
+                                                <Txt className={`truncate px-2 py-1.5 text-center text-[13px] font-semibold ${isSelected ? 'text-[#5A1A78]' : 'text-[#1A1523]'}`}>{styleName}</Txt>
+                                                {isSelected && <Box className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#6A2385] text-white shadow">
+                                                        <I icon={CheckCircle2} size={14} />
+                                                    </Box>}
+                                            </Btn>;
+            })}
+                                </Box>}
+
+                            {/* Upload own design */}
+                            {selectedStyle?.isCustom && selectedStyle.image ? <Box className="flex items-center gap-3 rounded-2xl bg-[#FBF7FD] p-3 ring-[1.5px] ring-[#CBA8DD]">
+                                    <SafeImg src={selectedStyle.image} alt="Your design" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                                    <Box className="min-w-0 flex-1">
+                                        <Txt className="text-[14.5px] font-bold text-[#1A1523]">Your Design Uploaded</Txt>
+                                        <Txt className="text-[13px] text-gray-500">The tailor will stitch it like this photo</Txt>
+                                    </Box>
+                                    <Btn onPress={() => setSelectedStyle(null)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-red-500 ring-1 ring-red-100">
+                                        <I icon={X} size={15} />
+                                    </Btn>
+                                </Box> : <Btn onPress={handleCustomStyleUpload} disabled={isUploadingCustomStyle} className="flex w-full items-center gap-3 rounded-2xl border-2 border-dashed border-[#D9C2E6] bg-[#FDFBFE] p-3 text-left">
+                                    <Box className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#6A2385] shadow-sm ring-1 ring-[#EFE8F4]">
+                                        {isUploadingCustomStyle ? <Spin size={20} className="animate-spin" /> : <I icon={Upload} size={20} />}
+                                    </Box>
+                                    <Box className="min-w-0 flex-1">
+                                        <Txt className="block text-[14.5px] font-bold text-[#1A1523]">{isUploadingCustomStyle ? 'Uploading...' : 'Upload Your Design'}</Txt>
+                                        <Txt className="block text-[13px] text-gray-500">Have a design? Upload it and get it stitched</Txt>
+                                    </Box>
+                                    <I icon={ChevronRight} size={18} className="shrink-0 text-[#6A2385]" />
+                                    </Btn>}
+                        </Box>;
+      })()}
+
+                {/* 2.55 Customize your outfit: live preview of the chosen design */}
+                {!isAlteration && (() => {
+        const styleList = serviceData?.selectedStyles && serviceData.selectedStyles.length > 0 ? serviceData.selectedStyles : serviceData?.category?.styles || [];
+        const previewImg = getImageUrl(selectedStyle?.image) || getImageUrl(serviceData.image);
+        const thumbs = styleList.filter(st => st.image && (st.name || st) !== selectedStyle?.name).slice(0, 3);
+        return <Box className="rounded-[20px] bg-white p-3 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+                            <Box className="flex gap-3">
+                                <Box className="relative h-[112px] w-[88px] shrink-0 overflow-hidden rounded-xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]">
+                                    {previewImg ? <SafeImg src={previewImg} fallbackText={serviceData.title} alt={selectedStyle?.name || serviceData.title} className="h-full w-full object-cover" /> : <Box className="flex h-full items-center justify-center text-[#C9A8D8]"><I icon={Shirt} size={28} /></Box>}
+                                </Box>
+                                <Box className="flex min-w-0 flex-1 flex-col">
+                                    <Box className="flex items-center gap-1.5">
+                                        <I icon={SlidersHorizontal} size={14} className="shrink-0 text-[#6A2385]" />
+                                        <Txt className="truncate text-[15.5px] font-bold leading-tight text-[#1A1523]">Customize Your Outfit</Txt>
+                                    </Box>
+                                    <Box className="mt-0.5 flex items-center gap-1 truncate text-[13px] text-gray-500">
+                                        <I icon={Eye} size={12} className="shrink-0 text-[#6A2385]" />
+                                        {selectedStyle?.name ? <Txt className="truncate font-semibold text-[#5A1A78]">{selectedStyle.name}</Txt> : <Txt className="truncate">Pick a style or upload your design</Txt>}
+                                    </Box>
+                                    {thumbs.length > 0 && <Box className="mt-1.5 flex gap-1.5">
+                                            {thumbs.map(st => <Btn key={st.name || st} onPress={() => setSelectedStyle({
+                  name: st.name || st,
+                  image: st.image,
+                  description: st.description,
+                  isCustom: false
+                })} className="h-9 w-9 shrink-0 overflow-hidden rounded-lg ring-1 ring-[#EFE8F4]">
+                                                    <SafeImg src={st.image} fallbackText={st.name} alt={st.name || st} className="h-full w-full object-cover" />
+                                                </Btn>)}
+                                        </Box>}
+                                    <Box className="mt-auto flex gap-1.5 pt-2">
+                                        <Btn onPress={() => scrollToSection('browse-styles')} className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#F3E9F8] px-2 py-1.5 text-[12.5px] font-semibold text-[#6A2385]">
+                                            <I icon={Pencil} size={12} /> Change
+                                        </Btn>
+                                        <Btn onPress={() => previewImg && Linking.openURL(previewImg).catch(() => toast.error('Could not open the photo'))} disabled={!previewImg} className="flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white px-2 py-1.5 text-[12.5px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] disabled:opacity-50">
+                                            <I icon={Maximize2} size={12} /> Full View
+                                        </Btn>
+                                    </Box>
+                                </Box>
+                            </Box>
+                        </Box>;
+      })()}
+
+                {/* 2.6 Garment Customizations Section */}
+                {!isAlteration && <Box className="animate-in">
+                        <CustomizationSelector categoryName={serviceData?.category?.name || serviceData?.title} catalogAddons={catalogCustomizations} selectedCustomizations={selectedCustomizations} onChange={setSelectedCustomizations} />
+                    </Box>}
+
+                {/* 2.7 Fit preference (saved with the customizations as "fit") */}
+                {!isAlteration && <Box className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+                        <Box className="mb-3 flex items-center gap-2.5">
+                            <Box className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
+                                <I icon={Shirt} size={18} />
+                            </Box>
+                            <Txt className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Fit Preference</Txt>
+                        </Box>
+                        <Box className="grid grid-cols-3 gap-2">
+                            {[{
+            name: 'Slim Fit'
+          }, {
+            name: 'Regular Fit',
+            note: 'Most Popular'
+          }, {
+            name: 'Loose Fit'
+          }].map(fit => {
+            const active = selectedCustomizations?.fit?.enabled && selectedCustomizations.fit.name === fit.name;
+            return <Btn key={fit.name} onPress={() => setSelectedCustomizations(prev => ({
+              ...prev,
+              fit: active ? {
+                name: '',
+                price: 0,
+                refImage: '',
+                enabled: false,
+                isCustom: false,
+                notes: ''
+              } : {
+                name: fit.name,
+                price: 0,
+                refImage: '',
+                enabled: true,
+                isCustom: false,
+                notes: ''
+              }
+            }))} className={`relative flex items-center gap-2 rounded-2xl px-2.5 py-2.5 text-left ${active ? 'bg-[#FBF7FD] ring-[1.5px] ring-[#CBA8DD]' : 'bg-white ring-1 ring-[#EFE8F4]'}`}>
+                                        <Box className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${active ? 'bg-[#6A2385]' : 'ring-2 ring-gray-300'}`}>
+                                            {active && <Box className="h-1.5 w-1.5 rounded-full bg-white" />}
+                                        </Box>
+                                        <Box className="min-w-0">
+                                            <Txt className="block text-[13.5px] font-semibold text-[#1A1523]">{fit.name}</Txt>
+                                            {fit.note && <Txt className="block text-[11px] text-gray-500">({fit.note})</Txt>}
+                                        </Box>
+                                    </Btn>;
+          })}
+                        </Box>
+                    </Box>}
+
+                {!isAlteration && <Box onLayout={onSectionLayout('measurement-section')}>
+                        {editBasketIndex != null && <Txt className="mb-2 px-1 text-[13px] font-semibold text-[#6A2385]">
+                                Editing measurements for {editBasketIndex + 1}. {serviceItems[editBasketIndex]?.serviceDetails?.title || serviceData?.title || 'Item'}
+                            </Txt>}
+                        <MeasurementSelector key={`measure-${id}-${editBasketIndex ?? 'x'}-${formEpoch}`} selectedType={measurementType} visitPrice={isCalculatingDistance ? '...' : tailorAtHomePrice || visitSettings.baseFee} isDistanceBased={!!preSelectedTailor} measurementFields={serviceData?.category?.measurementFields || []} categoryName={serviceData?.category?.name || serviceData?.title} categoryId={serviceData?.category?._id || serviceData?.category || null} isVisitCoveredInOrder={isVisitCoveredInOrder} onSelectType={type => {
+          if (type === 'home') {
+            if (hasSelfMeasurements) return;
+            setMeasurementType('home');
+            setIsTailorAtHome(true);
+            setMeasurements({
+              type: 'home'
+            });
+          } else if (type === 'sample') {
+            setIsTailorAtHome(false);
+            setMeasurementType('sample');
+            setMeasurements(prev => {
+              if (prev && (prev.isConfirmed || prev.type === 'self' || prev.type === 'slip' || prev.image || prev.url || prev.slipUrl)) {
+                return {
+                  ...prev,
+                  sampleGarment: true
+                };
+              }
+              return {
+                type: 'sample',
+                notes: 'Partner will pickup sample garment with fabric'
+              };
+            });
+          } else if (type) {
+            setIsTailorAtHome(false);
+            setMeasurementType(type);
+          } else if (measurementType === 'home') {
+            setIsTailorAtHome(false);
+            setMeasurementType(null);
+            setMeasurements(prev => prev?.type === 'home' ? null : prev);
+          } else if (measurementType === 'sample') {
+            // Tapping "Provide Sample Garment" again removes it
+            setMeasurementType(null);
+            setMeasurements(prev => {
+              if (!prev || prev.type === 'sample') return null;
+              const {
+                sampleGarment: _sampleGarment,
+                ...rest
+              } = prev;
+              return rest;
+            });
+          } else {
+            // Collapse the open option (Enter Measurements / Upload Slip / saved);
+            // entered values stay in `measurements`
+            setMeasurementType(null);
+          }
+          // Collapse after self/slip complete: keep measurements so Book Now stays enabled
+        }} onMeasurementComplete={data => {
+          if (!data) return;
+          setMeasurements(prev => {
+            if (prev && (prev.isConfirmed || prev.type === 'self') && data.type === 'slip') {
+              return {
+                ...prev,
+                ...data,
+                type: 'self',
+                slipAttached: true
+              };
+            }
+            if (prev?.sampleGarment) {
+              return {
+                ...prev,
+                ...data,
+                sampleGarment: true
+              };
+            }
+            return data;
+          });
+        }} selectedSavedProfile={selectedSavedProfile} onSelectSavedProfile={setSelectedSavedProfile} disableHomeVisit={hasSelfMeasurements} completedSelfData={measurements?.type === 'self' || measurements?.isConfirmed ? measurements : null} completedSlipData={measurements?.type === 'slip' || measurements?.slipImage || measurements?.image || measurements?.url ? measurements : null} />
+
+                        {/* Measurement Schedule Picker when Tailor at Home is chosen */}
+                        {isTailorAtHome && <Box className="mt-3">
+                                <MeasurementSchedulePicker value={measurementSchedule} onChange={setMeasurementSchedule} />
+                            </Box>}
+                    </Box>}
+
+                {/* 4. Delivery Selection */}
+                <Box className="">
+                    <DeliverySelector selected={deliveryType} onSelect={setDeliveryType} />
+                </Box>
+
+                {/* 5. Order summary for this garment */}
+                <Box className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+                    <Box className="mb-3 flex items-center gap-2.5">
+                        <Box className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
+                            <I icon={ClipboardList} size={18} />
+                        </Box>
+                        <Txt className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Order Summary</Txt>
+                    </Box>
+                    {/* Server bill when available: every row comes from the same price summary as the
+                        total, so the rows always add up to it (fees, GST, membership discount, delivery) */}
+                    {bill ? <Box className="space-y-1.5 text-[14px] text-[#2A1F33]">
+                            <Box className="flex justify-between gap-3">
+                                <Txt className="truncate">{otherBasketItems.length > 0 ? `Stitching (${otherBasketItems.length + 1} outfits)` : `${serviceData.title} (Stitching)`}</Txt>
+                                <Txt className="shrink-0">₹{bill.base.toLocaleString('en-IN')}</Txt>
+                            </Box>
+                            {bill.addons > 0 && <Box className="flex justify-between gap-3"><Txt>Styles &amp; customizations</Txt><Txt>₹{bill.addons.toLocaleString('en-IN')}</Txt></Box>}
+                            {bill.fabric > 0 && <Box className="flex justify-between gap-3"><Txt>Fabric</Txt><Txt>₹{bill.fabric.toLocaleString('en-IN')}</Txt></Box>}
+                            {bill.visit > 0 && <Box className="flex justify-between gap-3"><Txt>Home Visit</Txt><Txt>₹{bill.visit.toLocaleString('en-IN')}</Txt></Box>}
+                            {bill.platformFee > 0 && <Box className="flex justify-between gap-3 text-gray-600"><Txt>Platform fee</Txt><Txt>₹{bill.platformFee.toLocaleString('en-IN')}</Txt></Box>}
+                            {bill.discount > 0 && <Box className="flex justify-between gap-3 text-emerald-700"><Txt>Membership discount</Txt><Txt>-₹{bill.discount.toLocaleString('en-IN')}</Txt></Box>}
+                            <Box className="flex justify-between gap-3 text-gray-600"><Txt>GST ({bill.gst}%)</Txt><Txt>₹{bill.taxes.toLocaleString('en-IN')}</Txt></Box>
+                            {(bill.delivery > 0 || hasOrderDelivery) && <Box className="flex justify-between gap-3 text-gray-600">
+                                    <Txt>Delivery</Txt>
+                                    <Txt className={bill.delivery > 0 ? '' : 'font-semibold text-emerald-600'}>{bill.delivery > 0 ? `₹${bill.delivery.toLocaleString('en-IN')}` : 'FREE'}</Txt>
+                                </Box>}
+                        </Box> : <Box className="space-y-1.5 text-[14px] text-[#2A1F33]">
+                        <Box className="flex justify-between gap-3"><Txt className="truncate">{serviceData.title} (Stitching)</Txt><Txt className="shrink-0">₹{basePrice.toLocaleString('en-IN')}</Txt></Box>
+                        {Object.entries(selectedCustomizations || {}).filter(([, c]) => c && c.enabled && Number(c.price) > 0).map(([key, c]) => <Box key={key} className="flex justify-between gap-3"><Txt className="truncate">{c.name}</Txt><Txt className="shrink-0">₹{Number(c.price).toLocaleString('en-IN')}</Txt></Box>)}
+                        {selectedAddons.filter(a => Number(a.price) > 0).map(a => <Box key={a._id || a.name} className="flex justify-between gap-3"><Txt className="truncate">{a.name}</Txt><Txt className="shrink-0">₹{Number(a.price).toLocaleString('en-IN')}</Txt></Box>)}
+                        {fabricPrice > 0 && <Box className="flex justify-between gap-3"><Txt>Fabric</Txt><Txt>₹{fabricPrice.toLocaleString('en-IN')}</Txt></Box>}
+                        {deliveryPrice > 0 && <Box className="flex justify-between gap-3"><Txt className="capitalize">{deliveryType} Delivery</Txt><Txt>₹{deliveryPrice.toLocaleString('en-IN')}</Txt></Box>}
+                        {isTailorAtHome && !isVisitCoveredInOrder && tailorAtHomePrice > 0 && <Box className="flex justify-between gap-3"><Txt>Home Visit</Txt><Txt>₹{tailorAtHomePrice.toLocaleString('en-IN')}</Txt></Box>}
+                        {otherBasketItems.length > 0 && <Box className="flex justify-between gap-3 text-[#6A2385]"><Txt>Other basket items ({otherBasketItems.length})</Txt><Txt>₹{otherBasketTotal.toLocaleString('en-IN')}</Txt></Box>}
+                            <Box className="flex justify-between gap-3 text-gray-500"><Txt>Platform fee, GST &amp; delivery</Txt><Txt>Calculating…</Txt></Box>
+                        </Box>}
+                    <Box className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#F8F1FB] to-[#F1E4F7] px-3 py-2.5">
+                        <Txt className="text-[15.5px] font-bold text-[#5A1A78]">Total Estimated Price</Txt>
+                        <Txt className="text-[19.5px] font-bold text-[#5A1A78]">₹{grandTotal.toLocaleString('en-IN')}</Txt>
+                    </Box>
+                </Box>
+
+                {/* 6. Multiple outfits in one order (same tailor) */}
+                {editBasketIndex == null && <Box className="rounded-[22px] border-2 border-dashed border-[#D9C2E6] bg-white p-4">
+                        <Box className="flex items-start gap-3">
+                            <Box className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8A3FA6] to-[#5A1A78] text-white">
+                                <I icon={ShoppingBag} size={20} />
+                            </Box>
+                            <Box className="min-w-0 flex-1">
+                                <Txt className="text-[16px] font-bold leading-tight text-[#1A1523]">
+                                    {serviceItems.length > 0 ? `${serviceItems.length + 1} outfits in this order` : 'Want more than one outfit?'}
+                                </Txt>
+                                <Txt className="mt-0.5 text-[13px] leading-snug text-gray-500">
+                                    Add another service from {preSelectedTailor?.shopName || 'this tailor'} to the same order — one pickup, one delivery, one payment.
+                                </Txt>
+                            </Box>
+                        </Box>
+                        <Btn onPress={handleSaveAndAddAnother} className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-white py-3 text-[14.5px] font-bold text-[#6A2385] ring-1 ring-[#D9C2E6] active:scale-[0.98]">
+                            + Save this & Add Another Service
+                        </Btn>
+                        {!isMeasurementValid && <Txt className="mt-2 text-center text-[12.5px] text-gray-400">Add measurements for this outfit first</Txt>}
+                    </Box>}
+            </Scroll>
+
+            {/* 7. LIVE BILL - Sticky Transparent Footer */}
+            <React.Fragment>
+                {showFooter && <Box style={{ elevation: 16, paddingBottom: 16 + bottomInset }} className="absolute bottom-0 left-0 right-0 z-50 rounded-t-[24px] bg-white px-4 pt-3.5 shadow-[0_-12px_36px_-12px_rgba(42,15,56,0.22)]">
+                        <Box className="mx-auto max-w-2xl">
+                            {/* Estimated price + breakdown toggle */}
+                            <Box className="mb-2.5 flex items-center justify-between gap-3">
+                                <Box className="min-w-0">
+                                    <Box className="flex items-center gap-1.5 text-[12.5px] font-semibold text-gray-500">
+                                        Estimated Price
+                                        <Box className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                        <Box className="flex items-center gap-0.5 text-[#6A2385]"><I icon={Clock} size={10} /> {getDeliveryDays()} days</Box>
+                                    </Box>
+                                    <Txt className="text-[24px] font-bold leading-tight text-[#1A1523]">
+                                        ₹{grandTotal.toLocaleString('en-IN')}
+                                        <Txt className="ml-1 text-[11.5px] font-semibold text-gray-400">incl. GST</Txt>
+                                    </Txt>
+                                </Box>
+                                <Btn onPress={() => setShowPriceBreakdown(!showPriceBreakdown)} className="flex shrink-0 items-center gap-1 rounded-full bg-[#F6EEFA] px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC]">
+                                    View Breakdown {showPriceBreakdown ? <I icon={ChevronDown} size={14} /> : <I icon={ChevronUp} size={14} />}
+                                </Btn>
+                            </Box>
+
+                            {/* Action Buttons */}
+                            <React.Fragment>
+                                {showPriceBreakdown && <Box className="overflow-hidden mb-3">
+                                        <Box className="space-y-1.5 rounded-2xl bg-[#FBF7FD] p-3 text-xs text-gray-600 ring-1 ring-[#EFE8F4]">
+                                            {bill ? <>
+                                                    <Box className="flex justify-between"><Txt>{otherBasketItems.length > 0 ? `Stitching (${otherBasketItems.length + 1} items)` : 'Stitching'}</Txt><Txt>₹{bill.base.toLocaleString()}</Txt></Box>
+                                                    {bill.fabric > 0 && <Box className="flex justify-between text-indigo-600"><Txt>Fabric</Txt><Txt>+₹{bill.fabric.toLocaleString()}</Txt></Box>}
+                                                    {bill.addons > 0 && <Box className="flex justify-between text-emerald-600"><Txt>Styles & customizations</Txt><Txt>+₹{bill.addons.toLocaleString()}</Txt></Box>}
+                                                    {bill.visit > 0 && <Box className="flex justify-between text-sky-600"><Txt>Tailor At Home Visit</Txt><Txt>+₹{bill.visit.toLocaleString()}</Txt></Box>}
+                                                    {bill.platformFee > 0 && <Box className="flex justify-between text-gray-500"><Txt>Platform Fee</Txt><Txt>+₹{bill.platformFee.toLocaleString()}</Txt></Box>}
+                                                    <Box className="flex justify-between text-gray-400"><Txt>GST ({bill.gst}%)</Txt><Txt>+₹{bill.taxes.toLocaleString()}</Txt></Box>
+                                                    {bill.delivery > 0 && <Box className="flex justify-between text-amber-600"><Txt>Delivery</Txt><Txt>+₹{bill.delivery.toLocaleString()}</Txt></Box>}
+                                                    {bill.discount > 0 && <Box className="flex justify-between text-emerald-600"><Txt>Membership discount</Txt><Txt>-₹{bill.discount.toLocaleString()}</Txt></Box>}
+                                                    <Box className="flex justify-between font-bold text-gray-900 pt-1 border-t border-gray-200"><Txt>Total Amount</Txt><Txt>₹{grandTotal.toLocaleString()}</Txt></Box>
+                                                </> : <>
+                                            {otherBasketItems.length > 0 && <Box className="flex justify-between font-medium text-primary">
+                                                    <Txt>Other Basket Items ({otherBasketItems.length})</Txt>
+                                                    <Txt>₹{otherBasketTotal.toLocaleString()}</Txt>
+                                                </Box>}
+                                            <Box className="flex justify-between">
+                                                <Txt>Current Item Base</Txt>
+                                                <Txt>₹{basePrice.toLocaleString()}</Txt>
+                                            </Box>
+                                            {fabricPrice > 0 && <Box className="flex justify-between text-indigo-600">
+                                                    <Txt>Fabric</Txt>
+                                                    <Txt>+₹{fabricPrice.toLocaleString()}</Txt>
+                                                </Box>}
+                                            {deliveryPrice > 0 && <Box className="flex justify-between text-amber-600">
+                                                    <Txt>{deliveryType} Delivery</Txt>
+                                                    <Txt>+₹{deliveryPrice.toLocaleString()}</Txt>
+                                                </Box>}
+                                            {addonsPrice > 0 && <Box className="flex justify-between text-emerald-600">
+                                                    <Txt>Style Addons</Txt>
+                                                    <Txt>+₹{addonsPrice.toLocaleString()}</Txt>
+                                                </Box>}
+                                            {customizationsPrice > 0 && <Box className="flex justify-between text-purple-600">
+                                                    <Txt>Customizations</Txt>
+                                                    <Txt>+₹{customizationsPrice.toLocaleString()}</Txt>
+                                                </Box>}
+                                            {isTailorAtHome && <Box className="flex justify-between text-sky-600">
+                                                    <Txt>Tailor At Home Visit</Txt>
+                                                    <Txt>
+                                                        {isVisitCoveredInOrder ? <Txt className="text-emerald-600 font-bold">Covered in Order (₹0)</Txt> : `+₹${tailorAtHomePrice.toLocaleString()}`}
+                                                    </Txt>
+                                                </Box>}
+                                            {platformFee > 0 && <Box className="flex justify-between text-gray-500">
+                                                    <Txt>Platform Fee</Txt>
+                                                    <Txt>+₹{platformFee.toLocaleString()}</Txt>
+                                                </Box>}
+                                            <Box className="flex justify-between text-gray-400 pb-1 border-b border-gray-200">
+                                                <Txt>GST ({gstPercentage}%)</Txt>
+                                                <Txt>+₹{taxes.toLocaleString()}</Txt>
+                                            </Box>
+                                            <Box className="flex justify-between font-bold text-gray-900 pt-1">
+                                                <Txt>Total Amount</Txt>
+                                                <Txt>₹{grandTotal.toLocaleString()}</Txt>
+                                            </Box>
+                                            </>}
+                                        </Box>
+                                    </Box>}
+                            </React.Fragment>
+
+                            <Box>
+                                <Btn onPress={handleBuyNow} className={cn("w-full py-3.5 rounded-full font-bold text-[16px] flex items-center justify-center gap-2 min-h-[52px]", isMeasurementValid ? "bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)] active:scale-[0.98]" : "bg-gradient-to-r from-[#8A3FA6] to-[#5A1A78] text-white opacity-90 shadow-[0_14px_28px_-14px_rgba(90,26,120,0.9)]")}>
+                                    {isMeasurementValid ? editBasketIndex != null ? <><Txt>Save Changes</Txt> <I icon={ChevronRight} size={16} /></> : location.state?.fromMultiItemBasket && serviceItems.length > 0 ? <><Txt>Book All ({serviceItems.length + 1})</Txt> <I icon={ChevronRight} size={16} /></> : <><Txt>Book Now</Txt> <I icon={ChevronRight} size={16} /></> : <><Txt>Continue to Measurements</Txt> <I icon={ChevronRight} size={16} /></>}
+                                </Btn>
+                            </Box>
+                        </Box>
+                    </Box>}
+            </React.Fragment>
+
+            {/* Modals */}
+            <StyleAddonModal isOpen={isAddonModalOpen} onClose={() => setIsAddonModalOpen(false)} selectedAddons={selectedAddons} onUpdate={setSelectedAddons} category={serviceData.category} serviceTitle={serviceData.title} directStyleAddons={serviceData.category?.styleAddons || []} />
+        </Box></Screen>;
 };
-
-const Row = ({ l, r, cls = '' }) => (
-    <Box className={`flex justify-between ${cls}`}>
-        <Txt>{l}</Txt>
-        <Txt>{r}</Txt>
-    </Box>
-);
-
 export default ServiceDetail;

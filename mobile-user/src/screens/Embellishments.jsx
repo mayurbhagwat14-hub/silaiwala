@@ -4,9 +4,10 @@ import { useNavigate } from '../lib/nav';
 import { ArrowLeft, Sparkles, ShoppingBag, CheckCircle2, ChevronRight, Info, Loader2 } from "lucide-react-native";
 import { cn } from "../lib/cn";
 import api from "../lib/api";
+import SafeImg from "../components/common/SafeImg";
 import DesignDetailModal from "../components/customer/DesignDetailModal";
 import Screen from '../components/common/Screen';
-import { Box, Btn, I, Txt, Img, Scroll } from '../components/ui/primitives';
+import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 const Embellishments = () => {
   const navigate = useNavigate();
@@ -89,10 +90,10 @@ const Embellishments = () => {
                         <Box>
                             {selectedCategory ? <>
                                     <Txt className="text-lg font-black text-[#3c1e2f] leading-none">{selectedCategory.name}</Txt>
-                                    <Txt className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1">Premium Customization</Txt>
+                                    <Txt className="text-[10.5px] text-gray-500 font-bold uppercase tracking-widest mt-1">Premium Customization</Txt>
                                 </> : <>
                                     <Txt className="text-lg font-black text-[#3c1e2f] leading-none">Select Category</Txt>
-                                    <Txt className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 opacity-0">Hidden</Txt>
+                                    <Txt className="text-[10.5px] text-gray-500 font-bold uppercase tracking-widest mt-1 opacity-0">Hidden</Txt>
                                 </>}
                         </Box>
                     </Box>
@@ -112,22 +113,22 @@ const Embellishments = () => {
                         {!selectedCategory ? <Box key="category-list" className="space-y-4 sm:space-y-6">
                                 {/* Hero Title */}
                                 <Box className="text-center mb-6 mt-2">
-                                    <Txt className="text-[8px] font-black text-[#CEAA69] uppercase tracking-[0.2em] mb-2">Tailoring Studio</Txt>
-                                    <Txt className="text-2xl sm:text-[32px] font-black text-[#3c1e2f] leading-[1.1] tracking-tight">Design Your{'\n'}Masterpiece</Txt>
+                                    <Txt className="text-[9.5px] font-black text-[#CEAA69] uppercase tracking-[0.2em] mb-2">Tailoring Studio</Txt>
+                                    <Txt className="text-2xl sm:text-[34px] font-black text-[#3c1e2f] leading-[1.1] tracking-tight">Design Your{'\n'}Masterpiece</Txt>
                                     <Box className="w-10 h-[2px] bg-[#CEAA69]/30 mx-auto mt-4 rounded-full"></Box>
                                 </Box>
 
                                 {/* Category Cards */}
                                 <Box className="grid grid-cols-2 gap-3 sm:gap-6">
                                     {categories.map(category => <Btn key={category.id} onPress={() => setSelectedCategory(category)} className="block relative w-full aspect-[4/5] bg-[#3c1e2f] rounded-3xl overflow-hidden cursor-pointer shadow-lg shadow-gray-200/50 group">
-                                            {category.designs[0] && <Img src={category.designs[0].image} alt={category.name} className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-out" />}
+                                            {category.designs[0] && <SafeImg src={category.designs[0].image} fallbackText={category.name} alt={category.name} className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-out" />}
                                             <Box className="absolute inset-0 bg-gradient-to-t from-[#2a1320]/90 via-[#2a1320]/20 to-transparent" />
                                             
                                             <Box className="absolute bottom-4 left-4 right-4 flex flex-col justify-end">
-                                                <Txt className="text-[8px] font-black text-[#CEAA69] uppercase tracking-widest mb-1 shadow-sm line-clamp-1">Embellishments</Txt>
+                                                <Txt className="text-[9.5px] font-black text-[#CEAA69] uppercase tracking-widest mb-1 shadow-sm line-clamp-1">Embellishments</Txt>
                                                 <Txt className="text-sm sm:text-lg font-black text-white tracking-tight leading-none mb-1 line-clamp-2">{category.name}</Txt>
                                                 <Box className="flex items-center justify-between">
-                                                    <Txt className="text-[9px] sm:text-[11px] font-bold text-white/70 italic">{category.designs.length}+ Styles</Txt>
+                                                    <Txt className="text-[10.5px] sm:text-[12.5px] font-bold text-white/70 italic">{category.designs.length}+ Styles</Txt>
                                                     <Box className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#CEAA69]/30 flex items-center justify-center text-[#CEAA69] group-hover:bg-[#CEAA69] group-hover:text-[#2a1320] transition-colors">
                                                         <I icon={ChevronRight} size={12} />
                                                     </Box>
@@ -139,7 +140,7 @@ const Embellishments = () => {
                                 {/* Subcategory Header */}
                                 <Box className="mb-2 px-1 text-center sm:text-left">
                                     <Txt className="text-xl sm:text-2xl font-black text-[#3c1e2f] tracking-tight mb-2">Curate Your Silhouette</Txt>
-                                    <Txt className="text-[10px] sm:text-xs text-gray-500 leading-relaxed font-medium">Select from our signature atelier {selectedCategory.name.toLowerCase()}. Each design is meticulously measured and drafted to enhance the shape of your garment.</Txt>
+                                    <Txt className="text-[11.5px] sm:text-xs text-gray-500 leading-relaxed font-medium">Select from our signature atelier {selectedCategory.name.toLowerCase()}. Each design is meticulously measured and drafted to enhance the shape of your garment.</Txt>
                                 </Box>
 
                                 {/* Design Cards */}
@@ -151,12 +152,12 @@ const Embellishments = () => {
                   setDetailDesign(design);
                   setIsDetailModalOpen(true);
                 }} className={`block ${cn("relative w-full aspect-[4/5] rounded-[1.5rem] overflow-hidden cursor-pointer bg-gray-900 shadow-lg group", isSelected ? "ring-2 ring-[#CEAA69]" : "")}`}>
-                                                    <Img src={design.image} alt={design.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100" />
+                                                    <SafeImg src={design.image} fallbackText={design.name} alt={design.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100" />
                                                     <Box className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
                                                     
                                                     <Box className="absolute bottom-4 left-4 right-4">
                                                         <Txt className="text-sm sm:text-base font-black text-white tracking-tight mb-0.5 line-clamp-2">{design.name}</Txt>
-                                                        <Txt className="text-[8px] sm:text-[9px] font-bold text-white/70 tracking-wide line-clamp-1">
+                                                        <Txt className="text-[9.5px] sm:text-[10.5px] font-bold text-white/70 tracking-wide line-clamp-1">
                                                             {design.description || 'Timeless & Classic'}
                                                         </Txt>
                                                     </Box>
@@ -172,7 +173,7 @@ const Embellishments = () => {
                                                         <Txt className="text-[#CEAA69] font-serif text-sm sm:text-base leading-none">₹</Txt>
                                                         <Txt className="text-sm sm:text-lg font-black text-[#CEAA69] leading-none tracking-tight">{design.price}</Txt>
                                                     </Box>
-                                                    <Txt className="text-[7px] sm:text-[8px] font-black text-gray-400 uppercase tracking-widest">
+                                                    <Txt className="text-[8.5px] sm:text-[9.5px] font-black text-gray-400 uppercase tracking-widest">
                                                         {design.price === 0 ? 'Complimentary' : 'Bespoke Finish'}
                                                     </Txt>
                                                 </Box>
@@ -183,7 +184,7 @@ const Embellishments = () => {
                     </React.Fragment> : <Box className="bg-white rounded-[2rem] p-10 text-center border border-dashed border-gray-200">
                         <I icon={Sparkles} className="w-10 h-10 text-gray-200 mx-auto mb-4" />
                         <Txt className="text-sm font-black text-gray-900 uppercase">No Designs Available</Txt>
-                        <Txt className="text-[10px] text-gray-400 mt-2">Come back later for new premium embellishments.</Txt>
+                        <Txt className="text-[11.5px] text-gray-400 mt-2">Come back later for new premium embellishments.</Txt>
                     </Box>}
             </Scroll>
 

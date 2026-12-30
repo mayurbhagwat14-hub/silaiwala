@@ -1,22 +1,44 @@
 // Port of modules/customer/pages/CustomDesignForm.jsx (converted with scripts/web2rn.js, then reviewed)
+import React, { useState, useEffect, useRef } from "react";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import storage from '../lib/storage';
 import { confirm } from '../lib/alert';
+import { pickImage, readAsDataUrl } from '../lib/files';
 import Screen from '../components/common/Screen';
-import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from '../lib/nav';
-import { ArrowLeft, UploadCloud, X, Loader2, Star, Plus, Trash2, Camera, ChevronRight } from "lucide-react-native";
+import { ArrowLeft, UploadCloud, X, Loader2, Star, Plus, Trash2, Camera, ChevronRight, Check, Shirt, Scissors, Ruler, NotebookPen, MapPin, ImagePlus, Sparkles } from "lucide-react-native";
+import { safeBack } from "../utils/navigation";
 import api from "../lib/api";
 import toast from '../lib/toast';
 import SafeImage from "../components/common/SafeImage";
 import useUserStore from "../store/userStore";
 import AddressForm from "../components/customer/checkout/AddressForm";
 import { getImageUrl } from "../utils/imageUrl";
-import { Box, Btn, I, Txt, Img, Input, Scroll } from '../components/ui/primitives';
-import { pickImage, readAsDataUrl } from '../lib/files';
+import { Sheet } from "../components/shared/PartnerUI";
+import { Box, Txt, I, Input, Btn, Img, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 const DRAFT_KEY = 'custom-design-draft';
 const MAX_IMAGES = 10;
 const MAX_FILE_MB = 5;
+
+/** Quick picks shown in the "Customization Options" rows (sent to the tailor as text) */
+const OPTIONS = {
+  neck: {
+    label: 'Neck Design',
+    icon: Shirt,
+    choices: ['Round Neck', 'V Neck', 'Boat Neck', 'Sweetheart', 'Square Neck', 'High Collar', 'Keyhole', 'Same as design']
+  },
+  sleeve: {
+    label: 'Sleeve Style',
+    icon: Scissors,
+    choices: ['Full Sleeves', '3/4 Sleeves', 'Half Sleeves', 'Cap Sleeves', 'Sleeveless', 'Puff Sleeves', 'Bell Sleeves', 'Same as design']
+  },
+  fit: {
+    label: 'Fit Type',
+    icon: Ruler,
+    choices: ['Slim', 'Regular', 'Loose']
+  }
+};
 const loadDraft = () => {
   try {
     const raw = storage.getItem(DRAFT_KEY);
@@ -52,16 +74,38 @@ const extractUploadUrl = res => {
   }
   return null;
 };
+
+/** Text the tailor receives: chosen options + free notes */
+const buildDescription = (choices, notes) => {
+  const lines = Object.entries(OPTIONS).filter(([key]) => choices[key]).map(([key, o]) => `${o.label}: ${choices[key]}`);
+  if (notes.trim()) lines.push(lines.length ? `Notes: ${notes.trim()}` : notes.trim());
+  return lines.join('\n');
+};
+const SectionTitle = ({
+  children,
+  right
+}) => <Box className="mb-2.5 flex items-center justify-between">
+        <Txt className="text-[16.5px] font-bold text-[#1E1529]">{children}</Txt>
+        {right}
+    </Box>;
 const CustomDesignForm = () => {
+  const insets = useSafeAreaInsets();
   const navigate = useNavigate();
   const location = useLocation();
   const preselectedTailorId = location.state?.tailorId || null;
   const draft = useRef(loadDraft()).current;
-  const [description, setDescription] = useState(draft?.description || '');
+  const [description, setDescription] = useState(draft?.description || ''); // free notes
+  const [choices, setChoices] = useState(draft?.choices || {
+    neck: '',
+    sleeve: '',
+    fit: ''
+  });
   const [images, setImages] = useState(Array.isArray(draft?.images) ? draft.images.filter(img => img?.url).map(img => ({
     url: img.url,
     preview: img.preview || img.url
   })) : []);
+  const [activeImage, setActiveImage] = useState(0);
+  const [optionSheet, setOptionSheet] = useState(null); // 'neck' | 'sleeve' | 'fit'
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [tailors, setTailors] = useState([]);
@@ -70,8 +114,6 @@ const CustomDesignForm = () => {
   const [isLoadingTailors, setIsLoadingTailors] = useState(true);
   const [isAddingAddress, setIsAddingAddress] = useState(false);
   const [draftReady, setDraftReady] = useState(false);
-  const cameraInputRef = useRef(null);
-  const galleryInputRef = useRef(null);
   const {
     fetchProfile,
     addresses,
@@ -85,15 +127,16 @@ const CustomDesignForm = () => {
     const userId = String(tailor.user?._id || tailor.user?.id || '').toLowerCase();
     return tailorDocId === targetId || userId === targetId;
   };
-
-  // Persist draft whenever form fields change (after hydrate)
   useEffect(() => {
     setDraftReady(true);
   }, []);
+
+  // Persist draft whenever form fields change (after hydrate)
   useEffect(() => {
     if (!draftReady) return;
     saveDraft({
       description,
+      choices,
       selectedTailorId,
       selectedAddressId,
       images: images.map(img => ({
@@ -102,7 +145,7 @@ const CustomDesignForm = () => {
       })),
       updatedAt: Date.now()
     });
-  }, [description, images, selectedTailorId, selectedAddressId, draftReady]);
+  }, [description, choices, images, selectedTailorId, selectedAddressId, draftReady]);
   useEffect(() => {
     fetchProfile();
     fetchAddresses();
@@ -112,16 +155,10 @@ const CustomDesignForm = () => {
         if (response.data.success) {
           const fetchedTailors = response.data.data || [];
           setTailors(fetchedTailors);
-          if (preselectedTailorId) {
-            const matched = fetchedTailors.find(t => isMatchingTailor(t, preselectedTailorId));
-            if (matched) {
-              setSelectedTailorId(matched._id);
-            }
-          } else if (selectedTailorId) {
-            const matched = fetchedTailors.find(t => isMatchingTailor(t, selectedTailorId));
-            if (matched) {
-              setSelectedTailorId(matched._id);
-            }
+          const wanted = preselectedTailorId || selectedTailorId;
+          if (wanted) {
+            const matched = fetchedTailors.find(t => isMatchingTailor(t, wanted));
+            if (matched) setSelectedTailorId(matched._id);
           } else if (fetchedTailors.length > 0) {
             setSelectedTailorId(fetchedTailors[0]._id);
           }
@@ -163,16 +200,10 @@ const CustomDesignForm = () => {
         });
       } catch (pubErr) {
         console.warn('Public upload failed, using base64 fallback:', pubErr);
-        const base64 = await readAsDataUrl(file);
-        return base64;
+        return readAsDataUrl(file);
       }
     }
-    const url = extractUploadUrl(res);
-    if (!url) {
-      const base64 = await readAsDataUrl(file);
-      return base64;
-    }
-    return url;
+    return extractUploadUrl(res) || readAsDataUrl(file);
   };
   const handleImageUpload = async (camera = false) => {
     const picked = await pickImage({ camera, multiple: !camera, limit: Math.max(1, MAX_IMAGES - images.length) });
@@ -182,18 +213,17 @@ const CustomDesignForm = () => {
       toast.error(`You can upload a maximum of ${MAX_IMAGES} images.`);
       return;
     }
-    const accepted = [];
-    for (const file of files) {
+    const accepted = files.filter(file => {
       if (!file.type?.startsWith('image/')) {
         toast.error(`${file.name || 'File'} is not an image.`);
-        continue;
+        return false;
       }
       if (file.size > MAX_FILE_MB * 1024 * 1024) {
         toast.error(`${file.name || 'Image'} exceeds ${MAX_FILE_MB}MB limit.`);
-        continue;
+        return false;
       }
-      accepted.push(file);
-    }
+      return true;
+    });
     if (accepted.length === 0) return;
     setIsUploading(true);
     try {
@@ -211,7 +241,11 @@ const CustomDesignForm = () => {
         }
       }
       if (uploaded.length > 0) {
-        setImages(prev => [...prev, ...uploaded].slice(0, MAX_IMAGES));
+        setImages(prev => {
+          const next = [...prev, ...uploaded].slice(0, MAX_IMAGES);
+          setActiveImage(Math.min(prev.length, next.length - 1));
+          return next;
+        });
         toast.success(uploaded.length === 1 ? 'Photo uploaded' : `${uploaded.length} photos uploaded`);
       }
     } finally {
@@ -220,49 +254,41 @@ const CustomDesignForm = () => {
   };
   const removeImage = indexToRemove => {
     setImages(prev => prev.filter((_, index) => index !== indexToRemove));
+    setActiveImage(cur => Math.max(0, cur >= indexToRemove ? cur - 1 : cur));
   };
+  const finalDescription = buildDescription(choices, description);
   const handleSendRequest = async () => {
-    if (!selectedTailorId) {
-      toast.error('Please select a tailor.');
-      return;
-    }
-    if (!description.trim()) {
-      toast.error('Please provide a description of the design.');
-      return;
-    }
-    if (images.length === 0) {
-      toast.error('Please upload at least one design image.');
-      return;
-    }
+    if (!selectedTailorId) return toast.error('Please select a tailor.');
+    if (images.length === 0) return toast.error('Please upload at least one design image.');
+    if (!finalDescription.trim()) return toast.error('Pick a customization option or add a note for the tailor.');
     const deliveryAddress = addresses?.find(a => a._id === selectedAddressId);
-    if (!deliveryAddress) {
-      toast.error('Please add and select a delivery address.');
-      return;
-    }
+    if (!deliveryAddress) return toast.error('Please add and select a delivery address.');
     const validUrls = images.map(img => img.url).filter(Boolean);
-    if (validUrls.length === 0) {
-      toast.error('Please upload at least one design image.');
-      return;
-    }
+    if (validUrls.length === 0) return toast.error('Please upload at least one design image.');
     setIsSubmitting(true);
     try {
       const selectedTailorObj = tailors.find(t => isMatchingTailor(t, selectedTailorId));
       const finalTailorIdToSend = selectedTailorObj?.user?._id || selectedTailorObj?._id || selectedTailorId;
       const res = await api.post('/custom-designs/request', {
         tailorId: finalTailorIdToSend,
-        description: description.trim(),
+        description: finalDescription,
         images: validUrls,
         deliveryAddress
       });
       const createdDesign = res.data?.data;
       clearDraft();
       setDescription('');
+      setChoices({
+        neck: '',
+        sleeve: '',
+        fit: ''
+      });
       setImages([]);
       toast.success('Custom Design requested successfully!');
       navigate('/user/checkout/success', {
         state: {
           orderId: createdDesign?._id,
-          orderNumber: createdDesign?.designId || 'DES-REQ',
+          orderNumber: createdDesign?.customDesignId || 'DES-REQ',
           pendingAcceptance: true,
           isCustomDesign: true,
           isNewOrder: true
@@ -276,183 +302,183 @@ const CustomDesignForm = () => {
     }
   };
   const currentSelectedTailor = tailors.find(t => isMatchingTailor(t, selectedTailorId));
-  return <Screen className="bg-white" statusBg="bg-[#843D9B]" statusBar="light"><Box className="flex-1 bg-white font-sans">
-            {/* Header */}
-            <Box className="sticky top-0 z-50 bg-[#843D9B] text-white px-4 py-4 flex items-center gap-3 pt-safe shadow-md">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors">
-                    <I icon={ArrowLeft} size={20} />
+  const hero = images[activeImage] || images[0];
+  const canSend = !isSubmitting && !isUploading && selectedTailorId && images.length > 0 && finalDescription.trim();
+  const uploadButtons = <Box className="flex gap-2">
+            <Btn onPress={() => handleImageUpload(true)} disabled={isUploading || isSubmitting || images.length >= MAX_IMAGES} className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#6A2A8C] px-3 py-2.5 text-[14.5px] font-semibold text-white disabled:opacity-50">
+                {isUploading ? <Spin size={16} className="animate-spin" /> : <I icon={Camera} size={16} />} Camera
                 </Btn>
-                <Box className="flex-1">
-                    <Txt className="text-lg font-bold">Custom Design Request</Txt>
-                    <Txt className="text-[10px] text-indigo-200">
-                        Upload your dream design and get a quote
-                        {images.length > 0 || description ? ' · Draft saved' : ''}
+            <Btn onPress={() => handleImageUpload(false)} disabled={isUploading || isSubmitting || images.length >= MAX_IMAGES} className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2.5 text-[14.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#D9C4E6] disabled:opacity-50">
+                {isUploading ? <Spin size={16} className="animate-spin" /> : <I icon={UploadCloud} size={16} />} Gallery
+                </Btn>
+        </Box>;
+  return <Screen className="bg-white">
+            {/* Header */}
+            <Box className="sticky top-0 z-40 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 backdrop-blur">
+                <Btn onPress={() => safeBack(navigate, '/user')} className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
+                    <I icon={ArrowLeft} size={21} />
+                </Btn>
+                <Box className="min-w-0 flex-1">
+                    <Txt className="truncate text-[18.5px] font-bold leading-tight">Customize Your Outfit</Txt>
+                    <Txt className="truncate text-[13px] text-gray-500">
+                        Share your design, get a quote from the tailor{images.length > 0 || description ? ' · Draft saved' : ''}
                     </Txt>
                 </Box>
             </Box>
-            <Scroll className="flex-1" contentClassName="pb-20">
 
-            <Box className="max-w-xl mx-auto p-4 space-y-6 mt-4">
-                {/* Tailor Selection */}
-                <Box className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 space-y-4">
-                    <Box className="flex items-center justify-between">
-                        <Txt className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                            <Txt className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                                1
+            <Scroll className="flex-1" contentClassName="space-y-5 px-4 pb-36 pt-4" keyboardShouldPersistTaps="handled">
+                {/* Design hero */}
+                <Box className="rounded-2xl bg-white p-3.5 shadow-[0_6px_24px_-14px_rgba(74,26,99,0.35)] ring-1 ring-[#F0E6F6]">
+                    <Box className="flex gap-3.5">
+                        <Box className="relative h-[150px] w-[118px] shrink-0 overflow-hidden rounded-xl bg-[#F6F2F9]">
+                            {hero ? <>
+                                    <Img src={getImageUrl(hero.preview || hero.url)} alt="Your design" className="h-full w-full object-cover" fallback="https://placehold.co/240x300/f3e9f9/6a2a8c?text=Design" />
+                                    <Btn onPress={() => removeImage(activeImage)} className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white">
+                                        <I icon={X} size={14} />
+                                    </Btn>
+                                </> : <Box className="flex h-full flex-col items-center justify-center gap-1.5 px-2 text-center text-[#A77BBE]">
+                                    <I icon={ImagePlus} size={30} strokeWidth={1.6} />
+                                    <Txt className="text-[12.5px] font-medium">Add your design photo</Txt>
+                                </Box>}
+                        </Box>
+                        <Box className="flex min-w-0 flex-1 flex-col">
+                            <Txt className="text-[17.5px] font-bold leading-tight">Custom Outfit</Txt>
+                            <Box className="mt-0.5 flex items-center gap-1 text-[14px] font-semibold text-[#6A2A8C]">
+                                <I icon={Sparkles} size={13} /> Price: quote from tailor
+                            </Box>
+                            <Txt className="mt-1.5 text-[13px] leading-snug text-gray-500">
+                                Upload clear photos (front, back, details). Up to {MAX_IMAGES} images, {MAX_FILE_MB}MB each.
                             </Txt>
-                            Selected Tailor
-                        </Txt>
-                        <Btn onPress={() => navigate('/user/tailors')} className="text-[10px] font-black text-[#843D9B] bg-[#843D9B]/10 hover:bg-[#843D9B]/15 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1 cursor-pointer active:scale-95 shadow-xs">
-                            <Txt>All Tailors</Txt>
-                            <I icon={ChevronRight} size={12} />
-                        </Btn>
+                            <Box className="mt-auto pt-2">{uploadButtons}</Box>
+                        </Box>
                     </Box>
 
-                    {isLoadingTailors ? <Box className="flex justify-center p-4">
-                            <Spin size={24} className="text-[#843D9B] animate-spin" />
-                        </Box> : currentSelectedTailor ? <Box className="p-3.5 rounded-2xl border border-[#843D9B] bg-[#843D9B]/5 ring-2 ring-[#843D9B]/15 flex items-center gap-3 shadow-xs">
-                            <Box className="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-gray-100 shadow-xs">
-                                <SafeImage src={currentSelectedTailor.user?.profileImage} className="w-full h-full object-cover" />
-                            </Box>
-                            <Box className="flex-1 min-w-0">
-                                <Box className="flex items-center justify-between">
-                                    <Txt className="text-xs font-bold text-gray-900 truncate">
-                                        {currentSelectedTailor.shopName || 'Tailor Partner'}
-                                    </Txt>
-                                    <Txt className="text-[9px] font-black bg-[#843D9B] text-white px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-xs">
-                                        Selected
-                                    </Txt>
-                                </Box>
-                                <Txt className="text-[10px] text-gray-500 flex items-center gap-1 mt-0.5">
-                                    <I icon={Star} size={10} className="text-amber-400 fill-amber-400" />{' '}
-                                    {currentSelectedTailor.rating || 'New'}
-                                </Txt>
-                            </Box>
-                        </Box> : <Box className="p-4 rounded-2xl border border-dashed border-gray-200 text-center space-y-2">
-                            <Txt className="text-xs text-gray-500 font-semibold">No tailor selected yet.</Txt>
-                            <Btn onPress={() => navigate('/user/tailors')} className="text-xs font-bold text-white bg-[#843D9B] px-4 py-2 rounded-xl shadow-sm hover:bg-[#6B2F7E] transition-colors">
-                                Choose Tailor from Shops
-                            </Btn>
+                    {images.length > 1 && <Scroll contentClassName="flex gap-2 px-1" className="no-scrollbar -mx-1 mt-3" horizontal>
+                            {images.map((img, idx) => <Btn key={`${img.url}-${idx}`} onPress={() => setActiveImage(idx)} className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg ${idx === activeImage ? 'ring-2 ring-[#6A2A8C]' : 'ring-1 ring-[#E6DAEE]'}`}>
+                                    <Img src={getImageUrl(img.preview || img.url)} alt={`Design ${idx + 1}`} className="h-full w-full object-cover" />
+                                </Btn>)}
+                        </Scroll>}
+                    {isUploading && <Box className="mt-2 flex items-center gap-1.5 text-[13px] font-semibold text-[#6A2A8C]">
+                            <Spin size={12} className="animate-spin" /> Uploading photo…
                         </Box>}
                 </Box>
 
-                {/* Upload Images */}
-                <Box className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                    <Txt className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <Txt className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                            2
-                        </Txt>
-                        Upload Reference Images
-                    </Txt>
-                    <Txt className="text-[10px] text-gray-500 mb-3">
-                        Photos upload immediately and stay saved if you refresh. Max {MAX_IMAGES} images,{' '}
-                        {MAX_FILE_MB}MB each.
-                    </Txt>
-
-                    <Box className="flex flex-wrap gap-3 mb-3">
-                        {images.map((img, idx) => <Box key={`${img.url}-${idx}`} className="relative w-20 h-20 rounded-xl border border-gray-200 overflow-hidden group bg-gray-50">
-                                <Img src={getImageUrl(img.preview || img.url)} alt={`Design ${idx + 1}`} className="w-full h-full object-cover" fallback="https://placehold.co/80x80/e6e8f0/843d9b?text=Photo" />
-                                <Btn onPress={() => removeImage(idx)} className="absolute top-1 right-1 bg-red-500/90 p-1 rounded-full text-white shadow-sm z-10 hover:bg-red-600 transition-colors">
-                                    <I icon={X} size={12} />
-                                </Btn>
-                            </Box>)}
-
-                        {images.length < MAX_IMAGES && <Box className="flex gap-2">
-                                <Btn onPress={() => handleImageUpload(true)} disabled={isUploading || isSubmitting} className="relative w-20 h-20 rounded-xl border-2 border-dashed border-[#843D9B]/30 flex flex-col items-center justify-center text-[#843D9B] cursor-pointer hover:bg-indigo-50 transition-colors">
-                                    {isUploading ? <Spin size={20} className="animate-spin" /> : <I icon={Camera} size={20} />}
-                                    <Txt className="text-[8px] font-bold mt-1 uppercase tracking-wider text-center leading-tight">
-                                        Camera
-                                    </Txt>
-                                    </Btn>
-                                <Btn onPress={() => handleImageUpload(false)} disabled={isUploading || isSubmitting} className="relative w-20 h-20 rounded-xl border-2 border-dashed border-[#843D9B]/30 flex flex-col items-center justify-center text-[#843D9B] cursor-pointer hover:bg-indigo-50 transition-colors">
-                                    {isUploading ? <Spin size={20} className="animate-spin" /> : <I icon={UploadCloud} size={20} />}
-                                    <Txt className="text-[8px] font-bold mt-1 uppercase tracking-wider text-center leading-tight">
-                                        Gallery
-                                    </Txt>
-                                    </Btn>
-                            </Box>}
-                    </Box>
-                    {isUploading && <Txt className="text-[10px] text-[#843D9B] font-semibold flex items-center gap-1.5">
-                            <Spin size={12} className="animate-spin" /> Uploading photo…
-                        </Txt>}
+                {/* Tailor */}
+                <Box>
+                    <SectionTitle right={<Btn onPress={() => navigate('/user/tailors')} className="flex items-center gap-0.5 text-[14px] font-semibold text-[#6A2A8C]">
+                                {currentSelectedTailor ? 'Change' : 'All Tailors'} <I icon={ChevronRight} size={14} />
+                            </Btn>}>
+                        Tailor
+                    </SectionTitle>
+                    {isLoadingTailors ? <Box className="flex justify-center rounded-2xl p-4 ring-1 ring-[#F0E6F6]"><Spin size={22} className="animate-spin text-[#6A2A8C]" /></Box> : currentSelectedTailor ? <Box className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-[#E3D0F0]">
+                            <Box className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-[#F0E6F6]">
+                                <SafeImage src={currentSelectedTailor.user?.profileImage} className="h-full w-full object-cover" />
+                            </Box>
+                            <Box className="min-w-0 flex-1">
+                                <Txt className="truncate text-[15.5px] font-bold">{currentSelectedTailor.shopName || 'Tailor Partner'}</Txt>
+                                <Box className="flex items-center gap-1 text-[13.5px] text-gray-500">
+                                    <I icon={Star} size={12} className="fill-amber-400 text-amber-400" /> {currentSelectedTailor.rating || 'New'}
+                                </Box>
+                            </Box>
+                            <Box className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A2A8C] text-white"><I icon={Check} size={14} strokeWidth={3} /></Box>
+                        </Box> : <Btn onPress={() => navigate('/user/tailors')} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[14.5px] font-semibold text-[#6A2A8C]">
+                            Choose a tailor
+                        </Btn>}
                 </Box>
 
-                {/* Description */}
-                <Box className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                    <Txt className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <Txt className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                            3
-                        </Txt>
-                        Design Requirements
-                    </Txt>
-                    <Input value={description} onChangeText={e => setDescription(e)} placeholder="E.g., I want this lehenga exactly like the image but with full sleeves. Fabric should be silk." className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs outline-none focus:ring-2 focus:ring-[#843D9B]/20 focus:border-[#843D9B] transition-all min-h-[120px] resize-none" multiline />
+                {/* Customization options */}
+                <Box>
+                    <SectionTitle>Customization Options</SectionTitle>
+                    <Box className="overflow-hidden rounded-2xl bg-white ring-1 ring-[#F0E6F6]">
+                        {Object.entries(OPTIONS).map(([key, opt]) => <Btn key={key} onPress={() => setOptionSheet(key)} className="flex w-full items-center gap-3 border-b border-[#F3ECF7] px-4 py-3.5 text-left hover:bg-[#FBF7FD]">
+                                <Box className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F9] text-[#6A2A8C]"><I icon={opt.icon} size={18} /></Box>
+                                <Txt className="flex-1 text-[15.5px] font-semibold">{opt.label}</Txt>
+                                <Txt className={`text-[14.5px] ${choices[key] ? 'font-semibold text-[#6A2A8C]' : 'text-gray-400'}`}>{choices[key] || 'Select'}</Txt>
+                                <I icon={ChevronRight} size={17} className="text-gray-400" />
+                            </Btn>)}
+                        <Box className="px-4 py-3.5">
+                            <Box className="mb-2 flex items-center gap-3">
+                                <Box className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F9] text-[#6A2A8C]"><I icon={NotebookPen} size={18} /></Box>
+                                <Txt className="text-[15.5px] font-semibold">Add Notes</Txt>
+                            </Box>
+                            <Input value={description} onChangeText={e => setDescription(e)} rows={3} placeholder="e.g. Add lining, keep loose fit, fabric should be silk…" className="w-full resize-none rounded-2xl border border-transparent bg-[#F6F2F9] px-4 py-3 text-[15.5px] outline-none placeholder:text-[#A79BB2] focus:border-[#6A2A8C] focus:bg-white focus:ring-4 focus:ring-[#6A2A8C]/10" multiline />
+                        </Box>
+                    </Box>
                 </Box>
 
-                {/* Address Selection */}
-                <Box className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                    <Box className="flex justify-between items-center mb-4">
-                        <Txt className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                            <Txt className="w-6 h-6 rounded-full bg-[#843D9B] text-white flex items-center justify-center text-[10px]">
-                                4
-                            </Txt>
-                            Pickup & Delivery Address
-                        </Txt>
-                        {!isAddingAddress && <Btn onPress={() => setIsAddingAddress(true)} className="text-[10px] font-bold text-[#843D9B] hover:bg-indigo-50 px-2 py-1 rounded transition-colors flex items-center gap-1">
-                                <I icon={Plus} size={12} /> Add New
-                            </Btn>}
-                    </Box>
-
-                    {isAddingAddress ? <Box className="mt-2">
-                            <AddressForm onCancel={() => setIsAddingAddress(false)} onSuccess={() => {
-            setIsAddingAddress(false);
-            fetchAddresses();
-          }} />
-                        </Box> : <Box className="space-y-3">
-                            {addresses?.map(addr => <Btn key={addr._id} onPress={() => setSelectedAddressId(addr._id)} className={`block ${`p-3 rounded-xl border cursor-pointer transition-all ${selectedAddressId === addr._id ? 'border-[#843D9B] bg-indigo-50 ring-1 ring-[#843D9B]' : 'border-gray-100 hover:border-indigo-200'} relative group`}`}>
-                                    <Btn onPress={async e => {
-              if (await confirm('Are you sure you want to delete this address?')) {
+                {/* Address */}
+                <Box>
+                    <SectionTitle right={!isAddingAddress && <Btn onPress={() => setIsAddingAddress(true)} className="flex items-center gap-1 text-[14px] font-semibold text-[#6A2A8C]">
+                                <I icon={Plus} size={14} /> Add New
+                            </Btn>}>
+                        Pickup & Delivery Address
+                    </SectionTitle>
+                    {isAddingAddress ? <AddressForm onCancel={() => setIsAddingAddress(false)} onSuccess={() => {
+          setIsAddingAddress(false);
+          fetchAddresses();
+        }} /> : <Box className="space-y-2.5">
+                            {addresses?.map(addr => {
+            const on = selectedAddressId === addr._id;
+            return <Btn key={addr._id} onPress={() => setSelectedAddressId(addr._id)} className={`block ${`relative flex cursor-pointer gap-3 rounded-2xl p-3.5 transition-all ${on ? 'bg-[#FBF7FD] ring-2 ring-[#6A2A8C]' : 'bg-white ring-1 ring-[#F0E6F6]'}`}`}>
+                                        <I icon={MapPin} size={18} className={`mt-0.5 shrink-0 ${on ? 'text-[#6A2A8C]' : 'text-gray-400'}`} />
+                                        <Box className="min-w-0 flex-1 pr-7">
+                                            <Txt className="text-[15px] font-semibold">
+                                                {addr.receiverName}
+                                                <Txt className="ml-2 rounded bg-[#F3E9F9] px-1.5 py-0.5 text-[11.5px] font-semibold uppercase text-[#6A2A8C]">{addr.type}</Txt>
+                                            </Txt>
+                                            <Txt className="mt-0.5 text-[13.5px] leading-snug text-gray-500">{addr.street}, {addr.city}, {addr.state} - {addr.zipCode}</Txt>
+                                        </Box>
+                                        <Btn onPress={async e => {
+                if (!await confirm('Delete this address?')) return;
                 try {
                   await removeAddress(addr._id);
                   toast.success('Address deleted');
-                  if (selectedAddressId === addr._id) setSelectedAddressId(null);
-                } catch (err) {
+                  if (on) setSelectedAddressId(null);
+                } catch {
                   toast.error('Failed to delete address');
                 }
-              }
-            }} className="absolute right-3 top-3 text-gray-400 hover:text-red-500 bg-white/80 p-1 rounded-md transition-colors">
-                                        <I icon={Trash2} size={14} />
-                                    </Btn>
-                                    <Box className="flex items-center justify-between mb-1 pr-6">
-                                        <Txt className="font-bold text-gray-900 text-xs">
-                                            {addr.receiverName}{' '}
-                                            <Txt className="ml-2 px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded text-[9px] uppercase tracking-wider">
-                                                {addr.type}
-                                            </Txt>
-                                        </Txt>
-                                        {selectedAddressId === addr._id && <Box className="w-3 h-3 rounded-full bg-[#843D9B]" />}
-                                    </Box>
-                                    <Txt className="text-[10px] text-gray-600">
-                                        {addr.street}, {addr.city}, {addr.state} - {addr.zipCode}
-                                    </Txt>
-                                </Btn>)}
-
-                            {(!addresses || addresses.length === 0) && <Box className="text-center p-4 rounded-xl border border-dashed border-gray-200 bg-gray-50">
-                                    <Txt className="text-xs text-gray-500 mb-2">No saved addresses found.</Txt>
-                                    <Btn onPress={() => setIsAddingAddress(true)} className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-xs font-bold text-[#843D9B] hover:bg-gray-50 transition-colors">
-                                        Add New Address
-                                    </Btn>
-                                </Box>}
+              }} className="absolute right-3 top-3 rounded-md p-1 text-gray-400 hover:text-red-500">
+                                            <I icon={Trash2} size={15} />
+                                        </Btn>
+                                    </Btn>;
+          })}
+                            {(!addresses || addresses.length === 0) && <Btn onPress={() => setIsAddingAddress(true)} className="w-full rounded-2xl border border-dashed border-[#D9C4E6] p-4 text-[14.5px] font-semibold text-[#6A2A8C]">
+                                    Add a delivery address
+                                </Btn>}
                         </Box>}
+                </Box>
+            </Scroll>
+
+            {/* Bottom action */}
+            <Box className="absolute inset-x-0 bottom-0 z-40 border-t border-[#F0E6F6] bg-white" style={{ paddingBottom: insets.bottom + 10 }}>
+                <Box className="mx-auto max-w-xl px-4 pt-3">
+                    <Btn onPress={handleSendRequest} disabled={!canSend} className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#6A2A8C] text-[16.5px] font-semibold text-white shadow-[0_10px_20px_-10px_rgba(106,42,140,0.7)] transition-all active:scale-[0.99] disabled:opacity-45 disabled:shadow-none">
+                        {isSubmitting ? <Spin size={18} className="animate-spin" /> : 'Send Request'}
+                    </Btn>
+                    {!canSend && !isSubmitting && <Txt className="mt-1.5 text-center text-[12.5px] text-gray-400">
+                            {images.length === 0 ? 'Add a design photo' : !finalDescription.trim() ? 'Pick an option or add a note' : !selectedTailorId ? 'Choose a tailor' : ''}
+                        </Txt>}
                 </Box>
             </Box>
 
-            {/* Bottom Action Bar */}
-                        </Scroll>
-<Box className="bg-white border-t border-gray-100 p-4 flex gap-3 z-40 max-w-xl mx-auto shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-                <Btn onPress={handleSendRequest} disabled={isSubmitting || isUploading || !selectedTailorId || !description.trim() || images.length === 0} className="flex-1 bg-[#843D9B] text-white h-12 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#6B2F7E] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                    {isSubmitting ? <Spin size={18} className="animate-spin" /> : 'Send Request'}
-                </Btn>
-            </Box>
-        </Box></Screen>;
+            {/* Option picker */}
+            <Sheet open={Boolean(optionSheet)} onClose={() => setOptionSheet(null)} icon={optionSheet ? OPTIONS[optionSheet].icon : undefined} title={optionSheet ? OPTIONS[optionSheet].label : ''} subtitle="Choose what you'd like — the tailor will confirm">
+                {optionSheet && <Box className="grid grid-cols-2 gap-2">
+                        {OPTIONS[optionSheet].choices.map(c => {
+          const on = choices[optionSheet] === c;
+          return <Btn key={c} onPress={() => {
+            setChoices(s => ({
+              ...s,
+              [optionSheet]: on ? '' : c
+            }));
+            setOptionSheet(null);
+          }} className={`flex items-center justify-between rounded-2xl px-3.5 py-3 text-left text-[15px] font-semibold ${on ? 'bg-[#F3E9F9] text-[#6A2A8C] ring-2 ring-[#6A2A8C]' : 'bg-[#F6F2F9] text-[#2E2238]'}`}>
+                                    {c}
+                                    {on && <I icon={Check} size={16} />}
+                                </Btn>;
+        })}
+                    </Box>}
+            </Sheet>
+        </Screen>;
 };
 export default CustomDesignForm;

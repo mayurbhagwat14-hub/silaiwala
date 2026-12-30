@@ -8,6 +8,19 @@ import {
 } from 'lucide-react';
 import api from '../../../utils/api';
 import { toast } from 'react-hot-toast';
+import BulkOrderMoney from '../components/BulkOrderMoney';
+
+// Total is always price x quantity (the server checks the same rule); the deposit is a % of it.
+const quoteAmounts = (pricePerUnit, quantity, depositPercentage) => {
+    const total = Math.round((parseFloat(pricePerUnit) || 0) * (Number(quantity) || 0));
+    const pct = Math.min(100, Math.max(0, parseFloat(depositPercentage) || 0));
+    return {
+        totalAmount: total > 0 ? String(total) : '',
+        depositRequired: total > 0 ? String(Math.round((total * pct) / 100)) : ''
+    };
+};
+
+const emptyQuote = { pricePerUnit: '', totalAmount: '', depositPercentage: '20', depositRequired: '', adminNotes: '' };
 
 const statusConfig = {
     pending: { color: 'text-amber-500', bg: 'bg-amber-50', label: 'New Lead' },
@@ -74,13 +87,7 @@ const AdminBulkOrders = () => {
     const [isSearchingCustomers, setIsSearchingCustomers] = useState(false);
     const [selectedCustomer, setSelectedCustomer] = useState(null);
 
-    const [quoteDraft, setQuoteDraft] = useState({
-        pricePerUnit: '',
-        totalAmount: '',
-        depositPercentage: '20',
-        depositRequired: '',
-        adminNotes: ''
-    });
+    const [quoteDraft, setQuoteDraft] = useState(emptyQuote);
 
     const fetchOrders = async () => {
         setIsLoading(true);
@@ -160,25 +167,32 @@ const AdminBulkOrders = () => {
         const updatedSizes = { ...formData.sizeDistribution, [sizeKey]: numVal };
         const newTotal = Object.values(updatedSizes).reduce((acc, v) => acc + (Number(v) || 0), 0);
         
-        setFormData(prev => ({
-            ...prev,
-            sizeDistribution: updatedSizes,
-            estimatedQuantity: newTotal > 0 ? newTotal : prev.estimatedQuantity
-        }));
+        setFormData(prev => {
+            const quantity = newTotal > 0 ? newTotal : prev.estimatedQuantity;
+            return {
+                ...prev,
+                sizeDistribution: updatedSizes,
+                estimatedQuantity: quantity,
+                ...quoteAmounts(prev.pricePerUnit, quantity, prev.depositPercentage)
+            };
+        });
     };
 
-    const handleQuoteCalculation = (unitPriceStr, qty = formData.estimatedQuantity) => {
-        const unit = parseFloat(unitPriceStr) || 0;
-        const total = unit * (parseFloat(qty) || 0);
-        const depPct = parseFloat(formData.depositPercentage) || 20;
-        const deposit = (total * depPct) / 100;
-
+    const handleQuoteCalculation = (unitPriceStr) => {
         setFormData(prev => ({
             ...prev,
             pricePerUnit: unitPriceStr,
-            totalAmount: total > 0 ? total.toString() : '',
-            depositRequired: Math.round(deposit).toString()
+            ...quoteAmounts(unitPriceStr, prev.estimatedQuantity, prev.depositPercentage)
         }));
+    };
+
+    // Puts the server's answer on screen, keeping the tailor / partner already shown
+    const showUpdated = (data) => {
+        if (!data) return;
+        const { status, quote, money, payments, paymentStatus, refund, history } = data;
+        const merge = (o) => ({ ...o, status, quote, money, payments, paymentStatus, refund, history });
+        setOrders(list => list.map(o => (o._id === data._id ? merge(o) : o)));
+        setSelectedOrder(prev => (prev?._id === data._id ? merge(prev) : prev));
     };
 
     const handleCreateBulkOrder = async (e) => {
@@ -198,6 +212,10 @@ const AdminBulkOrders = () => {
         }
         if (Number(formData.estimatedQuantity) < 10) {
             toast.error('Minimum bulk quantity is 10 units');
+            return;
+        }
+        if (formData.includeQuote && !(Number(formData.totalAmount) > 0)) {
+            toast.error('Enter the price per unit, or turn off the direct quotation');
             return;
         }
 
@@ -254,22 +272,19 @@ const AdminBulkOrders = () => {
 
     const handleUpdateStatus = async (orderId, newStatus) => {
         try {
-            await api.put(`/bulk-orders/${orderId}`, { status: newStatus });
+            const res = await api.put(`/bulk-orders/${orderId}`, { status: newStatus });
             toast.success(`Status updated to ${newStatus}`);
-            fetchOrders();
-            if (selectedOrder?._id === orderId) {
-                setSelectedOrder(prev => ({ ...prev, status: newStatus }));
-            }
+            showUpdated(res.data.data);
         } catch (error) {
             if (error?.name === 'CanceledError' || error?.message?.toLowerCase().includes('cancel')) return;
-            toast.error('Failed to update status');
+            toast.error(error.response?.data?.message || 'Failed to update status');
         }
     };
 
     const handleSendQuote = async (e) => {
         e.preventDefault();
         try {
-            await api.put(`/bulk-orders/${selectedOrder._id}`, {
+            const res = await api.put(`/bulk-orders/${selectedOrder._id}`, {
                 status: 'quoted',
                 quote: {
                     pricePerUnit: parseFloat(quoteDraft.pricePerUnit),
@@ -281,20 +296,10 @@ const AdminBulkOrders = () => {
             });
             toast.success('Quote generated and sent to customer');
             setIsQuoting(false);
-            fetchOrders();
-            setSelectedOrder(prev => ({
-                ...prev,
-                status: 'quoted',
-                quote: {
-                    pricePerUnit: parseFloat(quoteDraft.pricePerUnit),
-                    totalAmount: parseFloat(quoteDraft.totalAmount),
-                    depositRequired: parseFloat(quoteDraft.depositRequired),
-                    adminNotes: quoteDraft.adminNotes
-                }
-            }));
+            showUpdated(res.data.data);
         } catch (error) {
             if (error?.name === 'CanceledError' || error?.message?.toLowerCase().includes('cancel')) return;
-            toast.error('Failed to send quote');
+            toast.error(error.response?.data?.message || 'Failed to send quote');
         }
     };
 
@@ -430,7 +435,7 @@ const AdminBulkOrders = () => {
                                     <tr
                                         key={order._id}
                                         className="hover:bg-primary/5 transition-colors cursor-pointer group"
-                                        onClick={() => setSelectedOrder(order)}
+                                        onClick={() => { setIsQuoting(false); setSelectedOrder(order); }}
                                     >
                                         <td className="px-6 py-4">
                                             <div className="flex flex-col">
@@ -824,10 +829,7 @@ const AdminBulkOrders = () => {
                                                                 value={formData.estimatedQuantity}
                                                                 onChange={(e) => {
                                                                     const val = parseInt(e.target.value) || 10;
-                                                                    setFormData({ ...formData, estimatedQuantity: val });
-                                                                    if (formData.includeQuote && formData.pricePerUnit) {
-                                                                        handleQuoteCalculation(formData.pricePerUnit, val);
-                                                                    }
+                                                                    setFormData(prev => ({ ...prev, estimatedQuantity: val, ...quoteAmounts(prev.pricePerUnit, val, prev.depositPercentage) }));
                                                                 }}
                                                                 className="w-20 p-1.5 bg-white border border-gray-300 rounded-lg text-xs font-black text-center"
                                                             />
@@ -917,18 +919,10 @@ const AdminBulkOrders = () => {
                                                                 </label>
                                                                 <input
                                                                     type="number"
-                                                                    placeholder="Auto calculated"
+                                                                    readOnly
+                                                                    placeholder="Price x quantity"
                                                                     value={formData.totalAmount}
-                                                                    onChange={(e) => {
-                                                                        const tot = e.target.value;
-                                                                        const dep = ((parseFloat(tot) || 0) * (parseFloat(formData.depositPercentage) || 20)) / 100;
-                                                                        setFormData(prev => ({
-                                                                            ...prev,
-                                                                            totalAmount: tot,
-                                                                            depositRequired: Math.round(dep).toString()
-                                                                        }));
-                                                                    }}
-                                                                    className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-xs font-black outline-none focus:border-primary"
+                                                                    className="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-black outline-none focus:border-primary"
                                                                 />
                                                             </div>
 
@@ -1209,14 +1203,10 @@ const AdminBulkOrders = () => {
                                                         className="w-full p-3 bg-white border border-gray-100 rounded-xl text-xs font-bold outline-none focus:ring-1 focus:ring-primary/20"
                                                         value={quoteDraft.pricePerUnit}
                                                         onChange={(e) => {
-                                                            const unit = parseFloat(e.target.value) || 0;
-                                                            const total = unit * (selectedOrder.estimatedQuantity || 1);
-                                                            const deposit = (total * (parseFloat(quoteDraft.depositPercentage) || 0)) / 100;
                                                             setQuoteDraft({
                                                                 ...quoteDraft,
                                                                 pricePerUnit: e.target.value,
-                                                                totalAmount: total.toString(),
-                                                                depositRequired: Math.round(deposit).toString()
+                                                                ...quoteAmounts(e.target.value, selectedOrder.estimatedQuantity, quoteDraft.depositPercentage)
                                                             });
                                                         }}
                                                     />
@@ -1225,19 +1215,10 @@ const AdminBulkOrders = () => {
                                                     <label className="text-[10.5px] font-black text-gray-400 uppercase block mb-1">Total Quote (₹)</label>
                                                     <input
                                                         type="number"
-                                                        required
-                                                        placeholder="Calculated"
-                                                        className="w-full p-3 bg-white border border-gray-100 rounded-xl text-xs font-bold outline-none focus:ring-1 focus:ring-primary/20"
+                                                        readOnly
+                                                        placeholder="Price x quantity"
+                                                        className="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-xs font-bold outline-none focus:ring-1 focus:ring-primary/20"
                                                         value={quoteDraft.totalAmount}
-                                                        onChange={(e) => {
-                                                            const total = parseFloat(e.target.value) || 0;
-                                                            const deposit = (total * (parseFloat(quoteDraft.depositPercentage) || 0)) / 100;
-                                                            setQuoteDraft({
-                                                                ...quoteDraft,
-                                                                totalAmount: e.target.value,
-                                                                depositRequired: Math.round(deposit).toString()
-                                                            });
-                                                        }}
                                                     />
                                                 </div>
                                             </div>
@@ -1250,13 +1231,10 @@ const AdminBulkOrders = () => {
                                                         className="w-full p-3 bg-white border border-gray-100 rounded-xl text-xs font-bold outline-none focus:ring-1 focus:ring-primary/20"
                                                         value={quoteDraft.depositPercentage}
                                                         onChange={(e) => {
-                                                            const percent = parseFloat(e.target.value) || 0;
-                                                            const total = parseFloat(quoteDraft.totalAmount) || 0;
-                                                            const deposit = (total * percent) / 100;
                                                             setQuoteDraft({
                                                                 ...quoteDraft,
                                                                 depositPercentage: e.target.value,
-                                                                depositRequired: Math.round(deposit).toString()
+                                                                ...quoteAmounts(quoteDraft.pricePerUnit, selectedOrder.estimatedQuantity, e.target.value)
                                                             });
                                                         }}
                                                     />
@@ -1295,7 +1273,7 @@ const AdminBulkOrders = () => {
                                     ) : (
                                         selectedOrder.status === 'pending' || selectedOrder.status === 'reviewing' ? (
                                             <button
-                                                onClick={() => setIsQuoting(true)}
+                                                onClick={() => { setQuoteDraft(emptyQuote); setIsQuoting(true); }}
                                                 className="w-full py-4 border-2 border-dashed border-primary/20 rounded-[2rem] flex items-center justify-center gap-2 text-primary font-black text-xs uppercase tracking-widest hover:bg-primary/5 transition-all"
                                             >
                                                 <DollarSign size={20} />
@@ -1339,6 +1317,8 @@ const AdminBulkOrders = () => {
                                     )}
                                 </AnimatePresence>
 
+                                <BulkOrderMoney key={selectedOrder._id} order={selectedOrder} onUpdated={showUpdated} />
+
                                 {/* Tailor & Delivery Assignment Section */}
                                 <div className="bg-green-50/40 border border-green-100 p-6 rounded-[2rem] space-y-4">
                                     <div className="flex items-center gap-2 text-green-700">
@@ -1356,16 +1336,17 @@ const AdminBulkOrders = () => {
                                                     onChange={async (e) => {
                                                         const tailorId = e.target.value;
                                                         try {
-                                                            await api.put(`/bulk-orders/${selectedOrder._id}`, {
+                                                            const res = await api.put(`/bulk-orders/${selectedOrder._id}`, {
                                                                 tailor: tailorId,
                                                                 status: 'accepted-by-tailor',
                                                                 message: "Master Tailor assigned to Bulk Production."
                                                             });
                                                             toast.success('Tailor assigned successfully');
                                                             fetchOrders();
-                                                            setSelectedOrder(prev => ({ ...prev, tailor: tailorId, status: 'accepted-by-tailor' }));
+                                                            setSelectedOrder(prev => ({ ...prev, tailor: tailorId }));
+                                                            showUpdated(res.data.data);
                                                         } catch (err) {
-                                                            toast.error('Assignment failed');
+                                                            toast.error(err.response?.data?.message || 'Assignment failed');
                                                         }
                                                     }}
                                                 >
@@ -1387,16 +1368,17 @@ const AdminBulkOrders = () => {
                                                     onChange={async (e) => {
                                                         const riderId = e.target.value;
                                                         try {
-                                                            await api.put(`/bulk-orders/${selectedOrder._id}`, {
+                                                            const res = await api.put(`/bulk-orders/${selectedOrder._id}`, {
                                                                 deliveryPartner: riderId,
                                                                 status: 'fabric-ready-for-pickup',
                                                                 message: "Logistics partner assigned for material pickup."
                                                             });
                                                             toast.success('Delivery partner assigned successfully');
                                                             fetchOrders();
-                                                            setSelectedOrder(prev => ({ ...prev, deliveryPartner: riderId, status: 'fabric-ready-for-pickup' }));
+                                                            setSelectedOrder(prev => ({ ...prev, deliveryPartner: riderId }));
+                                                            showUpdated(res.data.data);
                                                         } catch (err) {
-                                                            toast.error('Assignment failed');
+                                                            toast.error(err.response?.data?.message || 'Assignment failed');
                                                         }
                                                     }}
                                                 >

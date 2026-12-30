@@ -176,7 +176,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
         <Box className="bg-gray-50 border border-t-0 border-gray-100 rounded-b-2xl p-4">
             {(!measurementFields || measurementFields.length === 0) && (
                 <Box className="mb-4">
-                    <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1">Clothing Category</Txt>
+                    <Txt className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1">Clothing Category</Txt>
                     <Select value={selectedCategory} onChange={(v) => { setSelectedCategory(v); setErrors({}); }} options={Object.keys(categoryFields)} title="Clothing Category"
                         className="w-full bg-white border border-gray-200 rounded-xl px-3 py-3 shadow-sm" textClassName="text-xs font-bold text-gray-800" />
                 </Box>
@@ -186,11 +186,11 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                     <I icon={Info} size={18} color="#843D9B" style={{ marginTop: 2 }} />
                     <Box className="flex-1">
                         <Txt className="text-xs font-bold text-gray-800">Standard Size Guide {(!measurementFields || measurementFields.length === 0) && `(${selectedCategory})`}</Txt>
-                        <Txt className="text-[10px] text-primary mt-0.5 leading-relaxed">Measure comfortably. Don't pull the tape too tight. All units are in inches.</Txt>
+                        <Txt className="text-[11.5px] text-primary mt-0.5 leading-relaxed">Measure comfortably. Don't pull the tape too tight. All units are in inches.</Txt>
                     </Box>
                 </Box>
                 {onOpenGuide && (
-                    <Btn onPress={onOpenGuide} className="shrink-0 text-[10px] font-black text-primary bg-purple-100 border border-purple-200 px-2.5 py-1.5 rounded-lg shadow-2xs">📐 Guide</Btn>
+                    <Btn onPress={onOpenGuide} className="shrink-0 text-[11.5px] font-black text-primary bg-purple-100 border border-purple-200 px-2.5 py-1.5 rounded-lg shadow-2xs">📐 Guide</Btn>
                 )}
             </Box>
             <Box className="grid grid-cols-2 gap-x-3 gap-y-4 mb-6">
@@ -198,7 +198,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                     if (isHeadingField(field)) {
                         return (
                             <Box key={`heading-${idx}-${field.label}`} className={`col-span-2 ${idx === 0 ? '' : 'pt-2'}`}>
-                                <Txt className="text-[10px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">{field.label}</Txt>
+                                <Txt className="text-[11.5px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">{field.label}</Txt>
                             </Box>
                         );
                     }
@@ -209,7 +209,7 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                 })}
             </Box>
             <Box className="mb-6">
-                <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1">Specific Instructions (Optional)</Txt>
+                <Txt className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest ml-1 mb-1">Specific Instructions (Optional)</Txt>
                 <Input multiline numberOfLines={3} value={values.notes} onChangeText={(t) => setValues((prev) => ({ ...prev, notes: t }))}
                     className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-xs font-bold text-[#843D9B] shadow-sm min-h-[72px] placeholder:text-gray-300"
                     placeholder="E.g., I prefer a loose fit around the waist. Please add pockets." />
@@ -223,13 +223,13 @@ const SelfMeasureForm = ({ initialData, onSave, onCancel, onOpenGuide, measureme
                     {saveProfile && (
                         <Input value={profileName} autoFocus onChangeText={(t) => { setProfileName(t); if (errors.profileName) setErrors((prev) => ({ ...prev, profileName: null })); }}
                             placeholder="Profile Name (e.g. My Summer Fit)"
-                            className={`mt-2 w-full text-[11px] font-bold border-b-2 py-1.5 ${errors.profileName ? 'border-red-300 placeholder:text-red-300' : 'border-gray-100'}`} />
+                            className={`mt-2 w-full text-[12.5px] font-bold border-b-2 py-1.5 ${errors.profileName ? 'border-red-300 placeholder:text-red-300' : 'border-gray-100'}`} />
                     )}
                 </Box>
             </Box>
             <Box className="flex gap-3">
-                <Btn onPress={onCancel} className="flex-1 py-3.5 rounded-xl border-2 border-gray-100 text-gray-500 text-[10px] font-black uppercase tracking-widest">Cancel</Btn>
-                <Btn onPress={handleSave} className="flex-[2] py-3.5 rounded-xl bg-primary text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-indigo-100 flex items-center justify-center gap-2">Confirm Measurements</Btn>
+                <Btn onPress={onCancel} className="flex-1 py-3.5 rounded-xl border-2 border-gray-100 text-gray-500 text-[11.5px] font-black uppercase tracking-widest">Cancel</Btn>
+                <Btn onPress={handleSave} className="flex-[2] py-3.5 rounded-xl bg-primary text-white text-[11.5px] font-black uppercase tracking-widest shadow-lg shadow-indigo-100 flex items-center justify-center gap-2">Confirm Measurements</Btn>
             </Box>
         </Box>
     );

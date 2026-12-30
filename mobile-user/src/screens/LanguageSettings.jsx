@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Globe, ArrowLeft, Check } from "lucide-react-native";
 import { useNavigate } from '../lib/nav';
 import toast from '../lib/toast';
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 const LanguageSettings = () => {
   const navigate = useNavigate();
@@ -19,12 +20,12 @@ const LanguageSettings = () => {
   };
   return <Screen className="bg-white" statusBg="bg-primary" statusBar="light"><Box className="flex-1 bg-white md:p-6 font-sans">
             {/* Header */}
-            <Box className="sticky top-0 z-50 bg-primary md:bg-transparent md:mb-8 px-4 py-4 flex items-center gap-4 text-white md:text-gray-900 border-b border-white/10 md:border-0 backdrop-blur-md">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-2xl md:bg-white md:shadow-sm hover:bg-white/10 md:hover:bg-gray-50 transition-all">
+            <Box className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur md:mb-8 md:border-0 md:bg-transparent">
+                <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] md:bg-white md:shadow-sm transition-all">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
                 <Box className="flex-1">
-                    <Txt className="text-sm md:text-2xl font-black md:tracking-tight italic uppercase md:not-italic md:normal-case">Language</Txt>
+                    <Txt className="text-[18.5px] font-bold md:text-2xl md:tracking-tight">Language</Txt>
                 </Box>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-20">

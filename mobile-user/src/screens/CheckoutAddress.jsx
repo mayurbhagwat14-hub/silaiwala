@@ -7,6 +7,7 @@ import useAddressStore from "../store/userStore";
 import AddressCard from "../components/customer/checkout/AddressCard";
 import AddressForm from "../components/customer/checkout/AddressForm";
 import { cn } from "../lib/cn";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 const CheckoutAddress = () => {
   const navigate = useNavigate();
@@ -41,12 +42,12 @@ const CheckoutAddress = () => {
   return <Screen className="bg-white"><Box className="flex-1 bg-white font-sans">
             {/* 1. Sticky Header */}
             <Box className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 h-16 flex items-end gap-3 pb-4">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-700">
+                <Btn onPress={() => safeBack(navigate, '/user/cart')} className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-700">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
                 <Box className="flex-1">
                     <Txt className="text-sm font-bold text-gray-900">Select Address</Txt>
-                    <Txt className="text-[10px] text-gray-500">Step 2 of 3</Txt>
+                    <Txt className="text-[11.5px] text-gray-500">Step 2 of 3</Txt>
                 </Box>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-32">
@@ -61,7 +62,7 @@ const CheckoutAddress = () => {
                             </Box>
                             <Box className="text-left">
                                 <Txt className="text-sm font-bold text-gray-900">Add New Address</Txt>
-                                <Txt className="text-[10px] text-gray-500 group-hover:text-[#843D9B]">For Pickup & Delivery</Txt>
+                                <Txt className="text-[11.5px] text-gray-500 group-hover:text-[#843D9B]">For Pickup & Delivery</Txt>
                             </Box>
                         </Box>
                         <I icon={ChevronRight} size={16} className="text-gray-400 group-hover:text-[#843D9B]" />

@@ -4,6 +4,8 @@ import { Clock, CheckCircle2, Star, Users, ArrowRight, Heart, Info, ChevronDown 
 import { useNavigate, useLocation as useRouteLocation } from '../../../lib/nav';
 import api from '../../../lib/api';
 import toast from '../../../lib/toast';
+import SafeImg from '../../common/SafeImg';
+import { isBridalCategory } from '../../../utils/bridal';
 import useUnifiedLocation from '../../../shared/hooks/useUnifiedLocation';
 import useCheckoutStore, { resolveTailorId, resolveTailorName } from '../../../store/checkoutStore';
 import ServiceDetailsModal from './ServiceDetailsModal';
@@ -12,7 +14,6 @@ import Spin from '../../ui/Spin';
 import { Box, Txt, Btn, Img, I, Scroll } from '../../ui/primitives';
 
 const PH = 'https://placehold.co/400x500/e6e8f0/843d9b/png?text=Service';
-const PH_CAT = 'https://placehold.co/150x150/e6e8f0/843d9b/png?text=Cat';
 
 const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
   const navigate = useNavigate();
@@ -46,50 +47,50 @@ const ServiceCard = ({ service, onSelectTailor, isGrouped = false }) => {
           {isGrouped && tailorsCount > 0 && (
             <Box className="absolute top-2 left-2 bg-black/65 px-2 py-0.5 rounded-full flex items-center gap-1 z-10 shadow-sm">
               <I icon={Users} size={10} color="#fff" />
-              <Txt className="text-white text-[9px] font-bold">{tailorsCount} {tailorsCount === 1 ? 'Tailor' : 'Tailors'}</Txt>
+              <Txt className="text-white text-[10.5px] font-bold">{tailorsCount} {tailorsCount === 1 ? 'Tailor' : 'Tailors'}</Txt>
             </Box>
           )}
         </Box>
         <Box className="p-3 flex flex-col flex-1 min-w-0">
-          {isPopular && <Txt className="self-start px-2 py-0.5 bg-primary text-white text-[8px] uppercase font-bold tracking-wider rounded mb-1.5">POPULAR</Txt>}
+          {isPopular && <Txt className="self-start px-2 py-0.5 bg-primary text-white text-[9.5px] uppercase font-bold tracking-wider rounded mb-1.5">POPULAR</Txt>}
           <Box className="flex justify-between items-start mb-0.5 gap-2">
             <Txt onPress={handleAction} className="font-bold text-gray-900 text-sm line-clamp-1 flex-1">{service.title}</Txt>
             <Box className="items-end shrink-0">
-              {isGrouped && service.minPrice !== service.maxPrice && <Txt className="text-[8px] text-gray-400 font-bold uppercase leading-none">Starts from</Txt>}
+              {isGrouped && service.minPrice !== service.maxPrice && <Txt className="text-[9.5px] text-gray-400 font-bold uppercase leading-none">Starts from</Txt>}
               <Txt className="font-black text-primary text-sm">{priceDisplay}</Txt>
             </Box>
           </Box>
-          <Txt className="text-[10px] text-gray-500 line-clamp-2 mb-2">{service.description}</Txt>
+          <Txt className="text-[11.5px] text-gray-500 line-clamp-2 mb-2">{service.description}</Txt>
           <Box className="flex items-center gap-2 mb-2 flex-wrap">
             {/* Rating sits in the info row (it used to float over the photo and cover content) */}
             <Box className="flex items-center gap-0.5 bg-amber-50 px-1.5 py-0.5 rounded">
               <I icon={Star} size={10} color="#facc15" fill="#facc15" />
-              <Txt className="text-[9px] font-bold text-amber-700">{service.rating ? Number(service.rating).toFixed(1) : '4.8'}</Txt>
+              <Txt className="text-[10.5px] font-bold text-amber-700">{service.rating ? Number(service.rating).toFixed(1) : '4.8'}</Txt>
             </Box>
             <Box className="flex items-center gap-1">
               <I icon={Clock} size={10} color="#6b7280" />
-              <Txt className="text-[9px] text-gray-500">Est. {service.deliveryTime || '2-4 Days'}</Txt>
+              <Txt className="text-[10.5px] text-gray-500">Est. {service.deliveryTime || '2-4 Days'}</Txt>
             </Box>
             {isGrouped ? (
               <Box className="flex items-center gap-1 bg-primary/10 px-1.5 py-0.5 rounded">
                 <I icon={Users} size={10} color="#843D9B" />
-                <Txt className="text-primary font-bold text-[9px]">{tailorsCount} {tailorsCount === 1 ? 'Tailor' : 'Tailors'}</Txt>
+                <Txt className="text-primary font-bold text-[10.5px]">{tailorsCount} {tailorsCount === 1 ? 'Tailor' : 'Tailors'}</Txt>
               </Box>
             ) : (
               <Box className="flex items-center gap-1 bg-green-50 px-1.5 py-0.5 rounded">
                 <I icon={CheckCircle2} size={10} color="#16a34a" />
-                <Txt className="text-green-600 font-bold text-[9px]">Pickup Available</Txt>
+                <Txt className="text-green-600 font-bold text-[10.5px]">Pickup Available</Txt>
               </Box>
             )}
           </Box>
           {service.tags && service.tags.length > 0 && (
             <Box className="flex gap-1 flex-wrap mb-3">
-              {service.tags.slice(0, 3).map((tag) => <Txt key={tag} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[9px] font-medium rounded-full">{tag}</Txt>)}
+              {service.tags.slice(0, 3).map((tag) => <Txt key={tag} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10.5px] font-medium rounded-full">{tag}</Txt>)}
             </Box>
           )}
           <Box className="flex gap-2 mt-auto">
-            <Btn onPress={() => setShowDetails(true)} className="flex-1 py-1.5 px-3 rounded-xl border border-gray-200 text-[10px] font-bold text-gray-700">Details</Btn>
-            <Btn onPress={handleAction} className="flex-[1.5] py-1.5 px-3 rounded-xl bg-primary text-white text-[10px] font-bold shadow-sm flex items-center justify-center gap-1">
+            <Btn onPress={() => setShowDetails(true)} className="flex-1 py-1.5 px-3 rounded-xl border border-gray-200 text-[11.5px] font-bold text-gray-700">Details</Btn>
+            <Btn onPress={handleAction} className="flex-[1.5] py-1.5 px-3 rounded-xl bg-primary text-white text-[11.5px] font-bold shadow-sm flex items-center justify-center gap-1">
               <Txt>{isGrouped ? 'Select Tailor' : 'Book Now'}</Txt>
               <I icon={ArrowRight} size={12} />
             </Btn>
@@ -106,12 +107,12 @@ const CategoryCompareSection = ({ categories }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   if (categories.length === 0) return null;
   const card = (cat, wide) => (
-    <Btn key={cat._id} onPress={() => navigate(`/user/services/category/${cat._id}`)} className={`bg-white rounded-2xl border border-gray-100 shadow-sm p-3 flex flex-col items-center ${wide ? 'w-full' : 'shrink-0 w-24'}`}>
+    <Btn key={cat._id} onPress={() => navigate(isBridalCategory(cat.name) ? '/user/bridal' : `/user/services/category/${cat._id}`)} className={`bg-white rounded-2xl border border-gray-100 shadow-sm p-3 flex flex-col items-center ${wide ? 'w-full' : 'shrink-0 w-24'}`}>
       <Box className="h-14 w-14 mb-2 overflow-hidden shrink-0 rounded bg-gray-50">
-        <Img src={cat.image || PH_CAT} fallback={PH_CAT} alt={cat.name} className="w-full h-full object-contain" />
+        <SafeImg src={cat.image} fallbackText={cat.name} alt={cat.name} className="w-full h-full object-contain" />
       </Box>
-      <Txt className="text-[10px] font-black text-gray-900 mb-1 line-clamp-1 w-full text-center">{cat.name}</Txt>
-      <Txt className="text-[9px] font-bold text-primary bg-primary/10 px-1 py-0.5 rounded w-full line-clamp-1 text-center">
+      <Txt className="text-[11.5px] font-black text-gray-900 mb-1 line-clamp-1 w-full text-center">{cat.name}</Txt>
+      <Txt className="text-[10.5px] font-bold text-primary bg-primary/10 px-1 py-0.5 rounded w-full line-clamp-1 text-center">
         {cat.minPrice != null && cat.maxPrice != null ? `₹${cat.minPrice} - ₹${cat.maxPrice}` : 'View Prices'}
       </Txt>
     </Btn>
@@ -124,13 +125,13 @@ const CategoryCompareSection = ({ categories }) => {
           <I icon={Info} size={14} color="#9ca3af" />
         </Box>
         {categories.length > 4 && (
-          <Btn onPress={() => setIsExpanded(!isExpanded)} className="text-[10px] font-bold text-primary flex items-center gap-0.5">
+          <Btn onPress={() => setIsExpanded(!isExpanded)} className="text-[11.5px] font-bold text-primary flex items-center gap-0.5">
             <Txt>{isExpanded ? 'View Less' : 'View All'}</Txt>
             <I icon={ArrowRight} size={10} className={isExpanded ? '-rotate-90' : ''} />
           </Btn>
         )}
       </Box>
-      <Txt className="text-[10px] text-gray-500 font-medium mb-3">See all tailors & their prices for each service type</Txt>
+      <Txt className="text-[11.5px] text-gray-500 font-medium mb-3">See all tailors & their prices for each service type</Txt>
       {isExpanded ? (
         <Box className="grid grid-cols-3 gap-3">{categories.map((c) => card(c, true))}</Box>
       ) : (
@@ -498,7 +499,7 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
     return (
       <Box className="p-12 flex flex-col items-center justify-center gap-3">
         <Spin color="#843D9B" />
-        <Txt className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Cataloging Services...</Txt>
+        <Txt className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Cataloging Services...</Txt>
       </Box>
     );
   }
@@ -514,17 +515,17 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
               <I icon={Users} size={16} color="#843D9B" />
             </Box>
             <Box className="min-w-0 flex-1">
-              <Txt className="text-[8px] font-black text-primary uppercase tracking-wider leading-none mb-0.5">{isMultiItemLock ? 'Same tailor only' : 'Tailor Catalog'}</Txt>
+              <Txt className="text-[9.5px] font-black text-primary uppercase tracking-wider leading-none mb-0.5">{isMultiItemLock ? 'Same tailor only' : 'Tailor Catalog'}</Txt>
               <Txt className="text-xs font-black text-gray-900 truncate">
                 {'Services by '}
                 <Txt className="text-primary">{tailorName || effectiveTailorName || 'Selected Tailor'}</Txt>
               </Txt>
               {isMultiItemLock ? (
                 <Box className="mt-2">
-                  <Txt className="text-[9px] text-gray-500 font-medium">Showing only this tailor — matching your basket</Txt>
+                  <Txt className="text-[10.5px] text-gray-500 font-medium">Showing only this tailor — matching your basket</Txt>
                   <Box className="flex items-center gap-1.5 mt-2">
-                    <Btn onPress={handleResetBasketAndBrowseAll} className="px-3 py-1.5 bg-red-50 text-red-600 rounded-xl text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">Clear Basket & Browse All</Btn>
-                    <Btn onPress={() => navigate('/user/checkout/summary')} className="px-3 py-1.5 bg-primary text-white rounded-xl text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 whitespace-nowrap">
+                    <Btn onPress={handleResetBasketAndBrowseAll} className="px-3 py-1.5 bg-red-50 text-red-600 rounded-xl text-[11.5px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">Clear Basket & Browse All</Btn>
+                    <Btn onPress={() => navigate('/user/checkout/summary')} className="px-3 py-1.5 bg-primary text-white rounded-xl text-[11.5px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 whitespace-nowrap">
                       <Txt>View Basket</Txt>
                       <I icon={ArrowRight} size={11} />
                     </Btn>
@@ -532,8 +533,8 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
                 </Box>
               ) : (
                 <Box className="flex items-center gap-1.5 mt-2">
-                  <Btn onPress={handleClearTailorFilter} className="px-3 py-1.5 bg-white border border-gray-200 text-gray-700 rounded-xl text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">Browse all</Btn>
-                  <Btn onPress={() => navigate('/user/tailors')} className="px-3 py-1.5 bg-primary text-white rounded-xl text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 whitespace-nowrap">
+                  <Btn onPress={handleClearTailorFilter} className="px-3 py-1.5 bg-white border border-gray-200 text-gray-700 rounded-xl text-[11.5px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">Browse all</Btn>
+                  <Btn onPress={() => navigate('/user/tailors')} className="px-3 py-1.5 bg-primary text-white rounded-xl text-[11.5px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1 whitespace-nowrap">
                     <Txt>Tailors</Txt>
                     <I icon={ArrowRight} size={11} />
                   </Btn>
@@ -552,9 +553,9 @@ const ServicesGrid = ({ searchQuery = '', activeFilter = 'All' }) => {
         </Txt>
         {browsingAll && (
           <Box className="flex items-center gap-2 relative">
-            <Txt className="text-[10px] font-medium text-gray-500">Sort by</Txt>
+            <Txt className="text-[11.5px] font-medium text-gray-500">Sort by</Txt>
             <Btn onPress={() => setIsSortOpen(!isSortOpen)} className="flex items-center gap-1 border border-gray-200 rounded-md px-2 py-1 bg-white shadow-sm">
-              <Txt className="text-[10px] font-bold text-gray-900">{sortBy}</Txt>
+              <Txt className="text-[11.5px] font-bold text-gray-900">{sortBy}</Txt>
               <I icon={ChevronDown} size={14} color="#111827" className={isSortOpen ? 'rotate-180' : ''} />
             </Btn>
             {isSortOpen && (

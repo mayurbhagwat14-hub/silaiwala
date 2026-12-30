@@ -10,7 +10,8 @@ import BottomNav from '../components/customer/BottomNav';
 import ServicesHeader from '../components/customer/services/ServicesHeader';
 import ServicesGrid from '../components/customer/services/ServicesGrid';
 import TrustBenefits from '../components/customer/services/TrustBenefits';
-import { Box, Txt, Btn, Img, I, Scroll } from '../components/ui/primitives';
+import SafeImg from '../components/common/SafeImg';
+import { Box, Txt, Btn, I, Scroll } from '../components/ui/primitives';
 
 const Services = () => {
   const location = useLocation();
@@ -67,13 +68,13 @@ const Services = () => {
                       <I icon={ShoppingBag} size={16} color="#fff" />
                     </Box>
                     <Box className="text-left min-w-0 flex-1">
-                      <Txt className="text-[11px] font-black uppercase tracking-wider truncate text-white">Basket · {basketCount} garment{basketCount > 1 ? 's' : ''}</Txt>
-                      <Txt className="text-[10px] font-semibold text-white/80">Neeche se next service choose karo · ₹{basketTotal.toLocaleString()}</Txt>
+                      <Txt className="text-[12.5px] font-black uppercase tracking-wider truncate text-white">Basket · {basketCount} garment{basketCount > 1 ? 's' : ''}</Txt>
+                      <Txt className="text-[11.5px] font-semibold text-white/80">Neeche se next service choose karo · ₹{basketTotal.toLocaleString()}</Txt>
                     </Box>
                   </Box>
                   <Box className="flex items-center gap-1.5 shrink-0">
-                    <Btn onPress={() => { clearCheckout(); navigate('/user/services', { replace: true, state: {} }); toast.success('Basket cleared'); }} className="text-[10px] font-black uppercase tracking-wider bg-white/20 text-white px-2.5 py-2 rounded-xl">Clear</Btn>
-                    <Btn onPress={() => { setBuyNowMode(false, null); navigate('/user/checkout/summary'); }} className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-white text-primary px-3 py-2 rounded-xl shrink-0">
+                    <Btn onPress={() => { clearCheckout(); navigate('/user/services', { replace: true, state: {} }); toast.success('Basket cleared'); }} className="text-[11.5px] font-black uppercase tracking-wider bg-white/20 text-white px-2.5 py-2 rounded-xl">Clear</Btn>
+                    <Btn onPress={() => { setBuyNowMode(false, null); navigate('/user/checkout/summary'); }} className="flex items-center gap-1 text-[11.5px] font-black uppercase tracking-wider bg-white text-primary px-3 py-2 rounded-xl shrink-0">
                       <Txt>Checkout</Txt>
                       <I icon={ChevronRight} size={14} />
                     </Btn>
@@ -89,10 +90,10 @@ const Services = () => {
                           if (!sid) return;
                           navigate(`/user/services/${sid}`, { state: { tailorId: item.serviceDetails?.tailorId, tailorName: item.serviceDetails?.tailorName, editBasketIndex: idx, restoreBasketItem: item, fromBasket: true } });
                         }}>
-                          <Box className="w-9 h-11 rounded-lg overflow-hidden bg-white/20 shrink-0">{img ? <Img src={img} className="w-full h-full object-cover" /> : null}</Box>
+                          <Box className="w-9 h-11 rounded-lg overflow-hidden bg-white/20 shrink-0">{img ? <SafeImg src={img} resolve={false} className="w-full h-full object-cover" hideOnError /> : null}</Box>
                           <Box className="min-w-0 flex-1">
-                            <Txt className="text-[11px] font-bold truncate text-white">{item.serviceDetails?.title || `Item ${idx + 1}`}</Txt>
-                            <Txt className="text-[9px] text-white/70 font-semibold">{item.configuration?.pending ? 'Pending · tap to fill' : 'Tap to edit'}</Txt>
+                            <Txt className="text-[12.5px] font-bold truncate text-white">{item.serviceDetails?.title || `Item ${idx + 1}`}</Txt>
+                            <Txt className="text-[10.5px] text-white/70 font-semibold">{item.configuration?.pending ? 'Pending · tap to fill' : 'Tap to edit'}</Txt>
                           </Box>
                         </Btn>
                         <Btn onPress={() => removeServiceItem(idx)} className="p-1.5 rounded-lg bg-white/15" accessibilityLabel="Remove">

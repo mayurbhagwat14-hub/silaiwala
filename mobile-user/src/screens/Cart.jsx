@@ -169,7 +169,7 @@ const CartPage = () => {
                 </Box>
 
                 <Box className="w-full lg:w-96 space-y-4">
-                    <Box className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm sticky top-20">
+                    <Box className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
                         <Txt className="text-sm font-bold text-gray-900 mb-4">Order Summary</Txt>
 
                         {isLoadingPricing ? <Box className="flex items-center justify-center py-8 text-gray-400 gap-2 text-xs font-bold">
@@ -204,7 +204,9 @@ const CartPage = () => {
                                 </Box>
 
                                 {(pricing.freeDeliveryApplied || pricing.freeDeliveryMinOrder > 0) && <Box className="bg-green-50 text-green-700 p-2 rounded-lg text-[10px] font-medium border border-green-100">
-                                        {pricing.freeDeliveryApplied ? `Free delivery unlocked (₹${Math.round(Number(pricing.freeDeliveryMinOrder) || 0).toLocaleString('en-IN')} & above)` : `Add ₹${Math.max(0, Math.ceil((pricing.freeDeliveryMinOrder || 0) - merchandiseSubtotal)).toLocaleString('en-IN')} more for free delivery`}
+                                        {pricing.freeDeliveryApplied ? `Free delivery unlocked (₹${Math.round(Number(pricing.freeDeliveryMinOrder) || 0).toLocaleString('en-IN')} & above)` : merchandiseSubtotal >= (pricing.freeDeliveryMinOrder || 0)
+                                                ? `Free delivery needs ₹${Math.round(Number(pricing.freeDeliveryMinOrder) || 0).toLocaleString('en-IN')} or more from the same shop`
+                                                : `Add ₹${Math.max(0, Math.ceil((pricing.freeDeliveryMinOrder || 0) - merchandiseSubtotal)).toLocaleString('en-IN')} more for free delivery`}
                                     </Box>}
 
                                 {discountAmount > 0 && <>

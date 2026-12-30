@@ -18,6 +18,8 @@ import { PlusJakartaSans_700Bold } from '@expo-google-fonts/plus-jakarta-sans/70
 import { PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sans/800ExtraBold';
 import { LibreCaslonText_400Regular } from '@expo-google-fonts/libre-caslon-text/400Regular';
 import { LibreCaslonText_700Bold } from '@expo-google-fonts/libre-caslon-text/700Bold';
+import { PlayfairDisplay_500Medium_Italic } from '@expo-google-fonts/playfair-display/500Medium_Italic';
+import { PlayfairDisplay_600SemiBold } from '@expo-google-fonts/playfair-display/600SemiBold';
 
 export const FONTS = {
   Poppins_400Regular,
@@ -39,4 +41,6 @@ export const FONTS = {
   PlusJakartaSans_800ExtraBold,
   LibreCaslonText_400Regular,
   LibreCaslonText_700Bold,
+  PlayfairDisplay_500Medium_Italic,
+  PlayfairDisplay_600SemiBold,
 };

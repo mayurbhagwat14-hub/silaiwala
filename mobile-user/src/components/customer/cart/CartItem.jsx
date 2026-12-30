@@ -1,7 +1,8 @@
 // Port of modules/customer/components/cart/CartItem.jsx (converted with scripts/web2rn.js, then reviewed)
 import React from "react";
+import SafeImg from "../../common/SafeImg";
 import { Minus, Plus, Trash2 } from "lucide-react-native";
-import { Box, Img, Txt, Btn, I, Scroll } from '../../ui/primitives';
+import { Box, Txt, Btn, I, Scroll } from '../../ui/primitives';
 const CartItem = ({
   item,
   onUpdateQuantity,
@@ -10,7 +11,7 @@ const CartItem = ({
   return <Box className="flex gap-4 p-4 bg-white rounded-2xl border border-gray-100 shadow-sm animate-in slide-in-from-bottom-2">
             {/* Image */}
             <Box className="w-20 h-24 shrink-0 rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
-                <Img src={item.images && item.images.length > 0 ? item.images[0] : item.image} alt={item.title} className="w-full h-full object-cover" />
+                <SafeImg src={item.images?.[0] || item.image} fallbackText={item.title} alt={item.title} className="w-full h-full object-cover" />
             </Box>
 
             {/* Details */}

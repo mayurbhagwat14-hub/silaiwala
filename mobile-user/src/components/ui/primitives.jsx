@@ -169,7 +169,9 @@ function useGrid(meta, view) {
   const cols = meta.cols || 1;
   const colGap = view.columnGap ?? view.gap ?? 0;
   const padH = (view.paddingLeft || view.paddingHorizontal || view.padding || 0) + (view.paddingRight || view.paddingHorizontal || view.padding || 0);
-  const inner = w - padH;
+  const bw = view.borderWidth || 0;
+  const borderH = (view.borderLeftWidth ?? bw) + (view.borderRightWidth ?? bw);
+  const inner = w - padH - borderH;
   // half a pixel of slack: fractional widths can round up past the row and wrap the last column
   const colW = inner > 0 ? (inner - colGap * (cols - 1)) / cols - 0.5 : null;
   const wrap = (child, i) => {

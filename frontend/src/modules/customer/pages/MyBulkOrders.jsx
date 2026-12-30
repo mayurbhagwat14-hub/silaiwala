@@ -29,9 +29,17 @@ const statusConfig = {
     quoted: { color: 'text-purple-500', bg: 'bg-purple-50', icon: <ClipboardList size={14} />, label: 'Quote Ready' },
     accepted: { color: 'text-green-500', bg: 'bg-green-50', icon: <CheckCircle2 size={14} />, label: 'Accepted' },
     'in-production': { color: 'text-[#843D9B]', bg: 'bg-indigo-50', icon: <MoreHorizontal size={14} />, label: 'In Production' },
-    completed: { color: 'text-green-600', bg: 'bg-green-100', icon: <CheckCircle2 size={14} />, label: 'Delivered' },
+    'accepted-by-tailor': { color: 'text-indigo-600', bg: 'bg-indigo-50', icon: <Scissors size={14} />, label: 'Tailor Assigned' },
+    'fabric-ready-for-pickup': { color: 'text-orange-600', bg: 'bg-orange-50', icon: <MoreHorizontal size={14} />, label: 'Fabric Scheduled' },
+    'ready-for-pickup': { color: 'text-cyan-600', bg: 'bg-cyan-50', icon: <CheckCircle2 size={14} />, label: 'Quality Checked' },
+    shipped: { color: 'text-sky-600', bg: 'bg-sky-50', icon: <MoreHorizontal size={14} />, label: 'In Transit' },
+    delivered: { color: 'text-green-600', bg: 'bg-green-100', icon: <CheckCircle2 size={14} />, label: 'Delivered' },
+    completed: { color: 'text-green-600', bg: 'bg-green-100', icon: <CheckCircle2 size={14} />, label: 'Completed' },
+    rejected: { color: 'text-red-500', bg: 'bg-red-50', icon: <AlertCircle size={14} />, label: 'Rejected' },
     cancelled: { color: 'text-gray-400', bg: 'bg-gray-100', icon: <AlertCircle size={14} />, label: 'Closed' }
 };
+
+const rupees = (v) => (Number(v) || 0).toLocaleString('en-IN');
 
 const MyBulkOrders = () => {
     const appName = useBrandingStore(state => state.appName);
@@ -239,8 +247,8 @@ const MyBulkOrders = () => {
                                     <div>
                                         <h2 className="text-base sm:text-lg font-black text-gray-900 tracking-tight flex items-center gap-2">
                                             {selectedOrder.orderId}
-                                            <span className={`px-2 py-0.5 rounded-full text-[7.5px] sm:text-[9.5px] uppercase tracking-widest font-black border ${statusConfig[selectedOrder.status].bg} ${statusConfig[selectedOrder.status].color}`}>
-                                                {statusConfig[selectedOrder.status].label}
+                                            <span className={`px-2 py-0.5 rounded-full text-[7.5px] sm:text-[9.5px] uppercase tracking-widest font-black border ${(statusConfig[selectedOrder.status] || statusConfig.pending).bg} ${(statusConfig[selectedOrder.status] || statusConfig.pending).color}`}>
+                                                {(statusConfig[selectedOrder.status] || statusConfig.pending).label}
                                             </span>
                                         </h2>
                                         <p className="text-[9.5px] sm:text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-0.5">Submitted: {new Date(selectedOrder.createdAt).toLocaleDateString()}</p>
@@ -257,7 +265,7 @@ const MyBulkOrders = () => {
                                 <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4 sm:space-y-6 pb-20 scrollbar-hide">
 
                                     {/* Quote Section (if available) */}
-                                    {selectedOrder.status === 'quoted' && selectedOrder.quote && (
+                                    {selectedOrder.quote?.totalAmount > 0 && (
                                         <section className="bg-gradient-to-br from-[#843D9B]/10 to-indigo-50 p-5 sm:p-7 rounded-[2rem] sm:rounded-[2.5rem] border border-[#843D9B]/20 shadow-xl shadow-indigo-100/50 relative overflow-hidden group">
                                             <div className="absolute -right-4 -top-4 w-20 sm:w-24 h-20 sm:h-24 bg-white/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-1000" />
                                             <h3 className="text-[11.5px] sm:text-sm font-black uppercase text-[#843D9B] tracking-[0.2em] mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3 italic">
@@ -269,18 +277,29 @@ const MyBulkOrders = () => {
                                             <div className="grid grid-cols-2 gap-3 sm:gap-6 relative z-10">
                                                 <div className="bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-sm border border-[#843D9B]/10">
                                                     <p className="text-[9.5px] sm:text-[11.5px] text-gray-400 font-black uppercase tracking-widest mb-1 sm:mb-1.5">Unit Price</p>
-                                                    <p className="text-md sm:text-xl font-black text-gray-900 tracking-tight">₹{selectedOrder.quote.pricePerUnit.toLocaleString()}</p>
+                                                    <p className="text-md sm:text-xl font-black text-gray-900 tracking-tight">₹{rupees(selectedOrder.quote.pricePerUnit)}</p>
                                                 </div>
                                                 <div className="bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-sm border border-[#843D9B]/10">
                                                     <p className="text-[9.5px] sm:text-[11.5px] text-gray-400 font-black uppercase tracking-widest mb-1 sm:mb-1.5">Total Quote</p>
-                                                    <p className="text-md sm:text-xl font-black text-[#843D9B] tracking-tight">₹{selectedOrder.quote.totalAmount.toLocaleString()}</p>
+                                                    <p className="text-md sm:text-xl font-black text-[#843D9B] tracking-tight">₹{rupees(selectedOrder.quote.totalAmount)}</p>
                                                 </div>
                                                 <div className="bg-white p-4 sm:p-6 rounded-[2rem] border border-[#843D9B]/20 flex flex-col items-center justify-center col-span-2 mt-2 shadow-inner bg-indigo-50/30">
-                                                    <p className="text-[11.5px] text-[#843D9B] font-black uppercase tracking-[0.2em] mb-1">Security Deposit Required</p>
-                                                    <p className="text-2xl sm:text-3xl font-black text-[#843D9B] tracking-tighter">₹{selectedOrder.quote.depositRequired?.toLocaleString() || '0'}</p>
-                                                    <p className="text-[9.5px] sm:text-[10.5px] text-gray-400 font-bold uppercase mt-1 tracking-widest text-center">Pay this amount to confirm your order & start production</p>
+                                                    <p className="text-[11.5px] text-[#843D9B] font-black uppercase tracking-[0.2em] mb-1">{(selectedOrder.money?.paid || 0) >= selectedOrder.quote.depositRequired && selectedOrder.quote.depositRequired > 0 ? 'Security Deposit Paid' : 'Security Deposit Required'}</p>
+                                                    <p className="text-2xl sm:text-3xl font-black text-[#843D9B] tracking-tighter">₹{rupees(selectedOrder.quote.depositRequired)}</p>
+                                                    {selectedOrder.status === 'quoted' && <p className="text-[9.5px] sm:text-[10.5px] text-gray-400 font-bold uppercase mt-1 tracking-widest text-center">Pay this amount to confirm your order & start production</p>}
                                                 </div>
+                                                {selectedOrder.money?.paid > 0 && [['Paid', selectedOrder.money?.paid], ['Balance', selectedOrder.money?.balance]].map(([label, value]) => (
+                                                    <div key={label} className="bg-white p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-sm border border-[#843D9B]/10">
+                                                        <p className="text-[9.5px] sm:text-[11.5px] text-gray-400 font-black uppercase tracking-widest mb-1 sm:mb-1.5">{label}</p>
+                                                        <p className="text-md sm:text-xl font-black text-gray-900 tracking-tight">₹{rupees(value)}</p>
+                                                    </div>
+                                                ))}
                                             </div>
+                                            {(selectedOrder.refund?.at || selectedOrder.money?.refundPending) && <p className="mt-3 text-[12.5px] font-bold text-gray-700 text-center">
+                                                {selectedOrder.refund?.at
+                                                  ? (selectedOrder.refund.amount > 0 ? `₹${rupees(selectedOrder.refund.amount)} refunded to your wallet` : 'Closed without a refund')
+                                                  : selectedOrder.money?.refundPending ? 'Your refund is under review' : null}
+                                            </p>}
                                             {selectedOrder.quote.adminNotes && (
                                                 <div className="mt-4 p-3 bg-white/60 backdrop-blur-sm rounded-xl border border-white text-[11.5px] text-gray-600 font-medium leading-relaxed italic text-center">
                                                     " {selectedOrder.quote.adminNotes} "
@@ -378,13 +397,13 @@ const MyBulkOrders = () => {
                                 </div>
 
                                 {/* Bottom Action (if quoted) */}
-                                {selectedOrder.status === 'quoted' && (
+                                {(selectedOrder.status === 'quoted' || selectedOrder.money?.due > 0) && (
                                     <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-white/80 backdrop-blur-xl border-t border-gray-100 flex gap-3 sm:gap-4">
                                         <button
                                             onClick={() => navigate('/user/checkout/summary', { state: { bulkOrderId: selectedOrder._id } })}
                                             className="flex-1 py-3.5 sm:py-4 bg-[#843D9B] text-white rounded-xl sm:rounded-2xl font-black text-[11.5px] sm:text-xs uppercase tracking-widest shadow-xl shadow-indigo-200 active:scale-95 transition-all"
                                         >
-                                            Accept Quote & Pay
+                                            {selectedOrder.money?.dueKind === 'balance' ? `Pay Balance ₹${rupees(selectedOrder.money.due)}` : selectedOrder.status === 'quoted' ? 'Accept Quote & Pay' : `Pay Deposit ₹${rupees(selectedOrder.money?.due)}`}
                                         </button>
                                     </div>
                                 )}

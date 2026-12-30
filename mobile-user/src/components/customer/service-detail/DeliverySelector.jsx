@@ -1,43 +1,70 @@
-// Port of components/service-detail/DeliverySelector.jsx
-import React from 'react';
-import { Truck, Zap, Crown } from 'lucide-react-native';
-import { Box, Txt, Btn, I } from '../../ui/primitives';
+// Port of modules/customer/components/service-detail/DeliverySelector.jsx
+import React from "react";
+import { CalendarDays, Zap, Crown, Check } from "lucide-react-native";
+import { cn } from "../../../lib/cn";
+import { Box, Txt, I, Btn } from '../../ui/primitives';
 
-const options = [
-  { id: 'standard', label: 'Standard', days: 15, price: 0, icon: Truck, bg: 'bg-indigo-50' },
-  { id: 'express', label: 'Express', days: 10, price: 150, icon: Zap, bg: 'bg-green-50', badge: 'POPULAR' },
-  { id: 'premium', label: 'Premium', days: 7, price: 350, icon: Crown, bg: 'bg-indigo-50' },
-];
-
-const getEstimatedDate = (days) => {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-};
-
-const DeliverySelector = ({ selected, onSelect }) => (
-  <Box className="bg-white rounded-2xl p-3.5 mb-3 shadow-sm border border-gray-100">
-    <Txt className="text-sm font-bold text-gray-900 mb-3">Choose Delivery Speed</Txt>
-    <Box className="grid grid-cols-3 gap-3">
-      {options.map((opt) => {
-        const isSelected = selected === opt.id;
-        return (
-          <Btn key={opt.id} onPress={() => onSelect(opt.id)} className={`relative p-2.5 rounded-xl border text-center flex flex-col items-center justify-between min-h-[120px] ${isSelected ? 'border-primary bg-primary-soft shadow-md ring-1 ring-primary' : 'border-gray-100'}`}>
-            {opt.badge && <Txt className="absolute top-0 right-0 bg-primary text-white text-[8px] font-bold px-1.5 py-0.5 rounded-bl-lg rounded-tr-lg">{opt.badge}</Txt>}
-            <Box className="items-center">
-              <Box className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 ${opt.bg} ${isSelected ? 'scale-110' : ''}`}>
-                <I icon={opt.icon} size={16} color="#843D9B" />
-              </Box>
-              <Txt className={`text-[11px] font-bold mb-0.5 text-center ${isSelected ? 'text-primary' : 'text-gray-700'}`}>{opt.label}</Txt>
-              <Txt className="text-[9px] text-gray-500 font-medium text-center">{opt.days} Days</Txt>
-              <Txt className="text-[9px] text-primary font-black uppercase mt-1 text-center">by {getEstimatedDate(opt.days)}</Txt>
+// Days and charges must stay in step with the price summary / checkout estimate.
+const options = [{
+  id: 'standard',
+  label: 'Standard',
+  days: 15,
+  price: 0,
+  icon: CalendarDays
+}, {
+  id: 'express',
+  label: 'Express',
+  days: 10,
+  price: 150,
+  icon: Zap,
+  badge: 'POPULAR'
+}, {
+  id: 'premium',
+  label: 'Premium',
+  days: 7,
+  price: 350,
+  icon: Crown
+}];
+const DeliverySelector = ({
+  selected,
+  onSelect
+}) => {
+  const getEstimatedDate = days => {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return date.toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short'
+    });
+  };
+  return <Box className="rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+            <Box className="mb-3 flex items-center gap-2.5">
+                <Box className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]">
+                    <I icon={CalendarDays} size={18} />
+                </Box>
+                <Box className="min-w-0">
+                    <Txt className="text-[16.5px] font-bold leading-tight text-[#1A1523]">Delivery Speed</Txt>
+                    <Txt className="text-[13px] text-gray-500">When do you need it?</Txt>
+                </Box>
             </Box>
-            <Txt className={`text-[10px] font-black mt-2 ${opt.price > 0 ? 'text-primary' : 'text-green-600'}`}>{opt.price > 0 ? `+₹${opt.price}` : 'FREE'}</Txt>
-          </Btn>
-        );
+            <Box className="grid grid-cols-3 gap-2.5">
+                {options.map(opt => {
+        const isSelected = selected === opt.id;
+        const Icon = opt.icon;
+        return <Btn key={opt.id} onPress={() => onSelect(opt.id)} className={cn('relative flex flex-col items-center rounded-2xl px-1.5 py-3 text-center', isSelected ? 'bg-[#FBF7FD] ring-[1.5px] ring-[#CBA8DD]' : 'bg-white ring-1 ring-[#EFE8F4]')}>
+                            {isSelected && <Box className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#6A2385] text-white">
+                                    <I icon={Check} size={12} strokeWidth={3} />
+                                </Box>}
+                            {opt.badge && !isSelected && <Txt className="absolute -top-2 self-center rounded-full bg-[#6A2385] px-1.5 py-0.5 text-[9.5px] font-bold text-white">{opt.badge}</Txt>}
+                            <I icon={Icon} size={20} className="text-[#6A2385]" />
+                            <Txt className="mt-1.5 text-[14.5px] font-bold text-[#1A1523]">{opt.label}</Txt>
+                            <Txt className="text-center text-[12.5px] text-gray-500">{opt.days} Days{"\n"}by {getEstimatedDate(opt.days)}</Txt>
+                            <Txt className={cn('mt-1 text-[14px] font-bold', opt.price > 0 ? 'text-[#5A1A78]' : 'text-emerald-600')}>
+                                {opt.price > 0 ? `+ ₹${opt.price}` : 'FREE'}
+                            </Txt>
+                        </Btn>;
       })}
-    </Box>
-  </Box>
-);
-
+            </Box>
+        </Box>;
+};
 export default DeliverySelector;

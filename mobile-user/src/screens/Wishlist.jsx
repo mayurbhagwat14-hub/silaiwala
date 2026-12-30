@@ -5,6 +5,7 @@ import { ArrowLeft, Heart, ShoppingBag } from "lucide-react-native";
 import {  useNavigate } from '../lib/nav';
 import useWishlistStore from "../store/wishlistStore";
 import ProductCard from "../components/customer/store/ProductCard";
+import { safeBack } from "../utils/navigation";
 import { Box, I, Txt, Btn, Scroll } from '../components/ui/primitives';
 const WishlistPage = () => {
   const navigate = useNavigate();
@@ -33,15 +34,15 @@ const WishlistPage = () => {
             {/* 1. Header */}
             <Box className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between pt-safe">
                 <Box className="flex items-center gap-3">
-                    <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-700">
+                    <Btn onPress={() => safeBack(navigate, '/user/store')} className="p-2 -ml-2 rounded-full hover:bg-gray-50 text-gray-700">
                         <I icon={ArrowLeft} size={20} />
                     </Btn>
                     <Box>
                         <Txt className="text-sm font-bold text-gray-900">My Wishlist</Txt>
-                        <Txt className="text-[10px] text-gray-500">{items.length} Items saved</Txt>
+                        <Txt className="text-[11.5px] text-gray-500">{items.length} Items saved</Txt>
                     </Box>
                 </Box>
-                <Btn onPress={clearWishlist} className="text-[10px] font-bold text-error uppercase tracking-wider px-3 py-1 hover:bg-indigo-50 rounded-full transition-colors">
+                <Btn onPress={clearWishlist} className="text-[11.5px] font-bold text-error uppercase tracking-wider px-3 py-1 hover:bg-indigo-50 rounded-full transition-colors">
                     Clear All
                 </Btn>
             </Box>

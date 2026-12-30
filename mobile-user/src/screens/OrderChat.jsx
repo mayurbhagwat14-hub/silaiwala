@@ -1,13 +1,51 @@
 // Port of modules/customer/pages/OrderChat.jsx (converted with scripts/web2rn.js, then reviewed)
 import { alert } from '../lib/alert';
+import { KeyboardAvoidingView } from 'react-native';
 import Screen from '../components/common/Screen';
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from '../lib/nav';
-import { ArrowLeft, Send, Loader2, Info } from "lucide-react-native";
+import { ArrowLeft, Send, Loader2, Info, BadgeCheck, Ruler, Truck, MessageCircle } from "lucide-react-native";
 import api from "../lib/api";
+import SafeImg from "../components/common/SafeImg";
 import useSocketStore from "../store/socketStore";
-import { Box, Txt, I, Btn, Img, Input, Scroll } from '../components/ui/primitives';
+import ChatComposer, { ChatAttachments } from "../components/shared/chat/ChatComposer";
+import { Txt, Box, I, Btn, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
+
+// One-tap messages above the input (sent as normal chat text)
+const QUICK_REPLIES = [{
+  icon: Ruler,
+  text: 'Do you need any more measurements from me?'
+}, {
+  icon: Truck,
+  text: 'When will my order be ready?'
+}, {
+  icon: MessageCircle,
+  text: 'Please share a progress photo.'
+}];
+const dayLabel = value => {
+  const d = new Date(value);
+  const today = new Date();
+  const yest = new Date();
+  yest.setDate(today.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return 'Today';
+  if (d.toDateString() === yest.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  });
+};
+const timeOf = value => new Date(value).toLocaleTimeString('en-IN', {
+  hour: '2-digit',
+  minute: '2-digit'
+});
+const TailorAvatar = ({
+  tailor,
+  size = 40
+}) => <Box style={{ width: size, height: size }} className="flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F3E9F9] font-bold text-[#6A2A8C]">
+        <SafeImg src={tailor?.profileImage} alt="" className="h-full w-full object-cover" fallback={<Txt style={{ fontSize: size * 0.4 }}>{(tailor?.shopName || 'T').charAt(0).toUpperCase()}</Txt>} />
+    </Box>;
 const OrderChat = () => {
   const {
     id
@@ -17,154 +55,133 @@ const OrderChat = () => {
     socket
   } = useSocketStore();
   const [messages, setMessages] = useState([]);
-  const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState(null);
   const [order, setOrder] = useState(null);
   const messagesEndRef = useRef(null);
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollToEnd({ animated: true });
-  };
   useEffect(() => {
-    scrollToBottom();
+    messagesEndRef.current?.scrollToEnd({ animated: true });
   }, [messages]);
   useEffect(() => {
     const fetchChatAndOrder = async () => {
       try {
-        // Fetch Order Details first to verify access
         const orderRes = await api.get(`/orders/${id}`);
-        if (orderRes.data.success) {
-          setOrder(orderRes.data.data);
-        }
-
-        // Fetch Chat History
+        if (orderRes.data.success) setOrder(orderRes.data.data);
         const chatRes = await api.get(`/orders/${id}/chat`);
-        if (chatRes.data.success) {
-          setMessages(chatRes.data.data);
-        }
+        if (chatRes.data.success) setMessages(chatRes.data.data);
       } catch (err) {
         if (err.name === 'CanceledError' || err.message === 'canceled') return;
-        console.error("Error fetching chat:", err);
-        setError(err.response?.data?.message || "Failed to load chat.");
+        console.error('Error fetching chat:', err);
+        setError(err.response?.data?.message || 'Failed to load chat.');
       } finally {
         setIsLoading(false);
       }
     };
     fetchChatAndOrder();
-    if (socket) {
-      const handleNewMessage = msg => {
-        // Check if message belongs to this order
-        if (msg.order === id || msg.order?._id === id) {
-          setMessages(prev => {
-            // Prevent duplicates
-            if (prev.find(m => m._id === msg._id)) return prev;
-            return [...prev, msg];
-          });
-        }
-      };
-
-      // Join the order room if not already joined (socket logic usually handles this in App.jsx or tracking, but just in case)
-      socket.emit('join_order_room', id);
-      socket.on('new_chat_message', handleNewMessage);
-      return () => {
-        socket.off('new_chat_message', handleNewMessage);
-      };
-    }
+    if (!socket) return undefined;
+    const handleNewMessage = msg => {
+      if (msg.order === id || msg.order?._id === id) {
+        setMessages(prev => prev.find(m => m._id === msg._id) ? prev : [...prev, msg]);
+      }
+    };
+    socket.emit('join_order_room', id);
+    socket.on('new_chat_message', handleNewMessage);
+    return () => socket.off('new_chat_message', handleNewMessage);
   }, [id, socket]);
-  const handleSendMessage = async e => {
-    if (!newMessage.trim() || isSending) return;
+
+  // Used by the composer (text, photos, videos, voice); throws so the draft is kept on failure
+  const postMessage = async payload => {
+    const res = await api.post(`/orders/${id}/chat`, payload);
+    // Show it right away; the socket echo is de-duplicated by _id
+    const saved = res.data?.data;
+    if (saved?._id) setMessages(prev => prev.find(m => m._id === saved._id) ? prev : [...prev, saved]);
+  };
+  const send = async text => {
+    if (isSending) return;
     setIsSending(true);
     try {
-      const res = await api.post(`/orders/${id}/chat`, {
-        message: newMessage
+      await postMessage({
+        message: text
       });
-      if (res.data.success) {
-        // Message will be added via socket, but we can optimistically add it or just wait
-        setNewMessage('');
-      }
     } catch (err) {
-      console.error("Failed to send message:", err);
-      alert(err.response?.data?.message || "Failed to send message");
+      alert(err.response?.data?.message || 'Failed to send message');
     } finally {
       setIsSending(false);
     }
   };
   if (isLoading) {
-    return <Screen className="bg-white"><Box className="flex-1 bg-white flex flex-col items-center justify-center">
-                <Spin size={32} className="animate-spin text-primary mb-4" />
-                <Txt className="text-gray-500 font-medium">Loading chat...</Txt>
+    return <Screen className="bg-white"><Box className="flex flex-1 flex-col items-center justify-center bg-white">
+                <Spin size={30} className="mb-3 animate-spin text-[#6A2A8C]" />
+                <Txt className="text-sm font-medium text-gray-500">Loading chat…</Txt>
             </Box></Screen>;
   }
   if (error) {
-    return <Screen className="bg-white"><Box className="flex-1 bg-white flex flex-col items-center justify-center p-4">
-                <Box className="bg-red-50 p-6 rounded-3xl text-center border border-red-100 max-w-sm">
-                    <I icon={Info} size={48} className="text-red-400 mx-auto mb-4" />
-                    <Txt className="text-lg font-black text-red-900 mb-2">Access Denied</Txt>
-                    <Txt className="text-xs text-red-700">{error}</Txt>
-                    <Btn onPress={() => navigate(`/user/orders/${id}/track`)} className="mt-6 px-6 py-2 bg-white text-red-700 rounded-full text-xs font-bold shadow-sm border border-red-200 active:scale-95 transition-all">
-                        Go Back
-                    </Btn>
-                </Box>
+    return <Screen className="bg-white"><Box className="flex flex-1 flex-col items-center justify-center bg-white p-6 text-center">
+                <Box className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-rose-50 text-rose-500"><I icon={Info} size={28} /></Box>
+                <Txt className="text-lg font-bold">Chat not available</Txt>
+                <Txt className="mt-1 max-w-xs text-[14.5px] text-gray-500">{error}</Txt>
+                <Btn onPress={() => navigate(`/user/orders/${id}/track`)} className="mt-5 rounded-xl bg-[#6A2A8C] px-6 py-2.5 text-[14.5px] font-semibold text-white">
+                    Back to order
+                </Btn>
             </Box></Screen>;
   }
-  return <Screen className="bg-white"><Box className="flex-1 flex flex-col bg-white font-sans relative">
+  const tailor = order?.tailor;
+  const tailorName = tailor?.shopName || 'Your Tailor';
+
+  // Group by day for "Today / Yesterday" separators
+  let lastDay = '';
+  return <Screen className="bg-white"><KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
             {/* Header */}
-            <Box className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 pt-6 pb-4 flex items-center gap-4 shadow-[0_8px_30px_-15px_rgba(0,0,0,0.05)]">
-                <Btn onPress={() => navigate(`/user/orders/${id}/track`)} className="p-2 -ml-2 rounded-full hover:bg-gray-50 active:bg-gray-100 text-gray-700 transition-colors">
-                    <I icon={ArrowLeft} size={22} />
+            <Box className="sticky top-0 z-40 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 backdrop-blur">
+                <Btn onPress={() => navigate(`/user/orders/${id}/track`)} className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-full hover:bg-[#F5EEF9]">
+                    <I icon={ArrowLeft} size={21} />
                 </Btn>
-                <Box className="flex-1">
-                    <Txt className="text-base font-black text-gray-900 leading-tight">Chat with Artisan</Txt>
-                    <Box className="flex items-center gap-1.5 mt-0.5">
-                        <Box className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                        <Txt className="text-[10px] text-gray-500 font-bold font-mono uppercase tracking-widest">
-                            {order?.orderId}
-                        </Txt>
+                <TailorAvatar tailor={tailor} size={40} />
+                <Box className="min-w-0 flex-1">
+                    <Box className="flex items-center gap-1 truncate text-[17px] font-bold leading-tight">
+                        {tailorName} <I icon={BadgeCheck} size={16} className="shrink-0 fill-emerald-500 text-white" />
                     </Box>
+                    <Txt className="truncate text-[13px] text-gray-500">Order #{order?.orderId || id}</Txt>
                 </Box>
-                {order?.tailor && <Box className="w-11 h-11 rounded-full bg-gradient-to-tr from-indigo-50 to-purple-50 flex items-center justify-center text-primary font-black overflow-hidden ring-2 ring-white shadow-md shrink-0">
-                        {order.tailor.profileImage ? <Img src={order.tailor.profileImage} alt="Tailor" className="w-full h-full object-cover" /> : <Txt className="text-lg">{(order.tailor.shopName || 'T')[0]}</Txt>}
-                    </Box>}
             </Box>
 
-            {/* Chat Area */}
-            <Scroll ref={messagesEndRef} className="flex-1 z-10" contentClassName="p-4 space-y-5" onContentSizeChange={() => messagesEndRef.current?.scrollToEnd({ animated: true })}>
-                <Box className="text-center py-4">
-                    <Txt className="text-[10px] bg-white/60 backdrop-blur-sm text-gray-500 border border-gray-100 px-4 py-1.5 rounded-full font-bold tracking-widest uppercase shadow-sm">Chat Started</Txt>
-                </Box>
-                
-                {messages.length === 0 ? <Box className="flex flex-col items-center justify-center h-40 text-gray-400 space-y-3 opacity-60">
-                        <Box className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
-                            <I icon={Info} size={28} className="text-gray-400" />
-                        </Box>
-                        <Txt className="text-xs font-semibold">Say hello to your artisan!</Txt>
+            {/* Messages */}
+            <Scroll ref={messagesEndRef} className="flex-1" contentClassName="grow space-y-3 px-4 py-4" keyboardShouldPersistTaps="handled" onContentSizeChange={() => messagesEndRef.current?.scrollToEnd({ animated: true })}>
+                {messages.length === 0 ? <Box className="flex flex-1 flex-col items-center justify-center text-center">
+                        <TailorAvatar tailor={tailor} size={64} />
+                        <Txt className="mt-3 text-[16.5px] font-bold">Chat with {tailorName}</Txt>
+                        <Txt className="mt-1 max-w-[260px] text-[14px] text-gray-500">Ask about your design, fit or delivery. The tailor replies here.</Txt>
                     </Box> : messages.map((msg, index) => {
         const isMe = msg.senderModel === 'Customer';
-        return <Box key={msg._id || index} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
-                                <Box className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-sm relative ${isMe ? 'bg-gradient-to-br from-[#843D9B] to-[#6a317c] text-white rounded-br-sm shadow-primary/20' : 'bg-white text-gray-800 border border-gray-100 rounded-bl-sm shadow-gray-200/50'}`}>
-                                    <Txt className="text-[15px] leading-relaxed break-words">{msg.message}</Txt>
-                                    <Box className={`text-[10px] mt-1.5 flex items-center gap-1 ${isMe ? 'justify-end text-white/70' : 'justify-start text-gray-400'}`}>
-                                        <Txt className="font-semibold">{new Date(msg.createdAt).toLocaleTimeString([], {
-                  hour: '2-digit',
-                  minute: '2-digit'
-                })}</Txt>
+        const day = dayLabel(msg.createdAt);
+        const showDay = day !== lastDay;
+        lastDay = day;
+        return <React.Fragment key={msg._id || index}>
+                                {showDay && <Box className="py-1 text-center">
+                                        <Txt className="rounded-full bg-[#F6F2F9] px-3 py-1 text-[12.5px] font-semibold text-gray-500">{day}</Txt>
+                                    </Box>}
+                                <Box className={`flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'}`}>
+                                    {!isMe && <TailorAvatar tailor={tailor} size={28} />}
+                                    <Box className={`max-w-[78%] rounded-2xl ${msg.attachments?.length ? 'p-1.5' : 'px-3.5 py-2.5'} ${isMe ? 'rounded-br-md bg-[#EEE2F6] text-[#1E1529]' : 'rounded-bl-md bg-[#F6F2F9] text-[#1E1529]'}`}>
+                                        <ChatAttachments attachments={msg.attachments} />
+                                        {!!msg.message && <Txt className={`whitespace-pre-line break-words text-[15.5px] leading-relaxed ${msg.attachments?.length ? 'px-2 pt-1.5' : ''}`}>{msg.message}</Txt>}
+                                        <Txt className={`mt-1 text-right text-[12px] text-gray-500 ${msg.attachments?.length ? 'px-2 pb-0.5' : ''}`}>{timeOf(msg.createdAt)}</Txt>
                                     </Box>
                                 </Box>
-                            </Box>;
+                            </React.Fragment>;
       })}
-                <Box className="h-2" />
             </Scroll>
 
-            {/* Input Area */}
-            <Box className="bg-white/80 backdrop-blur-xl border-t border-gray-100 p-3 pb-safe z-10 shadow-[0_-8px_30px_-15px_rgba(0,0,0,0.05)]">
-                <Box className="flex items-center gap-2 relative max-w-3xl mx-auto">
-                    <Input value={newMessage} onChangeText={e => setNewMessage(e)} placeholder="Message..." returnKeyType="send" onSubmitEditing={handleSendMessage} className="flex-1 bg-gray-50/80 border border-gray-200 rounded-full py-3.5 pl-5 pr-14 text-[15px] outline-none focus:border-primary/40 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all" />
-                    <Btn onPress={handleSendMessage} disabled={!newMessage.trim() || isSending} className={`absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shrink-0 ${newMessage.trim() && !isSending ? 'bg-gradient-to-br from-primary to-[#6a317c] hover:shadow-lg hover:shadow-primary/30 active:scale-95' : 'bg-gray-300'}`}>
-                        {isSending ? <Spin size={18} className="animate-spin" /> : <I icon={Send} size={18} className="ml-0.5" />}
-                    </Btn>
-                </Box>
+            {/* Quick replies + input */}
+            <Box className="border-t border-[#F3ECF7] bg-white px-3 pt-2.5" style={{ paddingBottom: 10 }}>
+                <Scroll contentClassName="flex gap-2 p-0.5" className="no-scrollbar mb-2.5" horizontal>
+                    {QUICK_REPLIES.map(q => <Btn key={q.text} disabled={isSending} onPress={() => send(q.text)} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-[13.5px] font-semibold text-[#6A2A8C] ring-1 ring-[#D9C4E6] disabled:opacity-50">
+                            <I icon={q.icon} size={14} /> {q.text}
+                        </Btn>)}
+                </Scroll>
+                <ChatComposer api={api} onSend={postMessage} />
             </Box>
-        </Box></Screen>;
+        </KeyboardAvoidingView></Screen>;
 };
 export default OrderChat;

@@ -1,7 +1,7 @@
 // Port of modules/customer/components/orders/ExchangeRequestModal.jsx (converted with scripts/web2rn.js, then reviewed)
 import { alert } from '../../../lib/alert';
 import Select from '../../../components/ui/Select';
-import { Dialog, Sheet } from '../../../components/ui/Sheet';
+import { Sheet } from '../../../components/ui/Sheet';
 import React, { useState } from "react";
 import { X, RefreshCcw, Camera } from "lucide-react-native";
 import api from "../../../lib/api";
@@ -36,8 +36,9 @@ const ExchangeRequestModal = ({
       setIsLoading(false);
     }
   };
-  return <Dialog visible={!!(isOpen)} onClose={onClose} className={`bg-white rounded-[2rem] w-full max-w-md overflow-hidden shadow-2xl   zoom-in`}>
+  return <Sheet visible={!!isOpen} onClose={onClose} className="bg-white rounded-t-[2rem]">
 <Box className="flex-shrink flex flex-col overflow-hidden">
+                <Box className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC]" />
                 <Box className="p-6 bg-gradient-to-br from-purple-500 to-primary-dark text-white relative">
                     <Btn onPress={onClose} className="absolute top-4 right-4 p-2 bg-white/20 hover:bg-white/30 rounded-full transition-colors">
                         <I icon={X} size={20} />
@@ -53,21 +54,21 @@ const ExchangeRequestModal = ({
 
                 <Box className="p-6 space-y-4">
                     <Box>
-                        <Txt className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
+                        <Txt className="block text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2">
                             Reason for Exchange *
                         </Txt>
                         <Select value={reason} onChange={setReason} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 focus:ring-2 focus:ring-purple-500 outline-none" options={[{ value: '', label: 'Select a reason' }, { value: 'Size too small', label: 'Size too small' }, { value: 'Size too large', label: 'Size too large' }, { value: 'Received wrong item', label: 'Received wrong item' }, { value: 'Item damaged', label: 'Item damaged' }, { value: 'Color mismatch', label: 'Color mismatch' }]} />
                     </Box>
 
                     <Box>
-                        <Txt className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
+                        <Txt className="block text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2">
                             Requested Size (Optional)
                         </Txt>
                         <Select value={requestedSize} onChange={setRequestedSize} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 focus:ring-2 focus:ring-purple-500 outline-none" options={[{ value: '', label: 'Same as before' }, { value: 'XS', label: 'XS' }, { value: 'S', label: 'S' }, { value: 'M', label: 'M' }, { value: 'L', label: 'L' }, { value: 'XL', label: 'XL' }, { value: 'XXL', label: 'XXL' }]} />
                     </Box>
 
                     <Box>
-                        <Txt className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
+                        <Txt className="block text-[11.5px] font-black text-gray-400 uppercase tracking-widest mb-2">
                             Additional Notes
                         </Txt>
                         <Input value={customerNotes} onChangeText={e => setCustomerNotes(e)} className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-medium text-gray-700 focus:ring-2 focus:ring-purple-500 outline-none resize-none h-24" placeholder="Provide any additional details..." multiline></Input>
@@ -78,6 +79,6 @@ const ExchangeRequestModal = ({
                     </Btn>
                 </Box>
             </Box>
-</Dialog>;
+</Sheet>;
 };
 export default ExchangeRequestModal;

@@ -5,6 +5,7 @@ import { ArrowLeft, CreditCard, Smartphone, Banknote, ShieldCheck, Plus } from "
 import { useNavigate } from '../lib/nav';
 import toast from '../lib/toast';
 import BottomNav from "../components/customer/BottomNav";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 const PaymentMethods = () => {
   const navigate = useNavigate();
@@ -31,11 +32,11 @@ const PaymentMethods = () => {
     color: 'text-amber-600 bg-amber-50'
   }]);
   return <Screen className="bg-white" bottom={false} statusBg="bg-[#843D9B]" statusBar="light"><Box className="flex-1 bg-white font-sans">
-            <Box className="sticky top-0 z-50 bg-[#843D9B] px-4 py-4 flex items-center gap-3 text-white shadow-md">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+            <Box className="sticky top-0 z-50 flex items-center gap-3 border-b border-[#F3ECF7] bg-white/95 px-4 py-3 text-[#1E1529] backdrop-blur">
+                <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-full hover:bg-[#F5EEF9] transition-colors cursor-pointer">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
-                <Txt className="text-sm font-black tracking-tight">Payment Methods</Txt>
+                <Txt className="text-[18.5px] font-bold tracking-tight">Payment Methods</Txt>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-24">
 
@@ -53,7 +54,7 @@ const PaymentMethods = () => {
                 </Box>
 
                 <Box>
-                    <Txt className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">
+                    <Txt className="text-[12.5px] font-bold text-gray-400 uppercase tracking-widest mb-3 ml-1">
                         Available at checkout
                     </Txt>
                     <Box className="space-y-3">
@@ -65,7 +66,7 @@ const PaymentMethods = () => {
                                     </Box>
                                     <Box className="flex-1 min-w-0">
                                         <Txt className="text-sm font-bold text-gray-900">{m.label}</Txt>
-                                        <Txt className="text-[11px] text-gray-500 mt-0.5">{m.detail}</Txt>
+                                        <Txt className="text-[12.5px] text-gray-500 mt-0.5">{m.detail}</Txt>
                                     </Box>
                                 </Box>;
           })}
@@ -76,7 +77,7 @@ const PaymentMethods = () => {
                     <Txt className="text-xs text-[#843D9B] font-semibold leading-relaxed">
                         Saved cards & UPI IDs will be available soon. For now, select your payment method when you pay for an order.
                     </Txt>
-                    <Btn onPress={() => toast.success('You can add payment details at checkout')} className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#843D9B] cursor-pointer">
+                    <Btn onPress={() => toast.success('You can add payment details at checkout')} className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-black uppercase tracking-wider text-[#843D9B] cursor-pointer">
                         <I icon={Plus} size={14} /> Add method at checkout
                     </Btn>
                 </Box>

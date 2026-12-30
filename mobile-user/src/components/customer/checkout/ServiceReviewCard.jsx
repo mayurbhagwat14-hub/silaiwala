@@ -1,14 +1,87 @@
 // Port of modules/customer/components/checkout/summary/ServiceReviewCard.jsx (converted with scripts/web2rn.js, then reviewed)
 import { Linking } from 'react-native';
-import { getImageUrl } from '../../../utils/imageUrl';
 import React, { useState, useEffect } from "react";
-import { Calendar, Ruler, Scissors, Shirt, X, Star, CheckCircle2, ChevronRight, User, BadgeCheck } from "lucide-react-native";
 import { useNavigate } from '../../../lib/nav';
+import { Shirt, Scissors, Pencil, Search, Trash2, SlidersHorizontal, Layers, ArrowLeftRight, Ruler, CheckCircle2, Eye, EyeOff, PersonStanding, Sparkles, MoveVertical, Star, BadgeCheck, ChevronRight, Home } from "lucide-react-native";
+import { safeBack } from "../../../utils/navigation";
 import api from "../../../lib/api";
 import SafeImage from "../../common/SafeImage";
+import SafeImg from "../../common/SafeImg";
+import { getImageUrl } from "../../../utils/imageUrl";
 import AboutShopModal from "./AboutShopModal";
-import { Box, Btn, I, Txt, Img, Scroll } from '../../ui/primitives';
-const openImage = (src) => { const u = getImageUrl(src); if (/^https?:/.test(u)) Linking.openURL(u); };
+import { NecklineIcon, SleeveIcon, BottomIcon, EmbroideryIcon, LaceIcon, LiningIcon } from "../service-detail/CustomizationSelector";
+import { I, Box, Txt, Btn, Scroll } from '../../ui/primitives';
+const openImage = src => { const u = getImageUrl(src); if (/^https?:/.test(u)) Linking.openURL(u); };
+const SLOTS = {
+  neck: {
+    label: 'Neck Design',
+    Icon: NecklineIcon
+  },
+  sleeve: {
+    label: 'Sleeve Style',
+    Icon: SleeveIcon
+  },
+  bottom: {
+    label: 'Bottom Style',
+    Icon: BottomIcon
+  },
+  length: {
+    label: 'Length',
+    Icon: ({
+      className
+    }) => <I icon={MoveVertical} className={className} strokeWidth={1.8} />
+  },
+  embroidery: {
+    label: 'Embroidery Work',
+    Icon: EmbroideryIcon
+  },
+  lacePiping: {
+    label: 'Lace / Piping',
+    Icon: LaceIcon
+  },
+  lining: {
+    label: 'Inner Lining',
+    Icon: LiningIcon
+  },
+  other: {
+    label: 'Customization',
+    Icon: ({
+      className
+    }) => <I icon={Scissors} className={className} strokeWidth={1.8} />
+  }
+};
+const NON_MEASURE_KEYS = ['type', 'notes', 'slipImage', 'image', 'url', 'slipUrl', 'file', 'isConfirmed', 'saveProfile', 'sampleGarment', 'slipAttached', 'data', 'option', 'categoryId', 'garmentType'];
+const DELIVERY_DAYS = {
+  express: 10,
+  premium: 7,
+  standard: 15
+};
+
+/** White section card with the reference header: purple icon, title, "Edit" on the right. */
+export const ReviewCard = ({
+  icon: Icon,
+  title,
+  optional,
+  onEdit,
+  extra,
+  children,
+  id
+}) => <Box className="scroll-mt-28 rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
+        <Box className="mb-3 flex items-center gap-2.5">
+            <Box className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3E9F8] text-[#6A2385]"><I icon={Icon} size={18} strokeWidth={1.9} /></Box>
+            <Txt className="min-w-0 flex-1 text-[16px] font-bold leading-tight text-[#1A1523]">
+                {title}
+                {optional && <Txt className="ml-1 text-[12.5px] font-medium text-gray-500">(Optional)</Txt>}
+            </Txt>
+            {extra}
+            {onEdit && <Btn onPress={onEdit} className="flex shrink-0 items-center gap-1 rounded-full bg-[#F6EEFA] px-2.5 py-1 text-[13px] font-semibold text-[#6A2385] ring-1 ring-[#E4D6EC] hover:bg-[#EDDDF5] cursor-pointer">
+                    <I icon={Pencil} size={12} /> Edit
+                </Btn>}
+        </Box>
+        {children}
+    </Box>;
+
+/** One garment on the checkout summary: Order Details, Customization Summary, Fabric Details and Measurements cards. */
 const ServiceReviewCard = ({
   service,
   config,
@@ -18,248 +91,178 @@ const ServiceReviewCard = ({
   const navigate = useNavigate();
   const [tailorData, setTailorData] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [showMeasurements, setShowMeasurements] = useState(false);
   const tailorId = service?.tailorId || (typeof service?.tailor === 'object' ? service?.tailor?._id || service?.tailor?.id : service?.tailor);
   useEffect(() => {
-    if (!tailorId) return;
+    if (!tailorId) return undefined;
     let isMounted = true;
-    const fetchTailorInfo = async () => {
-      try {
-        const res = await api.get(`/tailors/${tailorId}`);
-        if (res.data.success && isMounted) {
-          setTailorData(res.data.data);
-        }
-      } catch (err) {
-        if (err?.name !== 'CanceledError' && err?.code !== 'ERR_CANCELED') {
-          console.log('Tailor info fetch notice:', err?.message || err);
-        }
+    api.get(`/tailors/${tailorId}`).then(res => {
+      if (res.data.success && isMounted) setTailorData(res.data.data);
+    }).catch(err => {
+      if (err?.name !== 'CanceledError' && err?.code !== 'ERR_CANCELED') {
+        console.log('Tailor info fetch notice:', err?.message || err);
       }
-    };
-    fetchTailorInfo();
+    });
     return () => {
       isMounted = false;
     };
   }, [tailorId]);
   if (!service) return null;
-  const deliveryDate = new Date();
-  const deliveryDays = config?.deliveryType === 'express' ? 7 : 14;
-  deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
-  const dateString = deliveryDate.toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric'
-  });
 
-  // Derive Tailor Profile Info (shop name only — privacy)
+  // Back to this service's configuration page
+  const editService = () => {
+    const sid = service._id || service.id;
+    if (sid) navigate(`/user/services/${sid}`);else safeBack(navigate, '/user/services');
+  };
   const shopName = tailorData?.shopName || service.tailorName || 'Tailor Partner';
-  const avatarImg = tailorData?.user?.profileImage || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop';
-  const rating = tailorData?.rating || 4.8;
-  const totalReviews = tailorData?.totalReviews || 320;
-  const experienceText = tailorData?.experienceInYears ? `${tailorData.experienceInYears}+ Years Exp.` : '8+ Years Exp.';
-  const isHomeVisitSelected = Boolean(config?.isTailorAtHome || config?.measurements?.option === 'visit' || pricing?.tailorAtHome && pricing.tailorAtHome > 0);
-  return <Box className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-100 shadow-xs mb-4 relative overflow-hidden">
-            {onRemove && <Btn onPress={e => {
+  const rating = Number(tailorData?.rating) || 0;
+  const totalReviews = Number(tailorData?.totalReviews) || 0;
+  const isHomeVisitSelected = Boolean(config?.isTailorAtHome || config?.measurements?.option === 'visit' || config?.measurements?.type === 'home' || pricing?.tailorAtHome && pricing.tailorAtHome > 0);
+  const garmentPrice = (Number(pricing?.base) || 0) + (Number(pricing?.addons) || 0) + (Number(pricing?.fabric) || 0) + (Number(pricing?.customizations) || 0);
+  const basePrice = Math.round(Number(pricing?.base) || garmentPrice || Number(pricing?.total) || 0);
+  const custs = Object.entries(config?.customizations || {}).filter(([key, val]) => key !== 'fit' && val && val.enabled !== false && (val.name || val.refImage || Number(val.price) > 0));
+  const fitName = config?.customizations?.fit?.enabled ? String(config.customizations.fit.name || '').replace(/\s*fit$/i, '') : '';
+  const addonsList = Array.isArray(config?.addons) && config.addons.length > 0 ? config.addons : Array.isArray(config?.styleAddons) ? config.styleAddons : [];
+  const hasEmbroidery = custs.some(([key]) => key === 'embroidery');
+  const style = config?.selectedStyle;
+  const deliveryDays = DELIVERY_DAYS[String(config?.deliveryType || 'standard').toLowerCase()] || DELIVERY_DAYS.standard;
+  const fabric = config?.selectedFabric;
+  const ownFabric = config?.fabricSource !== 'platform';
+  const fabricName = ownFabric ? 'My Own Fabric' : fabric?.name || "Tailor's Fabric";
+  const fabricSub = ownFabric ? 'I will provide the fabric' : `Bought from ${shopName}`;
+  const fabricImage = !ownFabric ? fabric?.image || fabric?.images?.[0] : null;
+  const m = config?.measurements || {};
+  const measureSub = isHomeVisitSelected ? 'Our executive will take them at your home' : m.type === 'slip' || m.slipImage ? 'Using uploaded measurement slip' : m.type === 'sample' || m.sampleGarment ? 'Using your sample garment' : m.type === 'saved' ? 'Using your saved measurement profile' : 'Entered by you';
+  const measureValues = !isHomeVisitSelected ? Object.entries(m.data && typeof m.data === 'object' ? {
+    ...m,
+    ...m.data
+  } : m).filter(([key, val]) => !NON_MEASURE_KEYS.includes(key) && val !== '' && val != null && typeof val !== 'object') : [];
+  return <>
+            {/* Order details */}
+            <ReviewCard icon={Shirt} title="Order Details" onEdit={editService} extra={onRemove && <Btn onPress={e => {
       onRemove();
-    }} className="absolute top-3 right-3 p-1.5 bg-red-50 text-red-500 rounded-full hover:bg-red-100 transition-colors z-10 cursor-pointer">
-                    <I icon={X} size={14} />
-                </Btn>}
-
-            {/* Section Title & Price */}
-            {(() => {
-      const garmentPrice = (Number(pricing?.base) || 0) + (Number(pricing?.addons) || 0) + (Number(pricing?.fabric) || 0) + (Number(pricing?.customizations) || 0);
-      const displayGarmentPrice = garmentPrice > 0 ? garmentPrice : Number(pricing?.total) || 0;
-      return <Box className="flex items-center justify-between mb-3.5 pr-6">
-                        <Txt className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                            <I icon={Shirt} size={16} className="text-[#843D9B]" />
-                            <Txt>Service & Details</Txt>
-                        </Txt>
-                        <Txt className="text-sm sm:text-base font-extrabold text-slate-900">
-                            ₹{Math.round(displayGarmentPrice).toLocaleString('en-IN')}
-                        </Txt>
-                    </Box>;
-    })()}
-
-            {/* Main Item Layout */}
-            <Box className="flex flex-col sm:flex-row items-start justify-between gap-3.5">
-                
-                {/* Left Side: Thumbnail & Service Details */}
-                <Box className="flex-1 flex gap-3 items-start min-w-0">
-                    <Img src={service.image} alt={service.title} className="w-20 h-24 sm:w-24 sm:h-28 object-cover rounded-2xl border border-slate-100 shrink-0 shadow-2xs" />
-
-                    <Box className="flex-1 space-y-1 min-w-0 text-left">
-                        <Txt className="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">
-                            {service.title}
-                        </Txt>
-
-                        {/* Attribute Badges */}
-                        <Box className="flex flex-wrap gap-1 pt-0.5">
-                            <Box className="flex items-center gap-1 text-[10px] font-semibold text-[#843D9B] bg-[#FAF5FF] px-2 py-0.5 rounded-full border border-purple-100/80">
-                                <I icon={Scissors} size={10} />
-                                <Txt>{config?.fabricSource === 'customer' ? 'Your Fabric' : 'Fabric Provided'}</Txt>
-                            </Box>
-                            <Box className="flex items-center gap-1 text-[10px] font-semibold text-[#843D9B] bg-[#FAF5FF] px-2 py-0.5 rounded-full border border-purple-100/80">
-                                <I icon={Ruler} size={10} />
-                                <Txt>
-                                    {isHomeVisitSelected ? 'Executive Visit' : config?.measurements?.type === 'slip' ? 'Slip Upload' : config?.measurements?.type === 'sample' ? 'Sample Garment' : config?.measurements?.type === 'saved' ? 'Saved Profile' : 'Self Measured'}
-                                </Txt>
-                            </Box>
+    }} className="mr-1 flex shrink-0 items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 text-[13px] font-semibold text-red-500 ring-1 ring-red-100 hover:bg-red-100 cursor-pointer">
+                        <I icon={Trash2} size={13} /> Remove
+                    </Btn>}>
+                <Box className="flex gap-3.5">
+                    <Btn onPress={() => openImage(service.image)} className="relative h-[118px] w-[100px] shrink-0 overflow-hidden rounded-2xl bg-[#F6EEFA] ring-1 ring-[#EFE8F4]">
+                        <SafeImg src={service.image} alt={service.title} fallbackText={service.title} className="h-full w-full object-cover" />
+                        <Box className="absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#1A1523] shadow">
+                            <I icon={Search} size={13} />
                         </Box>
-
-                        {/* Per-item measurement snapshot (multi-garment orders) */}
-                        {!isHomeVisitSelected && config?.measurements && <Box className="mt-1.5 w-full rounded-xl border border-slate-100 bg-slate-50/80 px-2.5 py-2">
-                                <Txt className="text-[9px] font-black uppercase tracking-wider text-slate-400 mb-1">
-                                    Measurements for this garment
-                                </Txt>
-                                {config.measurements.type === 'slip' && (config.measurements.slipImage || config.measurements.image) ? <Txt className="text-[10px] font-semibold text-slate-600">Measurement slip attached</Txt> : config.measurements.type === 'sample' ? <Txt className="text-[10px] font-semibold text-slate-600">Sample garment pickup</Txt> : <Box className="flex flex-wrap gap-1">
-                                        {Object.entries(config.measurements).filter(([key, val]) => !['type', 'notes', 'slipImage', 'image', 'url', 'slipUrl', 'file', 'isConfirmed', 'saveProfile', 'sampleGarment', 'slipAttached', 'data'].includes(key) && val !== '' && val != null && typeof val !== 'object').slice(0, 6).map(([key, val]) => <Txt key={key} className="text-[9px] font-bold text-slate-700 bg-white border border-slate-100 px-1.5 py-0.5 rounded-md">
-                                                    {key}: {val}
-                                                </Txt>)}
-                                        {Object.entries(config.measurements).filter(([key, val]) => !['type', 'notes', 'slipImage', 'image', 'url', 'slipUrl', 'file', 'isConfirmed', 'saveProfile', 'sampleGarment', 'slipAttached', 'data'].includes(key) && val !== '' && val != null && typeof val !== 'object').length === 0 && <Txt className="text-[10px] font-semibold text-slate-500">Custom fit details saved</Txt>}
-                                    </Box>}
-                            </Box>}
-                        {isHomeVisitSelected && <Txt className="mt-1.5 text-[9px] font-semibold text-sky-700 bg-sky-50 border border-sky-100 rounded-lg px-2 py-1">
-                                Home visit: executive will take measurements for this order (shared visit if multiple garments).
-                            </Txt>}
-
-                        {/* Selected Style / Custom Reference Design */}
-                        {config?.selectedStyle && <Box className="flex items-center gap-2 mt-2 p-2 bg-purple-50/70 border border-purple-100 rounded-xl">
-                                {config.selectedStyle.image && <Btn onPress={() => openImage(config.selectedStyle.image)} className="block shrink-0 self-start"><Img src={config.selectedStyle.image} alt="Style" className="w-10 h-10 rounded-lg object-cover border border-purple-200 shrink-0 cursor-pointer shadow-2xs" /></Btn>}
-                                <Box className="text-left min-w-0 flex-1">
-                                    <Txt className="text-[11px] font-bold text-slate-900 truncate">{config.selectedStyle.name || 'Custom Style'}</Txt>
-                                    <Txt className="text-[9px] text-primary font-bold uppercase">{config.selectedStyle.isCustom ? '📸 Custom Reference Photo' : '✂️ Selected Variant'}</Txt>
-                                </Box>
-                            </Box>}
-
-                        {/* Style Addons */}
-                        {(() => {
-            const addonsList = Array.isArray(config?.addons) && config.addons.length > 0 ? config.addons : Array.isArray(config?.styleAddons) ? config.styleAddons : [];
-            if (!addonsList.length) return null;
-            return <Box className="flex flex-col gap-1.5 mt-2 p-2.5 bg-indigo-50/60 border border-indigo-100 rounded-xl">
-                                    <Txt className="text-[10px] font-black uppercase text-indigo-700 tracking-wider flex items-center gap-1">
-                                        ✨ Style Add-ons ({addonsList.length})
-                                    </Txt>
-                                    {addonsList.map((addon, aIdx) => <Box key={addon._id || aIdx} className="flex justify-between items-center text-[11px] font-bold text-slate-700">
-                                            <Txt className="truncate pr-2">• {addon.name || addon.title}</Txt>
-                                            <Txt className="text-[#843D9B] shrink-0 font-black">+₹{Number(addon.price || 0)}</Txt>
-                                        </Box>)}
-                                </Box>;
-          })()}
-
-                        {/* Customizations */}
-                        {(() => {
-            const custs = config?.customizations || {};
-            const activeCusts = Object.entries(custs).filter(([_, val]) => val && val.enabled !== false && (val.name || val.refImage || Number(val.price) > 0));
-            if (activeCusts.length === 0) return null;
-            const slotLabels = {
-              neck: 'Neck Design',
-              sleeve: 'Sleeve Style',
-              bottom: 'Bottom Style',
-              embroidery: 'Embroidery Work',
-              lacePiping: 'Lace / Piping',
-              lining: 'Inner Lining',
-              other: 'Customization'
-            };
-            return <Box className="flex flex-col gap-2 mt-2 p-2.5 bg-purple-50/70 border border-purple-100 rounded-xl">
-                                    <Txt className="text-[10px] font-black uppercase text-[#843D9B] tracking-wider flex items-center gap-1">
-                                        <I icon={Scissors} size={12} /> Customizations ({activeCusts.length})
-                                    </Txt>
-                                    <Box className="space-y-1.5">
-                                        {activeCusts.map(([key, val]) => <Box key={key} className="flex flex-col gap-1 p-1.5 bg-white rounded-lg border border-purple-100/60">
-                                                <Box className="flex justify-between items-center text-[11px] font-bold text-slate-700">
-                                                    <Txt className="text-slate-500 uppercase text-[9px] font-black">{slotLabels[key] || key}: <Txt className="text-slate-900 font-bold capitalize">{val.name || 'Custom Spec'}</Txt></Txt>
-                                                    {Number(val.price) > 0 && <Txt className="text-[#843D9B] font-black text-xs shrink-0">+₹{val.price}</Txt>}
-                                                </Box>
-                                                {val.notes && <Box className="text-[10px] text-amber-900 bg-amber-50/90 border border-amber-200/60 rounded px-1.5 py-0.5">
-                                                        <Txt className="font-bold text-amber-700">📌 Note: </Txt>
-                                                        <Txt>{val.notes}</Txt>
-                                                    </Box>}
-                                                {val.refImage && <Btn onPress={() => openImage(val.refImage)} className="block shrink-0 self-start"><Img src={val.refImage} alt={val.name || key} className="h-14 w-auto self-start rounded-md object-cover border border-purple-100 cursor-pointer" /></Btn>}
-                                            </Box>)}
-                                    </Box>
-                                </Box>;
-          })()}
-
-                        {/* Delivery Estimated Chip */}
-                        <Box className="flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#047857] bg-[#ECFDF5] px-2 py-0.5 rounded-md border border-[#A7F3D0] w-fit mt-1">
-                            <I icon={Calendar} size={11} />
-                            <Txt>Delivery by {dateString}</Txt>
+                    </Btn>
+                    <Box className="flex min-w-0 flex-1 flex-col">
+                        <Box className="flex items-start justify-between gap-2">
+                            <Txt className="text-[17.5px] font-bold leading-snug text-[#1A1523]">{service.title}</Txt>
+                            <Txt className="shrink-0 text-[19.5px] font-extrabold text-[#5A1A78]">₹{basePrice.toLocaleString('en-IN')}</Txt>
                         </Box>
-
-                        {/* Tagline: Measurement Executive or Boutique Tailor */}
-                        <Box className="pt-0.5 flex items-center gap-1 text-[10px] sm:text-[11px] text-[#843D9B] font-extrabold uppercase tracking-wide">
-                            {isHomeVisitSelected ? <>
-                                    <I icon={Ruler} size={10} />
-                                    <Txt>MEASUREMENT EXECUTIVE AT HOME</Txt>
-                                </> : <>
-                                    <I icon={Scissors} size={10} />
-                                    <Txt>TAILORED BY: {shopName}</Txt>
-                                </>}
+                        <Box className="mt-1 flex items-center gap-1.5 text-[14.5px] text-[#4B4453]">
+                            <I icon={Scissors} size={14} className="text-[#6A2385]" /> Stitching Service
                         </Box>
+                        <Box className="mt-2 flex flex-wrap gap-1.5">
+                            {style && <Box className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px] font-semibold ${style.isCustom ? 'bg-emerald-50 text-emerald-700' : 'bg-[#F3E9F8] text-[#6A2385]'}`}>
+                                    <I icon={Sparkles} size={12} /> {style.isCustom ? 'Custom Design' : style.name}
+                                </Box>}
+                            {hasEmbroidery && <Box className="flex items-center gap-1 rounded-full bg-[#F3E9F8] px-2.5 py-1 text-[13px] font-semibold text-[#6A2385]">
+                                    <EmbroideryIcon size={12} color="#6A2385" /> With Embroidery
+                                </Box>}
+                        </Box>
+                        <Txt className="mt-auto pt-2 text-[13px] leading-relaxed text-[#4B4453]">
+                            Qty: 1
+                            {fitName && <><Txt className="mx-2 text-gray-300">|</Txt>Fit: {fitName}</>}
+                            <Txt className="mx-2 text-gray-300">|</Txt>Est. Delivery: {deliveryDays} Days
+                        </Txt>
                     </Box>
                 </Box>
 
-                {/* Right Side: Tailor Profile Card or Measurement Executive Badge */}
-                {!isHomeVisitSelected ? <Box className="flex flex-col items-start sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
-                        <Box className="flex items-center gap-2 bg-[#F8FAFC] p-2 rounded-2xl border border-slate-100 min-w-[155px]">
-                            <SafeImage src={avatarImg} alt={shopName} className="w-9 h-9 rounded-full object-cover border-2 border-purple-200 shadow-2xs bg-purple-100 shrink-0" fallback='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop' />
+                {/* Tailor */}
+                <Box className="mt-3 flex items-center gap-2.5 rounded-2xl bg-[#FBF7FD] px-3 py-2.5 ring-1 ring-[#F1E8F6]">
+                    <Box className="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-[#F6EEFA] ring-2 ring-white">
+                        <SafeImage src={tailorData?.user?.profileImage} alt={shopName} className="h-full w-full object-cover" />
+                    </Box>
+                    <Box className="flex min-w-0 flex-1 items-center gap-1 text-[14px] text-[#4B4453]">
+                        <Txt className="truncate">Tailored by <Txt className="font-semibold text-[#1A1523]">{shopName}</Txt></Txt>
+                        <I icon={BadgeCheck} size={14} className="shrink-0 fill-[#6A2385] text-white" />
+                        {rating > 0 && totalReviews > 0 && <Box className="flex shrink-0 items-center gap-0.5 text-[13px]"><I icon={Star} size={11} className="fill-[#F5A623] text-[#F5A623]" />{rating.toFixed(1)}</Box>}
+                    </Box>
+                    <Btn onPress={() => setIsModalOpen(true)} className="flex shrink-0 items-center text-[13.5px] font-semibold text-[#6A2385] cursor-pointer">
+                        Profile <I icon={ChevronRight} size={13} />
+                    </Btn>
+                </Box>
+            </ReviewCard>
 
-                            <Box className="text-left space-y-0.5 min-w-0">
-                                <Box className="flex items-center gap-1">
-                                    <Txt className="text-[11px] font-bold text-slate-900 truncate">{shopName}</Txt>
-                                    <Txt className="bg-[#843D9B] text-white text-[8px] font-bold uppercase px-1.5 py-0.2 rounded-full">
-                                        VERIFIED
-                                    </Txt>
-                                </Box>
-
-                                <Box className="flex items-center gap-1 text-[10px] font-semibold text-slate-700">
-                                    <I icon={Star} size={10} className="fill-amber-400 text-amber-400" />
-                                    <Txt>{rating}</Txt>
-                                    <Txt className="text-slate-400">({totalReviews})</Txt>
-                                </Box>
-
-                                <Txt className="text-[8px] text-slate-500 font-medium">{experienceText}</Txt>
-                            </Box>
-                        </Box>
-
-                        {/* View Profile Action Button */}
-                        <Btn onPress={() => setIsModalOpen(true)} className="w-full py-1 px-3 bg-white border border-slate-200 hover:border-[#843D9B] hover:bg-purple-50/50 text-slate-800 hover:text-[#843D9B] rounded-full text-[11px] font-bold transition-all flex items-center justify-center gap-1 shadow-2xs group cursor-pointer">
-                            <Txt>View Profile</Txt>
-                            <I icon={ChevronRight} size={12} className="group-hover:translate-x-0.5 transition-transform" />
-                        </Btn>
-                    </Box> : <Box className="flex flex-col items-start sm:items-end gap-1.5 shrink-0 pt-1 sm:pt-0">
-                        <Box className="flex items-center gap-2 bg-[#FAF5FF] p-2.5 rounded-2xl border border-purple-100 min-w-[155px]">
-                            <Box className="w-8 h-8 rounded-full bg-purple-100 text-[#843D9B] flex items-center justify-center font-bold text-xs shrink-0">
-                                📏
-                            </Box>
-                            <Box className="text-left space-y-0.5">
-                                <Box className="flex items-center gap-1">
-                                    <Txt className="text-[11px] font-bold text-slate-900">Home Visit</Txt>
-                                    <Txt className="bg-[#843D9B] text-white text-[8px] font-bold uppercase px-1.5 py-0.2 rounded-full">
-                                        Executive
-                                    </Txt>
-                                </Box>
-                                <Txt className="text-[9px] text-primary font-semibold">Verified Professional</Txt>
-                            </Box>
-                        </Box>
+            {/* Customization summary */}
+            <ReviewCard icon={SlidersHorizontal} title="Customization Summary" onEdit={editService}>
+                {custs.length > 0 ? <Box className="grid grid-cols-2 gap-2">
+                        {custs.map(([key, val]) => {
+          const slot = SLOTS[key] || {
+            label: key,
+            Icon: SLOTS.other.Icon
+          };
+          const SlotIcon = slot.Icon;
+          return <Box key={key} className="flex min-w-0 items-center gap-2 rounded-2xl bg-[#FBF7FD] p-2.5 ring-1 ring-[#F1E8F6]">
+                                    <Box className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#6A2385] ring-1 ring-[#EFE8F4]">
+                                        <SlotIcon size={20} color="#6A2385" className="h-5 w-5 text-[#6A2385]" strokeWidth={1.5} />
+                                    </Box>
+                                    <Box className="min-w-0">
+                                        <Txt className="truncate text-[13.5px] font-bold text-[#1A1523]">{slot.label}</Txt>
+                                        <Txt className="truncate text-[12.5px] capitalize text-[#4B4453]">{val.name || 'Custom spec'}</Txt>
+                                    </Box>
+                                </Box>;
+        })}
+                    </Box> : <Txt className="text-[14px] text-gray-500">No customizations selected — standard design.</Txt>}
+                {addonsList.length > 0 && <Box className="mt-3 flex flex-wrap gap-1.5">
+                        {addonsList.map((addon, i) => <Txt key={addon._id || i} className="rounded-full bg-[#F6EEFA] px-2.5 py-1 text-[13px] font-semibold text-[#6A2385]">
+                                + {addon.name || addon.title}
+                            </Txt>)}
                     </Box>}
-            </Box>
+            </ReviewCard>
 
-            {/* Bottom Row: Measurement Executive Visit Status */}
-            {isHomeVisitSelected && <Box className="pt-2.5 mt-2.5 border-t border-purple-100 flex items-center justify-between text-xs font-semibold text-slate-600">
-                    <Txt className="flex items-center gap-1.5 text-[#843D9B] font-bold">
-                        <I icon={Ruler} size={13} className="text-[#843D9B]" /> Measurement Executive Visit
-                    </Txt>
-                    <Txt className="text-[10px] font-bold text-[#843D9B] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-100">
-                        Shared for this Order
-                    </Txt>
-                </Box>}
+            {/* Fabric */}
+            <ReviewCard icon={Layers} title="Fabric Details" onEdit={editService}>
+                <Box className="flex items-center gap-3.5">
+                    <SafeImg src={fabricImage} alt={fabricName} className="h-[64px] w-[88px] shrink-0 rounded-2xl object-cover ring-1 ring-[#EFE8F4]" fallback={<Box className="relative h-[64px] w-[88px] shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#C27BD8] via-[#8E3FA8] to-[#5A1A78]">
+                                <Box className="absolute -left-4 top-2 h-16 w-28 rotate-12 rounded-[50%] bg-white/15" />
+                                <Box className="absolute -right-6 bottom-0 h-12 w-24 -rotate-12 rounded-[50%] bg-black/10" />
+                            </Box>} />
+                    <Box className="min-w-0 flex-1">
+                        <Txt className="truncate text-[15.5px] font-bold text-[#1A1523]">{fabricName}</Txt>
+                        <Txt className="text-[13.5px] text-[#4B4453]">{fabricSub}</Txt>
+                    </Box>
+                    <Btn onPress={editService} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] hover:bg-[#F8F1FB] cursor-pointer">
+                        <I icon={ArrowLeftRight} size={14} /> Change
+                    </Btn>
+                </Box>
+            </ReviewCard>
 
-            {/* Instructions if any */}
-            {config?.instructions && typeof config.instructions === 'string' && <Box className="mt-3 p-2.5 bg-amber-50 rounded-xl border border-amber-100 text-xs text-amber-900 italic">
-                    Note: "{config.instructions}"
-                </Box>}
+            {/* Measurements */}
+            <ReviewCard icon={Ruler} title="Measurements" onEdit={editService}>
+                <Box className="rounded-2xl bg-[#FBF7FD] p-3 ring-1 ring-[#F1E8F6]">
+                    <Box className="flex items-center gap-3">
+                        <Box className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#6A2385] ring-1 ring-[#EFE8F4]">
+                            {isHomeVisitSelected ? <I icon={Home} size={20} strokeWidth={1.7} /> : <I icon={PersonStanding} size={22} strokeWidth={1.7} />}
+                        </Box>
+                        <Box className="min-w-0 flex-1">
+                            <Box className="flex items-center gap-1.5 text-[15px] font-bold text-[#1A1523]">
+                                <I icon={CheckCircle2} size={16} className="shrink-0 fill-emerald-500 text-white" />
+                                {isHomeVisitSelected ? 'Home Visit Booked' : 'Measurements Provided'}
+                            </Box>
+                            <Txt className="text-[13.5px] text-[#4B4453]">{measureSub}</Txt>
+                        </Box>
+                        {measureValues.length > 0 && <Btn onPress={() => setShowMeasurements(v => !v)} className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13.5px] font-semibold text-[#6A2385] ring-1 ring-[#D9C2E6] cursor-pointer">
+                                {showMeasurements ? <I icon={EyeOff} size={14} /> : <I icon={Eye} size={14} />} {showMeasurements ? 'Hide' : 'View'}
+                            </Btn>}
+                    </Box>
+                    {showMeasurements && <Box className="mt-3 grid grid-cols-3 gap-1.5 border-t border-[#F3ECF7] pt-3">
+                            {measureValues.map(([key, val]) => <Box key={key} className="rounded-xl bg-white px-2 py-1.5 ring-1 ring-[#EFE8F4]">
+                                    <Txt className="truncate text-[12px] capitalize text-gray-500">{key.replace(/_/g, ' ')}</Txt>
+                                    <Txt className="text-[14px] font-semibold text-[#1A1523]">{String(val)}</Txt>
+                                </Box>)}
+                        </Box>}
+                </Box>
+            </ReviewCard>
 
-            {/* About Shop Modal Popup */}
             <AboutShopModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} tailor={tailorData} tailorId={tailorId} />
-        </Box>;
+        </>;
 };
 export default ServiceReviewCard;

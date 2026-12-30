@@ -1092,6 +1092,23 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       return res.status(200).send("OK");
     }
 
+    // Bulk order deposit / balance
+    if (notes.bulkOrderId) {
+      try {
+        await require("../../../utils/bulkPayments.js").applyBulkPayment(notes.bulkOrderId, {
+          amount,
+          kind: notes.paymentType === "bulk-balance" ? "balance" : "deposit",
+          quoteTotal: notes.quoteTotal,
+          razorpayOrderId: razorpay_order_id,
+          razorpayPaymentId: razorpay_payment_id,
+        });
+      } catch (err) {
+        console.error("[webhook] Failed to apply bulk order payment:", err.message);
+        if (!(err instanceof ErrorResponse)) return res.status(500).send("Retry");
+      }
+      return res.status(200).send("OK");
+    }
+
     // Store checkout paid as one group
     if (notes.checkoutGroup) {
       const anyOrder = await Order.findOne({ checkoutGroup: String(notes.checkoutGroup) }).select("customer").lean();
@@ -1127,7 +1144,7 @@ exports.razorpayWebhook = asyncHandler(async (req, res, next) => {
       order = await Order.findOne({ razorpayOrderId: razorpay_order_id });
     }
     if (!order) {
-      // Not a platform order (bulk / alteration / subscription etc. have their own flows)
+      // Not a platform order (handled above or not ours)
       return res.status(200).send("OK");
     }
 

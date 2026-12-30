@@ -47,7 +47,7 @@ const AnimatedSearchBar = ({ className = '', value, onChange, onSearch, hideBack
 
   return (
     <Box className={`relative ${className}`}>
-      <Box className="absolute top-0 bottom-0 left-0 pl-3.5 flex items-center justify-center z-10" pointerEvents="none">
+      <Box className="absolute top-0 bottom-0 left-0 pl-3.5 flex items-center justify-center z-20" pointerEvents="none">
         <I icon={Search} size={16} color={isFocused ? '#843D9B' : '#9ca3af'} />
       </Box>
       <Input
@@ -58,12 +58,12 @@ const AnimatedSearchBar = ({ className = '', value, onChange, onSearch, hideBack
         onBlur={() => setTimeout(() => setIsFocused(false), 150)}
         placeholder={livePlaceholder}
         returnKeyType="search"
-        className={`w-full h-full pl-10 pr-4 text-[13px] font-medium placeholder:text-gray-400 relative z-10 ${hideBackground ? 'bg-transparent' : 'bg-white rounded-[1.25rem]'} ${className.includes('py-') ? '' : 'py-3'}`}
+        className={`w-full h-full pl-10 pr-4 text-[14.5px] font-medium placeholder:text-gray-400 relative z-10 ${hideBackground ? 'bg-transparent' : 'bg-white border border-gray-200 rounded-[1.25rem] shadow-sm'} ${className.includes('py-') ? '' : 'py-3'}`}
       />
       {isFocused && !!inputValue.trim() && filteredSuggestions.length > 0 && (
         <Box className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-gray-100 overflow-hidden z-50">
           <Box className="p-1.5">
-            <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 pt-2 pb-1">Suggestions</Txt>
+            <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-widest px-3 pt-2 pb-1">Suggestions</Txt>
             {filteredSuggestions.map((s) => (
               <Btn key={s} onPress={() => { setInputValue(s); executeSearch(s); }} className="w-full text-left px-3 py-2.5 flex items-center justify-between rounded-xl">
                 <Box className="flex items-center gap-2">

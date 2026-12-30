@@ -6,6 +6,7 @@ import HtmlView from '../components/ui/HtmlView';
 import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from '../lib/nav';
 import { ArrowLeft, Headphones, Phone, Mail, Copy, Check, Clock, PhoneCall, MessageCircle, ShieldCheck, Sparkles, Search, X, ChevronDown, HelpCircle, Scissors, Ruler, CreditCard, RotateCcw, Package, CheckCircle2 } from "lucide-react-native";
+import { safeBack } from "../utils/navigation";
 import BottomNav from "../components/customer/BottomNav";
 import api from "../lib/api";
 import useAuthStore from "../store/authStore";
@@ -259,7 +260,7 @@ const Support = () => {
                 <Box className="max-w-xl mx-auto relative z-10">
                     {/* Header Top Row */}
                     <Box className="flex items-center justify-between mb-5">
-                        <Btn onPress={() => navigate(-1)} className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all flex items-center justify-center backdrop-blur-md cursor-pointer border border-white/10 text-white">
+                        <Btn onPress={() => safeBack(navigate, '/user/profile')} className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all flex items-center justify-center backdrop-blur-md cursor-pointer border border-white/10 text-white">
                             <I icon={ArrowLeft} size={20} />
                         </Btn>
                         <Box className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/15 text-xs font-bold tracking-wide text-purple-100">

@@ -3,6 +3,7 @@ import Screen from '../components/common/Screen';
 import React, { useState } from "react";
 import { Bell, ArrowLeft } from "lucide-react-native";
 import { useNavigate } from '../lib/nav';
+import { safeBack } from '../utils/navigation';
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 const NotificationSettings = () => {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ const NotificationSettings = () => {
   return <Screen className="bg-white" statusBg="bg-primary" statusBar="light"><Box className="flex-1 bg-white md:p-6 font-sans">
             {/* Header */}
             <Box className="sticky top-0 z-50 bg-primary md:bg-transparent md:mb-8 px-4 py-4 flex items-center gap-4 text-white md:text-gray-900 border-b border-white/10 md:border-0 backdrop-blur-md">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-2xl md:bg-white md:shadow-sm hover:bg-white/10 md:hover:bg-gray-50 transition-all">
+                <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-2xl md:bg-white md:shadow-sm hover:bg-white/10 md:hover:bg-gray-50 transition-all">
                     <I icon={ArrowLeft} size={20} />
                 </Btn>
                 <Box className="flex-1">

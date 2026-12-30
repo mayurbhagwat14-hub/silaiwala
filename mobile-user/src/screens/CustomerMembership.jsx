@@ -7,6 +7,7 @@ import { useNavigate } from '../lib/nav';
 import toast from '../lib/toast';
 import api from "../lib/api";
 import useUserStore from "../store/userStore";
+import { safeBack } from "../utils/navigation";
 import { Box, Btn, I, Txt, Scroll } from '../components/ui/primitives';
 import Spin from '../components/ui/Spin';
 const CustomerMembership = () => {
@@ -181,12 +182,12 @@ const CustomerMembership = () => {
   if (!loading && !isSystemEnabled) {
     return <Screen className="bg-white"><Box className="flex-1 bg-white flex flex-col font-sans text-gray-900">
                 <Box className="bg-white px-4 py-4 flex items-center gap-3 shadow-sm border-b border-gray-100">
-                    <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-gray-100">
+                    <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-xl hover:bg-gray-100">
                         <I icon={ArrowLeft} size={20} className="text-gray-700" />
                     </Btn>
                     <Box>
                         <Txt className="text-sm font-black uppercase tracking-wider text-gray-900">Membership</Txt>
-                        <Txt className="text-[10px] text-gray-500 font-semibold">Sewzella Club</Txt>
+                        <Txt className="text-[11.5px] text-gray-500 font-semibold">Sewzella Club</Txt>
                     </Box>
                 </Box>
                 <Box className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto my-auto">
@@ -207,17 +208,17 @@ const CustomerMembership = () => {
             {/* Header */}
             <Box className="bg-white px-4 py-4 flex items-center justify-between sticky top-0 z-50 shadow-sm border-b border-gray-100">
                 <Box className="flex items-center gap-3">
-                    <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-gray-100 active:scale-95 transition-all">
+                    <Btn onPress={() => safeBack(navigate, '/user/profile')} className="p-2 -ml-2 rounded-xl hover:bg-gray-100 active:scale-95 transition-all">
                         <I icon={ArrowLeft} size={20} className="text-gray-700" />
                     </Btn>
                     <Box>
                         <Txt className="text-sm font-black uppercase tracking-wider text-gray-900">Sewzella Club</Txt>
-                        <Txt className="text-[10px] text-gray-500 font-semibold">VIP Privileges & Savings</Txt>
+                        <Txt className="text-[11.5px] text-gray-500 font-semibold">VIP Privileges & Savings</Txt>
                     </Box>
                 </Box>
                 <Box className="flex items-center gap-1.5 px-3 py-1 bg-purple-50 border border-purple-200 rounded-full">
                     <I icon={Coins} size={14} className="text-[#843D9B]" />
-                    <Txt className="text-[11px] font-black text-[#843D9B]">{points} pts</Txt>
+                    <Txt className="text-[12.5px] font-black text-[#843D9B]">{points} pts</Txt>
                 </Box>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-24">
@@ -233,14 +234,14 @@ const CustomerMembership = () => {
                                         <I icon={Crown} size={20} />
                                     </Txt>
                                     <Box>
-                                        <Txt className="text-[9px] font-black uppercase tracking-widest text-amber-300 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-300/30">
+                                        <Txt className="text-[10.5px] font-black uppercase tracking-widest text-amber-300 px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-300/30">
                                             ACTIVE MEMBERSHIP
                                         </Txt>
                                         <Txt className="text-xl font-black mt-0.5 tracking-tight">{activePlan.name}</Txt>
                                     </Box>
                                 </Box>
                                 <Box className="text-right">
-                                    <Txt className="inline-block px-2.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-[11px] font-black">
+                                    <Txt className="inline-block px-2.5 py-1 bg-white/20 backdrop-blur-md rounded-full text-[12.5px] font-black">
                                         {daysRemaining} {daysRemaining === 1 ? 'day' : 'days'} left
                                     </Txt>
                                 </Box>
@@ -249,22 +250,22 @@ const CustomerMembership = () => {
                             <Box className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/10 grid grid-cols-3 gap-2 text-center my-3">
                                 <Box className="p-1">
                                     <I icon={Truck} size={16} className="mx-auto text-amber-300 mb-1" />
-                                    <Txt className="text-[9px] font-bold text-gray-200 uppercase tracking-tight">Delivery</Txt>
-                                    <Txt className="text-[11px] font-black">{activePlan.freeDelivery ? 'FREE' : 'Standard'}</Txt>
+                                    <Txt className="text-[10.5px] font-bold text-gray-200 uppercase tracking-tight">Delivery</Txt>
+                                    <Txt className="text-[12.5px] font-black">{activePlan.freeDelivery ? 'FREE' : 'Standard'}</Txt>
                                 </Box>
                                 <Box className="p-1 border-x border-white/10">
                                     <I icon={Percent} size={16} className="mx-auto text-amber-300 mb-1" />
-                                    <Txt className="text-[9px] font-bold text-gray-200 uppercase tracking-tight">Discount</Txt>
-                                    <Txt className="text-[11px] font-black">{activePlan.discountPercentage ? `Up to ${activePlan.discountPercentage}% OFF` : 'Standard'}</Txt>
+                                    <Txt className="text-[10.5px] font-bold text-gray-200 uppercase tracking-tight">Discount</Txt>
+                                    <Txt className="text-[12.5px] font-black">{activePlan.discountPercentage ? `Up to ${activePlan.discountPercentage}% OFF` : 'Standard'}</Txt>
                                 </Box>
                                 <Box className="p-1">
                                     <I icon={Zap} size={16} className="mx-auto text-amber-300 mb-1" />
-                                    <Txt className="text-[9px] font-bold text-gray-200 uppercase tracking-tight">Support</Txt>
-                                    <Txt className="text-[11px] font-black">{activePlan.prioritySupport ? 'Priority VIP' : 'Normal'}</Txt>
+                                    <Txt className="text-[10.5px] font-bold text-gray-200 uppercase tracking-tight">Support</Txt>
+                                    <Txt className="text-[12.5px] font-black">{activePlan.prioritySupport ? 'Priority VIP' : 'Normal'}</Txt>
                                 </Box>
                             </Box>
 
-                            <Txt className="text-[10px] text-gray-300 font-medium flex items-center justify-between pt-1">
+                            <Txt className="text-[11.5px] text-gray-300 font-medium flex items-center justify-between pt-1">
                                 <Txt>Expires: {new Date(membership.planExpiryDate).toLocaleDateString('en-IN', {
                 day: 'numeric',
                 month: 'short',
@@ -277,7 +278,7 @@ const CustomerMembership = () => {
       <Box className="bg-gradient-to-r from-[#6b2a80] to-[#843D9B] text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
                         <Box className="flex items-start justify-between relative z-10">
                             <Box>
-                                <Txt className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-2">
+                                <Txt className="inline-flex items-center gap-1 text-[11.5px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-2">
                                     <I icon={Sparkles} size={11} /> Exclusive Club
                                 </Txt>
                                 <Txt className="text-xl font-black tracking-tight leading-snug">Sewzella VIP Membership</Txt>
@@ -298,11 +299,11 @@ const CustomerMembership = () => {
                             <I icon={Coins} size={22} />
                         </Box>
                         <Box>
-                            <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Loyalty Points Available</Txt>
+                            <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Loyalty Points Available</Txt>
                             <Txt className="text-lg font-black text-gray-900">{points} Points</Txt>
                         </Box>
                     </Box>
-                    <Btn onPress={() => navigate('/user/rewards')} className="text-[11px] font-black text-[#843D9B] hover:underline flex items-center gap-0.5">
+                    <Btn onPress={() => navigate('/user/rewards')} className="text-[12.5px] font-black text-[#843D9B] hover:underline flex items-center gap-0.5">
                         History <I icon={ChevronRight} size={14} />
                     </Btn>
                 </Box>
@@ -326,7 +327,7 @@ const CustomerMembership = () => {
           const hasEnoughPoints = points >= pointsCost && pointsCost > 0;
           const cardStyle = getPlanCardStyle(plan);
           return <Box key={plan._id} className={`bg-white rounded-3xl p-5 border-2 shadow-sm transition-all relative ${isCurrent ? 'border-[#843D9B] ring-2 ring-[#843D9B]/10 shadow-md' : cardStyle.border}`}>
-                                    {plan.isPopular && <Txt className="absolute -top-3 right-6 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
+                                    {plan.isPopular && <Txt className="absolute -top-3 right-6 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10.5px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
                                             Most Popular
                                         </Txt>}
 
@@ -335,17 +336,17 @@ const CustomerMembership = () => {
                                         <Box>
                                             <Box className="flex items-center gap-2">
                                                 <Txt className="text-base font-black text-gray-900">{plan.name}</Txt>
-                                                {isCurrent && <Txt className="text-[9px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                                {isCurrent && <Txt className="text-[10.5px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
                                                         Current Plan
                                                     </Txt>}
                                             </Box>
-                                            {plan.description && <Txt className="text-[11px] text-gray-500 font-medium mt-0.5">{plan.description}</Txt>}
+                                            {plan.description && <Txt className="text-[12.5px] text-gray-500 font-medium mt-0.5">{plan.description}</Txt>}
                                         </Box>
                                         <Box className="text-right shrink-0">
                                             <Box className="text-lg font-black text-[#843D9B]">
                                                 ₹{plan.price || 0}
                                             </Box>
-                                            <Txt className="text-[10px] font-bold text-gray-400">
+                                            <Txt className="text-[11.5px] font-bold text-gray-400">
                                                 {plan.durationDays || 30} days
                                             </Txt>
                                         </Box>
@@ -353,28 +354,33 @@ const CustomerMembership = () => {
 
                                     {/* Highlights Badge Bar */}
                                     <Box className="flex flex-wrap gap-1.5 mb-3.5">
-                                        {plan.freeDelivery && <Txt className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/60 rounded-lg">
+                                        {plan.freeDelivery && <Txt className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/60 rounded-lg">
                                                 <I icon={Truck} size={12} /> Free Delivery
                                             </Txt>}
-                                        {plan.discountPercentage > 0 && <Txt className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-purple-50 text-[#843D9B] border border-purple-200/60 rounded-lg">
+                                        {plan.discountPercentage > 0 && <Txt className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 bg-purple-50 text-[#843D9B] border border-purple-200/60 rounded-lg">
                                                 <I icon={Percent} size={12} /> Up to {plan.discountPercentage}% off (max: platform fee)
                                             </Txt>}
-                                        {plan.prioritySupport && <Txt className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200/60 rounded-lg">
+                                        {plan.prioritySupport && <Txt className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200/60 rounded-lg">
                                                 <I icon={Zap} size={12} /> Priority Support
                                             </Txt>}
                                     </Box>
 
                                     {/* Features List */}
                                     {plan.features?.length > 0 && <Box className="bg-gray-50/80 rounded-2xl p-3 mb-4 space-y-1.5 border border-gray-100">
-                                            {plan.features.map((feat, idx) => <Box key={idx} className="flex items-center gap-2 text-[11px] font-semibold text-gray-700">
+                                            {plan.features.map((feat, idx) => <Box key={idx} className="flex items-center gap-2 text-[12.5px] font-semibold text-gray-700">
                                                     <I icon={CheckCircle2} size={13} className="text-emerald-500 shrink-0" />
                                                     <Txt>{feat}</Txt>
                                                 </Box>)}
                                         </Box>}
 
                                     {/* Action Buttons */}
-                                    {isCurrent ? <Box className="w-full py-2.5 text-center text-xs font-black text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-xl">
-                                            Active · Renews on {new Date(membership.planExpiryDate).toLocaleDateString()}
+                                    {/* Membership does not auto-renew; in the last 7 days it can be renewed (days are added on top) */}
+                                    {isCurrent && daysRemaining > 7 ? <Box className="w-full py-2.5 text-center text-xs font-black text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-xl">
+                                            Active · Valid till {new Date(membership.planExpiryDate).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+              })}
                                         </Box> : <Box className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                                             {/* Buy Cash */}
                                             {plan.price > 0 && <Btn disabled={actionLoadingId !== null} onPress={() => handleBuyWithCash(plan)} className="w-full py-2.5 px-3 rounded-xl font-black text-xs bg-gradient-to-r from-[#6b2a80] to-[#843D9B] text-white shadow-sm hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 disabled:opacity-50">
@@ -399,7 +405,7 @@ const CustomerMembership = () => {
                     </Box>}
 
                 {/* Assurance Footer */}
-                <Box className="pt-4 pb-8 text-center text-gray-400 text-[10px] space-y-1">
+                <Box className="pt-4 pb-8 text-center text-gray-400 text-[11.5px] space-y-1">
                     <Txt className="flex items-center justify-center gap-1 font-bold">
                         <I icon={ShieldCheck} size={13} className="text-[#843D9B]" /> 100% Satisfaction Guaranteed with Sewzella VIP Protection
                     </Txt>

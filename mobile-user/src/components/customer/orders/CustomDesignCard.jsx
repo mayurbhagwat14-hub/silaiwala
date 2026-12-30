@@ -1,17 +1,19 @@
-// Port of modules/customer/components/orders/CustomDesignCard.jsx (converted with scripts/web2rn.js, then reviewed)
-import Razorpay from '../../../lib/razorpay';
-import { RAZORPAY_KEY_ID } from '../../../lib/config';
 import React from "react";
-import { PenTool, ChevronRight, Calendar, CheckCircle } from "lucide-react-native";
+import Razorpay from "../../../lib/razorpay";
+import useOnlinePayment from "../../../shared/hooks/useOnlinePayment";
 import { useNavigate } from '../../../lib/nav';
 import api from "../../../lib/api";
 import toast from '../../../lib/toast';
-import { Box, Btn, Img, Txt, I, Scroll } from '../../ui/primitives';
+import RequestDetailsSheet from "./RequestDetailsSheet";
+import RequestCard, { requestState } from "./RequestCard";
+import { Box, Txt, Btn, Scroll } from '../../ui/primitives';
 const CustomDesignCard = ({
   design,
   onPaymentSuccess
 }) => {
   const navigate = useNavigate();
+  const [showDetails, setShowDetails] = React.useState(false);
+  const onlinePayment = useOnlinePayment();
   const [deliveryRates, setDeliveryRates] = React.useState({
     baseFee: 49,
     perKmRate: 10
@@ -67,7 +69,7 @@ const CustomDesignCard = ({
       if (!rzpOrderRes.data.success) throw new Error('Razorpay order creation failed');
       const rzpOrder = rzpOrderRes.data.data;
       const options = {
-        key: rzpOrder.key || RAZORPAY_KEY_ID,
+        key: rzpOrder.key,
         amount: rzpOrder.amount,
         currency: rzpOrder.currency,
         name: "SilaiWala",
@@ -105,119 +107,53 @@ const CustomDesignCard = ({
       toast.error('Failed to initialize payment.');
     }
   };
-  const getStatusBadgeStyle = statusStr => {
-    const s = statusStr?.toLowerCase() || '';
-    if (['accepted', 'paid'].includes(s)) return 'bg-green-50 text-green-600 border border-green-100';
-    if (['pending'].includes(s)) return 'bg-orange-50 text-orange-500 border border-orange-100';
-    if (['rejected'].includes(s)) return 'bg-red-50 text-red-500 border border-red-100';
-    if (['quoted'].includes(s)) return 'bg-blue-50 text-blue-600 border border-blue-100';
-    return 'bg-[#F8F5FF] text-[#843D9B] border border-[#843D9B]/10';
-  };
-  const formattedDate = design.createdAt ? new Date(design.createdAt).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  }) : "Date Unknown";
-  const mainImage = design.images?.[0] || "https://placehold.co/400x500/e6e8f0/843d9b?text=Design";
-  const statusText = design.quotationStatus?.replace(/-/g, ' ').toUpperCase() || 'PENDING';
 
   // Action Logic
-  const isPaid = design.quotationStatus === 'accepted' && design.advancePaymentStatus === 'paid';
+  // The request stores paymentStatus 'paid' once the advance is paid (advancePaymentStatus lives on the order)
+  const isPaid = design.quotationStatus === 'accepted' && (design.paymentStatus === 'paid' || design.advancePaymentStatus === 'paid');
   const hasTracker = isPaid && design.linkedOrderId;
   const navigateToTrack = () => {
-    if (hasTracker) navigate(`/user/orders/${design.linkedOrderId._id}/track`);
+    const linkedId = design.linkedOrderId?._id || design.linkedOrderId;
+    if (hasTracker && linkedId) navigate(`/user/orders/${linkedId}/track`);else setShowDetails(true);
   };
-  return <Box className="bg-white rounded-[1.25rem] p-3 border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-md transition-all group block relative">
-            <Btn className={`block ${`flex gap-3 h-full ${hasTracker ? 'cursor-pointer' : ''}`}`} onPress={hasTracker ? navigateToTrack : undefined}>
-                {/* Left: Large Image */}
-                <Box className="w-[85px] shrink-0">
-                    <Box className="w-full aspect-[3/4] rounded-xl overflow-hidden bg-gray-50 border border-gray-100 relative">
-                        <Img src={mainImage} alt="Design" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" fallback="https://placehold.co/400x500/e6e8f0/843d9b?text=Design" />
-                    </Box>
-                </Box>
-
-                {/* Right: Content Stack */}
-                <Box className="flex-1 min-w-0 flex flex-col">
-                    {/* Row 1: Status, ID, Price */}
-                    <Box className="flex items-start justify-between gap-1 mb-1">
-                        <Box className="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-                            <Txt className={`text-[8px] sm:text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap ${getStatusBadgeStyle(design.quotationStatus)}`}>
-                                {statusText}
-                            </Txt>
-                            <Txt className="text-[9px] font-bold text-gray-400 whitespace-nowrap">
-                                #{design.customDesignId}
-                            </Txt>
-                        </Box>
-                        {design.quoteAmount && <Txt className="text-[13px] font-black text-[#843D9B] shrink-0 ml-1">₹{design.quoteAmount}</Txt>}
-                    </Box>
-
-                    {/* Row 2: Title & Arrow */}
-                    <Box className="flex justify-between items-center mb-1.5 mt-0.5">
-                        <Txt className="text-[13px] sm:text-sm font-black text-gray-900 uppercase tracking-tight line-clamp-1 pr-2">
-                            CUSTOM DESIGN
-                        </Txt>
-                        {hasTracker && <I icon={ChevronRight} size={14} className="text-gray-300 shrink-0 group-hover:text-[#843D9B] transition-colors" />}
-                    </Box>
-
-                    {/* Row 3: Date and Detail */}
-                    <Box className="flex items-center gap-3.5 text-[9px] sm:text-[10px] font-semibold text-gray-500 mb-2">
-                        <Box className="flex items-center gap-1 shrink-0">
-                            <I icon={Calendar} size={11} className="text-gray-400" />
-                            {formattedDate}
-                        </Box>
-                        <Box className="flex items-center gap-1 truncate text-gray-400">
-                            Tailor: <Txt className="font-bold text-gray-700 truncate">{design.tailor?.shopName || 'Assigned'}</Txt>
-                        </Box>
-                    </Box>
-                    <Txt className="text-[10px] text-gray-500 line-clamp-2 mb-2 italic">"{design.description}"</Txt>
-
-                    {/* Row 4: Action Button or Info */}
-                    <Box className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-gray-50/50">
-                        {isPaid ? <Box className="flex items-center gap-1 px-2 py-1 rounded-full bg-green-50 text-green-600 text-[8px] font-black uppercase tracking-wider shrink-0 shadow-sm border border-green-100">
-                                <I icon={CheckCircle} size={10} /> Paid Advance
-                            </Box> : <Box className="flex items-center gap-1 px-2 py-1 rounded-full border border-gray-200 text-gray-500 text-[8px] font-black uppercase tracking-wider bg-gray-50 shrink-0">
-                                <I icon={PenTool} size={10} /> Needs Tailor Review
-                            </Box>}
-                    </Box>
-                </Box>
-            </Btn>
-
+  return <RequestCard image={design.images?.[0]} title="Custom Design" displayId={design.customDesignId} createdAt={design.createdAt} tailorName={design.tailor?.shopName} price={design.quoteAmount} state={requestState(design.quotationStatus, isPaid)} note={design.quotationStatus === 'rejected' && design.rejectionReason ? `Declined: ${design.rejectionReason}` : design.description} onOpen={navigateToTrack}>
             {/* Payment Summary Box (Only if quoted) */}
-            {design.quotationStatus === 'quoted' && <Box className="mt-3 pt-3 border-t border-gray-100">
+            {design.quotationStatus === 'quoted' && <Box className="mt-3 border-t border-[#F3ECF7] pt-3">
                     <Box className="bg-gray-50/80 rounded-xl p-3 border border-gray-100 mb-2">
                         <Box className="flex justify-between items-center mb-1">
-                            <Txt className="text-[10px] font-semibold text-gray-500">Service Quote</Txt>
-                            <Txt className="text-[10px] font-bold text-gray-900">₹{baseAmount}</Txt>
+                            <Txt className="text-[11.5px] font-semibold text-gray-500">Service Quote</Txt>
+                            <Txt className="text-[11.5px] font-bold text-gray-900">₹{baseAmount}</Txt>
                         </Box>
                         <Box className="flex justify-between items-center mb-1">
-                            <Txt className="text-[10px] font-semibold text-gray-500">Delivery & Pickup {distanceKm > 0 && `(${distanceKm.toFixed(1)} km)`}</Txt>
-                            <Txt className="text-[10px] font-bold text-gray-900">₹{deliveryFee}</Txt>
+                            <Txt className="text-[11.5px] font-semibold text-gray-500">Delivery & Pickup {distanceKm >= 0.1 && `(${distanceKm.toFixed(1)} km)`}</Txt>
+                            <Txt className="text-[11.5px] font-bold text-gray-900">₹{deliveryFee}</Txt>
                         </Box>
                         <Box className="flex justify-between items-center mb-1">
-                            <Txt className="text-[10px] font-semibold text-gray-500">Platform Fee</Txt>
-                            <Txt className="text-[10px] font-bold text-gray-900">₹{platformFee}</Txt>
+                            <Txt className="text-[11.5px] font-semibold text-gray-500">Platform Fee</Txt>
+                            <Txt className="text-[11.5px] font-bold text-gray-900">₹{platformFee}</Txt>
                         </Box>
                         <Box className="flex justify-between items-center mb-1">
-                            <Txt className="text-[10px] font-semibold text-gray-500">Taxes ({gstPercentage}%)</Txt>
-                            <Txt className="text-[10px] font-bold text-gray-900">₹{taxes}</Txt>
+                            <Txt className="text-[11.5px] font-semibold text-gray-500">Taxes ({gstPercentage}%)</Txt>
+                            <Txt className="text-[11.5px] font-bold text-gray-900">₹{taxes}</Txt>
                         </Box>
                         <Box className="flex justify-between items-center mt-2 pt-2 border-t border-gray-200">
-                            <Txt className="text-[10px] font-black text-gray-900 uppercase">Project Total</Txt>
-                            <Txt className="text-[10px] font-black text-gray-900">₹{finalTotal}</Txt>
+                            <Txt className="text-[11.5px] font-black text-gray-900 uppercase">Project Total</Txt>
+                            <Txt className="text-[11.5px] font-black text-gray-900">₹{finalTotal}</Txt>
                         </Box>
                         <Box className="flex justify-between items-center mt-1">
-                            <Txt className="text-[11px] font-black text-[#843D9B]">Advance to Pay ({advancePercentage}%)</Txt>
-                            <Txt className="text-[12px] font-black text-[#843D9B]">₹{advancePaymentAmount}</Txt>
+                            <Txt className="text-[12.5px] font-black text-[#843D9B]">Advance to Pay ({advancePercentage}%)</Txt>
+                            <Txt className="text-[13.5px] font-black text-[#843D9B]">₹{advancePaymentAmount}</Txt>
                         </Box>
                         <Box className="flex justify-between items-center mt-0.5">
-                            <Txt className="text-[9px] text-gray-500 font-medium">Pay on Delivery</Txt>
-                            <Txt className="text-[9px] text-gray-500 font-bold">₹{remainingPaymentAmount}</Txt>
+                            <Txt className="text-[10.5px] text-gray-500 font-medium">Pay on Delivery</Txt>
+                            <Txt className="text-[10.5px] text-gray-500 font-bold">₹{remainingPaymentAmount}</Txt>
                         </Box>
                     </Box>
-                    <Btn onPress={handleAcceptAndPay} className="w-full bg-[#843D9B] text-white py-2.5 rounded-[10px] text-[11px] font-black uppercase tracking-wider hover:bg-[#6b2a80] transition-colors shadow-sm">
+                    {onlinePayment && <Btn onPress={handleAcceptAndPay} className="w-full bg-[#843D9B] text-white py-2.5 rounded-[10px] text-[12.5px] font-black uppercase tracking-wider hover:bg-[#6b2a80] transition-colors shadow-sm">
                         Pay Advance ₹{advancePaymentAmount}
-                    </Btn>
+                    </Btn>}
                 </Box>}
-        </Box>;
+            <RequestDetailsSheet open={showDetails} onClose={() => setShowDetails(false)} title="Custom Design" requestId={design.customDesignId} request={design} paymentStatus={design.advancePaymentStatus} />
+        </RequestCard>;
 };
 export default CustomDesignCard;

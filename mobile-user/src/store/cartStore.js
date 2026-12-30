@@ -21,7 +21,7 @@ const useCartStore = create(
                         const baseData = item.product || item.service || {};
                         return {
                             ...baseData,
-                            title: item.isCustomDesign ? "Custom Design" : (item.isAlteration ? "Custom Alteration" : baseData.title),
+                            title: item.isCustomDesign ? "Custom Design" : (item.isAlteration ? "Custom Alteration" : (baseData.title || baseData.name || 'Item')),
                             price: (item.isAlteration || item.isCustomDesign) ? 0 : (item.price || baseData.basePrice || baseData.price || 0),
                             id: baseData._id || item._id,
                             productId: item.product ? item.product._id : undefined,
@@ -92,24 +92,21 @@ const useCartStore = create(
                     return;
                 }
                 
+                const previous = get().items;
+                // Optimistic update, then save on the server so a refresh keeps the quantity
+                set({ items: previous.map((item) => (item.cartId === cartId ? { ...item, quantity } : item)) });
                 try {
-                    // Assuming POST /cart also handles updates if productId/serviceId matches
-                    // If not, we might need a PATCH route, but let's check controller.
-                    // Controller addToCart (line 46) does: cart.items[itemIndex].quantity += (quantity || 1);
-                    // This is cumulative. If we want to SET quantity, we need another route.
-                    // For now, let's keep local update or implement a set quantity route.
-                    
-                    set({
-                        items: get().items.map((item) =>
-                            item.cartId === cartId ? { ...item, quantity } : item
-                        )
-                    });
+                    await api.patch(`/customers/cart/${cartId}`, { quantity });
                 } catch (err) {
-                    set({ error: err.message });
+                    if (!isCancel(err)) set({ items: previous, error: err.message });
                 }
             },
 
-            clearCart: () => set({ items: [] }),
+            // Local clear is instant; the server cart is emptied too so items don't come back on refresh
+            clearCart: () => {
+                set({ items: [] });
+                api.delete('/customers/cart').catch(() => {});
+            },
 
             // Getters
             getTotalItems: () => get().items.reduce((total, item) => total + item.quantity, 0),

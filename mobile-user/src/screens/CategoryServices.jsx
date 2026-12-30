@@ -3,6 +3,9 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowLeft, Star, Clock, Users, Filter, ChevronDown, ShieldCheck } from 'lucide-react-native';
 import { useParams, useNavigate } from '../lib/nav';
 import api from '../lib/api';
+import { isBridalCategory } from '../utils/bridal';
+import { safeBack } from '../utils/navigation';
+import SafeImg from '../components/common/SafeImg';
 import Screen from '../components/common/Screen';
 import BottomNav from '../components/customer/BottomNav';
 import Spin from '../components/ui/Spin';
@@ -36,6 +39,11 @@ const CategoryServices = () => {
         if (servicesRes.data.success) setServices(servicesRes.data.data);
         if (categoriesRes.data.success) {
           const match = categoriesRes.data.data.find((c) => c._id === categoryId);
+          // Bridal is booked through the bridal flow, not per-tailor services
+          if (match && isBridalCategory(match.name)) {
+            navigate('/user/bridal', { replace: true });
+            return;
+          }
           if (match) setCategory(match);
         }
       } catch (_) { /* empty state */ } finally {
@@ -59,9 +67,9 @@ const CategoryServices = () => {
   if (isLoading) {
     return (
       <Screen className="bg-white">
-        <Box className="flex-1 bg-gradient-to-b from-[#f3f9f8] to-[#e6f4f1] flex flex-col items-center justify-center p-6 text-center">
+        <Box className="flex-1 bg-white flex flex-col items-center justify-center p-6 text-center">
           <Spin size={40} color="#843D9B" style={{ marginBottom: 16 }} />
-          <Txt className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Loading tailors for this service...</Txt>
+          <Txt className="text-[11.5px] font-black text-gray-400 uppercase tracking-widest">Loading tailors for this service...</Txt>
         </Box>
       </Screen>
     );
@@ -69,20 +77,20 @@ const CategoryServices = () => {
 
   return (
     <Screen className="bg-white" bottom={false}>
-      <Box className="flex-1 bg-gradient-to-b from-[#f3f9f8] to-[#e6f4f1] font-sans">
+      <Box className="flex-1 bg-white font-sans">
         <Box className="z-30 bg-white/90 border-b border-gray-100 shadow-sm">
           <Box className="px-4 py-3 flex items-center gap-3">
-            <Btn onPress={() => navigate(-1)} className="h-9 w-9 rounded-xl bg-gray-50 flex items-center justify-center shrink-0">
+            <Btn onPress={() => safeBack(navigate, '/user/services')} className="h-9 w-9 rounded-xl bg-gray-50 flex items-center justify-center shrink-0">
               <I icon={ArrowLeft} size={18} color="#4b5563" />
             </Btn>
             <Box className="flex-1 min-w-0">
               <Txt className="text-base font-black text-gray-900 truncate">{category?.name || 'Service'}</Txt>
-              <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Compare {sortedServices.length} tailor{sortedServices.length !== 1 ? 's' : ''}</Txt>
+              <Txt className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider">Compare {sortedServices.length} tailor{sortedServices.length !== 1 ? 's' : ''}</Txt>
             </Box>
             <Box className="relative">
               <Btn onPress={() => setShowSortMenu(!showSortMenu)} className="flex items-center gap-1.5 px-3 py-2 bg-gray-50 rounded-xl border border-gray-100">
                 <I icon={Filter} size={13} color="#4b5563" />
-                <Txt className="text-[10px] font-bold text-gray-600">Sort</Txt>
+                <Txt className="text-[11.5px] font-bold text-gray-600">Sort</Txt>
                 <I icon={ChevronDown} size={12} color="#4b5563" className={showSortMenu ? 'rotate-180' : ''} />
               </Btn>
               {showSortMenu && (
@@ -101,18 +109,18 @@ const CategoryServices = () => {
               <Box className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-center gap-4">
                 {!!category.image && (
                   <Box className="h-14 w-14 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden shrink-0">
-                    <Img src={category.image} fallback={FALLBACK} className="w-full h-full object-cover" />
+                    <SafeImg src={category.image} fallbackText={category.name} className="w-full h-full object-cover" />
                   </Box>
                 )}
                 <Box className="flex-1 min-w-0">
-                  <Txt className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Admin-set price range</Txt>
+                  <Txt className="text-[11.5px] font-bold text-gray-400 uppercase tracking-wider">Admin-set price range</Txt>
                   <Txt className="text-lg font-black text-primary">₹{category.minPrice} – ₹{category.maxPrice}</Txt>
-                  {!!category.description && <Txt className="text-[11px] text-gray-500 font-medium line-clamp-1 mt-0.5">{category.description}</Txt>}
+                  {!!category.description && <Txt className="text-[12.5px] text-gray-500 font-medium line-clamp-1 mt-0.5">{category.description}</Txt>}
                 </Box>
                 {!!category.deliveryTime && (
                   <Box className="flex items-center gap-1 bg-gray-50 px-2.5 py-1.5 rounded-lg shrink-0">
                     <I icon={Clock} size={12} color="#6b7280" />
-                    <Txt className="text-[10px] font-bold text-gray-500">{category.deliveryTime}</Txt>
+                    <Txt className="text-[11.5px] font-bold text-gray-500">{category.deliveryTime}</Txt>
                   </Box>
                 )}
               </Box>
@@ -135,9 +143,9 @@ const CategoryServices = () => {
                   }} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden text-left">
                     <Box className="flex">
                       <Box className="relative w-28 shrink-0 overflow-hidden bg-gray-50">
-                        <Img src={service.image || 'https://images.unsplash.com/photo-1556760544-74c6974b89e0?w=400'} fallback={FALLBACK} className="w-full h-full object-cover" />
-                        {index === 0 && sortBy === 'price_low' && <Txt className="absolute top-2 left-2 bg-primary text-white text-[8px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">Best Price</Txt>}
-                        {index === 0 && sortBy === 'rating' && <Txt className="absolute top-2 left-2 bg-yellow-500 text-white text-[8px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">Top Rated</Txt>}
+                        <SafeImg src={service.image} fallbackText={service.title} className="w-full h-full object-cover" />
+                        {index === 0 && sortBy === 'price_low' && <Txt className="absolute top-2 left-2 bg-primary text-white text-[9.5px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">Best Price</Txt>}
+                        {index === 0 && sortBy === 'rating' && <Txt className="absolute top-2 left-2 bg-yellow-500 text-white text-[9.5px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">Top Rated</Txt>}
                       </Box>
                       <Box className="flex-1 p-4 flex flex-col justify-between min-w-0">
                         <Box>
@@ -150,24 +158,24 @@ const CategoryServices = () => {
                               <Box className="h-5 w-5 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden shrink-0">
                                 {service.tailor.user?.profileImage
                                   ? <Img src={service.tailor.user.profileImage} className="w-full h-full object-cover" />
-                                  : <Txt className="text-[8px] font-bold text-gray-500">{service.tailor.shopName?.[0] || '?'}</Txt>}
+                                  : <Txt className="text-[9.5px] font-bold text-gray-500">{service.tailor.shopName?.[0] || '?'}</Txt>}
                               </Box>
-                              <Txt className="text-[11px] font-bold text-gray-600 truncate">{service.tailor.shopName || 'Tailor Partner'}</Txt>
+                              <Txt className="text-[12.5px] font-bold text-gray-600 truncate">{service.tailor.shopName || 'Tailor Partner'}</Txt>
                               <I icon={ShieldCheck} size={12} color="#3b82f6" />
                             </Box>
                           )}
-                          {!!service.description && <Txt className="text-[11px] text-gray-400 line-clamp-1 mt-1">{service.description}</Txt>}
+                          {!!service.description && <Txt className="text-[12.5px] text-gray-400 line-clamp-1 mt-1">{service.description}</Txt>}
                         </Box>
                         <Box className="flex items-center gap-3 mt-3 flex-wrap">
                           <Box className="flex items-center gap-1 bg-gray-50 px-2 py-1 rounded-lg">
                             <I icon={Star} size={11} color="#facc15" fill="#facc15" />
-                            <Txt className="text-[10px] font-bold text-gray-400">{service.rating || '4.5'}</Txt>
+                            <Txt className="text-[11.5px] font-bold text-gray-400">{service.rating || '4.5'}</Txt>
                           </Box>
                           <Box className="flex items-center gap-1 bg-gray-50 px-2 py-1 rounded-lg">
                             <I icon={Clock} size={11} color="#9ca3af" />
-                            <Txt className="text-[10px] font-bold text-gray-400">{service.deliveryTime || '5-7 days'}</Txt>
+                            <Txt className="text-[11.5px] font-bold text-gray-400">{service.deliveryTime || '5-7 days'}</Txt>
                           </Box>
-                          {service.isPickupAvailable && <Txt className="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded-lg">Pickup Available</Txt>}
+                          {service.isPickupAvailable && <Txt className="text-[11.5px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded-lg">Pickup Available</Txt>}
                         </Box>
                       </Box>
                     </Box>

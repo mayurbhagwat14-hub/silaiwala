@@ -1,10 +1,9 @@
 // Port of shared/components/LiveDeliveryTracker.jsx (converted with scripts/web2rn.js, then reviewed)
-import { useNavigate } from '../../lib/nav';
 import { Linking } from 'react-native';
-import { GOOGLE_MAPS_API_KEY } from '../../lib/config';
 import Spin from '../../components/ui/Spin';
 import React, { useState, useEffect, useMemo } from "react";
-import { Phone, Clock, MapPin, Navigation, Bike, Loader2 } from "lucide-react-native";
+import { Phone, Clock, MapPin, Navigation, Bike, Headset, RotateCw } from "lucide-react-native";
+import { getDeliveryView } from "../../shared/utils/deliverySearchState";
 import DeliveryBoyLiveMap from "./DeliveryBoyLiveMap";
 import { Box, I, Txt, Btn, Scroll } from '../ui/primitives';
 const toCoord = (lat, lng) => {
@@ -19,9 +18,10 @@ const toCoord = (lat, lng) => {
 const LiveDeliveryTracker = ({
   order,
   socket,
-  forceSearching = false
+  onRetrySearch
 }) => {
-  const navigate = useNavigate();
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState('');
   const [riderLocation, setRiderLocation] = useState(() => {
     if (order?.deliveryTracking?.currentLocation?.latitude && order?.deliveryTracking?.currentLocation?.longitude) {
       return {
@@ -36,7 +36,6 @@ const LiveDeliveryTracker = ({
   const [distance, setDistance] = useState(() => order?.deliveryTracking?.distanceRemaining ?? null);
   const [isCompleted, setIsCompleted] = useState(false);
   const isLoaded = true;
-  const loadError = null;
 
   // Sync initial or updated deliveryTracking from props
   useEffect(() => {
@@ -139,17 +138,42 @@ const LiveDeliveryTracker = ({
       journeyLabel: label
     };
   }, [order]);
-  const isPickupPhase = order.status === 'fabric-ready-for-pickup' || order.status === 'fabric-picked-up' || ['accepted', 'reached-pickup', 'picked-up', 'reached-dropoff'].includes(order.pickupDeliveryStatus);
-  const isTailorDelivery = order.deliveryMethod === 'tailor';
-  const rider = isTailorDelivery ? order.tailor : isPickupPhase ? order.pickupPartner : order.dropoffPartner || order.deliveryPartner;
-  const riderStatus = isTailorDelivery ? 'accepted' : isPickupPhase ? order.pickupDeliveryStatus : order.dropoffDeliveryStatus;
-  const isCustomerDelivering = order.fabricDeliveryPreference === 'customer' && order.status === 'accepted';
-  if (isCompleted || ['delivered', 'product-delivered', 'order-completed', 'fabric-received'].includes(order.status)) {
-    return null;
+  const view = getDeliveryView(order);
+  const isPickupPhase = view.cycle === 'pickup';
+  const isTailorDelivery = view.kind === 'tailor-self';
+  const rider = isTailorDelivery ? order.tailor : isPickupPhase ? order.pickupPartner || order.deliveryPartner : order.dropoffPartner || order.deliveryPartner;
+  if (isCompleted || view.kind === 'hidden') return null;
+  const handleRetry = async () => {
+    if (!onRetrySearch || retrying) return;
+    setRetrying(true);
+    setRetryError('');
+    try {
+      await onRetrySearch();
+    } catch (err) {
+      setRetryError(err?.response?.data?.message || 'Could not restart the search. Please try again.');
+    } finally {
+      setRetrying(false);
+    }
+  };
+  if (view.kind === 'escalated') {
+    return <Box className="bg-white rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col items-center justify-center space-y-4">
+        <Box className="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center ring-1 ring-amber-100">
+          <I icon={Headset} size={32} className="text-amber-600" />
+        </Box>
+        <Box className="items-center">
+          <Txt className="text-sm font-bold text-gray-900 tracking-tight">Our team is assigning a partner</Txt>
+          <Txt className="text-center text-xs text-gray-500 mt-1 max-w-[260px]">
+            {isPickupPhase ? 'All nearby delivery partners are busy right now. Our support team will assign one to pick up your fabric shortly.' : 'All nearby delivery partners are busy right now. Our support team will assign one to deliver this order shortly.'}
+          </Txt>
+        </Box>
+        {!!onRetrySearch && <Btn onPress={handleRetry} disabled={retrying} className="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-bold text-gray-800 shadow-sm disabled:opacity-60">
+            {retrying ? <Spin size={14} /> : <I icon={RotateCw} size={14} />}
+            <Txt>{retrying ? 'Searching…' : 'Search again'}</Txt>
+          </Btn>}
+        {!!retryError && <Txt className="text-center text-[12.5px] font-medium text-red-500">{retryError}</Txt>}
+      </Box>;
   }
-  const isSearching = !isTailorDelivery && (forceSearching || riderStatus === 'assigned' || riderStatus === 'pending' || !riderStatus && !isCustomerDelivering);
-  if (!rider && !isSearching && !isCustomerDelivering) return null;
-  if (isSearching && !isCustomerDelivering) {
+  if (view.kind === 'searching') {
     return <Box className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col items-center justify-center text-center space-y-4 relative overflow-hidden">
         <Box className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <Box className="absolute w-40 h-40 bg-indigo-50/40 rounded-full animate-ping opacity-75" style={{
@@ -181,23 +205,10 @@ const LiveDeliveryTracker = ({
         </Box>
       </Box>;
   }
-  if (isCustomerDelivering && !riderLocation) {
-    return <Box className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col items-center justify-center text-center space-y-4">
-        <Box className="w-16 h-16 bg-gradient-to-tr from-purple-500 to-indigo-500 rounded-full flex items-center justify-center shadow-lg">
-          <I icon={Navigation} className="text-white w-8 h-8 animate-pulse" />
-        </Box>
-        <Box>
-          <Txt className="text-sm font-bold text-gray-900 tracking-tight">Waiting for Customer</Txt>
-          <Txt className="text-xs text-gray-500 mt-1 max-w-[240px]">
-            The customer has opted to deliver the fabric themselves. Waiting for them to start their journey.
-          </Txt>
-        </Box>
-      </Box>;
-  }
   return <Box className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-4">
       <Txt className="text-sm font-bold text-gray-900 flex items-center gap-2 mb-2">
         <I icon={Navigation} size={16} className="text-[#843D9B]" />
-        {isCustomerDelivering ? 'Customer Live Tracking' : journeyLabel}
+        {journeyLabel}
       </Txt>
 
       <Box className="w-full h-64 rounded-xl overflow-hidden relative border border-gray-100">
@@ -226,31 +237,31 @@ const LiveDeliveryTracker = ({
         <Box className="flex items-center gap-4">
           <Box className="w-12 h-12 bg-[#843D9B]/10 rounded-full flex items-center justify-center shrink-0">
             <Txt className="text-xl font-black text-[#843D9B]">
-              {isCustomerDelivering ? order.customer?.name?.charAt(0) || 'C' : isTailorDelivery ? order.tailor?.shopName?.charAt(0) || 'T' : rider?.name?.charAt(0) || 'R'}
+              {isTailorDelivery ? order.tailor?.shopName?.charAt(0) || 'T' : rider?.name?.charAt(0) || 'R'}
             </Txt>
           </Box>
           <Box>
             <Txt className="text-sm font-bold text-gray-900">
-              {isCustomerDelivering ? order.customer?.name || 'Customer' : isTailorDelivery ? order.tailor?.shopName || 'Artisan Tailor' : rider?.name || 'Delivery Partner'}
+              {isTailorDelivery ? order.tailor?.shopName || 'Artisan Tailor' : rider?.name || 'Delivery Partner'}
             </Txt>
 
             <Box className="flex items-center gap-2 mt-0.5">
-              <Txt className="text-[10px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
-                {isCustomerDelivering ? 'Self Delivery' : isTailorDelivery ? 'Tailor Delivering' : rider?.vehicleNumber || 'Vehicle'}
+              <Txt className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
+                {isTailorDelivery ? 'Tailor Delivering' : rider?.vehicleNumber || 'Vehicle'}
               </Txt>
-              {!isCustomerDelivering && !isTailorDelivery && <Txt className="text-[10px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
+              {!isTailorDelivery && <Txt className="text-[11.5px] text-gray-500 font-bold uppercase tracking-widest bg-white px-2 py-0.5 rounded-md border border-gray-100 shadow-sm">
                   ★ {rider?.rating || '4.5'}
                 </Txt>}
             </Box>
           </Box>
         </Box>
 
-        {(!isCustomerDelivering || order.customer?.phoneNumber) && <Btn onPress={() => Linking.openURL(`tel:${isCustomerDelivering ? order.customer?.phoneNumber : rider?.phoneNumber || rider?.phone}`)} className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center hover:bg-green-200 hover:text-green-700 transition-colors shadow-sm">
+        {!!(rider?.phoneNumber || rider?.phone) && <Btn onPress={() => Linking.openURL(`tel:${rider?.phoneNumber || rider?.phone}`)} className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center hover:bg-green-200 hover:text-green-700 transition-colors shadow-sm">
             <I icon={Phone} size={18} fill="currentColor" />
           </Btn>}
       </Box>
 
-      {lastUpdated && <Txt className="text-[10px] text-center text-gray-400 font-medium pt-2">
+      {lastUpdated && <Txt className="text-[11.5px] text-center text-gray-400 font-medium pt-2">
           Last updated: {new Date(lastUpdated).toLocaleTimeString()}
         </Txt>}
     </Box>;

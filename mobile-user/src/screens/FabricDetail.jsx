@@ -7,6 +7,7 @@ import { ArrowLeft, Star, MapPin, ChevronRight, CheckCircle2, ShieldCheck, Tag, 
 import useCheckoutStore from "../store/checkoutStore";
 import api from "../lib/api";
 import SafeImage from "../components/common/SafeImage";
+import { safeBack } from "../utils/navigation";
 import { Box, Txt, Btn, I, Scroll } from '../components/ui/primitives';
 const FabricDetail = () => {
   const {
@@ -45,17 +46,17 @@ const FabricDetail = () => {
         </Box></Screen>;
   if (!fabric || !tailor) return <Screen className="bg-white"><Box className="flex-1 flex flex-col items-center justify-center p-6 text-center">
             <Txt className="text-xl font-bold text-gray-900">Fabric Not Found</Txt>
-            <Btn onPress={() => navigate(-1)} className="mt-4 text-[#843D9B] font-bold">Go Back</Btn>
+            <Btn onPress={() => safeBack(navigate, '/user/store?type=fabric')} className="mt-4 text-[#843D9B] font-bold">Go Back</Btn>
         </Box></Screen>;
   return <Screen className="bg-white"><Box className="flex-1 bg-white font-sans overflow-x-hidden">
             {/* Header */}
             <Box className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-safe flex items-center gap-4">
-                <Btn onPress={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-gray-100 text-gray-800 transition-all active:scale-90">
+                <Btn onPress={() => safeBack(navigate, '/user/store?type=fabric')} className="p-2 -ml-2 rounded-full hover:bg-gray-100 text-gray-800 transition-all active:scale-90">
                     <I icon={ArrowLeft} size={22} />
                 </Btn>
                 <Box className="flex-1 min-w-0">
                     <Txt className="text-lg font-black text-gray-900 truncate leading-none">Fabric Details</Txt>
-                    <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Stitching Exclusive</Txt>
+                    <Txt className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest mt-1">Stitching Exclusive</Txt>
                 </Box>
             </Box>
             <Scroll className="flex-1" contentClassName="pb-32">
@@ -66,7 +67,7 @@ const FabricDetail = () => {
                 <Box className="absolute top-4 left-4">
                     <Box className="bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-gray-100 shadow-xl flex items-center gap-1.5">
                         <I icon={Tag} size={12} className="text-[#843D9B]" />
-                        <Txt className="text-[10px] font-black text-[#843D9B] uppercase tracking-wider">{fabric.category?.name || 'Fabric'}</Txt>
+                        <Txt className="text-[11.5px] font-black text-[#843D9B] uppercase tracking-wider">{fabric.category?.name || 'Fabric'}</Txt>
                     </Box>
                 </Box>
             </Box>
@@ -89,11 +90,11 @@ const FabricDetail = () => {
                     {/* Fabric Specifications */}
                     <Box className="grid grid-cols-2 gap-4 mb-8">
                         <Box className="bg-gray-50/50 p-4 rounded-2xl border border-gray-50">
-                            <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Stock Status</Txt>
+                            <Txt className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Stock Status</Txt>
                             <Txt className="text-sm font-black text-gray-900">{fabric.stock || 0} units</Txt>
                         </Box>
                         <Box className="bg-gray-50/50 p-4 rounded-2xl border border-gray-50">
-                            <Txt className="text-[10px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Quality Guaranteed</Txt>
+                            <Txt className="text-[11.5px] text-gray-400 font-bold uppercase tracking-widest block mb-1">Quality Guaranteed</Txt>
                             <Txt className="text-sm font-black text-gray-900">{fabric.isActive ? 'Verified' : 'Reviewing'}</Txt>
                         </Box>
                     </Box>
@@ -105,7 +106,7 @@ const FabricDetail = () => {
                         </Box>
                         <Box>
                             <Txt className="text-xs font-black text-gray-900 uppercase tracking-widest mb-1">Artisan Availability</Txt>
-                            <Txt className="text-[11px] text-amber-700 font-medium leading-relaxed">
+                            <Txt className="text-[12.5px] text-amber-700 font-medium leading-relaxed">
                                 {fabric.inStock ? "This fabric is currently available in the tailor's store. Ready for immediate stitching selection." : "This fabric is currently out of stock. Contact the tailor for restocking details."}
                             </Txt>
                         </Box>
@@ -135,10 +136,10 @@ const FabricDetail = () => {
                                     <I icon={ShieldCheck} size={14} className="text-[#843D9B]" />
                                 </Box>
                                 <Box className="flex items-center gap-2">
-                                    <Box className="flex items-center gap-1 text-[10px] font-black text-[#843D9B] bg-indigo-50 px-2 py-0.5 rounded-lg border border-[#843D9B]/5">
+                                    <Box className="flex items-center gap-1 text-[11.5px] font-black text-[#843D9B] bg-indigo-50 px-2 py-0.5 rounded-lg border border-[#843D9B]/5">
                                         {tailor.rating} <I icon={Star} size={10} className="fill-current" />
                                     </Box>
-                                    <Box className="inline-flex items-center gap-1 text-[9.5px] font-black text-[#843D9B] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200/60 uppercase tracking-wider whitespace-nowrap">
+                                    <Box className="inline-flex items-center gap-1 text-[11px] font-black text-[#843D9B] bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200/60 uppercase tracking-wider whitespace-nowrap">
                                         <I icon={Sparkles} size={10} className="fill-[#843D9B]/40" />
                                         <Txt>Expert Artisan</Txt>
                                     </Box>
@@ -170,7 +171,7 @@ const FabricDetail = () => {
                         <I icon={Scissors} size={18} />
                         Book Stitching With This Fabric
                     </Btn>
-                    <Txt className="text-[10px] text-gray-400 text-center mt-3 font-bold uppercase tracking-widest">Pricing excludes base stitching charges</Txt>
+                    <Txt className="text-[11.5px] text-gray-400 text-center mt-3 font-bold uppercase tracking-widest">Pricing excludes base stitching charges</Txt>
                 </Box>
             </Box>
         </Box></Screen>;

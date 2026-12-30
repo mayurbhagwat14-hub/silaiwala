@@ -74,6 +74,9 @@ const TailorFilterDrawer = ({
             label: 'Rating (High to Low)',
             value: 'rating'
           }, {
+            label: 'Nearest First',
+            value: 'distance'
+          }, {
             label: 'Price: Low to High',
             value: 'price_low'
           }, {

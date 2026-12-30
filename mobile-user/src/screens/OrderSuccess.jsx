@@ -7,10 +7,11 @@ import {  useLocation, useNavigate } from '../lib/nav';
 import useCheckoutStore from "../store/checkoutStore";
 import useCartStore from "../store/cartStore";
 import api from "../lib/api";
+import SafeImg from "../components/common/SafeImg";
 import toast from '../lib/toast';
 import Confetti from "../components/ui/Confetti";
 import { shareLink, copyText } from "../lib/share";
-import { Box, I, Txt, Btn, Img, Scroll } from '../components/ui/primitives';
+import { Box, I, Txt, Btn, Scroll } from '../components/ui/primitives';
 const OrderSuccess = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -101,16 +102,16 @@ const OrderSuccess = () => {
   // Resolve Tailor Info
   const tailor = orderDetails?.tailor || state.tailor || {};
   const shopName = tailor.shopName || 'Tailor Partner';
-  const rating = tailor.rating || 4.8;
-  const totalReviews = tailor.totalReviews || 320;
-  const experience = tailor.experienceInYears || 8;
+  const totalReviews = Number(tailor.totalReviews) || 0;
+  const rating = totalReviews > 0 ? Number(tailor.rating) || 0 : 0;
+  const experience = Number(tailor.experienceInYears) || 0;
   const tailorProfileId = tailor.tailorProfileId || tailor._id || tailor.id || '';
-  const profileImage = tailor.profileImage || tailor.image || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop';
+  const profileImage = tailor.profileImage || tailor.user?.profileImage || tailor.image;
 
   // Order number formatting
   const displayOrderNumber = orderDetails?.orderId || displayOrderNum || (activeOrderId ? `${isAlteration ? 'ALT' : isCustomDesign ? 'DES' : 'ORD'}-${String(activeOrderId).slice(-8).toUpperCase()}` : 'ORD-459CC94A');
-  const titleText = isAlteration ? "Alteration Requested!" : isCustomDesign ? "Custom Design Requested!" : "Order Requested Successfully!";
-  const subtitleText = isAlteration ? "Your alteration request has been submitted to the tailor. You will receive a quote soon." : isCustomDesign ? "Your custom design request has been submitted to the tailor. You will receive a quote soon." : "Your request has been sent to the tailor. You’ll be notified once the tailor accepts your order.";
+  const titleText = isAlteration ? "Alteration Requested!" : isCustomDesign ? "Custom Design Requested!" : isFullyPaid ? "Order Placed Successfully!" : "Order Requested Successfully!";
+  const subtitleText = isAlteration ? "Your alteration request has been submitted to the tailor. You will receive a quote soon." : isCustomDesign ? "Your custom design request has been submitted to the tailor. You will receive a quote soon." : isFullyPaid ? "Your payment is complete. We’ll keep you updated as your order moves ahead." : "Your request has been sent to the tailor. You’ll be notified once the tailor accepts your order.";
   const handleCopyOrderId = () => {
     copyText(displayOrderNumber, 'ID copied to clipboard!');
   };
@@ -147,7 +148,13 @@ const OrderSuccess = () => {
   }, {
     icon: <I icon={Truck} size={18} />,
     label: "Delivered"
-  }] : [{
+  }] : isFullyPaid ? [
+        { icon: <I icon={CreditCard} size={18} />, label: "Payment received" },
+        { icon: <I icon={Check} size={18} />, label: "Order confirmed" },
+        { icon: <I icon={PackageCheck} size={18} />, label: "Being prepared" },
+        { icon: <I icon={Truck} size={18} />, label: "On the way" },
+        { icon: <I icon={BadgeCheck} size={18} />, label: "Delivered" }
+    ] : [{
     icon: <I icon={Send} size={18} />,
     label: "Order sent to tailor"
   }, {
@@ -190,7 +197,7 @@ const OrderSuccess = () => {
                     </Box>
 
                     {/* Main Title */}
-                    <Txt className="text-2xl sm:text-[26px] font-extrabold text-gray-900 tracking-tight mb-2">
+                    <Txt className="text-2xl sm:text-[28px] font-extrabold text-gray-900 tracking-tight mb-2">
                         {titleText}
                     </Txt>
 
@@ -214,16 +221,16 @@ const OrderSuccess = () => {
                         </Box>
                         <Box>
                             <Txt className="font-bold text-gray-900 text-xs sm:text-sm leading-snug">
-                                {isAlteration || isCustomDesign ? "Tailor will review and provide quote" : "Tailor will respond within 30–60 minutes"}
+                                {isAlteration || isCustomDesign ? "Tailor will review and provide quote" : isFullyPaid ? "Payment received in full" : "Tailor will respond within 30–60 minutes"}
                             </Txt>
-                            <Txt className="text-[11px] sm:text-xs text-gray-600 font-medium mt-0.5">
+                            <Txt className="text-[12.5px] sm:text-xs text-gray-600 font-medium mt-0.5">
                                 We’ll notify you as soon as your request is updated.
                             </Txt>
                         </Box>
                     </Box>
                     <Box className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/10 flex items-center justify-center relative shrink-0">
                         <I icon={Bell} size={20} className="text-primary" />
-                        <Box className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px] font-bold border-2 border-white">
+                        <Box className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10.5px] font-bold border-2 border-white">
                             ✓
                         </Box>
                     </Box>
@@ -241,10 +248,10 @@ const OrderSuccess = () => {
                                 <Box className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-primary/10 flex items-center justify-center text-primary shadow-2xs">
                                     {step.icon}
                                 </Box>
-                                <Box className="w-4 h-4 rounded-full bg-primary text-white text-[9px] font-bold flex items-center justify-center -mt-1.5 shadow-2xs">
+                                <Box className="w-4 h-4 rounded-full bg-primary text-white text-[10.5px] font-bold flex items-center justify-center -mt-1.5 shadow-2xs">
                                     {idx + 1}
                                 </Box>
-                                <Txt className="text-[10px] sm:text-[11px] font-semibold text-gray-700 leading-tight mt-1.5 max-w-[65px]">
+                                <Txt className="text-[11.5px] sm:text-[12.5px] font-semibold text-gray-700 leading-tight mt-1.5 max-w-[65px]">
                                     {step.label}
                                 </Txt>
                             </Box>)}
@@ -258,7 +265,7 @@ const OrderSuccess = () => {
                     </Txt>
                     <Box className="w-full bg-white rounded-3xl p-3.5 sm:p-4 shadow-sm border border-gray-100 flex items-center justify-between gap-3">
                         <Box className="flex items-center gap-3 min-w-0">
-                            <Img src={profileImage} className="w-12 h-12 sm:w-13 sm:h-13 rounded-full object-cover border-2 border-primary/10 shadow-2xs shrink-0" fallback="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop" />
+                            <SafeImg src={profileImage} alt={shopName} fallbackText={shopName} className="w-12 h-12 sm:w-13 sm:h-13 rounded-full object-cover border-2 border-primary/10 shadow-2xs shrink-0" />
                             <Box className="min-w-0">
                                 <Box className="flex items-center gap-1.5">
                                     <Txt className="font-bold text-gray-900 text-sm sm:text-base truncate">
@@ -267,7 +274,8 @@ const OrderSuccess = () => {
                                     <I icon={BadgeCheck} size={18} className="text-primary fill-primary shrink-0 stroke-white" />
                                 </Box>
                                 <Txt className="text-xs text-gray-500 font-medium truncate mt-0.5">
-                                    <Txt className="text-amber-500 font-bold">★ {rating}</Txt> ({totalReviews}) • {experience}+ Years Exp.
+                                    {rating > 0 ? <><Txt className="text-amber-500 font-bold">★ {rating.toFixed(1)}</Txt> ({totalReviews})</> : 'New on the platform'}
+                                    {experience > 0 && ` • ${experience}+ Years Exp.`}
                                 </Txt>
                             </Box>
                         </Box>

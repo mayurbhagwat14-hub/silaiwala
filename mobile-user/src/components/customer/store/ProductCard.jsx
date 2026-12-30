@@ -1,9 +1,9 @@
 // Port of modules/customer/components/store/ProductCard.jsx (converted with scripts/web2rn.js, then reviewed)
 import React, { useState } from "react";
 import { Heart, ShoppingCart, Star } from "lucide-react-native";
+import { useNavigate } from '../../../lib/nav';
 import { cn } from "../../../lib/cn";
 import useWishlistStore from "../../../store/wishlistStore";
-import { getImageUrl } from "../../../utils/imageUrl";
 import SafeImage from "../../common/SafeImage";
 import { useRequireAuth } from "../../../hooks/useRequireAuth";
 import { Btn, I, Box, Txt, Scroll } from '../../ui/primitives';
@@ -19,10 +19,15 @@ const ProductCard = ({
   const {
     requireAuth
   } = useRequireAuth();
+  const navigate = useNavigate();
+  const title = product.title || product.name;
+  const reviewCount = Number(product.numOfReviews) || 0;
+  // Lists without their own quick-add sheet (wishlist, featured) open the product page
+  const openProduct = () => onAddClick ? onAddClick(product) : navigate(`/user/store/product/${product._id || product.id}`);
   const isWishlisted = isInWishlist(product._id || product.id);
   const currentPrice = Number(product.price) || 0;
   return <Btn className="block group relative bg-white border border-slate-100/90 rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg transition-all duration-300 flex flex-col cursor-pointer" onPress={e => {
-    onAddClick && onAddClick(product);
+    openProduct();
   }}>
             {/* Wishlist Heart Icon */}
             <Btn onPress={e => {
@@ -34,39 +39,39 @@ const ProductCard = ({
 
             {/* Image Container */}
             <Box className="relative aspect-[4/3] sm:aspect-square overflow-hidden bg-slate-50">
-                <SafeImage src={getImageUrl(product.image || product.images?.[0])} alt={product.name} className={cn("object-cover w-full h-full transition-transform duration-700 ease-out", isHovered ? "scale-105" : "scale-100")} fallback="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400&auto=format&fit=crop&q=80" />
+                <SafeImage src={product.image || product.images?.[0]} alt={title} className={cn("object-cover w-full h-full transition-transform duration-700 ease-out", isHovered ? "scale-105" : "scale-100")} />
             </Box>
 
             {/* Details Section */}
             <Box className="p-3 flex-1 flex flex-col justify-between bg-white">
                 <Box>
                     {/* Rating Line */}
-                    {product.rating && <Box className="flex items-center gap-1 mb-1">
+                    {reviewCount > 0 && <Box className="flex items-center gap-1 mb-1">
                             <I icon={Star} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                            <Txt className="text-xs font-bold text-slate-800">{product.rating}</Txt>
-                            <Txt className="text-[10px] font-semibold text-slate-400">({product.ratingCount || 0})</Txt>
+                            <Txt className="text-xs font-bold text-slate-800">{Number(product.ratings || 0).toFixed(1)}</Txt>
+                            <Txt className="text-[10px] font-semibold text-slate-400">({reviewCount})</Txt>
                         </Box>}
 
                     {/* Product Name */}
                     <Txt className="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-1 mb-0.5 tracking-tight group-hover:text-[#843D9B] transition-colors">
-                        {product.name}
+                        {title}
                     </Txt>
                     
-                    {/* Width / Details Subtitle */}
-                    {product.width && <Txt className="text-[10px] font-semibold text-slate-400 tracking-tight mb-2">
-                            {product.width}
+                    {/* Fabric / category subtitle */}
+                    {(product.fabric || product.category?.name) && <Txt className="text-[10px] font-semibold text-slate-400 tracking-tight mb-2">
+                            {product.fabric || product.category?.name}
                         </Txt>}
                 </Box>
 
                 {/* Bottom Price & Circular Cart Button */}
                 <Box className="flex items-center justify-between pt-1 border-t border-slate-100 mt-auto">
                     <Box className="flex items-baseline gap-0.5">
-                        <Txt className="text-sm sm:text-base font-black text-[#843D9B]">₹{currentPrice}</Txt>
-                        <Txt className="text-[10px] font-bold text-slate-400">/m</Txt>
+                        <Txt className="text-sm sm:text-base font-black text-[#843D9B]">₹{currentPrice.toLocaleString('en-IN')}</Txt>
+                        {product.productType === 'fabric' && <Txt className="text-[10px] font-bold text-slate-400">/m</Txt>}
                     </Box>
                     
                     <Btn onPress={e => {
-          onAddClick && onAddClick(product);
+          openProduct();
         }} className="w-8 h-8 rounded-full bg-[#843D9B] text-white flex items-center justify-center hover:bg-[#843D9B] active:scale-95 transition-all shadow-sm cursor-pointer">
                         <I icon={ShoppingCart} size={14} />
                     </Btn>

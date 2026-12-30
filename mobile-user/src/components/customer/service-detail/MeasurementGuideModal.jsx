@@ -8,7 +8,7 @@ import { Box, Btn, I, Txt, Img, Scroll } from '../../ui/primitives';
 import { WebView } from 'react-native-webview';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEvent } from 'expo';
-import { Dialog } from '../../ui/Sheet';
+import { Dialog, Sheet } from '../../ui/Sheet';
 
 // CSS background-size/position crop (e.g. size "280%", position "center 33%") of a square model photo
 const CropThumb = ({ src, size, position, w, h }) => {
@@ -182,8 +182,9 @@ const MeasurementGuideModal = ({
     lineType: 'vertical',
     isVertical: true
   }];
-  return <Dialog visible={!!isOpen} onClose={onClose} containerClassName="p-2" backdropClassName="bg-slate-900/70" className="bg-[#FAF9FF] w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden max-h-[94%] flex flex-col border border-purple-100/80">
+  return <Sheet visible={!!isOpen} onClose={onClose} backdropClassName="bg-slate-900/70" className="bg-[#FAF9FF] rounded-t-3xl">
             <Box className="flex-shrink flex flex-col overflow-hidden">
+                <Box className="mx-auto mb-1 mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-[#E3D6EC]" />
                 
                 {/* 1. Header (Exact match to Photo 3) */}
                 <Box className="bg-white px-4 py-3.5 border-b border-purple-50 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
@@ -195,7 +196,7 @@ const MeasurementGuideModal = ({
                             <Txt className="text-base sm:text-lg font-extrabold text-[#1E1B4B] tracking-tight leading-snug">
                                 Body Measurement Guide
                             </Txt>
-                            <Txt className="text-[11px] sm:text-xs text-slate-500 font-medium leading-none">
+                            <Txt className="text-[12.5px] sm:text-xs text-slate-500 font-medium leading-none">
                                 Accurate measurements for the perfect fit
                             </Txt>
                         </Box>
@@ -212,17 +213,17 @@ const MeasurementGuideModal = ({
                     <Box className="grid grid-cols-3 gap-1 bg-slate-100/70 p-1 rounded-2xl border border-slate-200/60">
                         <Btn onPress={() => setActiveTab('diagram')} className={`py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${activeTab === 'diagram' ? 'bg-[#843D9B] text-white shadow-md shadow-purple-900/20' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}`}>
                             <I icon={User} size={15} />
-                            <Txt>Body Diagram</Txt>
+                            <Txt className="text-[11.5px]">Body Diagram</Txt>
                         </Btn>
 
                         <Btn onPress={() => setActiveTab('photo')} className={`py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${activeTab === 'photo' ? 'bg-[#843D9B] text-white shadow-md shadow-purple-900/20' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}`}>
                             <I icon={Camera} size={15} />
-                            <Txt>Photo Guide</Txt>
+                            <Txt className="text-[11.5px]">Photo Guide</Txt>
                         </Btn>
 
                         <Btn onPress={() => setActiveTab('tips')} className={`py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${activeTab === 'tips' ? 'bg-[#843D9B] text-white shadow-md shadow-purple-900/20' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}`}>
                             <I icon={Lightbulb} size={15} />
-                            <Txt>Measurement Tips</Txt>
+                            <Txt className="text-[11.5px]">Measure Tips</Txt>
                         </Btn>
                     </Box>
                 </Box>
@@ -245,7 +246,7 @@ const MeasurementGuideModal = ({
                                             <Txt className="font-extrabold text-[#1E1B4B] text-sm sm:text-base">
                                                 Muslim Women's Body Measurements
                                             </Txt>
-                                            <Txt className="text-[11px] text-slate-400 font-medium">
+                                            <Txt className="text-[12.5px] text-slate-400 font-medium">
                                                 All measurements are in inches
                                             </Txt>
                                         </Box>
@@ -277,47 +278,47 @@ const MeasurementGuideModal = ({
                                                 <Box className="absolute inset-0 pointer-events-none">
                                                     {/* Line 1 Bust (Horizontal) */}
                                                     <Box className="absolute top-[33%] left-[16%] right-[16%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <Box className="absolute top-[33%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">1</Box>
+                                                    <Box className="absolute top-[33%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">1</Box>
 
                                                     {/* Line 2 Waist (Horizontal) */}
                                                     <Box className="absolute top-[44%] left-[20%] right-[20%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <Box className="absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">2</Box>
+                                                    <Box className="absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">2</Box>
 
                                                     {/* Line 3 Hip (Horizontal) */}
                                                     <Box className="absolute top-[55%] left-[18%] right-[18%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <Box className="absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">3</Box>
+                                                    <Box className="absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">3</Box>
 
                                                     {/* Line 4 Shoulder Width (Horizontal across top shoulders with end ticks) */}
                                                     <Box className="absolute top-[22%] left-[20%] right-[20%] border-t-2 border-dashed border-amber-500">
                                                         <Box className="absolute -top-1 left-0 w-0.5 h-2.5 bg-amber-500" />
                                                         <Box className="absolute -top-1 right-0 w-0.5 h-2.5 bg-amber-500" />
                                                     </Box>
-                                                    <Box className="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">4</Box>
+                                                    <Box className="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">4</Box>
 
                                                     {/* Line 5 Sleeve Length (Vertical along sleeve from shoulder to wrist) */}
                                                     <Box className="absolute top-[22%] bottom-[50%] right-[16%] border-r-2 border-dashed border-primary">
                                                         <Box className="absolute top-0 -right-1 w-2.5 h-0.5 bg-primary" />
                                                         <Box className="absolute bottom-0 -right-1 w-2.5 h-0.5 bg-primary" />
                                                     </Box>
-                                                    <Box className="absolute top-[36%] right-[8%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">5</Box>
+                                                    <Box className="absolute top-[36%] right-[8%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">5</Box>
 
                                                     {/* Line 6 Bicep / Upper Arm (Short horizontal line across bicep) */}
                                                     <Box className="absolute top-[33%] left-[10%] w-[18%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <Box className="absolute top-[33%] left-[2%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">6</Box>
+                                                    <Box className="absolute top-[33%] left-[2%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">6</Box>
 
                                                     {/* Line 7 Wrist (Short horizontal line across wrist) */}
                                                     <Box className="absolute top-[50%] left-[8%] w-[16%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <Box className="absolute top-[50%] left-[1%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">7</Box>
+                                                    <Box className="absolute top-[50%] left-[1%] -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">7</Box>
 
                                                     {/* Line 9 Kameez / Shirt Length (VERTICAL line from shoulder down to hem) */}
                                                     <Box className="absolute top-[22%] bottom-[26%] left-[36%] border-l-2 border-dashed border-emerald-600">
                                                         <Box className="absolute top-0 -left-1 w-2.5 h-0.5 bg-emerald-600" />
                                                         <Box className="absolute bottom-0 -left-1 w-2.5 h-0.5 bg-emerald-600" />
                                                     </Box>
-                                                    <Box className="absolute top-[74%] left-[36%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">9</Box>
+                                                    <Box className="absolute top-[74%] left-[36%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">9</Box>
                                                 </Box>
                                             </Box>
-                                            <Txt className="text-[11px] font-bold text-purple-900 mt-2">Front View</Txt>
+                                            <Txt className="text-[12.5px] font-bold text-purple-900 mt-2">Front View</Txt>
                                         </Box>
 
                                         {/* Right: Back View Model */}
@@ -332,28 +333,28 @@ const MeasurementGuideModal = ({
                                                         <Box className="absolute -top-1 left-0 w-0.5 h-2.5 bg-amber-500" />
                                                         <Box className="absolute -top-1 right-0 w-0.5 h-2.5 bg-amber-500" />
                                                     </Box>
-                                                    <Box className="absolute top-[28%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">10</Box>
+                                                    <Box className="absolute top-[28%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-amber-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">10</Box>
 
                                                     {/* Line 11 Armhole Depth (Vertical/curved line around armhole) */}
                                                     <Box className="absolute top-[28%] bottom-[63%] right-[20%] border-r-2 border-dashed border-primary rounded-r-md">
                                                         <Box className="absolute top-0 -right-1 w-2 h-0.5 bg-primary" />
                                                         <Box className="absolute bottom-0 -right-1 w-2 h-0.5 bg-primary" />
                                                     </Box>
-                                                    <Box className="absolute top-[35%] right-[10%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">11</Box>
+                                                    <Box className="absolute top-[35%] right-[10%] -translate-y-1/2 w-5 h-5 rounded-full bg-primary-dark text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">11</Box>
 
                                                     {/* Line 12 Back Waist (Horizontal) */}
                                                     <Box className="absolute top-[46%] left-[18%] right-[18%] border-t-2 border-dashed border-[#843D9B]" />
-                                                    <Box className="absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">12</Box>
+                                                    <Box className="absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#843D9B] text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">12</Box>
 
                                                     {/* Line 13 Salwar / Bottom Length (VERTICAL line along leg) */}
                                                     <Box className="absolute top-[52%] bottom-[16%] right-[28%] border-r-2 border-dashed border-emerald-600">
                                                         <Box className="absolute top-0 -right-1 w-2.5 h-0.5 bg-emerald-600" />
                                                         <Box className="absolute bottom-0 -right-1 w-2.5 h-0.5 bg-emerald-600" />
                                                     </Box>
-                                                    <Box className="absolute top-[80%] right-[18%] -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center shadow-md z-10">13</Box>
+                                                    <Box className="absolute top-[80%] right-[18%] -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-600 text-white text-[11.5px] font-black flex items-center justify-center shadow-md z-10">13</Box>
                                                 </Box>
                                             </Box>
-                                            <Txt className="text-[11px] font-bold text-purple-900 mt-2">Back View</Txt>
+                                            <Txt className="text-[12.5px] font-bold text-purple-900 mt-2">Back View</Txt>
                                         </Box>
 
                                     </Box>
@@ -382,25 +383,25 @@ const MeasurementGuideModal = ({
                                                 {/* Dashed Line & Badge Overlay tailored to lineType */}
                                                 <Box className="absolute inset-0 bg-purple-950/10 pointer-events-none flex items-center justify-center">
                                                     {item.lineType === 'vertical' ? <Box className="h-full border-l-2 border-dashed border-emerald-500 relative flex items-center justify-center">
-                                                            <Box className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <Box className="w-4 h-4 rounded-full bg-emerald-600 text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </Box>
                                                         </Box> : item.lineType === 'shoulder' ? <Box className="w-[85%] border-t-2 border-dashed border-amber-500 relative flex items-center justify-center my-auto">
                                                             <Box className="absolute -top-1 left-0 w-0.5 h-2 bg-amber-500" />
                                                             <Box className="absolute -top-1 right-0 w-0.5 h-2 bg-amber-500" />
-                                                            <Box className="w-4 h-4 rounded-full bg-amber-600 text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <Box className="w-4 h-4 rounded-full bg-amber-600 text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </Box>
                                                         </Box> : item.lineType === 'sleeve' ? <Box className="h-full border-r-2 border-dashed border-primary relative flex items-center justify-center mr-2">
-                                                            <Box className="w-4 h-4 rounded-full bg-primary-dark text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <Box className="w-4 h-4 rounded-full bg-primary-dark text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </Box>
                                                         </Box> : item.lineType === 'armhole' ? <Box className="h-[80%] border-r-2 border-dashed border-primary rounded-r-md relative flex items-center justify-center mr-2">
-                                                            <Box className="w-4 h-4 rounded-full bg-primary-dark text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <Box className="w-4 h-4 rounded-full bg-primary-dark text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </Box>
                                                         </Box> : <Box className="w-full border-t-2 border-dashed border-[#843D9B] relative flex items-center justify-center">
-                                                            <Box className="w-4 h-4 rounded-full bg-[#843D9B] text-white text-[9px] font-black flex items-center justify-center shadow-md">
+                                                            <Box className="w-4 h-4 rounded-full bg-[#843D9B] text-white text-[10.5px] font-black flex items-center justify-center shadow-md">
                                                                 {item.id}
                                                             </Box>
                                                         </Box>}
@@ -437,7 +438,7 @@ const MeasurementGuideModal = ({
                                             <I icon={ShieldCheck} size={18} />
                                         </Box>
                                         <Txt className="text-xs font-extrabold text-slate-900 leading-tight">100% Private</Txt>
-                                        <Txt className="text-[10px] text-slate-500 mt-1 leading-tight font-medium">Your data is secure and confidential.</Txt>
+                                        <Txt className="text-[11.5px] text-slate-500 mt-1 leading-tight font-medium">Your data is secure and confidential.</Txt>
                                     </Box>
 
                                     <Box className="bg-purple-50/40 rounded-2xl p-3 flex flex-col items-center text-center border border-purple-100/60">
@@ -445,7 +446,7 @@ const MeasurementGuideModal = ({
                                             <I icon={RotateCcw} size={18} />
                                         </Box>
                                         <Txt className="text-xs font-extrabold text-slate-900 leading-tight">Reusable</Txt>
-                                        <Txt className="text-[10px] text-slate-500 mt-1 leading-tight font-medium">Use these measurements for future orders.</Txt>
+                                        <Txt className="text-[11.5px] text-slate-500 mt-1 leading-tight font-medium">Use these measurements for future orders.</Txt>
                                     </Box>
 
                                     <Box className="bg-purple-50/40 rounded-2xl p-3 flex flex-col items-center text-center border border-purple-100/60">
@@ -453,7 +454,7 @@ const MeasurementGuideModal = ({
                                             <I icon={Sparkles} size={18} />
                                         </Box>
                                         <Txt className="text-xs font-extrabold text-slate-900 leading-tight">Accurate Fit</Txt>
-                                        <Txt className="text-[10px] text-slate-500 mt-1 leading-tight font-medium">Tailors will stitch with perfect fit.</Txt>
+                                        <Txt className="text-[11.5px] text-slate-500 mt-1 leading-tight font-medium">Tailors will stitch with perfect fit.</Txt>
                                     </Box>
                                 </Box>
                             </Box>
@@ -476,7 +477,7 @@ const MeasurementGuideModal = ({
                                         </Box>
                                         <Box>
                                             <Txt className="text-xs font-bold text-slate-900 group-hover:text-[#843D9B] transition-colors">Video Guide</Txt>
-                                            <Txt className="text-[10px] text-slate-500 leading-snug font-medium">Watch measurement video</Txt>
+                                            <Txt className="text-[11.5px] text-slate-500 leading-snug font-medium">Watch measurement video</Txt>
                                         </Box>
                                     </Btn>
 
@@ -488,7 +489,7 @@ const MeasurementGuideModal = ({
                                         </Box>
                                         <Box>
                                             <Txt className="text-xs font-bold text-slate-900 group-hover:text-[#843D9B] transition-colors">Chat with Expert</Txt>
-                                            <Txt className="text-[10px] text-slate-500 leading-snug font-medium">Get help from our experts</Txt>
+                                            <Txt className="text-[11.5px] text-slate-500 leading-snug font-medium">Get help from our experts</Txt>
                                         </Box>
                                     </Btn>
 
@@ -501,7 +502,7 @@ const MeasurementGuideModal = ({
                                         </Box>
                                         <Box>
                                             <Txt className="text-xs font-bold text-slate-900 group-hover:text-[#843D9B] transition-colors">Book Home Measurement</Txt>
-                                            <Txt className="text-[10px] text-slate-500 leading-snug font-medium">Our expert will visit your home</Txt>
+                                            <Txt className="text-[11.5px] text-slate-500 leading-snug font-medium">Our expert will visit your home</Txt>
                                         </Box>
                                     </Btn>
                                 </Box>
@@ -525,7 +526,7 @@ const MeasurementGuideModal = ({
                                     <I icon={Check} className="text-emerald-600 stroke-[3] mt-0.5 shrink-0" size={16} />
                                     <Box>
                                         <Txt className="text-xs font-bold text-slate-900">Full Body Posture</Txt>
-                                        <Txt className="text-[11px] text-slate-600 mt-0.5">Stand straight against a plain background in fitted clothing.</Txt>
+                                        <Txt className="text-[12.5px] text-slate-600 mt-0.5">Stand straight against a plain background in fitted clothing.</Txt>
                                     </Box>
                                 </Box>
 
@@ -533,7 +534,7 @@ const MeasurementGuideModal = ({
                                     <I icon={Check} className="text-emerald-600 stroke-[3] mt-0.5 shrink-0" size={16} />
                                     <Box>
                                         <Txt className="text-xs font-bold text-slate-900">Good Lighting</Txt>
-                                        <Txt className="text-[11px] text-slate-600 mt-0.5">Ensure the room is well-lit so body contours are clear.</Txt>
+                                        <Txt className="text-[12.5px] text-slate-600 mt-0.5">Ensure the room is well-lit so body contours are clear.</Txt>
                                     </Box>
                                 </Box>
                             </Box>
@@ -624,6 +625,6 @@ const MeasurementGuideModal = ({
                         </Box>
                     </Box>
             </Dialog>
-        </Dialog>;
+        </Sheet>;
 };
 export default MeasurementGuideModal;

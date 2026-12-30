@@ -32,8 +32,7 @@ const AddressCard = ({
             </Box>
 
             <Txt className="text-xs text-gray-600 leading-relaxed mb-3 pl-10">
-                {address.street}
-
+                {address.street},{' '}
                 {address.city} - {address.zipCode}, {address.state}
             </Txt>
 

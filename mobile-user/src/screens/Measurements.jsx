@@ -210,7 +210,7 @@ const MeasurementsPage = () => {
                                     <Select className="w-full h-12 px-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-gray-50 transition-all text-sm" value={formData.categoryId || ''} onChange={v => handleServiceSelect(v)} disabled={loadingCategories} title="Service / Garment Type"
                                         placeholder={loadingCategories ? 'Loading services…' : 'Select a service'}
                                         options={[{ value: '', label: loadingCategories ? 'Loading services…' : 'Select a service' }, ...serviceCategories.map(cat => ({ value: cat._id, label: cat.name }))]} />
-                                    <Txt className="text-[10px] text-gray-400 font-medium ml-1">
+                                    <Txt className="text-[11.5px] text-gray-400 font-medium ml-1">
                                         Measurement form below matches the service admin configured.
                                     </Txt>
                                 </Box>
@@ -219,7 +219,7 @@ const MeasurementsPage = () => {
                                         {activeFields.map((field, idx) => {
                 if (isHeadingField(field)) {
                   return <Box key={`heading-${idx}-${field.label}`} className="col-span-2 pt-2 first:pt-0">
-                                                        <Txt className="text-[10px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
+                                                        <Txt className="text-[11.5px] font-black uppercase tracking-[0.14em] text-primary border-b border-primary/15 pb-1.5">
                                                             {field.label}
                                                         </Txt>
                                                     </Box>;
@@ -274,10 +274,10 @@ const MeasurementsPage = () => {
                                                     {m.profileName}
                                                 </Txt>
                                                 <Box className="flex items-center gap-2 mt-1 flex-wrap">
-                                                    <Txt className="text-[10px] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full border border-primary/10">
+                                                    <Txt className="text-[11.5px] font-bold text-primary bg-primary/5 px-2 py-0.5 rounded-full border border-primary/10">
                                                         {m.garmentType}
                                                     </Txt>
-                                                    <Txt className="text-[10px] text-gray-400">
+                                                    <Txt className="text-[11.5px] text-gray-400">
                                                         • {Object.keys(m.measurements || {}).filter(k => k !== 'measurementLayout').length} metrics
                                                     </Txt>
                                                 </Box>

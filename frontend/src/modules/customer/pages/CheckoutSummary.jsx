@@ -132,6 +132,7 @@ const CheckoutSummary = () => {
     const [bulkOrder, setBulkOrder] = useState(null);
     const location = useLocation();
     const bulkOrderId = location.state?.bulkOrderId;
+    const isBulkBalance = bulkOrder?.money?.dueKind === 'balance';
 
     const [advancePercentage, setAdvancePercentage] = useState(30);
     const [isCalculatingDistance, setIsCalculatingDistance] = useState(false); // Kept for backwards compatibility in JSX if needed
@@ -193,8 +194,9 @@ const CheckoutSummary = () => {
         const fetchPricing = async () => {
             if (bulkOrder) {
                 setCurrentPricing({
-                    total: bulkOrder.quote.depositRequired,
-                    base: bulkOrder.quote.depositRequired,
+                    total: bulkOrder.money?.due ?? bulkOrder.quote?.depositRequired ?? 0,
+                    base: bulkOrder.money?.due ?? bulkOrder.quote?.depositRequired ?? 0,
+                    advancePercentage: 100, // all of it is paid now
                     taxes: 0,
                     delivery: 0,
                     platformFee: 0,
@@ -606,7 +608,7 @@ const CheckoutSummary = () => {
                 return;
             }
 
-            // ONLY BULK ORDERS DO DEPOSIT PAYMENT HERE NOW
+            // Only bulk orders (deposit or balance) are paid here
             if (finalTotal <= 0) {
                 const verifyRes = await api.post(`/bulk-orders/${bulkOrderId}/accept`);
 
@@ -622,8 +624,8 @@ const CheckoutSummary = () => {
             }
 
             setLoadingText('Connecting to Secure Payment...');
-            // the deposit amount is decided by the server from the quote, not sent by the browser
-            const rzpOrderRes = await api.post(`/bulk-orders/${bulkOrderId}/razorpay/create`);
+            // the server decides the amount; it only refuses if this page shows an older one
+            const rzpOrderRes = await api.post(`/bulk-orders/${bulkOrderId}/razorpay/create`, { expectedAmount: finalTotal });
             if (!rzpOrderRes.data.success) throw new Error('Razorpay order creation failed');
             const rzpOrder = rzpOrderRes.data.data;
 
@@ -632,7 +634,7 @@ const CheckoutSummary = () => {
                 amount: rzpOrder.amount,
                 currency: rzpOrder.currency,
                 name: "SilaiWala",
-                description: "Bulk Order Deposit",
+                description: isBulkBalance ? "Bulk Order Balance" : "Bulk Order Deposit",
                 order_id: rzpOrder.id,
                 handler: async function (response) {
                     try {
@@ -649,7 +651,7 @@ const CheckoutSummary = () => {
                         }
                     } catch (err) {
                         console.error('Verification failed:', err);
-                        alert('Payment verification failed. Please contact support.');
+                        alert(err.response?.data?.message || 'Payment verification failed. Please contact support.');
                     } finally {
                         setIsProcessing(false);
                         setLoadingText('Initializing...');
@@ -745,7 +747,7 @@ const CheckoutSummary = () => {
                 {bulkOrderId && bulkOrder ? (
                     <div className="relative overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_8px_24px_-18px_rgba(42,15,56,0.45)] ring-1 ring-[#EFE8F4]">
                         <div className="absolute top-0 right-0 p-3">
-                            <span className="px-3 py-1 bg-primary/5 text-primary rounded-full text-[11.5px] font-black uppercase tracking-widest border border-primary/10">Bulk Order Deposit</span>
+                            <span className="px-3 py-1 bg-primary/5 text-primary rounded-full text-[11.5px] font-black uppercase tracking-widest border border-primary/10">{isBulkBalance ? 'Bulk Order Balance' : 'Bulk Order Deposit'}</span>
                         </div>
                         <h3 className="text-sm font-bold text-gray-900 mb-4 tracking-tight">Inquiry Review</h3>
                         <div className="flex gap-5">
@@ -762,7 +764,7 @@ const CheckoutSummary = () => {
                                     </div>
                                     <div>
                                         <p className="text-[11.5px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Total Quote</p>
-                                        <p className="text-sm font-bold text-gray-900">₹{bulkOrder.quote.totalAmount.toLocaleString()}</p>
+                                        <p className="text-sm font-bold text-gray-900">₹{(bulkOrder.quote?.totalAmount || 0).toLocaleString('en-IN')}</p>
                                     </div>
                                 </div>
                             </div>
@@ -910,7 +912,7 @@ const CheckoutSummary = () => {
                     <BillDetails
                         pricing={displayPricing}
                         advancePercentage={effectiveAdvancePct}
-                        baseLabel={isCartCheckout ? "Product Charges" : "Stitching Charges"}
+                        baseLabel={bulkOrderId ? (isBulkBalance ? "Balance Amount" : "Security Deposit") : isCartCheckout ? "Product Charges" : "Stitching Charges"}
                         items={isServiceCheckout && !bulkOrderId ? currentCheckoutItems : []}
                     />
                 )}
@@ -991,7 +993,7 @@ const CheckoutSummary = () => {
                         {isProcessing ? (
                             <><Loader2 size={18} className="animate-spin" /> Submitting...</>
                         ) : (
-                            <>{paymentBlocked ? 'Payment Unavailable' : 'Place Order'} <ArrowRight size={18} /></>
+                            <>{paymentBlocked ? 'Payment Unavailable' : bulkOrderId ? (finalTotal > 0 ? 'Pay Now' : 'Accept Quote') : 'Place Order'} <ArrowRight size={18} /></>
                         )}
                     </button>
                 </div>
