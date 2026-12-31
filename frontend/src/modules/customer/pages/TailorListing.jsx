@@ -8,6 +8,7 @@ import SafeImage from '../../../components/Common/SafeImage';
 import TailorFilterDrawer from '../components/TailorFilterDrawer';
 import LocationModal from '../components/LocationModal';
 import BottomNav from '../components/BottomNav';
+import PopularServices from '../components/home/PopularServices';
 import { useRequireAuth } from '../../../hooks/useRequireAuth';
 import { tailorFiltersFromQuery, tailorFiltersToQuery } from '../utils/tailorFilters';
 import { safeBack } from '../../../utils/navigation';
@@ -342,6 +343,11 @@ const TailorListing = () => {
             <LocationModal isOpen={showLocationModal} onClose={() => setShowLocationModal(false)} />
 
             <div className="mx-auto max-w-5xl px-4 md:px-6">
+                {/* Services first: this is the "Book Service" tab. Hidden (not unmounted) while searching tailors. */}
+                <div className={`-mx-4 md:-mx-6 ${searchTerm ? 'hidden' : ''}`}>
+                    <PopularServices title="Book a Service" className="mt-2" />
+                </div>
+
                 {/* Count */}
                 <p className="mb-3 mt-2 text-[14px] text-gray-500">
                     {showSkeleton ? 'Finding tailors near you…' : (

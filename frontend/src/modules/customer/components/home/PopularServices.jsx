@@ -35,7 +35,7 @@ export const SectionHeader = ({ title, to, icon: Icon, subtitle }) => (
  * "Popular Services": one photo card per active service category from Admin → Services.
  * Only admin data is shown — no built-in photos. Hidden when the admin has no active categories.
  */
-const PopularServices = () => {
+const PopularServices = ({ title = 'Popular Services', className = 'mt-6' }) => {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
     const [failedIds, setFailedIds] = useState(() => new Set());
@@ -54,8 +54,8 @@ const PopularServices = () => {
 
     if (loading) {
         return (
-            <section className="mt-6">
-                <SectionHeader title="Popular Services" />
+            <section className={className}>
+                <SectionHeader title={title} />
                 <div className="no-scrollbar flex gap-2.5 overflow-hidden px-4 pb-2 md:px-6">
                     {[0, 1, 2, 3].map((i) => (
                         <span key={i} className="h-[150px] w-[104px] shrink-0 animate-pulse rounded-[14px] bg-[#EFE6F4] sm:h-[196px] sm:w-[150px]" />
@@ -75,8 +75,8 @@ const PopularServices = () => {
     }));
 
     return (
-        <section className="mt-6">
-            <SectionHeader title="Popular Services" to="/user/services" />
+        <section className={className}>
+            <SectionHeader title={title} to="/user/services" />
             <div className="no-scrollbar flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-2 md:px-6">
                 {items.map((c) => (
                     <Link

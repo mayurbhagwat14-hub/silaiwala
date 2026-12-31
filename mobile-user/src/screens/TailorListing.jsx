@@ -12,6 +12,7 @@ import SafeImage from '../components/common/SafeImage';
 import TailorFilterDrawer from '../components/customer/TailorFilterDrawer';
 import LocationModal from '../components/customer/LocationModal';
 import BottomNav from '../components/customer/BottomNav';
+import PopularServices from '../components/customer/home/PopularServices';
 import { Box, Txt, Btn, I, Input, Scroll } from '../components/ui/primitives';
 
 // Quick sort chips under the search bar; they set the same `sortBy` the filter drawer uses.
@@ -209,6 +210,10 @@ const TailorListing = () => {
       <LocationModal isOpen={showLocationModal} onClose={() => setShowLocationModal(false)} />
 
       <Scroll className="flex-1 bg-white" contentClassName="px-4 pb-28">
+        {/* Services first: this is the "Book Service" tab. Hidden (not unmounted) while searching tailors. */}
+        <Box className="-mx-4" style={{ display: searchTerm ? 'none' : 'flex' }}>
+          <PopularServices title="Book a Service" className="mt-2" />
+        </Box>
         <Txt className="mb-3 mt-2 text-[14px] text-gray-500">
           {showSkeleton ? 'Finding tailors near you…' : (
             <>

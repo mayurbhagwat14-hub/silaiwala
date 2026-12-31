@@ -41,7 +41,7 @@ export const LetterTile = ({ name, className = '' }) => (
  * "Popular Services": one photo card per active service category from Admin → Services.
  * Only admin data is shown. Hidden when the admin has no active categories.
  */
-const PopularServices = () => {
+const PopularServices = ({ title = 'Popular Services', className = 'mt-6' }) => {
   const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -60,8 +60,8 @@ const PopularServices = () => {
 
   if (loading) {
     return (
-      <Box className="mt-6">
-        <SectionHeader title="Popular Services" />
+      <Box className={className}>
+        <SectionHeader title={title} />
         <Box className="flex gap-2.5 overflow-hidden px-4 pb-2">
           {[0, 1, 2, 3].map((i) => <Box key={i} className="h-[150px] w-[104px] shrink-0 rounded-[14px] bg-[#EFE6F4]" />)}
         </Box>
@@ -71,8 +71,8 @@ const PopularServices = () => {
   if (!categories.length) return null;
 
   return (
-    <Box className="mt-6">
-      <SectionHeader title="Popular Services" to="/user/services" />
+    <Box className={className}>
+      <SectionHeader title={title} to="/user/services" />
       <Scroll horizontal contentClassName="flex gap-2.5 px-4 pb-3 pt-0.5">
         {categories.map((c) => {
           const name = titleCase(c.name);
